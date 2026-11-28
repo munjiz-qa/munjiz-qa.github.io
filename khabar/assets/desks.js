@@ -9,10 +9,14 @@ const L=(a,e)=>K.LANG==='en'?e:a;
 const ar=()=>K.LANG!=='en';
 let D=null,ED=null,LIVE=null;
 const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+// الرئيسية تكفيها نسخة مختصرة من الأقسام (data/desks-home.json، تُشتق من desks.json عند كل مزامنة)،
+// وصفحات الأقسام والأدوات تحمّل الملف الكامل. إن تعذّرت المختصرة يُحمَّل الملف الكامل تلقائياً.
 async function load(){
-  if(D&&ED)return;
-  const [d,e]=await Promise.all([getJSON('data/desks.json').catch(()=>null),getJSON('data/editorial.json').catch(()=>null)]);
-  D=d;ED=e||{};
+  const v=location.hash.slice(1)||'today',full=v!=='today'&&!v.startsWith('b-');
+  if(D&&ED&&(!D.lite||!full))return;
+  const [d,e]=await Promise.all([(full?Promise.reject():getJSON('data/desks-home.json')).catch(()=>getJSON('data/desks.json')).catch(()=>null),
+    ED?ED:getJSON('data/editorial.json').catch(()=>null)]);
+  if(d||!D)D=d;ED=e||{};
 }
 const off=()=>new Set((K.ADMIN.desks_off)||[]);
 const hid=()=>new Set((K.ADMIN.desks_hidden)||[]);
