@@ -1,4 +1,4 @@
-// براق · اختبار دخان للموقع المنشور (دون Claude): صفحات وملفات وتحميل المخطط والأسئلة الشائعة وصفحتا الحساب والإدارة،
+// براق · اختبار دخان للموقع المنشور (دون أي خدمة خارجية): صفحات وملفات وتحميل المخطط والأسئلة الشائعة وصفحتا الحساب والإدارة،
 // على الكمبيوتر والجوال. لا ينشئ حسابات ولا يكتب في Firebase. الاستخدام: BURAQ_URL=https://munjiz-qa.github.io/buraq/ node scripts/buraq-live-check.cjs
 const { chromium } = require("playwright");
 const BASE = (process.env.BURAQ_URL || "https://munjiz-qa.github.io/buraq/").replace(/\/?$/, "/");
@@ -11,6 +11,19 @@ const get = async (p, tries = 3) => { for (let i = 0; i < tries; i++) { try { co
   for (const p of ["", "account.html", "admin.html", "manifest.webmanifest", "sw.js", "app/icon-192.png", "acct/vendor/firebase-app.js", "acct/vendor/firebase-auth.js", "acct/vendor/firebase-firestore.js", "fonts/fonts.css", "fonts/noto-sans-arabic-arabic-wght-normal.woff2", "fonts/noto-sans-arabic-latin-wght-normal.woff2", "vendor/three/three.module.min.js", "vendor/three/addons/loaders/GLTFLoader.js", "vendor/three/addons/controls/OrbitControls.js", "vendor/three/addons/environments/RoomEnvironment.js", "vendor/three/addons/utils/BufferGeometryUtils.js",
     "data/fx.json", "files/BURAQ_BQ10_v3_BOM.xlsx", "files/BURAQ_car_conversion_plans.xlsx", "files/BURAQ_workshop_equipment.xlsx", "files/BURAQ_MADAD_Egypt.xlsx", "files/BURAQ_Business_Development.xlsx", "files/BURAQ_BQ10_v3.glb"]) {
     const r = await get(p); check(r.s === 200 && r.b.length > (p.endsWith(".json") ? 20 : 200), `${p || "index"}: ${r.s} (${r.b.length} bytes)`);
+  }
+  // التطبيق (PWA): كل ملفات التخزين المسبق في sw.js وأيقونات وروابط manifest موجودة فعلاً
+  { const sw = (await get("sw.js")).b.toString("utf8"); const core = (/const CORE = \[([\s\S]*?)\]/.exec(sw) || [, ""])[1];
+    const files = [...core.matchAll(/'([^']+)'/g)].map((x) => x[1].split("?")[0]).filter((x) => x && x !== "./");
+    let mf = {}; try { mf = JSON.parse((await get("manifest.webmanifest")).b.toString("utf8")); } catch (e) {}
+    for (const i of mf.icons || []) files.push(i.src);
+    for (const sc of mf.shortcuts || []) for (const i of sc.icons || []) files.push(i.src);
+    for (const sc of mf.shortcuts || []) if (!/^\.\/|^[a-z]/.test(sc.url)) files.push("INVALID:" + sc.url);
+    const uniq = [...new Set(files)]; const bad = [];
+    for (const f of uniq) { if (f.startsWith("INVALID:")) { bad.push(f); continue; } const r = await get(f); if (!(r.s === 200 && r.b.length > 20)) bad.push(`${f}:${r.s}`); }
+    check(uniq.length >= 15, `تطبيق PWA: عدد الملفات المفحوصة (${uniq.length})`);
+    check(bad.length === 0, `تطبيق PWA: كل ملفات sw.js والأيقونات موجودة ${bad.join(" ")}`);
+    check(mf.lang === "ar" && mf.dir === "rtl" && mf.display === "standalone", "تطبيق PWA: بيان التطبيق عربي واتجاهه من اليمين وعرضه مستقل");
   }
   // الصور المذكورة في الصفحات الثلاث: كلها تُحمَّل فعلاً وليست صفحة خطأ
   { const refs = new Set();
