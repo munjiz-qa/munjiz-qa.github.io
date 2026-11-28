@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T21:54:49.513Z",
+ "updated": "2026-11-28T23:45:15.363Z",
  "rule": "two_independent_outlets",
  "window_h": 48,
  "feeds": {
@@ -7,7 +7,7 @@
   "reliefweb:en": 0,
   "guardian:en": "error",
   "bbc:en": 4,
-  "aljazeera:en": 0,
+  "aljazeera:en": 1,
   "icn:en": 3,
   "grist:en": 1,
   "chn:en": "error",
@@ -16,7 +16,7 @@
   "sciam:en": 0,
   "france24:en": 0,
   "dw:en": 2,
-  "google:en": 139,
+  "google:en": 123,
   "un:ar": 0,
   "bbc:ar": 0,
   "aljazeera:ar": 1,
@@ -27,7 +27,7 @@
   "alquds:ar": 1,
   "youm7:ar": 0,
   "skynews:ar": 0,
-  "google:ar": 57
+  "google:ar": 59
  },
  "ar": [
   {
@@ -60,29 +60,49 @@
  ],
  "en": [
   {
-   "id": "en-2026112621-vyjar4",
-   "title": "Nepal Moves to Declare 3,915 Missing Flood Victims Dead, Including 69 Americans",
-   "date": "2026-11-26T21:57:37.000Z",
+   "id": "en-2026112822-ebqxpj",
+   "title": "El Nino floods hit Peru and Ecuador, forcing rescues and evacuations",
+   "date": "2026-11-28T22:52:21.000Z",
+   "outlets": 2,
+   "grade": "strong",
+   "methods": [
+    "outlets",
+    "data"
+   ],
+   "sources": [
+    {
+     "name": "Al Jazeera",
+     "title": "El Nino floods hit Peru and Ecuador, forcing rescues and evacuations",
+     "url": "https://www.aljazeera.com/news/2026/11/28/el-nino-floods-hit-peru-and-ecuador-forcing-rescues-and-evacuations?traffic_source=rss",
+     "date": "2026-11-28",
+     "official": false
+    },
+    {
+     "name": "5050 Markets",
+     "title": "El Niño floods hit Peru and Ecuador as Ecuador reports 34 dead",
+     "url": "https://5050markets.com/ke/news/el-nino-floods-peru-ecuador",
+     "date": "2026-11-28",
+     "official": false
+    }
+   ],
+   "data": {
+    "name": "GDACS",
+    "title": "Flood in Peru",
+    "alert": "Green",
+    "url": "https://www.gdacs.org/report.aspx?eventid=1104259&episodeid=12&eventtype=FL",
+    "date": "2026-11-28"
+   }
+  },
+  {
+   "id": "en-2026112700-ng48tv",
+   "title": "Mother refuses to give up hope as Nepal moves to declare flood missing dead",
+   "date": "2026-11-27T00:21:57.000Z",
    "outlets": 4,
    "grade": "strong",
    "methods": [
     "outlets"
    ],
    "sources": [
-    {
-     "name": "NepYork",
-     "title": "Nepal Moves to Declare 3,915 Missing Flood Victims Dead, Including 69 Americans",
-     "url": "https://nepyork.com/2026/11/26/nepal-moves-to-declare-3915-missing-flood-victims-dead-including-69-americans/",
-     "date": "2026-11-26",
-     "official": false
-    },
-    {
-     "name": "Borneo Bulletin",
-     "title": "Nepal moves to declare dead those still missing after August floods",
-     "url": "https://borneobulletin.com.bn/nepal-moves-to-declare-dead-those-still-missing-after-august-floods/",
-     "date": "2026-11-26",
-     "official": false
-    },
     {
      "name": "The Witness | Your compass in the community",
      "title": "Mother refuses to give up hope as Nepal moves to declare flood missing dead",
@@ -94,6 +114,20 @@
      "name": "theopenpress.in",
      "title": "Nepal Floods: 213 Missing Indians to Be Declared Dead After August Flash Floods",
      "url": "https://theopenpress.in/article/nepal-floods-213-indians-declared-dead-august-flash-floods",
+     "date": "2026-11-27",
+     "official": false
+    },
+    {
+     "name": "The Pioneer",
+     "title": "Nepal moves to declare 213 Indians dead in flash floods",
+     "url": "https://dailypioneer.com/page1/nepal-moves-to-declare-213-indians-dead-in-flash-floods",
+     "date": "2026-11-27",
+     "official": false
+    },
+    {
+     "name": "DD India",
+     "title": "Nepal begins process of declaring 213 Indians missing in flash floods presumed dead",
+     "url": "https://ddindia.co.in/2026/11/nepal-begins-process-of-declaring-213-indians-missing-in-flash-floods-presumed-dead/",
      "date": "2026-11-27",
      "official": false
     }
@@ -126,37 +160,10 @@
     }
    ],
    "data": null
-  },
-  {
-   "id": "en-2026112701-ecnq0h",
-   "title": "Thanksgiving storm floods Old Town Alexandria, sparks multi-day power outage warnings",
-   "date": "2026-11-27T01:20:27.000Z",
-   "outlets": 2,
-   "grade": "confirmed",
-   "methods": [
-    "outlets"
-   ],
-   "sources": [
-    {
-     "name": "FOX 5 DC",
-     "title": "Thanksgiving storm floods Old Town Alexandria, sparks multi-day power outage warnings",
-     "url": "https://www.fox5dc.com/video/fmc-kb6re6n7g1d8xxps",
-     "date": "2026-11-27",
-     "official": false
-    },
-    {
-     "name": "WUSA9",
-     "title": "Old Town Alexandria underwater as Thanksgiving storm floods Union Street",
-     "url": "https://www.wusa9.com/article/weather/severe-weather/old-town-alexandria-flooding-water-thanksgiving-storm/65-5d5cf31e-7b62-4e60-bc41-e651e37d7baf",
-     "date": "2026-11-27",
-     "official": false
-    }
-   ],
-   "data": null
   }
  ],
  "dropped": {
-  "ar": 27,
-  "en": 119
+  "ar": 29,
+  "en": 109
  }
 }
