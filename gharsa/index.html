@@ -1,5 +1,9 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="description" content="غرسة: منصة عربية متكاملة للزراعة المنزلية في قطر والخليج. مكتبة نباتات، دليل الزراعة والتربة والري، تجهيز الغرف والشرفات، حاسبة جدوى، وتقويم زراعي.">
 <meta name="theme-color" content="#2F7A4C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="غرسة">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='10' fill='%232F7A4C'/%3E%3Cpath d='M17 27V15M11 27h12' stroke='white' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M17 17c0-5 3.5-8.5 8.5-8.5 0 5-3.5 8.5-8.5 8.5Z' fill='white'/%3E%3C/svg%3E">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <script src="config.js"></script>
@@ -824,4 +828,6 @@ route();
 })();
 </script>
 
+<script src="pwa-install.js" defer></script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body></html>
