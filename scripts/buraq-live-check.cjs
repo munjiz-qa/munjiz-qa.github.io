@@ -25,6 +25,17 @@ const get = async (p, tries = 3) => { for (let i = 0; i < tries; i++) { try { co
     check(bad.length === 0, `تطبيق PWA: كل ملفات sw.js والأيقونات موجودة ${bad.join(" ")}`);
     check(mf.lang === "ar" && mf.dir === "rtl" && mf.display === "standalone", "تطبيق PWA: بيان التطبيق عربي واتجاهه من اليمين وعرضه مستقل");
   }
+  // الوسوم الأساسية: الرئيسية قابلة للفهرسة بعنوان وصورة مشاركة، وصفحتا العميل والإدارة غير مفهرستين
+  { const H = {}; for (const pg of ["", "account.html", "admin.html"]) H[pg] = (await get(pg)).b.toString("utf8");
+    const ix = H[""];
+    check(/<html[^>]*lang="ar"[^>]*dir="rtl"/.test(ix) && /<html[^>]*lang="ar"[^>]*dir="rtl"/.test(H["account.html"]) && /<html[^>]*lang="ar"[^>]*dir="rtl"/.test(H["admin.html"]), "الوسوم: لغة عربية واتجاه من اليمين في الصفحات الثلاث");
+    check(/<meta name="robots" content="index,follow/.test(ix) && !/noindex/.test((/<meta name="robots"[^>]*>/.exec(ix) || [""])[0]), "الوسوم: الرئيسية قابلة للفهرسة");
+    check(/<meta name="robots" content="noindex/.test(H["account.html"]) && /<meta name="robots" content="noindex/.test(H["admin.html"]), "الوسوم: صفحتا العميل والإدارة غير مفهرستين");
+    check(/<link rel="canonical" href="https:\/\/munjiz-qa\.github\.io\/buraq\/">/.test(ix), "الوسوم: الرابط الأساسي (canonical) صحيح");
+    check((ix.match(/<h1[\s>]/g) || []).length === 1, "الوسوم: عنوان رئيسي واحد في الرئيسية");
+    const og = /property="og:image" content="https:\/\/munjiz-qa\.github\.io\/buraq\/([^"]+)"/.exec(ix); const ri = og ? await get(og[1]) : { s: 0, b: Buffer.alloc(0) };
+    check(ri.s === 200 && ri.b.length > 5000, `الوسوم: صورة المشاركة تُحمَّل (${og ? og[1] : "غير موجودة"})`);
+  }
   // الصور المذكورة في الصفحات الثلاث: كلها تُحمَّل فعلاً وليست صفحة خطأ
   { const refs = new Set();
     for (const pg of ["", "account.html", "admin.html"]) { const h = (await get(pg)).b.toString("utf8"); for (const x of h.matchAll(/img\/[A-Za-z0-9_-]+\.(?:jpg|png|webp|svg)/g)) refs.add(x[0]); }
