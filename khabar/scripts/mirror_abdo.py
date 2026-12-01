@@ -20,6 +20,46 @@ for d, dirs, files in os.walk(SRC):
             data = data.replace(b'munjiz-qa.github.io/khabar/', b'munjiz-qa.github.io/abdo-news/')
         if os.path.exists(t) and open(t, 'rb').read() == data: continue
         os.makedirs(os.path.dirname(t), exist_ok=True); open(t, 'wb').write(data); changed += 1
+# ملخص ملفات الحروب للصفحة الرئيسية (data/wars-home.json): تعرض الرئيسية من ملفات الحروب شريط المستويات
+# وتنبيه المتابعة فقط، فيُشتق لها من data/wars.json في الدفعة نفسها ملخص صغير منسوخ حرفياً (الاسم والمستوى
+# وأحدث تطور موثّق)، وتبقى صفحات الحروب والقسم العسكري على الملف الكامل. يُكتب هنا ليبقى مطابقاً للملف الكامل دائماً.
+def wars_home():
+    import json
+    src = os.path.join(SRC, 'data', 'wars.json')
+    if not os.path.exists(src): return None
+    try: w = json.load(open(src, encoding='utf-8'))
+    except Exception: return None
+    keep = ('id', 'name', 'level', 'incidents_3d', 'last')
+    lite = {'updated': w.get('updated'), 'edition': w.get('edition'), 'lite': True,
+            'wars': [dict({k: x[k] for k in keep if k in x}, timeline=(x.get('timeline') or [])[:1]) for x in w.get('wars', [])]}
+    return json.dumps(lite, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+# ملخص الأقسام الموضوعية للصفحة الرئيسية (data/desks-home.json): تعرض الرئيسية من الأقسام «خبر اليوم في رقم»
+# وبطاقة «لك» (أول خبر مؤكد من كل قسم يختاره القارئ) فقط، فيُنسخ لها حرفياً أول 4 أخبار مؤكدة من جهتين
+# بكل لغة في كل قسم، بالترتيب نفسه، مع قائمة الأقسام والرقم. وتبقى صفحات الأقسام والأدوات على الملف الكامل.
+def desks_home():
+    import json
+    src = os.path.join(SRC, 'data', 'desks.json')
+    if not os.path.exists(src): return None
+    try: d = json.load(open(src, encoding='utf-8'))
+    except Exception: return None
+    def first(items):
+        out, n = [], {}
+        for i in items:
+            if len(i.get('sources') or []) < 2: continue
+            lg = i.get('lang')
+            if n.get(lg, 0) >= 4: continue
+            n[lg] = n.get(lg, 0) + 1; out.append(i)
+        return out
+    lite = {k: d[k] for k in ('updated', 'rule', 'meta', 'number', 'stats') if k in d}
+    lite['lite'] = True
+    lite['desks'] = {k: dict(v, items=first(v.get('items') or [])) for k, v in (d.get('desks') or {}).items()}
+    return json.dumps(lite, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+for name, fn in (('wars-home.json', wars_home), ('desks-home.json', desks_home)):
+    lite = fn()
+    if lite is None: continue
+    rel = os.path.join('data', name); t = os.path.join(DST, rel); seen.add(rel)
+    if not (os.path.exists(t) and open(t, 'rb').read() == lite):
+        os.makedirs(os.path.dirname(t), exist_ok=True); open(t, 'wb').write(lite); changed += 1
 for d, dirs, files in os.walk(DST):
     for f in files:
         t = os.path.join(d, f); rel = os.path.relpath(t, DST)

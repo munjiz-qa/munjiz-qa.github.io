@@ -411,7 +411,9 @@ main.wrap>*{min-width:0}
 .item .acts{flex-wrap:wrap;row-gap:6px}
 .zone{grid-template-columns:minmax(0,1fr)}
 .fx-wrap:focus-visible{outline:3px solid var(--dawn,#E39A2D);outline-offset:2px}
-@media (max-width:400px){.brand-word{font-size:1.12rem}.brand-mark{width:26px;height:26px}.top-actions{gap:3px}.top-actions .icon-btn{min-width:32px;width:32px;height:32px;padding:0}}
+@media (max-width:400px){.brand-word{font-size:1.12rem}.brand-mark{width:26px;height:26px}.top-actions{gap:3px}.top-actions .icon-btn{min-width:32px;width:32px;height:32px;padding:0}
+  /* الأزرار النصية (خروج، لوحة الإدارة، إدارة المحتوى) تتسع لنصها ولا تُقصّ */
+  .top-actions #logout,.top-actions #to-admin,.top-actions #to-cms{width:auto;padding:0 8px;white-space:nowrap}}
 
 /* شارة المستوى (تصعيد/متوتر/هادئ) ليلاً: نص أفتح من لونها ليتجاوز التباين 4.5 إلى 1 */
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lvl{color:color-mix(in srgb,var(--lc) 65%,#fff)}}
@@ -461,3 +463,9 @@ main.wrap>*{min-width:0}
 .m-est .rng bdi{font-family:var(--mono)}
 @media (max-width:860px){.m-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.m-grid,.m-grid.full{grid-template-columns:1fr}}
+/* تباين WCAG AA (فحص 1 ديسمبر 2026): ألوان الأقسام والمستويات تُستعمل نصاً صغيراً، فتُغمَّق في الوضع الفاتح وتُفتَّح في الليلي */
+.item .cat,.foryou .items .item>a:first-child{color:color-mix(in srgb,var(--zc,var(--sea)) 62%,#000)}
+.lvl{color:color-mix(in srgb,var(--lc) 62%,#000)}
+.zone-head button.more{background:none;border-width:0 0 1px;border-style:dotted;border-color:currentColor;border-radius:0;font:inherit;font-size:.85rem;cursor:pointer;padding-inline:0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .item .cat,:root:not([data-theme="light"]) .foryou .items .item>a:first-child{color:color-mix(in srgb,var(--zc,var(--sea)) 55%,#fff)}}
+:root[data-theme="dark"] .item .cat,:root[data-theme="dark"] .foryou .items .item>a:first-child{color:color-mix(in srgb,var(--zc,var(--sea)) 55%,#fff)}
