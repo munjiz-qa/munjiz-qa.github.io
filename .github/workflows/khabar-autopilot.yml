@@ -7,6 +7,10 @@ on:
   schedule:
     - cron: '25 * * * *'
     - cron: '55 * * * *'
+  # ويعمل أيضاً مع كل خلاصة تُنشر، فلا يتوقف الفحص الذاتي وتحديث ما تأخر إن توقفت الجدولة ساعات طويلة.
+  push:
+    branches: [main]
+    paths: ['khabar/data/brief.json']
   workflow_dispatch:
     inputs:
       force:

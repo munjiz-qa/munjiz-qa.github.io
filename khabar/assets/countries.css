@@ -81,3 +81,7 @@
   .cn-score{font-size:2rem}
   .cn-dim{grid-template-columns:minmax(80px,auto) 1fr 2.6ch}
 }
+/* تباين WCAG AA: لون التوقع نص كبير فوق سطح فاتح */
+.cn-fc b{color:color-mix(in srgb,var(--lc) 62%,#000)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cn-fc b{color:color-mix(in srgb,var(--lc) 65%,#fff)}}
+:root[data-theme="dark"] .cn-fc b{color:color-mix(in srgb,var(--lc) 65%,#fff)}

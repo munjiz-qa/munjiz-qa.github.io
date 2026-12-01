@@ -125,3 +125,10 @@
 /* زر «حدّد موقعي» في الوضع الليلي: نص داكن على لون البحر الفاتح لتباين يتجاوز 4.5 إلى 1 */
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.locate{color:#0C141C}}
 :root[data-theme="dark"] .btn.locate{color:#0C141C}
+/* تباين WCAG AA (1 ديسمبر 2026): شارة «مؤكد بقوة» ورسالة الخطأ */
+.verify .g.strong{color:var(--bg,#fff)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .verify .g.strong{color:#0C141C}}
+:root[data-theme="dark"] .verify .g.strong{color:#0C141C}
+.msg.err{color:color-mix(in srgb,var(--lv3) 75%,#000)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .msg.err{color:var(--lv3)}}
+:root[data-theme="dark"] .msg.err{color:var(--lv3)}
