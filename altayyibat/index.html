@@ -6181,8 +6181,8 @@ function vClinic(){
    <div class="field"><label for="aL">${T("رقم الترخيص","Licence number")}</label><input type="text" id="aL" dir="ltr" required maxlength="40"></div>
    <div class="field"><label for="aC">${T("المدينة","City")}</label><select id="aC">${opts(CITY,"cairo")}</select></div>
    <div class="field"><label for="aPn">${T("المسؤول عن التواصل","Contact person")}</label><input type="text" id="aPn" required maxlength="60"></div>
-   <div class="field"><label for="aP">${T("الهاتف أو الواتساب (بصيغة دولية)","Phone or WhatsApp (international format)")}</label><input type="text" id="aP" dir="ltr" required inputmode="tel" placeholder="+201001234567"></div>
-   <div class="field"><label for="aE">${T("البريد الإلكتروني","Email")}</label><input type="text" id="aE" dir="ltr" required inputmode="email" autocapitalize="off"></div>
+   <div class="field"><label for="aP">${T("الهاتف أو الواتساب (بصيغة دولية)","Phone or WhatsApp (international format)")}</label><input type="text" id="aP" dir="ltr" required inputmode="tel" placeholder="+201001234567" autocomplete="tel"></div>
+   <div class="field"><label for="aE">${T("البريد الإلكتروني","Email")}</label><input type="text" id="aE" dir="ltr" required inputmode="email" autocapitalize="off" autocomplete="email"></div>
    <div class="field wide"><label>${T("التخصصات","Specialties")}</label><div class="chips" id="aSp">${SPEC.map(s=>`<button type="button" class="chip" data-aSp="${s[0]}" aria-pressed="false">${h(EN?s[2]:s[1])}</button>`).join("")}</div></div>
    <div class="field wide"><label for="aO">${T("عرض مقترح (اختياري)","Proposed offer (optional)")}</label><input type="text" id="aO" maxlength="120" placeholder="${T("مثال: فحص شامل مع تنظيف","e.g. full check-up with cleaning")}"></div>
    <div class="field"><label for="aPr">${T("السعر","Price")}</label><input type="number" id="aPr" min="0" step="any" inputmode="decimal"></div>
