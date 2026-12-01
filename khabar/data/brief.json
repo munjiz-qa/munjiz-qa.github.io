@@ -1,23 +1,23 @@
 {
- "id": "2026-12-01-am",
- "edition": "am",
+ "id": "2026-12-01-md",
+ "edition": "md",
  "date": "2026-12-01",
- "published": "2026-12-01T05:51:35+03:00",
+ "published": "2026-12-01T11:48:57+03:00",
  "title": {
-  "ar": "خلاصة الصباح",
-  "en": "Morning Brief"
+  "ar": "خلاصة الظهيرة",
+  "en": "Midday Brief"
  },
  "thread": {
-  "ar": "وقّعت المناطق الحرة مذكرة مع «بي واي دي» لمركز إقليمي في قطر، وأطلق مركز قطر للمال «مركز الثروات». وأصاب مقذوف ناقلة قرب خصب في هرمز، فيما هددت طهران مراكز البيانات الأميركية في المنطقة. وبدأت الحكومة المصرية إجراءات عاجلة للسلامة المرورية قبل مساءلة الوزراء اليوم. وفي العالم ثبّت القضاء الفرنسي سجن ساركوزي، وختمت وول ستريت نوفمبر على صعود.",
-  "en": "Qatar Free Zones signed an MoU with BYD for a regional hub, and the QFC launched its Wealth Hub. A projectile hit a tanker near Khasab in Hormuz as Tehran threatened US-linked data centres in the region. Egypt’s government began urgent road-safety steps ahead of ministers’ questioning today. Globally, a French court upheld Sarkozy’s prison term, and Wall Street ended November higher.",
+  "ar": "في قطر توسّع وزارة التربية تدريب الذكاء الاصطناعي، وتطلق وزارة العمل استراتيجية اللجان المشتركة. وفي الخليج اعترض التحالف صاروخين نحو الرياض، وأعلن الحرس الثوري اصطدام ناقلتين بألغام قرب خصب. وفي مصر يمثل أربعة وزراء أمام النواب بشأن حادث الوراق. وفي العالم يصل كيم إلى بكين، ويرتفع النفط مع توترات هرمز.",
+  "en": "In Qatar, the education ministry is expanding AI training and the labour ministry launched its joint committees strategy. In the Gulf, the coalition intercepted two missiles towards Riyadh, and the IRGC said two tankers hit mines near Khasab. In Egypt, four ministers face parliament over the Warraq crash. Globally, Kim arrives in Beijing and oil rises on Hormuz tensions.",
   "src": [
-   "pen-byd1d",
-   "pen-qfc1d",
-   "kt-live30n",
-   "gn-eve1d",
-   "masp-saf1d",
-   "aj-sark1d",
-   "fox-ws1d"
+   "pen-ai1d",
+   "qt-mol30",
+   "kt-hou1d",
+   "an-mine1d",
+   "et-parl1d",
+   "aj-kim1d",
+   "trib-oil1d"
   ]
  },
  "markets": [
@@ -25,78 +25,274 @@
    "id": "qse",
    "ar": "مؤشر بورصة قطر",
    "en": "QE Index",
-   "value": "10,250.76",
+   "value": "10,193.96",
    "unit": {
     "ar": "نقطة",
     "en": "pts"
    },
-   "chg": "+2.26%",
-   "dir": "up",
+   "chg": "−0.55%",
+   "dir": "down",
    "note": {
-    "ar": "إغلاق الاثنين 30 نوفمبر (+226.37 نقطة)؛ تداولات 1.893 مليار ريال، و39 سهماً مرتفعاً مقابل 14",
-    "en": "Monday 30 November close (+226.37 points); turnover QR1.893bn, 39 gainers against 14"
+    "ar": "قراءة 11:10 صباحاً بتوقيت الدوحة الثلاثاء 1 ديسمبر؛ إغلاق الاثنين 10,250.76 (+2.26%) والقيمة السوقية 627.356 مليار ريال",
+    "en": "Tuesday 1 December reading at 11:10am Doha; Monday close 10,250.76 (+2.26%), market cap QR627.356bn"
    },
    "src": [
-    "pen-qse30p"
+    "edge-mkt1d",
+    "pen-qse1d"
    ]
   },
   {
    "id": "brent",
    "ar": "خام برنت",
    "en": "Brent crude",
-   "value": "90.44",
+   "value": "91.96",
    "unit": {
     "ar": "دولار/برميل",
     "en": "$/bbl"
    },
-   "chg": "−0.44%",
-   "dir": "down",
+   "chg": "+1.7%",
+   "dir": "up",
    "note": {
-    "ar": "عقد فبراير، تسوية الاثنين 30 نوفمبر (نحو −40 سنتاً)؛ انتهى عقد يناير عند 95.66 دولاراً؛ خسارة شهرية نحو 19%",
-    "en": "February contract, Monday 30 November settlement (about −40 cents); January expired at $95.66; monthly loss near 19%"
+    "ar": "عقد فبراير، 8:25 صباحاً بتوقيت الدوحة الثلاثاء 1 ديسمبر (+1.52 دولار)",
+    "en": "February contract, 8:25am Doha time, Tuesday 1 December (+$1.52)"
    },
    "src": [
-    "yf-oil1d",
-    "lib-oil1d"
+    "trib-oil1d",
+    "fs-oil1d"
    ]
   },
   {
    "id": "wti",
    "ar": "الخام الأميركي",
    "en": "US crude (WTI)",
-   "value": "82.40",
+   "value": "83.80",
    "unit": {
     "ar": "دولار/برميل",
     "en": "$/bbl"
    },
-   "chg": "−0.82%",
-   "dir": "down",
+   "chg": "+1.7%",
+   "dir": "up",
    "note": {
-    "ar": "تسوية الاثنين 30 نوفمبر (−68 سنتاً)؛ خسارة شهرية نحو 21%",
-    "en": "Monday 30 November settlement (−68 cents); monthly loss near 21%"
+    "ar": "8:25 صباحاً بتوقيت الدوحة الثلاثاء 1 ديسمبر (+1.40 دولار)",
+    "en": "8:25am Doha time, Tuesday 1 December (+$1.40)"
    },
    "src": [
-    "yf-oil1d",
-    "lib-oil1d"
+    "trib-oil1d",
+    "fs-oil1d"
    ]
   },
   {
    "id": "xau",
    "ar": "الذهب (الأونصة)",
    "en": "Gold (oz)",
-   "value": "3,595.22",
+   "value": "3,637",
    "unit": {
     "ar": "دولار",
     "en": "$"
    },
-   "chg": "−0.86%",
-   "dir": "down",
+   "chg": "+0.3%",
+   "dir": "up",
    "note": {
-    "ar": "السعر الفوري في تحديث الثلاثاء 1 ديسمبر، دون 3,600 دولار",
-    "en": "Spot price in a Tuesday 1 December update, below $3,600"
+    "ar": "السعر الفوري صباح الثلاثاء 1 ديسمبر بعد هبوط مؤقت دون 3,600 دولار",
+    "en": "Spot price on Tuesday 1 December morning after a brief dip below $3,600"
    },
    "src": [
-    "tp-gold1d"
+    "il-asia1d",
+    "fj-asia1d"
+   ]
+  },
+  {
+   "id": "usdegp",
+   "ar": "الدولار مقابل الجنيه",
+   "en": "USD/EGP",
+   "value": "54.50",
+   "unit": {
+    "ar": "جنيه",
+    "en": "EGP"
+   },
+   "chg": "",
+   "dir": "down",
+   "note": {
+    "ar": "سعر البيع في البنك المركزي المصري صباح الثلاثاء 1 ديسمبر؛ الشراء 54.36",
+    "en": "Central Bank of Egypt selling rate, Tuesday 1 December morning; buying 54.36"
+   },
+   "src": [
+    "wt-usd1d",
+    "cm-usd1d"
+   ]
+  },
+  {
+   "id": "gold21eg",
+   "ar": "الذهب عيار 21 في مصر",
+   "en": "Egypt 21-carat gold",
+   "value": "5,810",
+   "unit": {
+    "ar": "جنيه/جرام",
+    "en": "EGP/g"
+   },
+   "chg": "0",
+   "dir": "flat",
+   "note": {
+    "ar": "مستهل تعاملات الثلاثاء 1 ديسمبر؛ عيار 24 نحو 6,613 جنيهاً",
+    "en": "Opening of Tuesday 1 December trade; 24-carat about EGP6,613"
+   },
+   "src": [
+    "y7-gold1d",
+    "kh-gold1d"
+   ]
+  },
+  {
+   "id": "egx30",
+   "ar": "مؤشر EGX30",
+   "en": "EGX30",
+   "value": "51,371.44",
+   "unit": {
+    "ar": "نقطة",
+    "en": "pts"
+   },
+   "chg": "+0.43%",
+   "dir": "up",
+   "note": {
+    "ar": "بعد 9 دقائق من افتتاح الثلاثاء 1 ديسمبر",
+    "en": "Nine minutes into Tuesday 1 December session"
+   },
+   "src": [
+    "edge-mkt1d"
+   ]
+  },
+  {
+   "id": "dfm",
+   "ar": "مؤشر سوق دبي",
+   "en": "DFM General Index",
+   "value": "6,698.67",
+   "unit": {
+    "ar": "نقطة",
+    "en": "pts"
+   },
+   "chg": "−0.82%",
+   "dir": "down",
+   "note": {
+    "ar": "قراءة نحو 11:10 صباحاً بتوقيت الدوحة الثلاثاء 1 ديسمبر",
+    "en": "Reading around 11:10am Doha time, Tuesday 1 December"
+   },
+   "src": [
+    "edge-mkt1d"
+   ]
+  },
+  {
+   "id": "adx",
+   "ar": "مؤشر سوق أبوظبي",
+   "en": "ADX General Index",
+   "value": "10,047.89",
+   "unit": {
+    "ar": "نقطة",
+    "en": "pts"
+   },
+   "chg": "−0.81%",
+   "dir": "down",
+   "note": {
+    "ar": "قراءة نحو 11:10 صباحاً بتوقيت الدوحة الثلاثاء 1 ديسمبر",
+    "en": "Reading around 11:10am Doha time, Tuesday 1 December"
+   },
+   "src": [
+    "edge-mkt1d"
+   ]
+  },
+  {
+   "id": "tasi",
+   "ar": "مؤشر السوق السعودية",
+   "en": "TASI",
+   "value": "10,092.81",
+   "unit": {
+    "ar": "نقطة",
+    "en": "pts"
+   },
+   "chg": "−0.29%",
+   "dir": "down",
+   "note": {
+    "ar": "قراءة نحو 11:10 صباحاً بتوقيت الدوحة الثلاثاء 1 ديسمبر",
+    "en": "Reading around 11:10am Doha time, Tuesday 1 December"
+   },
+   "src": [
+    "edge-mkt1d"
+   ]
+  },
+  {
+   "id": "kwse",
+   "ar": "مؤشر بورصة الكويت",
+   "en": "Kuwait index",
+   "value": "8,589.97",
+   "unit": {
+    "ar": "نقطة",
+    "en": "pts"
+   },
+   "chg": "−0.31%",
+   "dir": "down",
+   "note": {
+    "ar": "قراءة نحو 11:10 صباحاً بتوقيت الدوحة الثلاثاء 1 ديسمبر",
+    "en": "Reading around 11:10am Doha time, Tuesday 1 December"
+   },
+   "src": [
+    "edge-mkt1d"
+   ]
+  },
+  {
+   "id": "bhb",
+   "ar": "مؤشر بورصة البحرين",
+   "en": "Bahrain index",
+   "value": "1,796.42",
+   "unit": {
+    "ar": "نقطة",
+    "en": "pts"
+   },
+   "chg": "−0.18%",
+   "dir": "down",
+   "note": {
+    "ar": "قراءة نحو 11:10 صباحاً بتوقيت الدوحة الثلاثاء 1 ديسمبر",
+    "en": "Reading around 11:10am Doha time, Tuesday 1 December"
+   },
+   "src": [
+    "edge-mkt1d"
+   ]
+  },
+  {
+   "id": "us10y",
+   "ar": "عائد السندات الأميركية لعشر سنوات",
+   "en": "US 10-year yield",
+   "value": "4.98",
+   "unit": {
+    "ar": "%",
+    "en": "%"
+   },
+   "chg": "+0.02",
+   "dir": "up",
+   "note": {
+    "ar": "صباح الثلاثاء 1 ديسمبر في التعاملات الآسيوية",
+    "en": "Tuesday 1 December morning in Asian trade"
+   },
+   "src": [
+    "fj-asia1d",
+    "mit-gold1d"
+   ]
+  },
+  {
+   "id": "fedhike",
+   "ar": "احتمال رفع الفائدة الأميركية في ديسمبر",
+   "en": "Odds of a December Fed hike",
+   "value": "96.4",
+   "unit": {
+    "ar": "%",
+    "en": "%"
+   },
+   "chg": "",
+   "dir": "up",
+   "note": {
+    "ar": "احتمال رفع ربع نقطة في اجتماع 8 و9 ديسمبر بحسب العقود الآجلة صباح الثلاثاء 1 ديسمبر؛ تقديرات أخرى بين 92% و95%",
+    "en": "Odds of a quarter-point hike at the 8–9 December meeting per futures on Tuesday 1 December; other estimates 92% to 95%"
+   },
+   "src": [
+    "mit-gold1d",
+    "anc-gold1d"
    ]
   },
   {
@@ -159,46 +355,6 @@
    ]
   },
   {
-   "id": "egx30",
-   "ar": "مؤشر EGX30",
-   "en": "EGX30",
-   "value": "51,151",
-   "unit": {
-    "ar": "نقطة",
-    "en": "pts"
-   },
-   "chg": "+0.80%",
-   "dir": "up",
-   "note": {
-    "ar": "إغلاق الاثنين 30 نوفمبر؛ رأس المال السوقي 4.117 تريليونات جنيه",
-    "en": "Monday 30 November close; market cap EGP4.117tn"
-   },
-   "src": [
-    "y7-egx30n",
-    "mas-egx30n"
-   ]
-  },
-  {
-   "id": "gold21eg",
-   "ar": "الذهب عيار 21 في مصر",
-   "en": "Egypt 21-carat gold",
-   "value": "5,810",
-   "unit": {
-    "ar": "جنيه/جرام",
-    "en": "EGP/g"
-   },
-   "chg": "−10",
-   "dir": "down",
-   "note": {
-    "ar": "التعاملات المسائية الاثنين 30 نوفمبر؛ عيار 24 عند 6,613 جنيهاً، والجنيه الذهب 45,290 جنيهاً",
-    "en": "Monday 30 November evening trade; 24-carat at EGP6,613 and the gold pound at EGP45,290"
-   },
-   "src": [
-    "y7-gold30m",
-    "cm-gold30m"
-   ]
-  },
-  {
    "id": "kospi",
    "ar": "مؤشر «كوسبي»",
    "en": "KOSPI",
@@ -216,25 +372,6 @@
    "src": [
     "kot-ksp30n",
     "sbs-ksp30n"
-   ]
-  },
-  {
-   "id": "usdegp",
-   "ar": "الدولار مقابل الجنيه",
-   "en": "USD/EGP",
-   "value": "54.53",
-   "unit": {
-    "ar": "جنيه",
-    "en": "EGP"
-   },
-   "chg": "",
-   "dir": "flat",
-   "note": {
-    "ar": "متوسط سعر البيع في ستة بنوك 3:30 مساءً بتوقيت القاهرة الاثنين 30 نوفمبر؛ الشراء 54.43",
-    "en": "Average selling rate at six banks, 3:30pm Cairo time, Monday 30 November; buying 54.43"
-   },
-   "src": [
-    "amw-usd30n"
    ]
   },
   {
@@ -292,44 +429,6 @@
    },
    "src": [
     "eb-cur28"
-   ]
-  },
-  {
-   "id": "fedhike",
-   "ar": "احتمال رفع الفائدة الأميركية في ديسمبر",
-   "en": "Odds of a December Fed hike",
-   "value": "98",
-   "unit": {
-    "ar": "%",
-    "en": "%"
-   },
-   "chg": "",
-   "dir": "up",
-   "note": {
-    "ar": "احتمال رفع ربع نقطة في ديسمبر وفق أداة «فيد ووتش»، بحسب تحديث 24 نوفمبر",
-    "en": "Probability of a quarter-point December hike per CME FedWatch, as of the 24 November update"
-   },
-   "src": [
-    "cp-gold25"
-   ]
-  },
-  {
-   "id": "us10y",
-   "ar": "عائد السندات الأميركية لعشر سنوات",
-   "en": "US 10-year yield",
-   "value": "4.91",
-   "unit": {
-    "ar": "%",
-    "en": "%"
-   },
-   "chg": "−0.14",
-   "dir": "down",
-   "note": {
-    "ar": "إغلاق الجمعة 20 نوفمبر؛ أدنى مستوى في أكثر من 10 أيام",
-    "en": "Friday 20 November close; lowest in more than 10 days"
-   },
-   "src": [
-    "yf-close20"
    ]
   },
   {
@@ -490,45 +589,6 @@
    ]
   },
   {
-   "id": "tasi",
-   "ar": "مؤشر السوق السعودية",
-   "en": "TASI",
-   "value": "10,121.91",
-   "unit": {
-    "ar": "نقطة",
-    "en": "pts"
-   },
-   "chg": "+1.13%",
-   "dir": "up",
-   "note": {
-    "ar": "إغلاق الاثنين 30 نوفمبر (+112.69 نقطة)؛ تداولات نحو 8 مليارات ريال",
-    "en": "Monday 30 November close (+112.69 points); turnover about SR8bn"
-   },
-   "src": [
-    "an-tasi30n",
-    "edge-mkt30n"
-   ]
-  },
-  {
-   "id": "kwse",
-   "ar": "مؤشر بورصة الكويت",
-   "en": "Kuwait index",
-   "value": "8,444.18",
-   "unit": {
-    "ar": "نقطة",
-    "en": "pts"
-   },
-   "chg": "−0.20%",
-   "dir": "down",
-   "note": {
-    "ar": "مؤشر السوق العام، إغلاق الاثنين 23 نوفمبر (−17.07 نقطة)؛ السوق الأول 8,894.63",
-    "en": "All Share Index, Monday 23 November close (−17.07 pts); Premier Market 8,894.63"
-   },
-   "src": [
-    "qna-kse23"
-   ]
-  },
-  {
    "id": "msx",
    "ar": "مؤشر بورصة مسقط 30",
    "en": "MSX 30 Index",
@@ -545,63 +605,6 @@
    },
    "src": [
     "qna-msx30p"
-   ]
-  },
-  {
-   "id": "bhb",
-   "ar": "مؤشر بورصة البحرين",
-   "en": "Bahrain index",
-   "value": "1,819",
-   "unit": {
-    "ar": "نقطة",
-    "en": "pts"
-   },
-   "chg": "+0.1%",
-   "dir": "up",
-   "note": {
-    "ar": "إغلاق الأربعاء 18 نوفمبر",
-    "en": "Wednesday 18 November close"
-   },
-   "src": [
-    "br-gulf18"
-   ]
-  },
-  {
-   "id": "adx",
-   "ar": "مؤشر سوق أبوظبي",
-   "en": "ADX General Index",
-   "value": "9,798",
-   "unit": {
-    "ar": "نقطة",
-    "en": "pts"
-   },
-   "chg": "+0.3%",
-   "dir": "up",
-   "note": {
-    "ar": "إغلاق الأربعاء 18 نوفمبر؛ أوراسكوم للإنشاءات +4.1%",
-    "en": "Wednesday 18 November close; Orascom Construction +4.1%"
-   },
-   "src": [
-    "br-gulf18"
-   ]
-  },
-  {
-   "id": "dfm",
-   "ar": "مؤشر سوق دبي",
-   "en": "DFM General Index",
-   "value": "6,754.21",
-   "unit": {
-    "ar": "نقطة",
-    "en": "pts"
-   },
-   "chg": "+2.72%",
-   "dir": "up",
-   "note": {
-    "ar": "إغلاق الاثنين 30 نوفمبر، سابع مكسب يومي متتالٍ؛ تداولات 2.7 مليار درهم",
-    "en": "Monday 30 November close, seventh straight daily gain; turnover AED2.7bn"
-   },
-   "src": [
-    "edge-mkt30n"
    ]
   },
   {
@@ -1250,38 +1253,37 @@
     "en": "Qatar"
    },
    "analysis": {
-    "ar": "تتجه الدوحة إلى استقطاب رأس المال الصناعي والمالي معاً: «بي واي دي» تبحث مركزاً إقليمياً في المناطق الحرة، ومركز قطر للمال يفتح باباً منظماً للمكاتب العائلية. وفي الموسم الشتوي يتكامل التخييم ومهرجان المحامل وكأس القارات في جذب السياحة الداخلية والزوار.",
-    "en": "Doha is courting industrial and financial capital at once: BYD is exploring a regional hub in the free zones, and the QFC is opening a structured route for family offices. In the winter season, camping, the dhow festival and the Intercontinental Cup combine to draw domestic tourism and visitors.",
+    "ar": "تجمع أخبار الظهيرة بين الاستثمار في الإنسان والسمعة الرياضية: تدريب آلاف الطلاب على الذكاء الاصطناعي، وإطار مؤسسي للحوار بين العمال وأصحاب العمل يغطي قرابة 40% من القوى العاملة، وتنظيم ناجح للفورمولا 1 وكأس العالم للناشئين يعزز ثقة المنظمات الدولية بالدوحة.",
+    "en": "Midday news combines investment in people with sporting reputation: AI training for thousands of students, an institutional framework for worker-employer dialogue covering nearly 40% of the workforce, and successful hosting of Formula 1 and the U-17 World Cup that reinforces international confidence in Doha.",
     "src": [
-     "pen-byd1d",
-     "pen-qfc1d",
-     "gt-camp1d",
-     "qt-dhow1d",
-     "qt-icc1d"
+     "pen-ai1d",
+     "gt-mol1d",
+     "pen-f1-1d"
     ]
    },
    "technical": {
-    "ar": "أغلق مؤشر بورصة قطر جلسة الاثنين عند 10,250.76 نقطة بارتفاع 2.26%، بتداولات 1.893 مليار ريال و39 سهماً مرتفعاً مقابل 14. واتساع الصعود مع سيولة مرتفعة يدعم بقاء المؤشر فوق 10,000 نقطة، ويصبح هذا المستوى دعماً قريباً.",
-    "en": "The QE Index closed Monday at 10,250.76 points, up 2.26%, on turnover of QR1.893bn with 39 gainers against 14. Broad gains on strong liquidity support the index holding above 10,000 points, which becomes near support.",
+    "ar": "بعد قفزة الاثنين 2.26% إلى 10,250.76 نقطة، تراجع المؤشر صباح الثلاثاء إلى 10,193.96 نقطة. والتراجع بعد صعود قوي يُقرأ جني أرباح ما دام المؤشر فوق 10,000 نقطة، وهي الدعم الأقرب، فيما تبقى قمة الاثنين مقاومة.",
+    "en": "After Monday’s 2.26% jump to 10,250.76, the index eased to 10,193.96 on Tuesday morning. A dip after a strong rally reads as profit-taking while the index holds above 10,000, the nearest support, with Monday’s high as resistance.",
     "src": [
-     "pen-qse30p"
+     "pen-qse1d",
+     "edge-mkt1d"
     ]
    },
    "outlook": [
     {
-     "ar": "يُتوقع أن يرتفع الإقبال على المخيمات والأنشطة البحرية مع انطلاق مهرجان المحامل الخميس 3 ديسمبر.",
-     "en": "Demand for camping and maritime activities is expected to rise as the dhow festival opens on Thursday 3 December.",
+     "ar": "يُتوقع أن يبقى مؤشر بورصة قطر فوق 10,000 نقطة رغم جني الأرباح، مع استمرار السيولة المرتفعة.",
+     "en": "The QE Index is expected to hold above 10,000 points despite profit-taking, as liquidity stays high.",
      "src": [
-      "qt-dhow1d",
-      "gt-camp1d"
+      "pen-qse1d",
+      "edge-mkt1d"
      ]
     },
     {
-     "ar": "يُرجَّح أن تنفد تذاكر نهائي كأس القارات سريعاً قبل البيع العام في 6 ديسمبر، مع مشاركة باريس سان جيرمان.",
-     "en": "Tickets for the Intercontinental Cup final, featuring Paris Saint-Germain, are likely to sell fast before general sales on 6 December.",
+     "ar": "يُرجَّح أن يرتفع الإقبال الجماهيري على مباريات ثمن نهائي كأس العالم للناشئين مع مواجهة البرازيل والمغرب.",
+     "en": "Attendance is likely to rise for the U-17 World Cup last 16, with Brazil facing Morocco.",
      "src": [
-      "qt-icc1d",
-      "pen-icc1d"
+      "pen-u17-1d",
+      "nig-u17-30"
      ]
     }
    ],
@@ -1289,86 +1291,86 @@
     {
      "id": "q1",
      "cat": {
-      "ar": "اقتصاد",
-      "en": "Economy"
+      "ar": "تعليم",
+      "en": "Education"
      },
      "h": {
-      "ar": "المناطق الحرة توقع مع «بي واي دي» مذكرة لإقامة مركز إقليمي في قطر",
-      "en": "QFZ and BYD sign MoU for a regional hub in Qatar"
+      "ar": "وزارة التربية توسّع تدريب الذكاء الاصطناعي إلى 15 ألف طالب",
+      "en": "Education ministry expands AI training to 15,000 students"
      },
-     "ar": "وقّعت هيئة المناطق الحرة - قطر وشركة «بي واي دي» الصينية للسيارات الكهربائية مذكرة تفاهم للتعاون في التنقل المستدام والنقل الذكي وتقنيات السيارات، وبحث توسيع عمليات الشركة الإقليمية انطلاقاً من المناطق الحرة. وشهد التوقيع سعادة الشيخ فيصل بن ثاني بن فيصل آل ثاني وزير التجارة والصناعة رئيس مجلس إدارة الهيئة، ووقّعها الرئيس التنفيذي للهيئة الشيخ محمد بن حمد بن فيصل آل ثاني ونائبة الرئيس التنفيذي لمجموعة «بي واي دي» ستيلا لي. وتتيح المذكرة حضوراً إقليمياً للشركة على مراحل.",
-     "en": "Qatar Free Zones Authority (QFZ) and Chinese electric-vehicle maker BYD signed a memorandum of understanding on sustainable mobility, intelligent transport and automotive technologies, including expanding BYD’s regional operations from Qatar’s free zones. The signing was witnessed by HE Sheikh Faisal bin Thani bin Faisal Al Thani, Minister of Commerce and Industry and QFZ chairman, and signed by QFZ chief executive Sheikh Mohammed bin Hamad bin Faisal Al Thani and BYD Group executive vice president Stella Li. The memorandum explores a phased regional presence for the company.",
+     "ar": "وسّعت وزارة التربية والتعليم والتعليم العالي بالتعاون مع «إنجاز قطر» برنامج «مهارات الذكاء الاصطناعي» في المدارس الحكومية، مستهدفةً 300 معلم وأكثر من 15 ألف طالب خلال العام الدراسي الحالي. وطورت البرنامج مؤسسة «راسبيري باي» بالشراكة مع «غوغل ديب مايند»، وبدأ تطبيقه في الفصل الأخير من العام الماضي ضمن مبادرة المهارات الحياتية.",
+     "en": "The Ministry of Education and Higher Education, with Injaz Qatar, has expanded the AI Skills programme across government schools, targeting 300 teachers and more than 15,000 students this academic year. Developed by the Raspberry Pi Foundation with Google DeepMind, the programme was introduced in the final term of last year under the Life Skills Initiative.",
      "src": [
-      "pen-byd1d",
-      "raya-byd1d"
+      "pen-ai1d",
+      "gt-ai1d"
      ]
     },
     {
      "id": "q2",
      "cat": {
-      "ar": "اقتصاد",
-      "en": "Economy"
+      "ar": "عمل",
+      "en": "Labour"
      },
      "h": {
-      "ar": "مركز قطر للمال يطلق «مركز الثروات» لاستقطاب المكاتب العائلية",
-      "en": "QFC launches Wealth Hub to attract family offices"
+      "ar": "وزارة العمل تطلق استراتيجية اللجان المشتركة لنحو 896 ألف عامل",
+      "en": "Labour ministry launches joint committees strategy covering 896,000 workers"
      },
-     "ar": "أطلق مركز قطر للمال «مركز الثروات»، مبادرة تهدف إلى ترسيخ مكانة قطر وجهةً للثروات الخاصة، أعلنها سعادة الشيخ فيصل بن ثاني بن فيصل آل ثاني وزير التجارة والصناعة رئيس مجلس إدارة المركز في الدوحة. ويقدم المركز منظومة متكاملة تمكّن أصحاب الملاءة المالية العالية والمكاتب والشركات العائلية من هيكلة ثرواتهم وتنميتها عبر الأجيال، مع نقطة موحدة للخدمات وطيف من الهياكل القانونية، بما يتماشى مع رؤية قطر الوطنية 2030.",
-     "en": "The Qatar Financial Centre (QFC) launched the QFC Wealth Hub, an initiative to establish Qatar as a destination for private wealth, announced in Doha by HE Sheikh Faisal bin Thani bin Faisal Al Thani, Minister of Commerce and Industry and QFC chairman. The hub offers an integrated ecosystem for high-net-worth individuals, family offices and family businesses to structure and grow their wealth across generations, with a single point of access to services and a range of legal structures, in line with Qatar National Vision 2030.",
+     "ar": "أطلقت وزارة العمل بالتعاون مع منظمة العمل الدولية استراتيجية اللجان المشتركة بين العمال وأصحاب العمل، وتمتد ست سنوات وتستهدف نحو 2,355 منشأة يعمل فيها 895,800 عامل، أي قرابة 40% من القوى العاملة. وتُلزم المنشآت التي يعمل فيها 100 عامل فأكثر بتشكيل لجان متساوية التمثيل، ينتخب العمال ممثليهم فيها بحرية.",
+     "en": "The Ministry of Labour, with the International Labour Organization, launched a six-year Strategy for Joint Committees between Workers and Employers, targeting about 2,355 establishments employing 895,800 workers, nearly 40% of the workforce. Establishments with 100 or more workers must form committees with equal representation, with worker representatives freely elected.",
      "src": [
-      "pen-qfc1d",
-      "sh-qfc1d"
+      "qt-mol30",
+      "gt-mol1d"
      ]
     },
     {
      "id": "q3",
      "cat": {
-      "ar": "بيئة",
-      "en": "Environment"
+      "ar": "رياضة",
+      "en": "Sport"
      },
      "h": {
-      "ar": "قطر تسجل 2,932 مخيماً في موسم التخييم الشتوي",
-      "en": "Qatar registers 2,932 camps for the winter season"
+      "ar": "الأرجنتين والبرازيل تبلغان ثمن نهائي كأس العالم للناشئين في الدوحة",
+      "en": "Argentina and Brazil reach U-17 World Cup last 16 in Doha"
      },
-     "ar": "سجلت وزارة البيئة والتغير المناخي 2,932 مخيماً في موسم التخييم الشتوي الحالي، منها 1,341 في المناطق البرية و334 على السواحل و1,257 داخل المحميات الطبيعية. وقال مدير إدارة حماية الحياة الفطرية رئيس لجنة تنظيم التخييم الشتوي حمد سالم النعيمي لوكالة الأنباء القطرية إن فترة التسجيل مُددت أسبوعين في كل المناطق بسبب الإقبال، بعد تحديد مواقع إضافية صالحة للتخييم.",
-     "en": "The Ministry of Environment and Climate Change has registered 2,932 camps for the current winter camping season: 1,341 in desert areas, 334 on the coast and 1,257 inside nature reserves. Hamad Salem al-Nuaimi, director of wildlife protection and chairman of the winter camping committee, told Qatar News Agency that registration was extended by two weeks nationwide because of strong demand, after additional suitable sites were identified.",
+     "ar": "انطلق الدور الإقصائي لكأس العالم للناشئين تحت 17 عاماً في أسباير مساء الاثنين، فبلغت الأرجنتين وإيطاليا وإسبانيا وبلجيكا والبرازيل ثمن النهائي. وفازت البرازيل على موزمبيق 5-0، والأرجنتين على المكسيك 4-1، والمغرب على تشيلي 4-1، وتأهلت كرواتيا وأيرلندا بركلات الترجيح على الأوروغواي وساحل العاج.",
+     "en": "The knockout stage of the FIFA U-17 World Cup began at Aspire Zone on Monday, with Argentina, Italy, Spain, Belgium and Brazil reaching the last 16. Brazil beat Mozambique 5-0, Argentina beat Mexico 4-1 and Morocco beat Chile 4-1, while Croatia and the Republic of Ireland advanced on penalties against Uruguay and Côte d’Ivoire.",
      "src": [
-      "gt-camp1d",
-      "raya-camp1d"
+      "pen-u17-1d",
+      "nig-u17-30"
      ]
     },
     {
      "id": "q4",
      "cat": {
-      "ar": "ثقافة",
-      "en": "Culture"
+      "ar": "رياضة",
+      "en": "Sport"
      },
      "h": {
-      "ar": "كتارا تفتتح مهرجان المحامل التقليدية السادس عشر بمشاركة 10 دول",
-      "en": "Katara opens 16th Traditional Dhow Festival with 10 countries"
+      "ar": "رئيس الاتحاد الدولي للسيارات يشيد بتنظيم جائزة قطر الكبرى",
+      "en": "FIA president praises Qatar Grand Prix organisation"
      },
-     "ar": "تنظم المؤسسة العامة للحي الثقافي «كتارا» النسخة السادسة عشرة من مهرجان «كتارا» للمحامل التقليدية من 3 إلى 12 ديسمبر، بمشاركة 10 دول هي قطر والسعودية والكويت وسلطنة عُمان والإمارات والبحرين والسودان والبرتغال وتنزانيا والهند. ويعرض المهرجان صناعة المحامل الخشبية وتقاليد الغوص على اللؤلؤ والإبحار، ضمن جهود «كتارا» لصون التراث البحري القطري ونقله إلى الأجيال الجديدة.",
-     "en": "Katara Cultural Village will hold the 16th Katara Traditional Dhow Festival from 3 to 12 December with 10 participating countries: Qatar, Saudi Arabia, Kuwait, Oman, the UAE, Bahrain, Sudan, Portugal, Tanzania and India. The festival showcases wooden dhow building and pearl-diving and sailing traditions as part of Katara’s effort to preserve Qatar’s maritime heritage and pass it on to new generations.",
+     "ar": "أشاد رئيس الاتحاد الدولي للسيارات محمد بن سليّم بتنظيم قطر سباق جائزة «الفورمولا 1» الكبرى على حلبة لوسيل، الذي استقطب 124,600 متفرج في ثلاثة أيام. وقال إن قطر تملك البنية التحتية والخبرة لاستضافة السباقات، فيما فاز كيمي أنتونيلي بالسباق متقدماً على زميله في «مرسيدس» جورج راسل.",
+     "en": "FIA President Mohammed Ben Sulayem praised Qatar’s staging of the Formula 1 Qatar Grand Prix at Lusail International Circuit, which drew 124,600 spectators over three days. He said Qatar has the infrastructure and expertise to host races, while Kimi Antonelli won ahead of Mercedes teammate George Russell.",
      "src": [
-      "qt-dhow1d",
-      "ms-dhow1d"
+      "pen-f1-1d",
+      "mar-f1-30"
      ]
     },
     {
      "id": "q5",
      "cat": {
-      "ar": "رياضة",
-      "en": "Sports"
+      "ar": "اقتصاد",
+      "en": "Economy"
      },
      "h": {
-      "ar": "بدء بيع تذاكر كأس القارات للأندية في الدوحة لحاملي بطاقات «فيزا»",
-      "en": "Intercontinental Cup tickets go on sale to Visa cardholders"
+      "ar": "القيمة السوقية لبورصة قطر تتجاوز 627 مليار ريال بعد صعود الاثنين",
+      "en": "QSE market capitalisation tops QR627bn after Monday rally"
      },
-     "ar": "بدأ بيع تذاكر المباريات الثلاث الأخيرة من كأس القارات للأندية FIFA قطر 2026، بفترة بيع مسبق لحاملي بطاقات «فيزا» حتى 6 ديسمبر. ويُطرح البيع العام عبر منصة «الطريق إلى قطر» في 6 ديسمبر. ويلتقي بالميراس وتولوكا في 9 ديسمبر على استاد جاسم بن حمد، ويواجه الفائز صن داونز في 12 ديسمبر، فيما يخوض باريس سان جيرمان النهائي في 16 ديسمبر على استاد أحمد بن علي.",
-     "en": "Tickets for the last three matches of the FIFA Intercontinental Cup Qatar 2026 are on sale at roadtoqatar.qa, starting with a Visa cardholder presale from 30 November to 6 December, followed by general sales on 6 December. Palmeiras face Toluca on 9 December at Jassim bin Hamad Stadium, the winner meets Mamelodi Sundowns on 12 December, and Paris Saint-Germain play the final on 16 December at Ahmad bin Ali Stadium.",
+     "ar": "ارتفعت القيمة السوقية لبورصة قطر إلى 627.356 مليار ريال بعد أن صعد المؤشر العام 2.26% إلى 10,250.76 نقطة في جلسة الاثنين، بقيادة قطاع الاتصالات بنسبة 3.01%. وتراجع المؤشر 0.55% إلى 10,193.96 نقطة في قراءة 11:10 صباح الثلاثاء بتوقيت الدوحة، مع تراجع أوسع في أسواق الخليج.",
+     "en": "QSE market capitalisation rose to QR627.356bn after the benchmark index climbed 2.26% to 10,250.76 points on Monday, led by telecoms at 3.01%. The index eased 0.55% to 10,193.96 points in an 11:10am Doha reading on Tuesday, amid broader declines across Gulf markets.",
      "src": [
-      "qt-icc1d",
-      "pen-icc1d"
+      "pen-qse1d",
+      "edge-mkt1d"
      ]
     }
    ]
@@ -1380,38 +1382,37 @@
     "en": "Gulf"
    },
    "analysis": {
-    "ar": "يبقى مضيق هرمز محور الخطر الخليجي: ناقلة تُصاب قرب خصب، وطهران توسّع قائمة أهدافها المحتملة لتشمل مراكز البيانات الأميركية في المنطقة. وتقابل العواصم ذلك بخطاب تضامن خليجي، كما في بيان مجلس الوزراء البحريني، وبإجراءات جاهزية مدنية كتجربة صافرات الكويت.",
-    "en": "The Strait of Hormuz remains the Gulf’s main risk: a tanker was hit near Khasab, and Tehran widened its list of potential targets to include US-linked data centres in the region. Capitals are answering with GCC solidarity, as in Bahrain’s cabinet statement, and civil-readiness steps such as Kuwait’s siren test.",
+    "ar": "يتسع نطاق التهديد في الخليج: صواريخ مجنحة نحو الرياض، وألغام في مسارات الخروج من هرمز تحمّلها طهران للمرافقة الأميركية. وفي المقابل تخفف الإمارات الأعباء المعيشية بإسقاط الديون وخفض أسعار الوقود، وتكسب دبلوماسيتها أرضاً في سباق الأمانة العامة.",
+    "en": "The threat in the Gulf is widening: cruise missiles towards Riyadh and mines on Hormuz exit routes that Tehran blames on US escorts. Meanwhile the UAE is easing living costs through debt waivers and lower fuel prices, and its diplomacy is gaining ground in the UN secretary-general race.",
     "src": [
-     "kt-live30n",
-     "gn-eve1d",
-     "cp-cab1d",
-     "brw-sir1d"
+     "kt-hou1d",
+     "an-mine1d",
+     "tn-debt1d",
+     "tn-un30"
     ]
    },
    "technical": {
-    "ar": "استقر عقد برنت لشهر فبراير، الذي يصبح العقد الأقرب اليوم، عند 90.44 دولاراً للبرميل بتراجع نحو 40 سنتاً، بعد انتهاء عقد يناير عند 95.66 دولاراً. وخسر برنت نحو 19% في نوفمبر، ويتوقع محللو «بي في إم» تداوله بين 87 و97 دولاراً.",
-    "en": "February Brent, which becomes the front month today, settled at $90.44 a barrel, down about 40 cents, after the January contract expired at $95.66. Brent lost nearly 19% in November, and PVM analysts expect a range of $87 to $97.",
+    "ar": "تراجعت أسواق الخليج صباح الثلاثاء بعد موجة صعود: تراجع دبي 0.82% إلى 6,698.67 نقطة، وأبوظبي 0.81%، والسعودية 0.29% إلى 10,092.81 نقطة. وارتفع برنت 1.7% إلى 91.96 دولاراً. وجني الأرباح قبل عطلة عيد الاتحاد يضغط على الأسواق الإماراتية، فيما يدعم النفط القطاعات المرتبطة بالطاقة.",
+    "en": "Gulf markets eased on Tuesday morning after a rally: Dubai −0.82% to 6,698.67, Abu Dhabi −0.81% and Saudi −0.29% to 10,092.81. Brent rose 1.7% to $91.96. Profit-taking before the Eid Al Etihad holiday weighs on UAE markets, while oil supports energy-linked sectors.",
     "src": [
-     "yf-oil1d",
-     "lib-oil1d"
+     "edge-mkt1d",
+     "trib-oil1d"
     ]
    },
    "outlook": [
     {
-     "ar": "يُتوقع أن تبقى أقساط تأمين الشحن في هرمز مرتفعة ما دامت الهجمات على الناقلات مستمرة.",
-     "en": "Shipping insurance premiums in Hormuz are expected to stay high while tanker attacks continue.",
+     "ar": "يُتوقع أن تبقى حركة التداول في دبي وأبوظبي محدودة قبل إغلاقهما الأربعاء والخميس لعيد الاتحاد.",
+     "en": "Trading in Dubai and Abu Dhabi is expected to stay subdued before both close on Wednesday and Thursday for Eid Al Etihad.",
      "src": [
-      "kt-live30n",
-      "hi-hormuz1d"
+      "edge-mkt1d"
      ]
     },
     {
-     "ar": "يُرجَّح أن يحيل مجلس الوزراء البحريني مشروع ميزانية 2027-2028 إلى السلطة التشريعية في الأسابيع المقبلة.",
-     "en": "Bahrain’s cabinet is likely to refer the 2027–2028 draft budget to the legislature in the coming weeks.",
+     "ar": "يُرجَّح أن تبقى علاوة المخاطر مرتفعة في أسعار النفط ما دامت حوادث الألغام والهجمات الحوثية مستمرة.",
+     "en": "The oil risk premium is likely to stay elevated while mine incidents and Houthi attacks continue.",
      "src": [
-      "nob-cab1d",
-      "cp-cab1d"
+      "trib-oil1d",
+      "an-mine1d"
      ]
     }
    ],
@@ -1423,15 +1424,15 @@
       "en": "Security"
      },
      "h": {
-      "ar": "مقذوف يصيب ناقلة نفط شمال خصب في مضيق هرمز",
-      "en": "Projectile hits tanker north of Khasab in Hormuz"
+      "ar": "التحالف يعترض صاروخين مجنحين نحو الرياض وست مسيّرات حوثية",
+      "en": "Coalition intercepts two cruise missiles towards Riyadh and six Houthi drones"
      },
-     "ar": "أصاب مقذوف مجهول ناقلة نفط على بعد ستة أميال بحرية شمال خصب في سلطنة عُمان أثناء خروجها من مضيق هرمز، بحسب هيئة عمليات التجارة البحرية البريطانية الاثنين. ولم تُسجَّل إصابات ولا أضرار بيئية، ودعت الهيئة السفن إلى العبور بحذر. ويأتي الهجوم بعد إعلان القيادة المركزية الأميركية تدمير زورق مسيّر إيراني قالت إنه كان يستعد لزرع ألغام في المضيق.",
-     "en": "An unknown projectile struck a tanker 6 nautical miles north of Khasab, Oman, as it sailed outbound from the Strait of Hormuz, the UK Maritime Trade Operations (UKMTO) said on Monday. No casualties or environmental impact were reported, and UKMTO urged vessels to transit with caution. The attack follows US Central Command’s announcement that it destroyed an Iranian sea drone it said was preparing to lay mines in the strait.",
+     "ar": "اعترضت الدفاعات الجوية فجر الثلاثاء صاروخين مجنحين أطلقهما الحوثيون نحو منطقة الرياض، وست طائرات مسيّرة فوق المنطقة الشرقية، بحسب المتحدث باسم التحالف اللواء الركن تركي المالكي. وحذّر المالكي من أن أي استهداف للمدنيين والمنشآت المدنية سيواجه برد حازم، بعد هجوم بمسيّرة أشعل مساء الاثنين حريقاً محدوداً في محطة غاز بخميس مشيط.",
+     "en": "Air defences intercepted two cruise missiles launched by the Houthis towards the Riyadh region and six drones over the Eastern Province early on Tuesday, coalition spokesman Maj Gen Turki Al-Maliki said. He warned that any targeting of civilians and civilian facilities would meet a firm response, after a drone attack caused a limited fire at a gas station in Khamis Mushait on Monday evening.",
      "src": [
-      "kt-live30n",
-      "hi-hormuz1d",
-      "gn-eve1d"
+      "kt-hou1d",
+      "an-hou30",
+      "hos-hou1d"
      ]
     },
     {
@@ -1441,66 +1442,66 @@
       "en": "Security"
      },
      "h": {
-      "ar": "إيران تهدد مراكز البيانات الأميركية في المنطقة إن استؤنفت الحرب",
-      "en": "Iran threatens US-linked data centres if war resumes"
+      "ar": "الحرس الثوري: ناقلتان اصطدمتا بألغام بحرية قرب خصب",
+      "en": "IRGC says two tankers hit naval mines near Khasab"
      },
-     "ar": "حذّر أمين المجلس الأعلى للأمن القومي الإيراني محسن رضائي من أن أي هجوم أميركي جديد على إيران سيقابله استهداف مراكز بيانات الذكاء الاصطناعي التي تنشئها شركات أميركية في المنطقة. وقال لشبكة «سي إن إن» إن «قلب الاقتصاد الأميركي صار تحت أقدامنا»، وكتب على منصة «إكس» أن الهجوم سيدمر «شرايين الاقتصاد الأميركي» في المنطقة ويفجر أزمة اقتصادية عالمية.",
-     "en": "Mohsen Rezaei, secretary of Iran’s Supreme National Security Council, warned that any renewed US attack on Iran would be met by strikes on artificial-intelligence data centres being built by US companies in the region. \"The heart of the US economy is now right under our feet,\" he told CNN, and wrote on X that an attack would destroy \"US economic lifelines\" in the region and trigger a global economic crisis.",
+     "ar": "قالت بحرية الحرس الثوري الإيراني الثلاثاء إن ناقلتين انفجرتا بعد اصطدامهما بألغام بحرية شرق مسندم وشمال ميناء خصب العُماني، أثناء محاولتهما الخروج من مضيق هرمز عبر مسار جنوبي تعدّه طهران غير مصرّح به. ولم تحدد البحرية اسمي الناقلتين ولا علميهما، وحذّرت ملاك السفن من أن المرافقة الجوية الأميركية لا تضمن العبور الآمن.",
+     "en": "Iran’s Revolutionary Guards navy said on Tuesday that two tankers exploded after hitting naval mines east of Musandam and north of Oman’s Khasab port while trying to leave the Strait of Hormuz via a southern route Tehran deems unauthorised. It did not name the vessels or their flags, and warned shipowners that US air escorts do not guarantee safe passage.",
      "src": [
-      "gn-eve1d",
-      "kt-live30n"
+      "an-mine1d",
+      "tass-mine1d"
      ]
     },
     {
      "id": "g3",
      "cat": {
-      "ar": "سياسة",
-      "en": "Politics"
+      "ar": "مجتمع",
+      "en": "Society"
      },
      "h": {
-      "ar": "مجلس الوزراء البحريني يبحث موازنة 2027-2028 ويدين هجمات الحوثيين",
-      "en": "Bahrain cabinet reviews 2027–2028 budget, condemns Houthi attacks"
+      "ar": "رئيس الإمارات يوجّه بإسقاط ديون بأكثر من 454 مليون درهم",
+      "en": "UAE President orders waiver of more than Dh454 million in debts"
      },
-     "ar": "بحث مجلس الوزراء البحريني برئاسة صاحب السمو الملكي الأمير سلمان بن حمد آل خليفة ولي العهد رئيس مجلس الوزراء الاثنين مشروع قانون الميزانية العامة للسنتين الماليتين 2027 و2028. وأدان المجلس هجمات الحوثيين على المنشآت المدنية والاقتصادية في السعودية والاعتداءات الإيرانية على الكويت، مؤكداً أن أمن دول مجلس التعاون لا يتجزأ. ووافق على مشاركة البحرين في مبادرة الأمم المتحدة «ما بعد الناتج المحلي الإجمالي» وتنظيم شحنات الأغذية المرفوضة.",
-     "en": "Bahrain’s cabinet, chaired on Monday by HRH Prince Salman bin Hamad Al Khalifa, Crown Prince and Prime Minister, reviewed a draft law on the general budget for the 2027–2028 fiscal years. It condemned Houthi attacks on civilian and economic facilities in Saudi Arabia and Iranian attacks on Kuwait, stressing that GCC security is indivisible. It approved Bahrain’s participation in the UN Beyond GDP initiative and rules for rejected food shipments.",
+     "ar": "وجّه رئيس الإمارات الشيخ محمد بن زايد آل نهيان بإسقاط ديون تتجاوز 454 مليون درهم عن 1,316 مواطناً، قبيل عيد الاتحاد الخامس والخمسين. وينفذ المبادرة صندوق معالجة الديون المتعثرة بالتعاون مع 20 مصرفاً ومؤسسة مالية، ويستفيد منها كبار السن والمتقاعدون من ذوي الدخل المحدود والحالات الإنسانية والمرضية وأسر المتوفين.",
+     "en": "UAE President Sheikh Mohamed bin Zayed Al Nahyan ordered the waiver of more than Dh454 million in debts for 1,316 citizens ahead of the 55th Eid Al Etihad. The Defaulted Debts Settlement Fund is implementing it with 20 banks and financial institutions, benefiting elderly citizens, low-income retirees, humanitarian and medical cases, and families of deceased borrowers.",
      "src": [
-      "nob-cab1d",
-      "cp-cab1d"
+      "tn-debt1d",
+      "kht-debt1d",
+      "gn-debt1d"
      ]
     },
     {
      "id": "g4",
      "cat": {
-      "ar": "ثقافة",
-      "en": "Culture"
+      "ar": "طاقة",
+      "en": "Energy"
      },
      "h": {
-      "ar": "السلطان هيثم يفتتح حديقة عُمان النباتية في السيب",
-      "en": "Sultan Haitham inaugurates Oman Botanic Garden in A’Seeb"
+      "ar": "أسعار البنزين في الإمارات تنخفض أكثر من 20% في ديسمبر",
+      "en": "UAE petrol prices fall more than 20% in December"
      },
-     "ar": "افتتح حضرة صاحب الجلالة السلطان هيثم بن طارق الاثنين حديقة عُمان النباتية في ولاية السيب بمحافظة مسقط، ووقّع أول تذكرة دخول وتجول في بيئة جبال ظفار. وأعلنت بلدية مسقط أن الحديقة تفتح أبوابها للجمهور الخميس 10 ديسمبر تحت شعار «عُمان في مكان واحد»، لتعرّف الزوار بتنوع النباتات العُمانية.",
-     "en": "His Majesty Sultan Haitham bin Tarik on Monday inaugurated Oman Botanic Garden in the Wilayat of A’Seeb, Muscat, signing the first entry ticket and touring the Dhofar Mountains biome. Muscat Municipality said the garden opens to the public on Thursday 10 December under the concept \"Oman in One Place\", introducing visitors to the diversity of Omani flora.",
+     "ar": "بدأ اليوم الثلاثاء سريان أسعار الوقود الجديدة في الإمارات، إذ انخفض «سوبر 98» إلى 3.28 دراهم للتر من 4.16 دراهم، و«سبيشال 95» إلى 3.16 دراهم من 4.04 دراهم. وتراجع الديزل 10% إلى 4.24 دراهم للتر، في خفض ثانٍ على التوالي يعكس هبوط أسعار النفط العالمية في نوفمبر.",
+     "en": "New UAE fuel prices took effect on Tuesday, with Super 98 down to Dh3.28 a litre from Dh4.16 and Special 95 to Dh3.16 from Dh4.04. Diesel fell 10% to Dh4.24 a litre, a second straight cut reflecting the fall in global oil prices in November.",
      "src": [
-      "too-bot1d",
-      "too-bot2-1d",
-      "oo-bot1d"
+      "gn-fuel30",
+      "tn-fuel30"
      ]
     },
     {
      "id": "g5",
      "cat": {
-      "ar": "خدمات",
-      "en": "Services"
+      "ar": "دبلوماسية",
+      "en": "Diplomacy"
      },
      "h": {
-      "ar": "الكويت تختبر صافرات الإنذار في كل المناطق 4 عصراً",
-      "en": "Kuwait tests warning sirens nationwide at 4pm"
+      "ar": "لانا نسيبة تتقدم إلى المركز الثاني في سباق الأمانة العامة للأمم المتحدة",
+      "en": "Lana Nusseibeh moves to second in UN secretary-general race"
      },
-     "ar": "أعلنت وزارة الداخلية الكويتية تعديل موعد التشغيل التجريبي لصافرات الإنذار في جميع مناطق البلاد اليوم الثلاثاء 1 ديسمبر إلى 4 عصراً بتوقيت الكويت (4 عصراً بتوقيت الدوحة) بدلاً من 11 صباحاً. وقالت الوزارة إن التجربة تهدف إلى التحقق من جاهزية الصافرات وكفاءة عملها.",
-     "en": "Kuwait’s Interior Ministry rescheduled the nationwide test of warning sirens on Tuesday 1 December to 4pm Kuwait time instead of 11am. The ministry said the test aims to verify the sirens’ readiness and efficiency.",
+     "ar": "تقدمت وزيرة الدولة الإماراتية لانا نسيبة إلى المركز الثاني في الاقتراع العاشر بمجلس الأمن على منصب الأمين العام مساء الاثنين، بثمانية أصوات مؤيدة. وتراجعت معارضة الدول دائمة العضوية لها من ثلاث إلى واحدة. وحافظت ريبيكا غرينسبان على الصدارة بأحد عشر صوتاً مؤيداً وأربعة معارضين.",
+     "en": "UAE Minister of State Lana Nusseibeh moved to second place in the Security Council’s tenth straw poll for UN secretary-general on Monday with eight encourage votes, as opposition among permanent members fell from three to one. Rebeca Grynspan kept the lead with 11 encourage and four discourage votes.",
      "src": [
-      "kt-live30n",
-      "brw-sir1d"
+      "tn-un30",
+      "tt-un1d"
      ]
     }
    ]
@@ -1512,38 +1513,40 @@
     "en": "Egypt"
    },
    "analysis": {
-    "ar": "تنتقل الحكومة من إدارة أزمة حادث الوراق إلى إجراءات ملموسة: كاميرات في شاحنات الوقود، وعقوبات أشد، ودراسة حارة للشاحنات على الدائري، قبل مساءلة الوزراء أمام مجلس النواب اليوم. ويمنح تقرير البنك الدولي الحكومة حجة لتسريع إصلاحات القطاع الخاص.",
-    "en": "The government is moving from crisis management after the Warraq crash to concrete steps, from cameras on fuel trucks and tougher penalties to a possible truck lane on the Ring Road, ahead of ministers’ questioning in parliament today. The World Bank report gives Cairo an argument to speed up private-sector reforms.",
+    "ar": "يختبر حادث الوراق قدرة الحكومة على تحويل التعاطف الشعبي إلى إصلاح فعلي: نصف مليار جنيه من التبرعات، وكاميرات في ناقلات الوقود، ومساءلة برلمانية لأربعة وزراء. وفي السوق يمنح تراجع الدولار وتثبيت أسعار الوقود حتى نهاية العام هدوءاً نسبياً للأسعار.",
+    "en": "The Warraq crash is testing the government’s ability to turn public sympathy into real reform: EGP500 million in donations, cameras in fuel tankers and parliamentary questioning of four ministers. In the market, a softer dollar and fuel prices fixed until year-end offer relative price calm.",
     "src": [
-     "masp-saf1d",
-     "y7-lane1d",
-     "y7-wb1d"
+     "bal-don30",
+     "m24-cam30",
+     "et-parl1d",
+     "wt-usd1d",
+     "bn-fuel1d"
     ]
    },
    "technical": {
-    "ar": "ثبت عيار 21 قرب 5,810 جنيهات مساء الاثنين مع تراجع الأوقية عالمياً، لكنه يتداول فوق سعره العادل بنحو 190 جنيهاً بسبب الطلب على السبائك. ويبقى مستوى 5,800 جنيهاً دعماً قريباً، بينما يضيف استمرار هبوط الأوقية عالمياً ضغطاً على السعر المحلي.",
-    "en": "21-carat gold held near EGP5,810 on Monday evening as the global ounce fell, but trades about EGP190 above fair value on demand for bars. EGP5,800 is near support, while a further fall in the global ounce would add pressure on local prices.",
+    "ar": "افتتح «إيجي إكس 30» جلسة الثلاثاء مرتفعاً 0.43% إلى 51,371.44 نقطة، فيما تراجع الدولار إلى 54.50 جنيهاً للبيع في البنك المركزي. ويدعم ثبات الجنيه فوق مستوى 54.40 استمرار الصعود في البورصة، ويبقى 51,000 نقطة دعماً قريباً للمؤشر.",
+    "en": "The EGX30 opened Tuesday 0.43% higher at 51,371.44, while the dollar eased to EGP54.50 selling at the central bank. A stable pound above 54.40 supports further gains in equities, with 51,000 points as near support for the index.",
     "src": [
-     "y7-gold30m",
-     "cm-gold30m",
-     "tp-gold1d"
+     "edge-mkt1d",
+     "wt-usd1d",
+     "cm-usd1d"
     ]
    },
    "outlook": [
     {
-     "ar": "يُتوقع أن تتركز جلسة مجلس النواب اليوم على تشديد عقوبات المرور وفصل حركة الشاحنات.",
-     "en": "Today’s parliamentary session is expected to focus on tougher traffic penalties and separating truck traffic.",
+     "ar": "يُتوقع أن تخرج جلسة النواب بمطالبات بتشديد الرقابة على نقل المواد البترولية وتسريع صرف التعويضات.",
+     "en": "The parliamentary session is expected to produce demands for tighter oversight of petroleum transport and faster compensation payments.",
      "src": [
-      "masp-saf1d",
-      "y7-lane1d"
+      "et-parl1d",
+      "m24-cam30"
      ]
     },
     {
-     "ar": "يُرجَّح أن يتحرك الذهب المحلي في نطاق ضيق قرب 5,810 جنيهات ما لم تتغير الأوقية أو الدولار بحدة.",
-     "en": "Local gold is likely to trade in a narrow range near EGP5,810 unless the ounce or the dollar moves sharply.",
+     "ar": "يُرجَّح أن يتحرك الدولار في نطاق ضيق بين 54.30 و54.60 جنيهاً خلال الأسبوع.",
+     "en": "The dollar is likely to trade in a narrow EGP54.30–54.60 range this week.",
      "src": [
-      "y7-gold30m",
-      "cm-gold30m"
+      "wt-usd1d",
+      "y7-gold1d"
      ]
     }
    ],
@@ -1551,35 +1554,37 @@
     {
      "id": "e1",
      "cat": {
-      "ar": "حكومة",
-      "en": "Government"
+      "ar": "برلمان",
+      "en": "Parliament"
      },
      "h": {
-      "ar": "الحكومة تبدأ إجراءات عاجلة للسلامة المرورية بعد حادث الوراق",
-      "en": "Government starts urgent road-safety steps after Warraq crash"
+      "ar": "أربعة وزراء أمام مجلس النواب اليوم بشأن حادث دائري الوراق",
+      "en": "Four ministers face parliament today over Warraq Ring Road crash"
      },
-     "ar": "أعلن المتحدث باسم مجلس الوزراء المستشار محمد عادل مساء الاثنين بدء إجراءات عاجلة للحد من حوادث الطرق. وتشمل الإجراءات تشديد عقوبات المخالفات المتكررة، وتكثيف الحملات على المحاور السريعة، وتركيب كاميرات مراقبة في 3,330 سيارة لنقل المواد البترولية. وأوضح أن مجموعة عمل تدرس تخصيص حارات للطوارئ وترفع توصياتها خلال شهرين، وأن التبرعات لأسر ضحايا حادث الوراق قاربت نصف مليار جنيه.",
-     "en": "Cabinet spokesman Mohamed Adel said on Monday evening that the government has begun urgent steps to curb road accidents, including tougher penalties for repeat violations, more traffic campaigns on highways and surveillance cameras in all 3,330 petroleum-transport trucks. A working group will study emergency lanes and report within two months, he said, adding that donations for the Warraq crash victims’ families neared EGP500 million.",
+     "ar": "يعقد مجلس النواب برئاسة المستشار هشام بدوي جلسته العامة اليوم الثلاثاء بحضور وزراء الصحة والنقل والتضامن الاجتماعي والبترول، للرد على البيانات العاجلة بشأن حريق ناقلة المواد البترولية على الطريق الدائري بالوراق. ويتضمن جدول الأعمال أيضاً مشروع قانون حكومياً بتعديل قانون تنظيم الأزهر رقم 103 لسنة 1961.",
+     "en": "The House of Representatives, chaired by Hisham Badawi, holds its plenary session on Tuesday with the ministers of health, transport, social solidarity and petroleum, who will respond to urgent statements on the petroleum tanker fire on the Warraq Ring Road. The agenda also includes a government bill amending Al-Azhar Law No. 103 of 1961.",
      "src": [
-      "masp-saf1d",
-      "veto-sum1d"
+      "et-parl1d",
+      "c24-parl1d",
+      "wt-parl1d"
      ]
     },
     {
      "id": "e2",
      "cat": {
-      "ar": "نقل",
-      "en": "Transport"
+      "ar": "مجتمع",
+      "en": "Society"
      },
      "h": {
-      "ar": "وزير النقل: دراسة حارة منفصلة للشاحنات على الطريق الدائري",
-      "en": "Transport minister studies separate truck lane on Ring Road"
+      "ar": "تبرعات ضحايا الوراق تقارب نصف مليار جنيه في خمسة أيام",
+      "en": "Donations for Warraq victims near EGP500 million in five days"
      },
-     "ar": "أعلن وزير النقل الفريق كامل الوزير في مؤتمر صحفي بمجلس الوزراء الاثنين دراسة تخصيص حارة منفصلة للنقل الثقيل على الطريق الدائري بالقاهرة الكبرى، تنفيذاً لتوجيهات الرئيس عبد الفتاح السيسي. وأوضح أن المشروع القومي للطرق فصل حركة الشاحنات عن السيارات الملاكي على الطرق الرئيسية المطورة منذ 2014، مع صعوبة تطبيق ذلك داخل المدن.",
-     "en": "Transport Minister Kamel al-Wazir told a cabinet news conference on Monday that the ministry is studying a separate heavy-transport lane on Greater Cairo’s Ring Road, on President Abdel Fattah al-Sisi’s instructions. He said the national roads project has separated trucks from private cars on upgraded main highways since 2014, though this is harder to apply inside cities.",
+     "ar": "أعلن المتحدث باسم مجلس الوزراء المستشار محمد عادل أن التبرعات لأسر ضحايا حادث الوراق ومصابيه قاربت نصف مليار جنيه خلال خمسة أيام، وأن باب التبرع أُغلق تمهيداً للحصر النهائي والصرف. وأعلن توجه الحكومة إلى تركيب كاميرات مراقبة داخل سيارات نقل المواد البترولية لتشديد الرقابة والسلامة.",
+     "en": "Cabinet spokesman Mohamed Adel said donations for the families of victims and the injured of the Warraq crash neared EGP500 million in five days, and that contributions have closed ahead of a final count and disbursement. He announced plans to install monitoring cameras inside petroleum transport vehicles to tighten oversight and safety.",
      "src": [
-      "y7-lane1d",
-      "elb-lane1d"
+      "bal-don30",
+      "m24-cam30",
+      "yl-ts1d"
      ]
     },
     {
@@ -1589,48 +1594,49 @@
       "en": "Economy"
      },
      "h": {
-      "ar": "البنك الدولي: مصر قادرة على نمو يتجاوز 6% وخلق ملايين الوظائف",
-      "en": "World Bank says Egypt can grow above 6% and create millions of jobs"
+      "ar": "الدولار يتراجع إلى 54.50 جنيهاً في البنك المركزي",
+      "en": "Dollar eases to EGP54.50 at the central bank"
      },
-     "ar": "قال البنك الدولي في تقرير صدر الاثنين إن مصر قادرة على تحقيق نمو يتجاوز 6% وخلق ملايين الوظائف بالتحول إلى اقتصاد يقوده القطاع الخاص والتصدير. وأشار التقرير، المعنون «مذكرة اقتصادية حول مصر: سياسات من أجل النمو وفرص العمل»، إلى ارتفاع حصة القطاعات القابلة للتداول إلى 54.1% في العام المالي 2025/2026، ودعا إلى تكافؤ المنافسة بين القطاعين العام والخاص وتيسير الوصول إلى الأراضي والتمويل.",
-     "en": "The World Bank said in its report \"The Egypt Country Economic Memorandum: Policies for Growth and Jobs\", released on Monday, that Egypt can achieve growth above 6% and create millions of jobs by shifting to a private-sector-led, export-oriented economy. The share of tradable sectors rose to 54.1% in fiscal 2025/26, it said, calling for a level playing field between public and private players and easier access to land and finance.",
+     "ar": "تراجع الدولار صباح اليوم الثلاثاء نحو 20 قرشاً في عدد من البنوك، وسجل في البنك المركزي المصري 54.36 جنيهاً للشراء و54.50 جنيهاً للبيع. وسجل في البنك الأهلي المصري وبنك مصر 54.37 جنيهاً للشراء و54.47 جنيهاً للبيع.",
+     "en": "The dollar eased by about 20 piastres at several banks on Tuesday morning, trading at EGP54.36 buying and EGP54.50 selling at the Central Bank of Egypt. At the National Bank of Egypt and Banque Misr it stood at EGP54.37 buying and EGP54.47 selling.",
      "src": [
-      "y7-wb1d",
-      "bytes-wb1d"
+      "wt-usd1d",
+      "cm-usd1d"
      ]
     },
     {
      "id": "e4",
      "cat": {
-      "ar": "أسواق",
-      "en": "Markets"
+      "ar": "اقتصاد",
+      "en": "Economy"
      },
      "h": {
-      "ar": "عيار 21 يتراجع 10 جنيهات إلى 5,810 جنيهاً مساء الاثنين",
-      "en": "21-carat gold slips EGP10 to EGP5,810 on Monday evening"
+      "ar": "عيار 21 يستقر قرب 5,800 جنيهاً في مستهل ديسمبر",
+      "en": "21-carat gold steady near EGP5,800 at the start of December"
      },
-     "ar": "تراجع سعر جرام الذهب عيار 21 في السوق المصرية بنحو 10 جنيهات في التعاملات المسائية الاثنين 30 نوفمبر إلى 5,810 جنيهات، وسجل عيار 24 نحو 6,613 جنيهاً، والجنيه الذهب 45,290 جنيهاً. وأرجعت التقارير تداول الذهب فوق سعره العادل بنحو 190 جنيهاً للجرام إلى ارتفاع الطلب على السبائك والعملات الذهبية.",
-     "en": "The price of 21-carat gold in Egypt fell about EGP10 in Monday evening trade on 30 November to EGP5,810 a gram, with 24-carat at about EGP6,613 and the gold pound at EGP45,290. Reports attributed gold trading about EGP190 a gram above its fair value to higher demand for bars and coins.",
+     "ar": "استقر سعر جرام الذهب عيار 21 قرب 5,800 جنيهاً في تعاملات صباح الثلاثاء، وسجل عيار 24 نحو 6,613 جنيهاً والجنيه الذهب نحو 46 ألف جنيه. وقالت «اليوم السابع» إن السعر المحلي يزيد على السعر العادل بنحو 190 جنيهاً للجرام بسبب ارتفاع الطلب.",
+     "en": "The price of 21-carat gold held near EGP5,800 a gram in Tuesday morning trade, with 24-carat at about EGP6,613 and the gold pound at about EGP46,000. Youm7 said the local price exceeds fair value by about EGP190 a gram due to strong demand.",
      "src": [
-      "y7-gold30m",
-      "cm-gold30m"
+      "y7-gold1d",
+      "kh-gold1d",
+      "mz-gold1d"
      ]
     },
     {
      "id": "e5",
      "cat": {
-      "ar": "رياضة",
-      "en": "Sports"
+      "ar": "طاقة",
+      "en": "Energy"
      },
      "h": {
-      "ar": "منتخب الناشئين يواجه كولومبيا في دور الـ32 بكأس العالم في الدوحة",
-      "en": "Egypt U-17 face Colombia in World Cup last 32 in Doha"
+      "ar": "أسعار البنزين والسولار ثابتة حتى نهاية ديسمبر",
+      "en": "Petrol and diesel prices fixed until end-December"
      },
-     "ar": "يواجه منتخب مصر للناشئين نظيره الكولومبي في 5 مساءً بتوقيت القاهرة (6 مساءً بتوقيت الدوحة) اليوم الثلاثاء في دور الـ32 من كأس العالم FIFA تحت 17 عاماً على ملعب إبراهيم خلفان بأكاديمية أسباير. وتأهل المنتخب ثانياً في المجموعة الأولى بست نقاط بعد الفوز على قطر وبنما، ويدير المباراة طاقم تحكيم صيني بقيادة دو جيان شين.",
-     "en": "Egypt’s under-17 team face Colombia at 5pm Cairo time (6pm Doha time) on Tuesday in the last 32 of the FIFA U-17 World Cup at Aspire Academy’s Ibrahim Khalfan pitch. Egypt finished second in Group A with six points after wins over Qatar and Panama, and a Chinese refereeing team led by Du Jianxin will officiate.",
+     "ar": "استقرت أسعار الوقود في محطات التموين اليوم الثلاثاء، إذ يبلغ لتر بنزين 95 نحو 24 جنيهاً، وبنزين 92 نحو 22.25 جنيهاً، وبنزين 80 نحو 20.75 جنيهاً، والسولار 20.50 جنيهاً. ويستمر العمل بقرار لجنة التسعير التلقائي الصادر في 15 أكتوبر بتثبيت الأسعار حتى نهاية ديسمبر.",
+     "en": "Fuel prices held steady at filling stations on Tuesday, with 95-octane petrol at EGP24 a litre, 92-octane at EGP22.25, 80-octane at EGP20.75 and diesel at EGP20.50. The automatic pricing committee’s 15 October decision to keep prices unchanged until the end of December remains in force.",
      "src": [
-      "y7-col1d",
-      "masp-col1d"
+      "yl-fuel1d",
+      "bn-fuel1d"
      ]
     }
    ]
@@ -1642,38 +1648,38 @@
     "en": "World"
    },
    "analysis": {
-    "ar": "تتشابك السياسة الإسرائيلية الداخلية مع قرار الحرب: نتنياهو يضغط لضرب إيران، وشريكه المحتمل يربط أي عمل بموافقة واشنطن. وفي الاقتصاد يتباين المشهد بين انكماش المصانع الصينية للشهر الثاني وانتعاش أسهم التقنية الأميركية في ختام شهر متقلب.",
-    "en": "Israeli domestic politics is entangled with the decision on war: Netanyahu is pushing for a strike on Iran, while his potential partner ties any action to Washington’s approval. In the economy, Chinese factories contracted for a second month while US tech stocks rebounded at the end of a volatile month.",
+    "ar": "يبدأ ديسمبر بمشهد مزدوج: شهية للمخاطرة تقودها أسهم التقنية، يقابلها ضغط عوائد السندات ورهان شبه محسوم على رفع الفائدة الأميركية. وجيوسياسياً تعزز زيارة كيم إلى بكين دور الصين وسيطاً محتملاً، فيما يعمّق إغلاق الحدود الإستونية القطيعة بين روسيا وأوروبا.",
+    "en": "December opens with a split picture: risk appetite led by tech stocks, set against rising bond yields and a near-certain bet on a US rate hike. Geopolitically, Kim’s visit to Beijing strengthens China’s role as a potential intermediary, while Estonia’s border closure deepens the rift between Russia and Europe.",
     "src": [
-     "keyt-net1d",
-     "win-net1d",
-     "cgtn-pmi1d",
-     "fox-ws1d"
+     "fj-asia1d",
+     "mit-gold1d",
+     "hkfp-kim1d",
+     "aj-est30"
     ]
    },
    "technical": {
-    "ar": "أغلق «ستاندرد آند بورز 500» عند 7,344.73 نقطة بارتفاع 0.65%، بعد أن هبط إلى 6,910.39 نقطة في 20 نوفمبر، وتراجع مؤشر الخوف «فيكس» 7.77% إلى 21.96. ويشير الارتداد من القاع مع انحسار التقلب إلى تحسن الشهية، ويبقى أعلى الشهر عند 7,688.62 نقطة مقاومة رئيسية.",
-    "en": "The S&P 500 closed at 7,344.73, up 0.65%, after falling to 6,910.39 on 20 November, while the VIX dropped 7.77% to 21.96. The rebound from the low as volatility eased points to improving risk appetite, with the month’s high of 7,688.62 as key resistance.",
+    "ar": "عاد الذهب إلى نحو 3,637 دولاراً بعد اختبار 3,600 دولاراً، ويبقى النطاق بين 3,583 و3,600 دولاراً دعماً رئيسياً. واقتراب عائد العشر سنوات من 5% يحدّ من صعود المعدن ويضغط على تقييمات أسهم التقنية إن تواصل.",
+    "en": "Gold recovered to about $3,637 after testing $3,600, with $3,583–3,600 as key support. The 10-year yield nearing 5% caps the metal’s upside and could pressure tech valuations if it continues.",
     "src": [
-     "fox-ws1d",
-     "smw-ws1d"
+     "il-asia1d",
+     "mit-gold1d"
     ]
    },
    "outlook": [
     {
-     "ar": "يُتوقع أن يبقى خطر ضربة إسرائيلية لإيران رهن موقف ترامب ومسار تشكيل الحكومة الإسرائيلية.",
-     "en": "The risk of an Israeli strike on Iran is expected to hinge on Trump’s position and Israel’s coalition talks.",
+     "ar": "يُتوقع أن يحدد تقرير الوظائف الأميركي الجمعة 4 ديسمبر حجم رفع الفائدة في اجتماع 8 و9 ديسمبر.",
+     "en": "Friday’s 4 December US jobs report is expected to determine the size of the hike at the 8–9 December meeting.",
      "src": [
-      "keyt-net1d",
-      "win-net1d"
+      "fj-asia1d",
+      "mit-gold1d"
      ]
     },
     {
-     "ar": "يُرجَّح أن تحدد بيانات الوظائف الأميركية الجمعة 4 ديسمبر اتجاه الأسهم قبل اجتماع الاحتياطي الفيدرالي في 8 و9 ديسمبر.",
-     "en": "US jobs data on Friday 4 December is likely to set the tone for stocks before the Fed meeting on 8 and 9 December.",
+     "ar": "يُرجَّح أن يبقى برنت فوق 90 دولاراً ما دامت حوادث الشحن في هرمز مستمرة.",
+     "en": "Brent is likely to stay above $90 while shipping incidents in Hormuz continue.",
      "src": [
-      "smw-ws1d",
-      "fox-ws1d"
+      "trib-oil1d",
+      "fs-oil1d"
      ]
     }
    ],
@@ -1681,71 +1687,69 @@
     {
      "id": "w1",
      "cat": {
-      "ar": "سياسة",
-      "en": "Politics"
+      "ar": "دبلوماسية",
+      "en": "Diplomacy"
      },
      "h": {
-      "ar": "نتنياهو سعى لتأييد آيزنكوت لضرب إيران هذا الأسبوع بحسب «سي إن إن»",
-      "en": "Netanyahu sought Eisenkot’s backing for Iran strike, CNN says"
+      "ar": "كيم جونغ أون يصل إلى بكين في أول زيارة دولة إلى الصين",
+      "en": "Kim Jong Un arrives in Beijing on first state visit to China"
      },
-     "ar": "ذكرت شبكة «سي إن إن» أن رئيس الوزراء الإسرائيلي بنيامين نتنياهو سعى الأحد إلى إقناع غادي آيزنكوت، المكلف تشكيل الحكومة المقبلة، بتأييد هجوم على إيران هذا الأسبوع. وقال مصدران للشبكة إنه عرض في لقاء استمر ساعتين ترتيب اتصال مشترك مع الرئيس الأميركي دونالد ترامب. ونفى مكتب نتنياهو الرواية، فيما رفض آيزنكوت أي هجوم أحادي دون الولايات المتحدة، وأيد حزبه دعوة ترامب إلى التريث حتى تشكيل حكومة.",
-     "en": "CNN, citing two sources, reported that Israeli Prime Minister Benjamin Netanyahu used a two-hour meeting on Sunday to try to persuade Gadi Eisenkot, tasked with forming the next government, to back an attack on Iran this week, offering a joint call with US President Donald Trump. Netanyahu’s office denied the account; Eisenkot opposed unilateral action without the United States, and his party backed Trump’s call to wait until a government is formed.",
+     "ar": "وصل الزعيم الكوري الشمالي كيم جونغ أون إلى بكين ظهر الثلاثاء بقطاره المصفح، في أول زيارة دولة لزعيم كوري شمالي إلى الصين منذ زيارة جده كيم إيل سونغ عام 1982. ويرافقه وزيرة الخارجية تشوي سون هوي، ويلتقي الرئيس شي جينبينغ خلال زيارة تستمر يومين.",
+     "en": "North Korean leader Kim Jong Un arrived in Beijing by armoured train on Tuesday afternoon, the first state visit to China by a North Korean leader since his grandfather Kim Il Sung in 1982. Accompanied by Foreign Minister Choe Son Hui, he will meet President Xi Jinping during a two-day visit.",
      "src": [
-      "keyt-net1d",
-      "win-net1d",
-      "gn-eve1d"
+      "aj-kim1d",
+      "hkfp-kim1d"
      ]
     },
     {
      "id": "w2",
      "cat": {
-      "ar": "قضاء",
-      "en": "Justice"
+      "ar": "أمن",
+      "en": "Security"
      },
      "h": {
-      "ar": "محكمة استئناف باريس تثبت سجن ساركوزي 5 سنوات في قضية التمويل الليبي",
-      "en": "Paris appeals court upholds Sarkozy’s five-year term in Libya case"
+      "ar": "إستونيا تغلق حدودها مع روسيا ستة أشهر على الأقل",
+      "en": "Estonia closes its border with Russia for at least six months"
      },
-     "ar": "أيدت محكمة الاستئناف في باريس الاثنين إدانة الرئيس الفرنسي الأسبق نيكولا ساركوزي بتهمة التآمر الجنائي في سعيه إلى تمويل ليبي لحملته الانتخابية عام 2007، وثبتت حكم السجن خمس سنوات. وقالت المحكمة إنه أدى «دوراً حاسماً» في المخطط، فيما أعلن محاميه أنه سيطعن أمام محكمة النقض.",
-     "en": "A Paris appeals court on Monday upheld former French President Nicolas Sarkozy’s conviction for criminal conspiracy over seeking Libyan funding for his 2007 election campaign, confirming his five-year prison sentence. The court said he played a \"decisive role\" in the scheme, and his lawyer said he would appeal to France’s top court.",
+     "ar": "أغلقت إستونيا معابرها الحدودية مع روسيا لستة أشهر على الأقل، بدءاً بمعبر نارفا مساء الاثنين، بعد محاولة إحراق مصنع للطائرات المسيّرة قرب تالين تتهم بها أجهزة الأمن الروسية، فيما تنفي موسكو. ويستمر شحن البضائع بالقطارات تحت رقابة جمركية مشددة.",
+     "en": "Estonia closed its border crossings with Russia for at least six months, starting with Narva on Monday evening, after an attempted arson attack on a drone factory near Tallinn that it blames on Russian security services, which Moscow denies. Rail freight continues under strict customs controls.",
      "src": [
-      "aj-sark1d",
-      "tn-sark1d",
-      "std-1d"
+      "aj-est30",
+      "rfe-est30"
      ]
     },
     {
      "id": "w3",
      "cat": {
-      "ar": "تقنية",
-      "en": "Technology"
+      "ar": "طاقة",
+      "en": "Energy"
      },
      "h": {
-      "ar": "بيرنهام يحذر من تفوق الذكاء الاصطناعي على قدرة البشر على ضبطه",
-      "en": "Burnham warns AI could outpace human control"
+      "ar": "النفط يرتفع أكثر من دولار مع تصاعد الهجمات في هرمز",
+      "en": "Oil rises more than $1 as Hormuz attacks escalate"
      },
-     "ar": "حذّر رئيس الوزراء البريطاني آندي بيرنهام الاثنين من أن قدرات الذكاء الاصطناعي قد تتقدم أسرع من قدرة البشر على مراقبتها وضبطها، مستنداً إلى رسالة من معهد أمن الذكاء الاصطناعي البريطاني. وقال إنه يسعى إلى اتفاق في مجموعة العشرين خلال رئاسة بريطانيا لها عام 2027 يضمن أن يعمل الذكاء الاصطناعي لمصلحة البشرية.",
-     "en": "British Prime Minister Andy Burnham warned on Monday that AI capabilities could advance faster than humans’ ability to oversee and control them, citing a letter from Britain’s AI Security Institute. He said he wants a G20 accord ensuring AI works for humanity’s benefit during Britain’s presidency of the group in 2027.",
+     "ar": "ارتفع برنت 1.52 دولاراً أو 1.7% إلى 91.96 دولاراً للبرميل صباح الثلاثاء، وصعد الخام الأميركي 1.40 دولاراً إلى 83.80 دولاراً، بعد خسارتهما الشهرية في نوفمبر. وتعوّض الهجمات على السفن في مضيق هرمز والهجمات الحوثية على منشآت الطاقة السعودية مؤشرات تحسن المخزونات وتوقعات الفائض.",
+     "en": "Brent rose $1.52, or 1.7%, to $91.96 a barrel on Tuesday morning, and US crude gained $1.40 to $83.80, after both posted monthly losses in November. Attacks on shipping in the Strait of Hormuz and Houthi strikes on Saudi energy facilities are offsetting signs of improving inventories and surplus forecasts.",
      "src": [
-      "tl-burn1d",
-      "trt-burn1d"
+      "trib-oil1d",
+      "fs-oil1d"
      ]
     },
     {
      "id": "w4",
      "cat": {
-      "ar": "اقتصاد",
-      "en": "Economy"
+      "ar": "أسواق",
+      "en": "Markets"
      },
      "h": {
-      "ar": "نشاط المصانع الصينية ينكمش للشهر الثاني رغم تحسن طفيف",
-      "en": "China’s factory activity contracts for a second month"
+      "ar": "الأسهم الآسيوية تبدأ ديسمبر على صعود بقيادة التقنية",
+      "en": "Asian stocks start December higher, led by tech"
      },
-     "ar": "ارتفع مؤشر مديري المشتريات الرسمي لقطاع التصنيع في الصين إلى 49.4 نقطة في نوفمبر من 49.3 في أكتوبر، لكنه بقي دون مستوى 50 الفاصل بين النمو والانكماش للشهر الثاني، بحسب المكتب الوطني للإحصاء. وعاد مؤشر الإنتاج الفرعي إلى النمو عند 50.5 نقطة، فيما واصل قطاع التصنيع عالي التقنية التوسع للشهر الثاني والعشرين.",
-     "en": "China’s official manufacturing purchasing managers’ index rose to 49.4 in November from 49.3 in October but stayed below the 50 mark separating growth from contraction for a second month, the National Bureau of Statistics said. The production sub-index returned to expansion at 50.5, while high-tech manufacturing expanded for a 22nd consecutive month.",
+     "ar": "ارتفع مؤشر «إم إس سي آي» لأسهم آسيا والمحيط الهادئ 0.6% صباح الثلاثاء متجهاً إلى رابع جلسة مكاسب، بقيادة أسهم الرقائق في كوريا الجنوبية وتايوان. وصعدت العقود الآجلة لـ«ستاندرد آند بورز 500» 0.2%، فيما اقترب عائد السندات الأميركية لعشر سنوات من 4.98%.",
+     "en": "MSCI’s Asia-Pacific equities gauge rose 0.6% on Tuesday morning, heading for a fourth straight gain, led by chip stocks in South Korea and Taiwan. S&P 500 futures rose 0.2%, while the US 10-year Treasury yield approached 4.98%.",
      "src": [
-      "cgtn-pmi1d",
-      "kwt-pmi1d"
+      "fj-asia1d",
+      "il-asia1d"
      ]
     },
     {
@@ -1755,15 +1759,32 @@
       "en": "Markets"
      },
      "h": {
-      "ar": "وول ستريت تختم نوفمبر على صعود و«ناسداك» يرتفع 1.45%",
-      "en": "Wall Street ends November higher as Nasdaq gains 1.45%"
+      "ar": "الذهب يتماسك فوق 3,600 دولاراً مع ترقب رفع الفائدة الأميركية",
+      "en": "Gold holds above $3,600 as markets brace for Fed hike"
      },
-     "ar": "أغلقت الأسهم الأميركية آخر جلسات نوفمبر على ارتفاع، إذ صعد «ناسداك» المركب 1.45% و«ستاندرد آند بورز 500» 0.65% إلى 7,344.73 نقطة، و«داو جونز» 0.10% إلى 50,823.73 نقطة. وقادت أسهم التقنية والذاكرة المكاسب، وقفز سهم «أنثروبيك» نحو 16%. وأنهى «ستاندرد آند بورز 500» الشهر بتراجع نحو 2.51% بعد تقلبات حادة.",
-     "en": "US stocks closed November’s final session higher: the Nasdaq Composite gained 1.45%, the S&P 500 rose 0.65% to 7,344.73 and the Dow added 0.10% to 50,823.73. Technology and memory stocks led, and Anthropic jumped about 16%. The S&P 500 ended the month down about 2.51% after sharp swings.",
+     "ar": "تماسك الذهب قرب 3,630 دولاراً للأونصة صباح الثلاثاء بعد هبوطه دون 3,600 دولاراً في بداية التعاملات الآسيوية، عقب خسارة 6.4% في نوفمبر. وتسعّر الأسواق احتمالاً بين 92% و96.4% لرفع الفائدة الأميركية ربع نقطة في اجتماع 8 و9 ديسمبر، مع اقتراب الدولار من أعلى مستوى في 20 شهراً.",
+     "en": "Gold steadied near $3,630 an ounce on Tuesday morning after dipping below $3,600 early in Asia, following a 6.4% loss in November. Markets price a 92% to 96.4% chance of a quarter-point Fed hike at the 8–9 December meeting, with the dollar near a 20-month high.",
      "src": [
-      "fox-ws1d",
-      "saxo-1d",
-      "smw-ws1d"
+      "anc-gold1d",
+      "mit-gold1d",
+      "fj-asia1d"
+     ]
+    },
+    {
+     "id": "w6",
+     "cat": {
+      "ar": "تقنية",
+      "en": "Technology"
+     },
+     "h": {
+      "ar": "رئيس «إنفيديا» يمثل أمام لجنتين في مجلس النواب الأميركي",
+      "en": "Nvidia chief appears before two US House committees"
+     },
+     "ar": "يمثل الرئيس التنفيذي لـ«إنفيديا» جنسن هوانغ اليوم الثلاثاء في جلسة مغلقة أمام لجنة الشؤون الخارجية واللجنة المختارة بشأن الصين في مجلس النواب، ضمن تحقيقات في المخاطر الأمنية لعلاقته بمشتبه بها في التجسس لصالح الصين. ويلتقي المستشار القانوني للشركة اللجنتين الأربعاء، ويخضع هوانغ لجلسة علنية أمام لجنة البنوك في مجلس الشيوخ الخميس.",
+     "en": "Nvidia CEO Jensen Huang appears on Tuesday in a closed-door session with the House Foreign Affairs Committee and the House Select Committee on China, as lawmakers probe the security risks of his affair with a suspected Chinese spy. Nvidia’s general counsel meets the panels on Wednesday, and Huang faces a public hearing before the Senate Banking Committee on Thursday.",
+     "src": [
+      "ap-nv1d",
+      "fj-asia1d"
      ]
     }
    ]
@@ -1985,6 +2006,15 @@
    }
   },
   {
+   "date": "2026-12-02",
+   "zone": "world",
+   "ar": "لقاء المستشار القانوني لـ«إنفيديا» تيم تيتر مع لجنتي الشؤون الخارجية والصين في مجلس النواب الأميركي.",
+   "en": "Nvidia general counsel Tim Teter meets the House Foreign Affairs and China committees.",
+   "src": [
+    "ap-nv1d"
+   ]
+  },
+  {
    "date": "2026-12-03",
    "zone": "egypt",
    "ar": "بدء تداول سهم «مصر لتأمينات الحياة» في البورصة المصرية (موعد استرشادي).",
@@ -2029,6 +2059,19 @@
     "ms-dhow1d"
    ],
    "scn": null
+  },
+  {
+   "date": "2026-12-03",
+   "zone": "world",
+   "ar": "جلسة استماع علنية لجنسن هوانغ أمام لجنة البنوك في مجلس الشيوخ الأميركي.",
+   "en": "Public hearing for Jensen Huang before the US Senate Banking Committee.",
+   "src": [
+    "ap-nv1d"
+   ],
+   "scn": {
+    "ar": "يُتوقع أن تتركز الأسئلة على ضوابط تصدير الرقائق إلى الصين.",
+    "en": "Questions are expected to focus on chip export controls to China."
+   }
   },
   {
    "date": "2026-12-04",
@@ -2079,6 +2122,29 @@
     "ar": "بيانات قوية تؤكد رفع الفائدة في 9 ديسمبر وتدعم الدولار.",
     "en": "Strong data would confirm a 9 December hike and support the dollar."
    }
+  },
+  {
+   "date": "2026-12-04",
+   "zone": "world",
+   "ar": "صدور تقرير الوظائف الأميركي لشهر نوفمبر.",
+   "en": "Release of the US November jobs report.",
+   "src": [
+    "fj-asia1d",
+    "il-asia1d"
+   ],
+   "scn": {
+    "ar": "يُرجَّح أن تعزز قراءة قوية رهانات رفع الفائدة 50 نقطة أساس.",
+    "en": "A strong reading is likely to reinforce bets on a 50-basis-point hike."
+   }
+  },
+  {
+   "date": "2026-12-04",
+   "zone": "gulf",
+   "ar": "استئناف التداول في سوقي دبي وأبوظبي بعد إغلاقهما الأربعاء والخميس لعيد الاتحاد.",
+   "en": "Dubai and Abu Dhabi markets resume trading after closing on Wednesday and Thursday for Eid Al Etihad.",
+   "src": [
+    "edge-mkt1d"
+   ]
   },
   {
    "date": "2026-12-05",
@@ -2269,6 +2335,20 @@
    "scn": {
     "ar": "الرفع المتوقع يضغط على الذهب والأسهم ويدعم الدولار.",
     "en": "The expected hike would weigh on gold and stocks and support the dollar."
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "zone": "world",
+   "ar": "قرار مجلس الاحتياطي الفيدرالي الأميركي في ختام اجتماعه يومي 8 و9 ديسمبر.",
+   "en": "US Federal Reserve decision at the end of its 8–9 December meeting.",
+   "src": [
+    "mit-gold1d",
+    "fj-asia1d"
+   ],
+   "scn": {
+    "ar": "تسعّر الأسواق رفعاً بربع نقطة على الأقل.",
+    "en": "Markets price a hike of at least a quarter point."
    }
   },
   {
@@ -2688,6 +2768,16 @@
    "src": [
     "gn-live29",
     "kt-live29"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "zone": "gulf",
+   "ar": "الموعد النهائي لاختيار خلف للأمين العام للأمم المتحدة أنطونيو غوتيريش، مع تقدم لانا نسيبة إلى المركز الثاني.",
+   "en": "Deadline to choose a successor to UN Secretary-General António Guterres, with Lana Nusseibeh in second place.",
+   "src": [
+    "tt-un1d",
+    "tn-un30"
    ]
   },
   {
@@ -3380,20 +3470,6 @@
   },
   {
    "date": null,
-   "month": "2026-11",
-   "zone": "egypt",
-   "ar": "الدورة الثالثة للجنة الحكومية المصرية البحرينية للتعاون التجاري والاقتصادي في القاهرة.",
-   "en": "Third session of the Egyptian-Bahraini Joint Governmental Committee for trade and economic cooperation in Cairo.",
-   "src": [
-    "hapi-bh"
-   ],
-   "scn": {
-    "ar": "توصيات لإزالة معوقات التبادل التجاري وتسهيل نفاذ المنتجات بين البلدين.",
-    "en": "Recommendations to remove trade obstacles and ease market access between the two countries."
-   }
-  },
-  {
-   "date": null,
    "month": "2027-01",
    "zone": "egypt",
    "ar": "اجتماع اللجنة المصرية المجرية المشتركة، بعد اتفاق استكمال تسليم 44 عربة سكة حديد.",
@@ -3461,20 +3537,6 @@
     "nob-clubs6"
    ],
    "scn": null
-  },
-  {
-   "date": null,
-   "month": "2026-11",
-   "zone": "gulf",
-   "ar": "الإعلان عن الموقع الجديد لرالي داكار 2027 بعد نقله من السعودية «في الأيام المقبلة».",
-   "en": "Announcement of the new location for the 2027 Dakar Rally after its move from Saudi Arabia \"in the coming days\".",
-   "src": [
-    "an-dakar"
-   ],
-   "scn": {
-    "ar": "تشير وسائل إعلام متخصصة إلى انطلاق من إسبانيا ووصول إلى المغرب، مع نية العودة إلى السعودية في 2028.",
-    "en": "Specialist media point to a start in Spain and finish in Morocco, with a planned return to Saudi Arabia in 2028."
-   }
   },
   {
    "date": null,
@@ -3571,20 +3633,6 @@
    "scn": {
     "ar": "نجاح التبادل يمهد لجولة سياسية جديدة برعاية أميركية.",
     "en": "A successful exchange would pave the way for a new US-sponsored political round."
-   }
-  },
-  {
-   "date": null,
-   "month": "2026-11",
-   "zone": "world",
-   "ar": "جائزة البرازيل الكبرى لـ«فورمولا 1» نهاية الأسبوع المقبل، وفرصة مرسيدس لحسم لقب الصانعين.",
-   "en": "Formula One Brazilian Grand Prix next weekend, with Mercedes able to clinch the constructors' title.",
-   "src": [
-    "aj-f1"
-   ],
-   "scn": {
-    "ar": "تتصدر مرسيدس بفارق 630 نقطة مقابل 504 لفيراري.",
-    "en": "Mercedes lead Ferrari 630 to 504."
    }
   },
   {
@@ -3701,11 +3749,11 @@
    "date": "2026-11-25",
    "url": "https://www.aljazeera.com/news/2026/11/25/israels-eisenkot-secures-first-coalition-partner-in-bid-to-form-government"
   },
-  "aj-f1": {
-   "ar": "الجزيرة الإنجليزية",
-   "en": "Al Jazeera English",
-   "date": "2026-11-02",
-   "url": "https://www.aljazeera.com/sports/2026/11/2/kimi-antonelli-becomes-formula-ones-youngest-world-champion-in-mexico-city"
+  "aj-est30": {
+   "ar": "الجزيرة",
+   "en": "Al Jazeera",
+   "date": "2026-11-30",
+   "url": "https://www.aljazeera.com/news/2026/11/30/estonia-prepares-to-close-russian-border-crossings-deepening-rift"
   },
   "aj-gb27": {
    "ar": "الجزيرة الإنجليزية",
@@ -3719,6 +3767,12 @@
    "date": "2026-11-24",
    "url": "https://www.aljazeera.com/news/2026/11/24/sheikh-hasina-plans-to-return-to-bangladesh-from-exile-on-december-16"
   },
+  "aj-kim1d": {
+   "ar": "الجزيرة",
+   "en": "Al Jazeera",
+   "date": "2026-12-01",
+   "url": "https://www.aljazeera.com/news/2026/12/1/north-korean-leader-kim-travels-to-china-for-first-state-visit"
+  },
   "aj-pui25": {
    "ar": "الجزيرة",
    "en": "Al Jazeera",
@@ -3730,12 +3784,6 @@
    "en": "Al Jazeera English",
    "date": "2026-11-20",
    "url": "https://www.aljazeera.com/news/2026/11/20/qatar-and-germany-deepen-strategic-ties-during-emirs-berlin-visit"
-  },
-  "aj-sark1d": {
-   "ar": "الجزيرة الإنجليزية (فرانس برس ورويترز)",
-   "en": "Al Jazeera English (AFP, Reuters)",
-   "date": "2026-11-30",
-   "url": "https://www.aljazeera.com/news/2026/11/30/french-court-rejects-sarkozys-appeal-in-libya-financing-case"
   },
   "aj-srb27": {
    "ar": "الجزيرة الإنجليزية",
@@ -3767,29 +3815,29 @@
    "date": "2026-11-11",
    "url": "https://amwalalghad.com/2026/11/11/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D8%AA%D8%A7%D8%A8%D8%B9-%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D8%AA%D9%88%D8%B5%D9%8A%D8%A7%D8%AA-%D9%85%D9%86%D8%AA%D8%AF%D9%89/"
   },
-  "amw-usd30n": {
-   "ar": "أموال الغد",
-   "en": "Amwal Al Ghad",
-   "date": "2026-11-30",
-   "url": "https://en.amwalalghad.com/egyptian-pound-at-54-43-54-53-against-dollar-at-mondays-close-30-nov-2026/"
-  },
-  "an-dakar": {
-   "ar": "عرب نيوز",
-   "en": "Arab News",
-   "date": "2026-10-25",
-   "url": "https://www.arabnews.com/motorsport/2027-dakar-rally-to-be-moved-from-saudi-arabia-3008230"
-  },
   "an-g20": {
    "ar": "عرب نيوز (أسوشيتد برس)",
    "en": "Arab News (AP)",
    "date": "2026-10-31",
    "url": "https://www.arabnews.com/world/g20-foreign-ministers-to-end-atlanta-meeting-without-consensus-on-key-issues-3009092"
   },
+  "an-hou30": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-11-30",
+   "url": "https://www.arabnews.com/saudi-arabia/houthi-drone-attack-sparks-fire-at-saudi-gas-plant-3014662"
+  },
   "an-imf19": {
    "ar": "عرب نيوز",
    "en": "Arab News",
    "date": "2026-11-19",
    "url": "https://www.arabnews.com/business/imf-reaches-23bn-staff-level-agreement-with-egypt-on-final-loan-reviews-3012882"
+  },
+  "an-mine1d": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-12-01",
+   "url": "https://www.arabnews.com/middle-east/iran-says-two-tankers-exploded-after-hitting-naval-mines-near-strait-of-hormuz-3014702"
   },
   "an-opec12": {
    "ar": "عرب نيوز",
@@ -3803,17 +3851,23 @@
    "date": "2026-11-10",
    "url": "https://www.arabnews.com/finance/closing-bell-saudi-stocks-extend-gains-as-tadawul-closes-at-3-week-high-3010965"
   },
-  "an-tasi30n": {
-   "ar": "عرب نيوز",
-   "en": "Arab News",
-   "date": "2026-11-30",
-   "url": "https://www.arabnews.com/business/closing-bell-saudi-stocks-rise-113-as-trading-value-quadruples-to-213bn-3014621"
-  },
   "an-zel16": {
    "ar": "الأناضول عبر إيه نيوز",
    "en": "Anadolu via A News",
    "date": "2026-11-16",
    "url": "https://www.anews.com.tr/world/2026/11/16/zelensky-says-europe-joins-ukraine-settlement-negotiations-for-1st-time"
+  },
+  "anc-gold1d": {
+   "ar": "إيه إن سي",
+   "en": "ANC Stock Investments",
+   "date": "2026-12-01",
+   "url": "https://ancstockinvestments.com/blog/2026/12/01/gold-starts-december-under-pressure/"
+  },
+  "ap-nv1d": {
+   "ar": "أسوشيتد برس عبر نيوز فور جاكس",
+   "en": "AP via News4Jax",
+   "date": "2026-12-01",
+   "url": "https://www.news4jax.com/business/2026/12/01/nvidias-jensen-huang-to-appear-for-questioning-on-capitol-hill-as-probes-begin/"
   },
   "araby-icup": {
    "ar": "العربي الجديد",
@@ -3868,6 +3922,12 @@
    "en": "Buenos Aires Herald",
    "date": "2026-11-26",
    "url": "https://buenosairesherald.com/economics/caputo-downplays-argentinas-technical-recession"
+  },
+  "bal-don30": {
+   "ar": "صدى البلد",
+   "en": "Sada El Balad",
+   "date": "2026-11-30",
+   "url": "https://www.elbalad.news/7200573"
   },
   "bal-gold25n": {
    "ar": "صدى البلد",
@@ -3929,23 +3989,17 @@
    "date": "2026-11-12",
    "url": "https://www.banker.news/160354"
   },
-  "br-gulf18": {
-   "ar": "بزنس ريكوردر (رويترز)",
-   "en": "Business Recorder (Reuters)",
-   "date": "2026-11-18",
-   "url": "https://www.brecorder.com/news/40449563/most-gulf-bourses-in-the-red-as-us-iran-hostilities-build"
+  "bn-fuel1d": {
+   "ar": "بنكر",
+   "en": "Banker News",
+   "date": "2026-12-01",
+   "url": "https://www.banker.news/163805"
   },
   "brw-sir1d": {
    "ar": "برواز",
    "en": "Berwaz",
    "date": "2026-11-30",
    "url": "https://www.berwaz.com.kw/%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D9%85%D9%88%D8%B9%D8%AF-%D8%A7%D9%84%D8%AA%D8%B4%D8%BA%D9%8A%D9%84-%D8%A7%D9%84%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A/"
-  },
-  "bytes-wb1d": {
-   "ar": "بايتس يوروب",
-   "en": "Bytes Europe",
-   "date": "2026-11-30",
-   "url": "https://www.byteseu.com/2558843/"
   },
   "c24-cbe": {
    "ar": "القاهرة 24",
@@ -3977,23 +4031,17 @@
    "date": "2026-11-23",
    "url": "https://www.cairo24.com/2534532"
   },
+  "c24-parl1d": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-01",
+   "url": "https://www.cairo24.com/2538946"
+  },
   "cam-uk12": {
    "ar": "سيتي إيه إم",
    "en": "City AM",
    "date": "2026-11-12",
    "url": "https://www.cityam.com/uk-economy-grows-0-7-per-cent-in-third-quarter/"
-  },
-  "cgtn-pmi1d": {
-   "ar": "سي جي تي إن",
-   "en": "CGTN",
-   "date": "2026-11-30",
-   "url": "https://news.cgtn.com/news/2026-11-30/China-s-manufacturing-PMI-edges-up-to-49-4-in-November-1SulqtjWW6A/p.html"
-  },
-  "cm-gold30m": {
-   "ar": "القاهرة مباشر",
-   "en": "Cairo Mubasher",
-   "date": "2026-11-30",
-   "url": "https://www.cairomubasher.com/258275"
   },
   "cm-res9": {
    "ar": "القاهرة مباشر",
@@ -4007,6 +4055,12 @@
    "date": "2026-11-18",
    "url": "https://www.cairomubasher.com/253997"
   },
+  "cm-usd1d": {
+   "ar": "القاهرة مباشر",
+   "en": "Cairo Mubasher",
+   "date": "2026-12-01",
+   "url": "https://www.cairomubasher.com/258383"
+  },
   "cm-wage15n": {
    "ar": "القاهرة مباشر",
    "en": "Cairo Mubasher",
@@ -4018,18 +4072,6 @@
    "en": "Crash.net",
    "date": "2026-11-08",
    "url": "https://www.crash.net/motogp/results/1109826/1/2026-qatar-motogp-lusail-race-results"
-  },
-  "cp-cab1d": {
-   "ar": "الموقع الرسمي لولي العهد البحريني",
-   "en": "HRH Crown Prince of Bahrain (official site)",
-   "date": "2026-11-30",
-   "url": "https://www.crownprince.bh/en/news/104921/"
-  },
-  "cp-gold25": {
-   "ar": "كوين بيبر",
-   "en": "Coinpaper",
-   "date": "2026-11-25",
-   "url": "https://coinpaper.com/39400/why-is-gold-falling-today-gold-drops-below-3-500-as-dollar-strengthens"
   },
   "de-etihad13": {
    "ar": "دبي آي 103.8",
@@ -4103,11 +4145,11 @@
    "date": "2026-11-30",
    "url": "https://eurasiabusinessnews.com/2026/11/30/stock-market-today-november-30-2026-tech-stocks-keep-regaining-ground/"
   },
-  "edge-mkt30n": {
+  "edge-mkt1d": {
    "ar": "ذا إيدج للاستشارات",
    "en": "The Edge Consultancy",
-   "date": "2026-11-30",
-   "url": "https://edgeconsultancykw.com/middle-east-market-wrap-30-november-2026/"
+   "date": "2026-12-01",
+   "url": "https://edgeconsultancykw.com/middle-east-market-wrap-1-december-2026/"
   },
   "eg-cab18": {
    "ar": "إيجيبشن جازيت",
@@ -4132,12 +4174,6 @@
    "en": "Elbalad",
    "date": "2026-11-30",
    "url": "https://www.elbalad.news/7199716"
-  },
-  "elb-lane1d": {
-   "ar": "صدى البلد",
-   "en": "Elbalad News",
-   "date": "2026-11-30",
-   "url": "https://www.elbalad.news/7198901"
   },
   "elb-syr21": {
    "ar": "صدى البلد",
@@ -4205,6 +4241,12 @@
    "date": "2026-11-18",
    "url": "https://www.egypttelegraph.com/article/297091/"
   },
+  "et-parl1d": {
+   "ar": "تليجراف مصر",
+   "en": "Egypt Telegraph",
+   "date": "2026-12-01",
+   "url": "https://www.egypttelegraph.com/article/301769/"
+  },
   "et-unemp18": {
    "ar": "تليجراف مصر",
    "en": "Egypt Telegraph",
@@ -4216,6 +4258,12 @@
    "en": "FinanceFeeds",
    "date": "2026-11-05",
    "url": "https://financefeeds.com/gold-price-today-4135-thursday-before-6-november-jobs-report-dollar-near-one-month-low-bull-4225-bear-4000/"
+  },
+  "fj-asia1d": {
+   "ar": "فايننشال جوس",
+   "en": "FinancialJuice",
+   "date": "2026-12-01",
+   "url": "https://features.financialjuice.com/2026/12/01/stocks-rise-treasury-yields-climb-asia-market-wrap/"
   },
   "fmt-cn16": {
    "ar": "فري ماليزيا توداي (فرانس برس)",
@@ -4229,17 +4277,23 @@
    "date": "2026-11-30",
    "url": "https://www.foxbusiness.com/markets/stocks-11-30-2026"
   },
+  "fs-oil1d": {
+   "ar": "فين سكانز",
+   "en": "FinScans",
+   "date": "2026-12-01",
+   "url": "https://finscans.com/news/2026/12/01/brent-hits-9191-as-iran-tanker-attacks-fuel-supply"
+  },
   "gn-10": {
    "ar": "غلف نيوز",
    "en": "Gulf News",
    "date": "2026-11-03",
    "url": "https://gulfnews.com/uae/middle-east-war-10-things-uae-residents-need-to-know-tonight-november-3-1.500734614"
   },
-  "gn-eve1d": {
+  "gn-debt1d": {
    "ar": "غلف نيوز",
    "en": "Gulf News",
-   "date": "2026-11-30",
-   "url": "https://gulfnews.com/world/mena/middle-east-conflict-what-uae-residents-should-know-this-evening-november-30-2026-1.500766525"
+   "date": "2026-12-01",
+   "url": "https://gulfnews.com/uae/government/uae-president-approves-dh454-million-debt-waivers-for-1316-emiratis-1.500767078"
   },
   "gn-ey27": {
    "ar": "غلف نيوز",
@@ -4361,17 +4415,17 @@
    "date": "2026-11-23",
    "url": "https://gulfnews.com/entertainment/kanye-wests-spectacular-360-degree-stadium-show-is-coming-to-abu-dhabi-all-the-details-1.500757505"
   },
+  "gt-ai1d": {
+   "ar": "غلف تايمز",
+   "en": "Gulf Times",
+   "date": "2026-12-01",
+   "url": "https://www.gulf-times.com/article/739302/qatar/moehe-injaz-qatar-expand-ai-programme-across-govt-schools"
+  },
   "gt-bepi22": {
    "ar": "غلف تايمز (قنا)",
    "en": "Gulf Times (QNA)",
    "date": "2026-11-22",
    "url": "https://www.gulf-times.com/article/738753/international/esa-announces-successful-insertion-of-bepicolombo-mission-into-mercury-orbit"
-  },
-  "gt-camp1d": {
-   "ar": "غلف تايمز (قنا)",
-   "en": "Gulf Times (QNA)",
-   "date": "2026-11-30",
-   "url": "https://www.gulf-times.com/article/739292/qatar/2932-camps-registered-for-current-winter-season"
   },
   "gt-de18": {
    "ar": "الخليج تايمز (فرانس برس)",
@@ -4409,6 +4463,12 @@
    "date": "2026-11-25",
    "url": "https://www.gulf-times.com/article/738935/sport/qatar-sports/mamlouk-named-qatar-coach-ahead-of-south-korea-and-japan-clashes"
   },
+  "gt-mol1d": {
+   "ar": "غلف تايمز",
+   "en": "Gulf Times",
+   "date": "2026-12-01",
+   "url": "https://www.gulf-times.com/article/739298/qatar/qatar-charts-new-course-with-6-year-labour-strategy"
+  },
   "gt-nv29": {
    "ar": "غلف تايمز (فرانس برس)",
    "en": "Gulf Times (AFP)",
@@ -4433,23 +4493,29 @@
    "date": "2026-11-19",
    "url": "https://www.gulf-times.com/article/738569/qatar/new-traffic-law-takes-effect-on-december-19"
   },
-  "hapi-bh": {
-   "ar": "جريدة حابي",
-   "en": "Hapi Journal",
-   "date": "2026-11-02",
-   "url": "https://hapijournal.com/2026/11/02/%D9%85%D8%AF%D8%A8%D9%88%D9%84%D9%8A-%D9%88%D9%88%D9%84%D9%8A-%D8%B9%D9%87%D8%AF-%D8%A7%D9%84%D8%A8%D8%AD%D8%B1%D9%8A%D9%86-%D9%8A%D8%AA%D9%81%D9%82%D8%A7%D9%86-%D8%B9%D9%84%D9%89-%D8%AE%D8%B7%D9%88/"
+  "hkfp-kim1d": {
+   "ar": "هونغ كونغ فري برس",
+   "en": "Hong Kong Free Press",
+   "date": "2026-12-01",
+   "url": "https://hongkongfp.com/2026/12/01/north-koreas-kim-jong-un-arrives-in-beijing-for-state-visit-with-xi/"
   },
-  "hi-hormuz1d": {
-   "ar": "هامر إنتل",
-   "en": "Hamer Intel",
-   "date": "2026-11-30",
-   "url": "https://hamerintel.com/data/articles/25271"
+  "hos-hou1d": {
+   "ar": "هاوس أوف سعود",
+   "en": "House of Saud",
+   "date": "2026-12-01",
+   "url": "https://houseofsaud.com/houthi-cruise-missiles-riyadh-dec1/"
   },
   "hsd-aswaq18": {
    "ar": "شركة حصاد الغذائية",
    "en": "Hassad Food",
    "date": "2026-11-18",
    "url": "https://www.hassad.com/ar/2026/11/18/%D8%A5%D8%B7%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9-%D9%85%D9%86-%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D8%A7/"
+  },
+  "il-asia1d": {
+   "ar": "إنفستنغ لايف",
+   "en": "investingLive",
+   "date": "2026-12-01",
+   "url": "https://investinglive.com/news/investinglive-asia-pacific-session-wrap-stocks-find-a-spring-in-their-step-to-start-december/"
   },
   "il-eu5": {
    "ar": "إنفستنغ لايف",
@@ -4469,12 +4535,6 @@
    "date": "2026-11-16",
    "url": "https://www.justsecurity.org/164727/early-edition-november-16-2026/"
   },
-  "keyt-net1d": {
-   "ar": "كيه إي واي تي (سي إن إن)",
-   "en": "KEYT (CNN)",
-   "date": "2026-11-30",
-   "url": "https://keyt.com/news/national-world/cnn-world/2026/11/30/netanyahu-tried-to-sell-an-iran-attack-as-early-as-this-week-to-rival-eisenkot-sources-say/"
-  },
   "kfh-goldqa8": {
    "ar": "خلف الحدث",
    "en": "Khalf El Hadath",
@@ -4486,6 +4546,18 @@
    "en": "Khaleej Times",
    "date": "2026-11-21",
    "url": "https://www.khaleejtimes.com/business/aviation/flydubai-5-new-routes-kazakhastan-russia-uzbekistan-december-2026"
+  },
+  "kh-gold1d": {
+   "ar": "خلف الحدث",
+   "en": "Khalf El Hadth",
+   "date": "2026-12-01",
+   "url": "https://khalfelhadth.com/166975"
+  },
+  "kht-debt1d": {
+   "ar": "خليج تايمز",
+   "en": "Khaleej Times",
+   "date": "2026-12-01",
+   "url": "https://www.khaleejtimes.com/uae/uae-president-pardons-1316-citizens-debts-dh454-million"
   },
   "kht-fz27": {
    "ar": "خليج تايمز",
@@ -4523,6 +4595,12 @@
    "date": "2026-11-13",
    "url": "https://www.kitco.com/news/article/2026-11-13/gold-rebounds-13-month-low-ppi-complicates-fed-outlook-kitco-am-report"
   },
+  "kt-hou1d": {
+   "ar": "كويت تايمز",
+   "en": "Kuwait Times",
+   "date": "2026-12-01",
+   "url": "https://kuwaittimes.com/article/54723/world/coalition-intercepts-2-houthi-cruise-missiles-6-drones-over-saudi-arabia/"
+  },
   "kt-live29": {
    "ar": "خليج تايمز",
    "en": "Khaleej Times",
@@ -4559,12 +4637,6 @@
    "date": "2026-11-23",
    "url": "https://kuwaittimes.com/article/54215/top-stories/democrats-win-largest-us-house-majority-since-1992/"
   },
-  "kwt-pmi1d": {
-   "ar": "كويت تايمز (فرانس برس)",
-   "en": "Kuwait Times (AFP)",
-   "date": "2026-11-30",
-   "url": "https://kuwaittimes.com/article/54669/business/china-sees-second-month-of-contraction-in-factory-activity/"
-  },
   "l10-ukr11": {
    "ar": "لوكال 10 (أسوشيتد برس)",
    "en": "Local 10 (AP)",
@@ -4577,17 +4649,17 @@
    "date": "2026-11-30",
    "url": "https://www.local10.com/news/2026/11/30/us-futures-rise-as-nvidias-jensen-huang-heads-to-the-hill/"
   },
-  "lib-oil1d": {
-   "ar": "ذا لايبراري",
-   "en": "The Library",
-   "date": "2026-11-30",
-   "url": "https://thelibraryestate.com/futures-options-market-report-oil-settles-mixed-as-january-brent-expires-closing-a-steep-november-loss-nov-30-2026/"
-  },
   "lt-brazil": {
    "ar": "لاتين تايمز",
    "en": "Latin Times",
    "date": "2026-10-25",
    "url": "https://www.latintimes.com/lula-defeats-flavio-bolsonaro-brazil-runoff-600552"
+  },
+  "m24-cam30": {
+   "ar": "أخبار مصر 24",
+   "en": "Masr 24 News",
+   "date": "2026-11-30",
+   "url": "https://www.masr24.news/node/46229"
   },
   "m24-steel15": {
    "ar": "أخبار مصر 24",
@@ -4601,11 +4673,11 @@
    "date": "2026-11-19",
    "url": "https://misrelaan.com/article/143503/%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%A2%D9%86-%D9%8A%D8%B1%D8%B5%D8%AF-%D9%85%D9%84%D8%AE%D8%B5-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF%D8%A7%D8%AB-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-19-%D9%86%D9%88%D9%81"
   },
-  "mas-egx30n": {
-   "ar": "مصراوي",
-   "en": "Masrawy",
+  "mar-f1-30": {
+   "ar": "مرحبا",
+   "en": "Marhaba",
    "date": "2026-11-30",
-   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/30/3086932/%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%85%D8%B9-%D8%AE%D8%AA%D8%A7%D9%85-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%AC%D9%84%D8%B3%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86"
+   "url": "https://marhaba.qa/antonelli-leads-mercedes-one-two-as-124600-fans-witness-spectacular-qatar-grand-prix-2026/"
   },
   "mas-wx30": {
    "ar": "مصراوي",
@@ -4619,11 +4691,11 @@
    "date": "2026-11-30",
    "url": "https://www.maspero.eg/sport/2026/11/30/1010139/%D8%B7%D8%A7%D9%82%D9%85-%D8%AA%D8%AD%D9%83%D9%8A%D9%85-%D8%B5%D9%8A%D9%86%D9%8A-%D9%84%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D9%85%D8%B5%D8%B1-%D9%88%D9%83%D9%88%D9%84%D9%88%D9%85%D8%A8%D9%8A%D8%A7-%D9%81%D9%8A-%D9%85%D9%88%D9%86%D8%AF%D9%8A%D8%A7%D9%84-%D8%A7%D9%84%D9%86%D8%A7%D8%B4%D8%A6%D9%8A%D9%86"
   },
-  "masp-saf1d": {
-   "ar": "ماسبيرو (أ ش أ)",
-   "en": "Maspero (MENA)",
-   "date": "2026-11-30",
-   "url": "https://www.maspero.eg/egypt/2026/11/30/1010162/%D9%85%D8%AA%D8%AD%D8%AF%D8%AB-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D8%B9%D8%AF%D8%AF-%D9%85%D9%86-%D8%A7%D9%84%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D8%B9%D8%A7%D8%AC%D9%84%D8%A9-%D9%84%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%D9%8A%D8%A9"
+  "mit-gold1d": {
+   "ar": "ميتريد",
+   "en": "Mitrade",
+   "date": "2026-12-01",
+   "url": "https://www.mitrade.com/insights/commodity-analysis/gold/gold-slides-fed-hike-hormuz-stanchart"
   },
   "mnf-can27": {
    "ar": "مينافن",
@@ -4709,6 +4781,12 @@
    "date": "2026-11-29",
    "url": "https://www.masrawy.com/news/news_egypt/details/2026/11/29/3086568"
   },
+  "mz-gold1d": {
+   "ar": "الميزان",
+   "en": "Al Mezan",
+   "date": "2026-12-01",
+   "url": "https://www.almezan.news/262471"
+  },
   "mz-hayah": {
    "ar": "الميزان",
    "en": "Al Mezan",
@@ -4781,11 +4859,11 @@
    "date": "2026-10-28",
    "url": "https://thenationalnews.com/news/uae/2026/10/28/president-sheikh-mohamed-establishes-zayed-the-founder-day-to-honour-sheikh-zayeds-enduring-legacy"
   },
-  "nob-cab1d": {
-   "ar": "نيوز أوف بحرين",
-   "en": "News of Bahrain",
+  "nig-u17-30": {
+   "ar": "نيغ فوتي",
+   "en": "NigFooty",
    "date": "2026-11-30",
-   "url": "https://www.newsofbahrain.com/en/article/from-food-imports-to-urban-planning-cabinet-approves-four-major-measures"
+   "url": "https://www.nigfooty.com/2026/11/brazil-argentina-and-spain-advance-as.html"
   },
   "nob-clubs6": {
    "ar": "أخبار البحرين",
@@ -4841,6 +4919,12 @@
    "date": "2026-11-12",
    "url": "https://www.omanobserver.om/article/1199571/business/economy/port-of-salalah-container-volumes-rise-18-in-nine-months"
   },
+  "pen-ai1d": {
+   "ar": "بنينسولا",
+   "en": "The Peninsula",
+   "date": "2026-12-01",
+   "url": "https://thepeninsulaqatar.com/article/01/12/2026/qatar-expands-ai-training-in-govt-schools"
+  },
   "pen-aswaq18": {
    "ar": "بنينسولا",
    "en": "The Peninsula",
@@ -4852,12 +4936,6 @@
    "en": "The Peninsula",
    "date": "2026-11-27",
    "url": "https://thepeninsulaqatar.com/article/27/11/2026/moi-announces-online-auction-of-boats-through-sooum-app"
-  },
-  "pen-byd1d": {
-   "ar": "بنينسولا",
-   "en": "The Peninsula",
-   "date": "2026-11-30",
-   "url": "https://thepeninsulaqatar.com/article/30/11/2026/qfz-byd-sign-mou-to-establish-regional-hub-in-qatar"
   },
   "pen-cab11": {
    "ar": "ذا بينينسولا (قنا)",
@@ -4906,6 +4984,12 @@
    "en": "The Peninsula",
    "date": "2026-11-11",
    "url": "https://thepeninsulaqatar.com/article/11/11/2026/qatar-gears-up-for-five-major-endurance-sporting-events-from-november-to-march"
+  },
+  "pen-f1-1d": {
+   "ar": "بنينسولا",
+   "en": "The Peninsula",
+   "date": "2026-12-01",
+   "url": "https://thepeninsulaqatar.com/article/01/12/2026/fia-chief-praises-qatars-flawless-organisation-world-class-f1-facilities"
   },
   "pen-fivb24": {
    "ar": "ذا بننسولا",
@@ -4973,12 +5057,6 @@
    "date": "2026-11-06",
    "url": "https://thepeninsulaqatar.com/article/06/11/2026/qatar-launches-pirls-2026-assessment-across-278-schools"
   },
-  "pen-qfc1d": {
-   "ar": "بنينسولا",
-   "en": "The Peninsula",
-   "date": "2026-11-30",
-   "url": "https://thepeninsulaqatar.com/article/30/11/2026/qfc-launches-wealth-hub-to-boost-qatars-drive-to-attract-private-wealth"
-  },
   "pen-qiff": {
    "ar": "ذا بننسولا",
    "en": "The Peninsula",
@@ -4991,11 +5069,11 @@
    "date": "2026-11-16",
    "url": "https://thepeninsulaqatar.com/article/16/11/2026/qnl-opens-mulhamoon-exhibition-2026-to-blend-student-storytelling-and-ai"
   },
-  "pen-qse30p": {
+  "pen-qse1d": {
    "ar": "بنينسولا",
    "en": "The Peninsula",
-   "date": "2026-11-30",
-   "url": "https://thepeninsulaqatar.com/article/30/11/2026/qatar-stock-exchange-index-closes-higher-9"
+   "date": "2026-12-01",
+   "url": "https://thepeninsulaqatar.com/article/01/12/2026/strong-gains-lift-qse-by-226-points-market-capitalisation-tops-qr627bn"
   },
   "pen-sports": {
    "ar": "ذا بنينسولا (افتتاحية)",
@@ -5038,6 +5116,12 @@
    "en": "The Peninsula",
    "date": "2026-11-13",
    "url": "https://thepeninsulaqatar.com/article/13/11/2026/u-17-world-cup-will-be-a-festival-infantino-praises-qatars-preparations"
+  },
+  "pen-u17-1d": {
+   "ar": "بنينسولا",
+   "en": "The Peninsula",
+   "date": "2026-12-01",
+   "url": "https://thepeninsulaqatar.com/article/01/12/2026/argentina-brazil-advance-to-last-16-with-big-wins"
   },
   "pen-uzb25": {
    "ar": "ذا بنينسولا",
@@ -5092,12 +5176,6 @@
    "en": "Qatar News Agency",
    "date": "2026-11-12",
    "url": "https://qna.org.qa/en/News-Area/News/2026-11/12/japans-producer-prices-rises-71-in-october-exceeding-expectations"
-  },
-  "qna-kse23": {
-   "ar": "وكالة الأنباء القطرية",
-   "en": "Qatar News Agency",
-   "date": "2026-11-23",
-   "url": "https://qna.org.qa/en/News-Area/News/2026-11/23/kuwait-stock-exchange-closes-lower-as-all-market-indices-decline"
   },
   "qna-kwoil28": {
    "ar": "وكالة الأنباء القطرية",
@@ -5201,6 +5279,12 @@
    "date": "2026-11-16",
    "url": "https://www.qatar-tribune.com/article/264640/latest-news/qatar-elected-to-itu-council-for-2027-2030-term"
   },
+  "qt-mol30": {
+   "ar": "قطر تريبيون",
+   "en": "Qatar Tribune",
+   "date": "2026-11-30",
+   "url": "https://www.qatar-tribune.com/article/267205/latest-news/mol-launches-strategy-for-joint-committees-between-workers-employers"
+  },
   "qt-oly14": {
    "ar": "قطر تريبيون",
    "en": "Qatar Tribune",
@@ -5231,17 +5315,11 @@
    "date": "2026-11-23",
    "url": "https://www.qatar-tribune.com/article/265992/latest-news/doha-zoo-set-to-reopen-in-third-quarter-of-2027-following-rehabilitation"
   },
-  "raya-byd1d": {
-   "ar": "الراية",
-   "en": "Al Raya",
-   "date": "2026-11-29",
-   "url": "https://www.raya.com/2026/11/29/%D8%A5%D9%86%D8%B4%D8%A7%D8%A1-%D9%85%D8%B1%D9%83%D8%B2-%D8%A5%D9%82%D9%84%D9%8A%D9%85%D9%8A-%D9%84%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%AA%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%B0%D9%83%D9%8A"
-  },
-  "raya-camp1d": {
-   "ar": "الراية",
-   "en": "Al Raya",
+  "rfe-est30": {
+   "ar": "راديو أوروبا الحرة",
+   "en": "RFE/RL",
    "date": "2026-11-30",
-   "url": "https://www.raya.com/2026/11/30/%D8%AD%D9%85%D8%AF-%D8%A7%D9%84%D9%86%D8%B9%D9%8A%D9%85%D9%8A-2932-%D9%85%D8%AE%D9%8A%D9%85%D8%A7-%D8%A8%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%B4%D8%AA%D9%88%D9%8A-%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A"
+   "url": "https://www.rferl.org/a/estonia-russia-border-closure-security/33908698.html"
   },
   "rte-rba": {
    "ar": "آر تي إي",
@@ -5351,12 +5429,6 @@
    "date": "2026-11-30",
    "url": "https://al-sharq.com/article/30/11/2026/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D8%B4%D8%A7%D8%B1%D9%83-%D9%81%D9%8A-%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD-%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9-%D9%85%D9%86-%D9%85%D8%A4%D8%AA%D9%85%D8%B1-%D9%88%D9%88%D9%84-%D8%B3%D8%AA%D8%B1%D9%8A%D8%AA-%D8%AC%D9%88%D8%B1%D9%86%D8%A7%D9%84-%D8%AA%D9%83-%D9%82%D8%B7%D8%B1-2026"
   },
-  "sh-qfc1d": {
-   "ar": "الشرق (قنا)",
-   "en": "Al Sharq (QNA)",
-   "date": "2026-11-29",
-   "url": "https://al-sharq.com/article/29/11/2026/%D9%85%D8%B1%D9%83%D8%B2-%D9%82%D8%B7%D8%B1-%D9%84%D9%84%D9%85%D8%A7%D9%84-%D9%8A%D8%B9%D8%B2%D8%B2-%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AB%D8%B1%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D8%A9-%D8%A8%D8%A5%D8%B7%D9%84%D8%A7%D9%82-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%AB%D8%B1%D9%88%D8%A7%D8%AA"
-  },
   "sh-qiaf22": {
    "ar": "الشرق (قنا)",
    "en": "Al Sharq (QNA)",
@@ -5369,11 +5441,11 @@
    "date": "2026-11-30",
    "url": "https://stockmarketwatch.com/digest/2026-11-30"
   },
-  "std-1d": {
-   "ar": "ذا ستاندرد (رويترز)",
-   "en": "The Standard (Reuters)",
+  "tass-mine1d": {
+   "ar": "تاس",
+   "en": "TASS",
    "date": "2026-12-01",
-   "url": "https://www.thestandard.com.hk/news/article/350073/Morning-Recap-December-1-2026"
+   "url": "https://tass.com/world/2227281"
   },
   "tin-gold11": {
    "ar": "تريدينغ آند إنفستمنت نيوز",
@@ -5387,12 +5459,6 @@
    "date": "2026-11-09",
    "url": "https://timeskuwait.com/kuwait-sets-30-day-deadline-to-switch-from-copper-to-fibre-optic-network/"
   },
-  "tl-burn1d": {
-   "ar": "تايمز لايف (رويترز)",
-   "en": "TimesLIVE (Reuters)",
-   "date": "2026-11-30",
-   "url": "https://www.timeslive.co.za/news/world/2026-11-30-uks-burnham-warns-ai-could-outpace-human-control-calls-for-global-action/"
-  },
   "tl-de18": {
    "ar": "ذا لوكال ألمانيا",
    "en": "The Local Germany",
@@ -5405,23 +5471,23 @@
    "date": "2026-11-25",
    "url": "https://www.thelocal.es/20261125/exiled-catalan-separatist-leader-plans-return-to-spain-in-december"
   },
+  "tn-debt1d": {
+   "ar": "ذا ناشيونال",
+   "en": "The National",
+   "date": "2026-12-01",
+   "url": "https://www.thenationalnews.com/news/uae/2026/12/01/president-sheikh-mohamed-waives-more-than-dh454-million-in-debt-for-1316-emiratis/"
+  },
   "tn-fuel30": {
    "ar": "ذا ناشيونال",
    "en": "The National",
    "date": "2026-11-30",
    "url": "https://www.thenationalnews.com/business/energy/2026/11/30/uae-slashes-petrol-prices-by-more-than-20-for-december/"
   },
-  "tn-sark1d": {
-   "ar": "ذا ناشونال",
+  "tn-un30": {
+   "ar": "ذا ناشيونال",
    "en": "The National",
    "date": "2026-11-30",
-   "url": "https://www.thenationalnews.com/news/europe/2026/11/30/sarkozys-five-year-jail-term-over-libya-funding-scandal-upheld-by-appeals-court/"
-  },
-  "too-bot1d": {
-   "ar": "تايمز أوف عُمان",
-   "en": "Times of Oman",
-   "date": "2026-11-30",
-   "url": "https://timesofoman.com/article/179787-his-majesty-the-sultan-officially-inaugurates-oman-botanic-garden"
+   "url": "https://www.thenationalnews.com/news/us/2026/12/01/uaes-nusseibeh-makes-gains-in-race-to-become-next-un-leader/"
   },
   "too-bot2-1d": {
    "ar": "تايمز أوف عُمان",
@@ -5441,29 +5507,29 @@
    "date": "2026-11-18",
    "url": "https://timesofoman.com/article/179319-seven-national-projects-valued-at-more-than-omr16bn-completed"
   },
-  "tp-gold1d": {
-   "ar": "توكن بوست",
-   "en": "TokenPost",
-   "date": "2026-12-01",
-   "url": "https://www.tokenpost.com/news/investing/65496"
-  },
   "tp-opec29": {
    "ar": "توكن بوست",
    "en": "TokenPost",
    "date": "2026-11-29",
    "url": "https://tokenpost.com/news/investing/64581"
   },
-  "trt-burn1d": {
-   "ar": "تي آر تي وورلد",
-   "en": "TRT World",
-   "date": "2026-11-30",
-   "url": "https://www.trtworld.com/article/28d8e1304b26"
+  "trib-oil1d": {
+   "ar": "إكسبريس تريبيون",
+   "en": "The Express Tribune",
+   "date": "2026-12-01",
+   "url": "https://tribune.com.pk/story/2643284/oil-gains-over-1-as-mideast-disruptions-counter-supply-glut-concern"
   },
   "ts-ws13": {
    "ar": "ذا ستريت",
    "en": "TheStreet",
    "date": "2026-11-13",
    "url": "https://www.thestreet.com/stock-market-today/stock-market-today-dow-jones-sp-500-nasdaq-updates-nov-13-2026"
+  },
+  "tt-un1d": {
+   "ar": "تيلانغانا توداي",
+   "en": "Telangana Today",
+   "date": "2026-12-01",
+   "url": "https://telanganatoday.com/grynspan-leads-un-race-nusseibeh-moved-to-second-spot"
   },
   "uan-ecb26": {
    "ar": "يو إيه نيوز",
@@ -5476,12 +5542,6 @@
    "en": "UA.NEWS",
    "date": "2026-11-17",
    "url": "https://ua.news/en/ukraine/zelenskii-anonsuvav-pidgotovku-velikogo-obminu-polonenimi-z-rosiieiu"
-  },
-  "veto-sum1d": {
-   "ar": "فيتو",
-   "en": "Vetogate",
-   "date": "2026-12-01",
-   "url": "https://www.vetogate.com/5781812"
   },
   "vt-sisi17": {
    "ar": "فيتو",
@@ -5501,12 +5561,6 @@
    "date": "2026-10-23",
    "url": "https://en.wikipedia.org/wiki/National_Day_(Qatar)"
   },
-  "win-net1d": {
-   "ar": "وورلد إسرائيل نيوز",
-   "en": "World Israel News",
-   "date": "2026-11-30",
-   "url": "https://worldisraelnews.com/netanyahu-reportedly-sought-eisenkots-backing-for-iran-strike-us-warns-against-unilateral-action/amp/"
-  },
   "wsl-ecb26": {
    "ar": "دبليو إس إل إس (أسوشيتد برس)",
    "en": "WSLS (AP)",
@@ -5518,6 +5572,18 @@
    "en": "El Watan News",
    "date": "2026-11-30",
    "url": "https://www.elwatannews.com/news/details/8407239"
+  },
+  "wt-parl1d": {
+   "ar": "الوطن",
+   "en": "El Watan News",
+   "date": "2026-12-01",
+   "url": "https://www.elwatannews.com/news/details/8407705"
+  },
+  "wt-usd1d": {
+   "ar": "الوطن",
+   "en": "El Watan News",
+   "date": "2026-12-01",
+   "url": "https://www.elwatannews.com/news/details/8407684"
   },
   "xh-gb27": {
    "ar": "شينخوا",
@@ -5537,29 +5603,11 @@
    "date": "2026-12-01",
    "url": "https://www.youm7.com/story/2026/12/1/5-%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D8%B9%D9%86-%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9-%D9%85%D8%B5%D8%B1-%D9%88%D9%83%D9%88%D9%84%D9%88%D9%85%D8%A8%D9%8A%D8%A7-%D9%81%D9%89-%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D9%84%D9%84%D9%86%D8%A7%D8%B4%D8%A6%D9%8A%D9%86/7637403"
   },
-  "y7-egx30n": {
+  "y7-gold1d": {
    "ar": "اليوم السابع",
    "en": "Youm7",
-   "date": "2026-11-30",
-   "url": "https://www.youm7.com/story/2026/11/30/18%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AC%D9%86%D9%8A%D9%87-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA-%D9%88119%D9%85%D9%84%D9%8A%D8%A7%D8%B1%D8%A7-%D9%85%D9%83%D8%A7%D8%B3%D8%A8-%D8%AE%D8%AA%D8%A7%D9%85-%D9%82%D9%88%D9%89-%D9%84%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86/7638085"
-  },
-  "y7-gold30m": {
-   "ar": "اليوم السابع",
-   "en": "Youm7",
-   "date": "2026-11-30",
-   "url": "https://youm7.com/story/2026/11/30/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%85%D8%B3%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86-30-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-2026/7638292"
-  },
-  "y7-lane1d": {
-   "ar": "اليوم السابع",
-   "en": "Youm7",
-   "date": "2026-11-30",
-   "url": "https://www.youm7.com/story/2026/11/30/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D9%86%D9%82%D9%84-%D9%8A%D8%B9%D9%84%D9%86-%D8%AF%D8%B1%D8%A7%D8%B3%D8%A9-%D8%AA%D8%AE%D8%B5%D9%8A%D8%B5-%D8%AD%D8%A7%D8%B1%D8%A9-%D9%84%D9%84%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%AB%D9%82%D9%8A%D9%84-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%AF%D8%A7%D8%A6%D8%B1%D9%8A/7638278"
-  },
-  "y7-wb1d": {
-   "ar": "اليوم السابع",
-   "en": "Youm7",
-   "date": "2026-11-30",
-   "url": "https://www.youm7.com/story/2026/11/30/%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%89-%D9%8A%D8%B4%D9%8A%D8%AF-%D8%A8%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D8%A7%D8%AA-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%D8%A9-%D9%88%D9%8A%D8%AA%D9%88%D9%82%D8%B9-%D9%86%D9%85%D9%88%D8%A7%D9%8B-%D9%8A%D8%AA%D8%AC%D8%A7%D9%88%D8%B2-6/7638508"
+   "date": "2026-12-01",
+   "url": "https://www.youm7.com/story/2026/12/1/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-1-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%B9%D9%8A%D8%A7%D8%B1/7638301"
   },
   "yab-u17": {
    "ar": "يابلادي",
@@ -5573,12 +5621,6 @@
    "date": "2026-11-20",
    "url": "https://finance.yahoo.com/quote/ANT/"
   },
-  "yf-close20": {
-   "ar": "ياهو فاينانس",
-   "en": "Yahoo Finance",
-   "date": "2026-11-20",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-november-19-dow-sp-500-nasdaq-anthropic-nvidia-volatility-092827348.html"
-  },
   "yf-fed": {
    "ar": "ياهو فاينانس (رويترز)",
    "en": "Yahoo Finance (Reuters)",
@@ -5590,12 +5632,6 @@
    "en": "Yahoo Finance",
    "date": "2026-11-23",
    "url": "https://finance.yahoo.com/quote/NVDA/"
-  },
-  "yf-oil1d": {
-   "ar": "ياهو فاينانس (رويترز)",
-   "en": "Yahoo Finance (Reuters)",
-   "date": "2026-11-30",
-   "url": "https://finance.yahoo.com/markets/commodities/articles/oil-heads-first-monthly-loss-041909534.html"
   },
   "yh-de18": {
    "ar": "ياهو نيوز (دي بي إيه)",
@@ -5614,6 +5650,18 @@
    "en": "Youlyou",
    "date": "2026-11-25",
    "url": "https://www.youlyou.com/102735"
+  },
+  "yl-fuel1d": {
+   "ar": "يوليو",
+   "en": "Youlyou",
+   "date": "2026-12-01",
+   "url": "https://www.youlyou.com/106825"
+  },
+  "yl-ts1d": {
+   "ar": "يوليو",
+   "en": "Youlyou",
+   "date": "2026-12-01",
+   "url": "https://www.youlyou.com/106902"
   },
   "youm7-icup": {
    "ar": "اليوم السابع",
