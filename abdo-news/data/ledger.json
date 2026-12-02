@@ -1,18 +1,18 @@
 {
- "brief": "2026-12-02-pm",
- "checked": "2026-12-02T17:54:16+03:00",
+ "brief": "2026-12-02-nt",
+ "checked": "2026-12-02T23:56:50+03:00",
  "summary": {
   "items": 23,
-  "sources": 333,
-  "outlets": 92,
-  "reachable": 316,
-  "blocked": 17,
+  "sources": 339,
+  "outlets": 97,
+  "reachable": 325,
+  "blocked": 14,
   "broken": 0,
-  "verified": 23,
-  "review": 0,
+  "verified": 22,
+  "review": 1,
   "multi_source": 23,
-  "numbers_total": 38,
-  "numbers_grounded": 38,
+  "numbers_total": 31,
+  "numbers_grounded": 30,
   "dropped": 0
  },
  "items": {
@@ -25,8 +25,8 @@
     "ok"
    ],
    "numbers": {
-    "total": 2,
-    "grounded": 2,
+    "total": 3,
+    "grounded": 3,
     "checked": true,
     "unseen": []
    },
@@ -41,8 +41,8 @@
     "ok"
    ],
    "numbers": {
-    "total": 0,
-    "grounded": 0,
+    "total": 5,
+    "grounded": 5,
     "checked": true,
     "unseen": []
    },
@@ -50,15 +50,16 @@
   },
   "q3": {
    "zone": "qatar",
-   "sources": 2,
-   "outlets": 2,
+   "sources": 3,
+   "outlets": 3,
    "reach": [
+    "ok",
     "ok",
     "ok"
    ],
    "numbers": {
-    "total": 0,
-    "grounded": 0,
+    "total": 2,
+    "grounded": 2,
     "checked": true,
     "unseen": []
    },
@@ -89,8 +90,8 @@
     "ok"
    ],
    "numbers": {
-    "total": 1,
-    "grounded": 1,
+    "total": 2,
+    "grounded": 2,
     "checked": true,
     "unseen": []
    },
@@ -105,15 +106,15 @@
     "ok"
    ],
    "numbers": {
-    "total": 3,
-    "grounded": 3,
+    "total": 2,
+    "grounded": 2,
     "checked": true,
     "unseen": []
    },
    "status": "verified"
   },
-  "q7": {
-   "zone": "qatar",
+  "g1": {
+   "zone": "gulf",
    "sources": 2,
    "outlets": 2,
    "reach": [
@@ -128,29 +129,11 @@
    },
    "status": "verified"
   },
-  "g1": {
-   "zone": "gulf",
-   "sources": 3,
-   "outlets": 3,
-   "reach": [
-    "ok",
-    "ok",
-    "ok"
-   ],
-   "numbers": {
-    "total": 0,
-    "grounded": 0,
-    "checked": true,
-    "unseen": []
-   },
-   "status": "verified"
-  },
   "g2": {
    "zone": "gulf",
-   "sources": 3,
-   "outlets": 3,
+   "sources": 2,
+   "outlets": 2,
    "reach": [
-    "ok",
     "ok",
     "ok"
    ],
@@ -167,7 +150,7 @@
    "sources": 2,
    "outlets": 2,
    "reach": [
-    "blocked",
+    "ok",
     "ok"
    ],
    "numbers": {
@@ -187,8 +170,8 @@
     "ok"
    ],
    "numbers": {
-    "total": 2,
-    "grounded": 2,
+    "total": 0,
+    "grounded": 0,
     "checked": true,
     "unseen": []
    },
@@ -203,8 +186,8 @@
     "ok"
    ],
    "numbers": {
-    "total": 2,
-    "grounded": 2,
+    "total": 1,
+    "grounded": 1,
     "checked": true,
     "unseen": []
    },
@@ -219,8 +202,24 @@
     "ok"
    ],
    "numbers": {
-    "total": 5,
-    "grounded": 5,
+    "total": 0,
+    "grounded": 0,
+    "checked": true,
+    "unseen": []
+   },
+   "status": "verified"
+  },
+  "g7": {
+   "zone": "gulf",
+   "sources": 2,
+   "outlets": 2,
+   "reach": [
+    "ok",
+    "ok"
+   ],
+   "numbers": {
+    "total": 0,
+    "grounded": 0,
     "checked": true,
     "unseen": []
    },
@@ -235,14 +234,65 @@
     "ok"
    ],
    "numbers": {
-    "total": 6,
-    "grounded": 6,
+    "total": 1,
+    "grounded": 1,
     "checked": true,
     "unseen": []
    },
    "status": "verified"
   },
   "e2": {
+   "zone": "egypt",
+   "sources": 3,
+   "outlets": 3,
+   "reach": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "numbers": {
+    "total": 0,
+    "grounded": 0,
+    "checked": true,
+    "unseen": []
+   },
+   "status": "verified"
+  },
+  "e3": {
+   "zone": "egypt",
+   "sources": 2,
+   "outlets": 2,
+   "reach": [
+    "ok",
+    "ok"
+   ],
+   "numbers": {
+    "total": 4,
+    "grounded": 3,
+    "checked": true,
+    "unseen": [
+     "51144"
+    ]
+   },
+   "status": "review"
+  },
+  "e4": {
+   "zone": "egypt",
+   "sources": 2,
+   "outlets": 2,
+   "reach": [
+    "ok",
+    "ok"
+   ],
+   "numbers": {
+    "total": 5,
+    "grounded": 5,
+    "checked": true,
+    "unseen": []
+   },
+   "status": "verified"
+  },
+  "e5": {
    "zone": "egypt",
    "sources": 3,
    "outlets": 2,
@@ -259,69 +309,17 @@
    },
    "status": "verified"
   },
-  "e3": {
-   "zone": "egypt",
-   "sources": 5,
-   "outlets": 3,
-   "reach": [
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok"
-   ],
-   "numbers": {
-    "total": 0,
-    "grounded": 0,
-    "checked": true,
-    "unseen": []
-   },
-   "status": "verified"
-  },
-  "e4": {
-   "zone": "egypt",
-   "sources": 2,
-   "outlets": 2,
-   "reach": [
-    "ok",
-    "ok"
-   ],
-   "numbers": {
-    "total": 7,
-    "grounded": 7,
-    "checked": true,
-    "unseen": []
-   },
-   "status": "verified"
-  },
-  "e5": {
-   "zone": "egypt",
-   "sources": 2,
-   "outlets": 2,
-   "reach": [
-    "ok",
-    "ok"
-   ],
-   "numbers": {
-    "total": 5,
-    "grounded": 5,
-    "checked": true,
-    "unseen": []
-   },
-   "status": "verified"
-  },
   "w1": {
    "zone": "world",
-   "sources": 3,
-   "outlets": 3,
+   "sources": 2,
+   "outlets": 2,
    "reach": [
-    "ok",
     "ok",
     "ok"
    ],
    "numbers": {
-    "total": 0,
-    "grounded": 0,
+    "total": 1,
+    "grounded": 1,
     "checked": true,
     "unseen": []
    },
@@ -336,8 +334,8 @@
     "ok"
    ],
    "numbers": {
-    "total": 0,
-    "grounded": 0,
+    "total": 1,
+    "grounded": 1,
     "checked": true,
     "unseen": []
    },
@@ -348,7 +346,7 @@
    "sources": 2,
    "outlets": 2,
    "reach": [
-    "blocked",
+    "ok",
     "ok"
    ],
    "numbers": {
@@ -368,8 +366,8 @@
     "ok"
    ],
    "numbers": {
-    "total": 4,
-    "grounded": 4,
+    "total": 1,
+    "grounded": 1,
     "checked": true,
     "unseen": []
    },
@@ -377,16 +375,15 @@
   },
   "w5": {
    "zone": "world",
-   "sources": 3,
-   "outlets": 3,
+   "sources": 2,
+   "outlets": 2,
    "reach": [
     "ok",
-    "blocked",
     "ok"
    ],
    "numbers": {
-    "total": 0,
-    "grounded": 0,
+    "total": 2,
+    "grounded": 2,
     "checked": true,
     "unseen": []
    },
@@ -396,7 +393,6 @@
  "dropped": [],
  "sources_state": {
   "24n-unsc13": "ok",
-  "aaw-hajj2p": "ok",
   "aaw-xau2m": "ok",
   "abc-tar26": "ok",
   "ah-uni16": "ok",
@@ -405,34 +401,34 @@
   "aj-bok26": "ok",
   "aj-dem24": "ok",
   "aj-eis25": "ok",
-  "aj-gaza2p": "ok",
+  "aj-eps2n": "ok",
   "aj-gb27": "ok",
   "aj-has24": "ok",
-  "aj-kaak2p": "ok",
-  "aj-nato2p": "ok",
-  "aj-pope2p": "ok",
   "aj-pui25": "ok",
   "aj-qager20": "ok",
   "aj-srb27": "ok",
+  "aj-syr2n": "ok",
+  "aj-ukr2n": "ok",
   "ajn-austerity5": "ok",
   "akh-forum14": "ok",
   "alain-usd12": "ok",
   "amw-debt11": "ok",
   "an-ega2a": "blocked",
-  "an-gaza2p": "blocked",
   "an-imf19": "blocked",
-  "an-kaak2p": "blocked",
   "an-opec12": "blocked",
-  "an-rub2p": "blocked",
   "an-tasi10": "blocked",
   "an-tasi2p": "blocked",
   "an-zel16": "ok",
+  "anpk-unsc2n": "ok",
   "ap-nv1d": "ok",
   "araby-icup": "ok",
   "at-concealment": "ok",
+  "at-ebo2n": "ok",
   "at-navy28": "ok",
+  "aw-cab2n": "ok",
   "aw-ofg25": "ok",
   "aw-pol25": "ok",
+  "aw-tb2n": "ok",
   "bah-arg27": "ok",
   "bal-gold25n": "ok",
   "bay-ey27": "ok",
@@ -444,17 +440,18 @@
   "bl-cop18": "ok",
   "bl-subsidy": "ok",
   "bn-debt12": "ok",
+  "c24-bono2n": "ok",
+  "c24-caf2n": "ok",
   "c24-cbe": "ok",
   "c24-dab23": "ok",
   "c24-enp25": "ok",
   "c24-farid17": "ok",
-  "c24-gol2p": "ok",
   "c24-grid23": "ok",
-  "c24-rain2p": "ok",
-  "c24-scz2p": "ok",
+  "c24-nc2n": "ok",
+  "c24-tb2n": "ok",
   "c24-thn1n": "ok",
-  "c24-tmg2p": "ok",
-  "c24-wht2p": "ok",
+  "c24-usa2n": "ok",
+  "c24-wx2n": "ok",
   "cam-uk12": "ok",
   "cm-res9": "ok",
   "cm-unemp18": "ok",
@@ -463,6 +460,11 @@
   "dn-cab18": "ok",
   "dne-kayan8": "ok",
   "dne-noor8": "ok",
+  "ds-eps2n": "ok",
+  "ds-f35n": "ok",
+  "ds-sud2n": "ok",
+  "ds-syr2n": "ok",
+  "ds-ukr2n": "ok",
   "dst-hun": "blocked",
   "dw-fdi16": "ok",
   "eb-cab18": "ok",
@@ -486,18 +488,19 @@
   "esa-bepi": "ok",
   "et-cab18": "ok",
   "et-unemp18": "ok",
+  "ew-cab2n": "ok",
+  "ew-sch2n": "ok",
   "ff-gold5": "ok",
   "fj-asia1d": "ok",
   "fmt-cn16": "ok",
   "gn-10": "ok",
-  "gn-9u2p": "ok",
-  "gn-cer2p": "ok",
-  "gn-dxb2p": "ok",
+  "gn-ebo2n": "ok",
   "gn-ey27": "ok",
   "gn-flt17": "ok",
   "gn-fuel30": "ok",
   "gn-fz20": "ok",
   "gn-fz27": "ok",
+  "gn-gar2n": "ok",
   "gn-gold30": "ok",
   "gn-hajj2p": "ok",
   "gn-hol17": "ok",
@@ -512,20 +515,21 @@
   "gn-uae29": "ok",
   "gn-uae5": "ok",
   "gn-ye23": "ok",
+  "gt-ar2n": "ok",
   "gt-bepi22": "ok",
-  "gt-cab2p": "ok",
+  "gt-daam1": "ok",
   "gt-de18": "ok",
   "gt-df23": "ok",
+  "gt-df2n": "ok",
   "gt-fifa19": "ok",
   "gt-gmt": "ok",
   "gt-hack": "ok",
   "gt-maml25": "ok",
-  "gt-oic2p": "ok",
-  "gt-qfz2p": "ok",
   "gt-qm": "ok",
-  "gt-qmc2p": "ok",
   "gt-shura": "ok",
   "gt-traffic19": "ok",
+  "gt-u17n": "ok",
+  "hdn-f35n": "ok",
   "hsd-aswaq18": "ok",
   "il-asia1d": "ok",
   "il-asia2a": "ok",
@@ -538,14 +542,12 @@
   "kitco6": "ok",
   "ksat-asia16": "ok",
   "kt-cma23": "ok",
-  "kt-dxb2p": "ok",
   "kt-gold13": "ok",
   "kt-live29": "ok",
-  "kt-live2p": "ok",
+  "kt-live2n": "ok",
   "kt-moci5": "ok",
-  "ktm-fr2p": "ok",
+  "kt-par2n": "ok",
   "ktm-navy29": "ok",
-  "ktm-pope2p": "ok",
   "kut-dem23": "ok",
   "l10-ukr11": "ok",
   "l10-ws30p": "ok",
@@ -554,9 +556,7 @@
   "ma-sum19": "ok",
   "mas-egx2p": "ok",
   "mas-ghr2p": "ok",
-  "mas-gol2p": "ok",
-  "mas-moi2p": "ok",
-  "mas-nato2p": "ok",
+  "mas-nc2n": "ok",
   "mas-wx7": "ok",
   "mas-xau2p": "ok",
   "mit-gold1d": "ok",
@@ -576,10 +576,11 @@
   "nat-ega2a": "ok",
   "nat-expo": "ok",
   "nat-imf19": "ok",
-  "nat-oz2p": "ok",
+  "nat-par2n": "ok",
   "nat-rail27": "ok",
   "nat-sa23": "ok",
   "nat-sell20": "ok",
+  "nat-syr2n": "ok",
   "nat-traffic": "ok",
   "nat-une2m": "ok",
   "nat-wa2a": "ok",
@@ -607,20 +608,16 @@
   "pen-dar1n": "ok",
   "pen-design": "ok",
   "pen-dfy28": "ok",
+  "pen-dhow2n": "ok",
   "pen-endur11": "ok",
   "pen-fivb24": "ok",
   "pen-fuel30p": "ok",
   "pen-gdp16": "ok",
   "pen-gta16": "ok",
-  "pen-hou2p": "ok",
   "pen-hpv21": "ok",
   "pen-icc1d": "ok",
   "pen-k7": "ok",
-  "pen-kaak2p": "ok",
-  "pen-kw2p": "ok",
-  "pen-lng2p": "ok",
   "pen-misnad12": "ok",
-  "pen-oic2p": "ok",
   "pen-oil2p": "ok",
   "pen-para": "ok",
   "pen-pdf11": "ok",
@@ -635,6 +632,8 @@
   "pen-u17": "ok",
   "pen-u17-13": "ok",
   "pen-uzb25": "ok",
+  "pen-veh2n": "ok",
+  "pen-wsj2n": "ok",
   "pen-zoo23": "ok",
   "qna-ab23": "ok",
   "qna-bok26": "ok",
@@ -643,6 +642,8 @@
   "qna-cyb1p": "ok",
   "qna-dar1n": "ok",
   "qna-df23": "ok",
+  "qna-dhow2n": "ok",
+  "qna-hou2n": "ok",
   "qna-jppi12": "ok",
   "qna-kwoil28": "ok",
   "qna-kwse1p": "ok",
@@ -653,13 +654,17 @@
   "qna-qiaf22": "ok",
   "qna-qr23": "ok",
   "qna-qse2p": "ok",
+  "qna-stx2n": "ok",
+  "qna-syr2n": "ok",
   "qna-u17": "ok",
+  "qna-u17n": "ok",
   "qna-usd1p": "ok",
   "qna-usd30": "ok",
   "qna-ws2a": "ok",
+  "qt-ar2n": "ok",
   "qt-ashghal16": "ok",
-  "qt-cab2p": "ok",
   "qt-cln2p": "ok",
+  "qt-df2n": "ok",
   "qt-dhow1d": "ok",
   "qt-fivb24": "ok",
   "qt-fuel30p": "ok",
@@ -667,13 +672,12 @@
   "qt-hpv0913": "ok",
   "qt-icc1d": "ok",
   "qt-itu16": "ok",
-  "qt-kw2p": "ok",
   "qt-oly14": "ok",
-  "qt-qfz2p": "ok",
-  "qt-qmc2p": "ok",
   "qt-qr23": "ok",
   "qt-samla8": "ok",
   "qt-traffic18": "ok",
+  "qt-veh2n": "ok",
+  "qt-wsj2n": "ok",
   "qt-zoo23": "ok",
   "rte-rba": "ok",
   "rte-tar26": "ok",
@@ -685,6 +689,7 @@
   "sbs-ksp30n": "ok",
   "sg-eis25": "ok",
   "sg-tax19": "ok",
+  "sg-unsc2n": "ok",
   "sh-ab22": "blocked",
   "sh-aid": "blocked",
   "sh-dfy28": "blocked",
@@ -701,6 +706,7 @@
   "too-has24": "ok",
   "too-oia18": "ok",
   "tp-opec29": "ok",
+  "trib-ir2n": "ok",
   "ts-ws13": "blocked",
   "tt-un1d": "ok",
   "uan-ecb26": "ok",
@@ -711,17 +717,14 @@
   "wsl-ecb26": "ok",
   "xh-gb27": "ok",
   "xh-jpgdp16": "ok",
+  "y7-caf2n": "ok",
   "y7-egx2p": "ok",
-  "y7-ghr2p": "ok",
   "y7-gold2p": "ok",
   "y7-kfs2p": "ok",
   "y7-oil2p": "ok",
-  "y7-scz2p": "ok",
-  "y7-smc2p": "ok",
+  "y7-sch2n": "ok",
   "y7-thn1n": "ok",
-  "y7-tmg2p": "ok",
   "y7-usd2p": "ok",
-  "y7-wht2p": "ok",
   "yab-u17": "ok",
   "yf-ant20": "ok",
   "yf-fed": "ok",
