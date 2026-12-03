@@ -19,6 +19,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: { node-version: 20 }
       - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Wait for the published site
+        run: for i in $(seq 1 40); do curl -sf https://munjiz-qa.github.io/nujaima/app.js | grep -q cleanTitle && exit 0; sleep 15; done; exit 1
       - run: node scripts/nujaima-e2e.cjs https://munjiz-qa.github.io/nujaima/ web-shots
       - name: Live playback check (YouTube embed plays inside the app)
         run: node scripts/nujaima-play-check.cjs https://munjiz-qa.github.io/nujaima/ web-shots
