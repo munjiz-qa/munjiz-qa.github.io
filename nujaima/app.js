@@ -126,8 +126,9 @@ function editKid(id, first = false) {
     </div></div></div>`);
   let av = p.avatar, age = p.age;
   $('#ka').onclick = e => { const b = e.target.closest('button'); if (!b) return; av = b.textContent; [...$('#ka').children].forEach(x => x.setAttribute('aria-pressed', x === b)); };
-  $('#kg').onclick = e => { const b = e.target.closest('button'); if (!b) return; age = b.dataset.k; [...$('#kg').children].forEach(x => x.setAttribute('aria-pressed', x === b)); };
-  $('#kli').oninput = e => $('#kl').textContent = e.target.value;
+  let touched = !isNew;
+  $('#kg').onclick = e => { const b = e.target.closest('button'); if (!b) return; age = b.dataset.k; [...$('#kg').children].forEach(x => x.setAttribute('aria-pressed', x === b)); if (!touched) { const d = age === '1-3' ? 20 : 45; $('#kli').value = d; $('#kl').textContent = d; } };
+  $('#kli').oninput = e => { touched = true; $('#kl').textContent = e.target.value; };
   if ($('#kc')) $('#kc').onclick = () => parentHome('kids');
   $('#ks').onclick = () => {
     const name = $('#kn').value.trim().replace(/\s+/g, ' ');
