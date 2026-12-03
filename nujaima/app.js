@@ -177,7 +177,7 @@ function kidHome(cat) {
   app.querySelectorAll('.cat').forEach(b => b.onclick = () => kidHome(b.dataset.k));
   bindCards(app, list);
 }
-const card = v => `<button class="vid" data-id="${v.id}"><div class="th"><img loading="lazy" src="${thumb(v.id)}" alt=""></div><div class="tt">${esc(cleanTitle(v.t))}</div></button>`;
+const card = (v, i) => `<button class="vid" data-id="${v.id}"><div class="th"><img ${i > 7 ? 'loading="lazy"' : ''} src="${thumb(v.id)}" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"></div><div class="tt">${esc(cleanTitle(v.t))}</div></button>`;
 function bindCards(root, list) { root.querySelectorAll('.vid').forEach(b => { b.oncontextmenu = e => e.preventDefault(); b.onclick = () => play(list.find(v => v.id === b.dataset.id) || S.added.find(v => v.id === b.dataset.id)); }); }
 
 // ---------- المشغّل ----------
