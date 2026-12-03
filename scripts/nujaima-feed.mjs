@@ -59,7 +59,7 @@ for (const ch of cfg.channels) {
     const desc = unesc((e.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1] || '');
     if (!id || keep.has(id)) continue;
     if (link.includes('/shorts/')) { shorts++; continue; }
-    if (isBlocked(title) || isBlocked(desc.slice(0, 300))) { rejected++; rej.push(title); continue; }
+    if (isBlocked(title)) { rejected++; rej.push(title); continue; }
     if (!(await embeddable(id))) { rejected++; continue; }
     keep.set(id, { id, t: title, ch: ch.id, cat: catOf(title, ch.cat), ages: ch.ages, d: published.slice(0, 10).replace(/-/g, '/'), v: views });
     added++;

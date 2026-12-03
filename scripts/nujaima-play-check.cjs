@@ -1,0 +1,24 @@
+// يتحقق من التشغيل الفعلي داخل نُجيمة: يختار الطفل مقطعاً فيعمل المشغّل ويُحتسب وقت المشاهدة.
+const { chromium, devices } = require('playwright');
+const BASE = process.argv[2] || 'https://munjiz-qa.github.io/nujaima/';
+const OUT = process.argv[3] || 'nujaima-shots';
+(async () => {
+  const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  let fail = 0;
+  for (const [label, opt] of [['phone', devices['Pixel 7']], ['desktop', { viewport: { width: 1366, height: 860 } }]]) {
+    const ctx = await b.newContext({ ...opt, locale: 'ar' }); const p = await ctx.newPage();
+    await p.addInitScript(() => { if (!localStorage.getItem('nujaima.v1')) localStorage.setItem('nujaima.v1', JSON.stringify({ v: 1, pin: '2468', pinChanged: true, profiles: [{ id: 'k1', name: 'يوسف', avatar: '🦁', age: '4-7', limit: 45, bedOn: false, bedFrom: '20:00', bedTo: '07:00', cats: [], noMusic: false }], hidden: [], added: [], history: [], usage: {}, settings: { breakEvery: 20, breakLen: 1 } })); });
+    await p.goto(BASE); await p.click('.kid'); await p.waitForSelector('.vid');
+    await p.click('.vid'); await p.waitForTimeout(18000);
+    const st = await p.evaluate(() => { const f = document.querySelector('#yt'); return { iframe: !!document.querySelector('iframe#yt, #yt iframe, iframe'), src: (document.querySelector('iframe') || {}).src || '', used: Object.values(window.__nujaima.state.usage)[0] }; });
+    const secs = st.used ? Object.values(st.used)[0] : 0;
+    await p.screenshot({ path: `${OUT}/${label}-12-playing.png` });
+    console.log(label, st.src.slice(0, 60), 'ثوانٍ محتسبة:', secs);
+    if (!st.src.includes('youtube-nocookie.com') || secs < 3) { fail++; console.log(label, 'فشل التشغيل'); }
+    await p.click('#pClose'); await p.waitForSelector('.vid');
+    await ctx.close();
+  }
+  await b.close();
+  if (fail) process.exit(1);
+  console.log('التشغيل يعمل على الجوال والكمبيوتر');
+})();
