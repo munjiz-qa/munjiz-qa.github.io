@@ -33,6 +33,7 @@ const adminCfg = () => { try { return JSON.parse(localStorage.getItem(ADMIN_KEY)
 
 // ---------- المكتبة والمرشّح ----------
 const NATIVE = location.hostname === 'localhost' && !!window.Capacitor;
+const LIVE = 'https://munjiz-qa.github.io/kidstube/';
 let LIB = [], CH = { channels: [], blocked: [] }, libUpdated = '';
 const norm = s => String(s).toLowerCase().replace(/[ًٌٍَُِّْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
 const PRE = ['', 'و', 'ف', 'ب', 'ل', 'ك', 'ال', 'وال', 'بال', 'لل', 'فال', 'كال'];
@@ -47,7 +48,7 @@ function isBlocked(t) {
 async function loadLib() {
   const get = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(u); return r.json(); };
   try {
-    const LIVE = 'https://munjiz-qa.github.io/kidstube/';
+
     const both = base => Promise.all([get(base + 'data/videos.json'), get(base + 'data/channels.json')]);
     // في تطبيقات الأجهزة تُجلب أحدث مكتبة من الموقع، وعند انقطاع الإنترنت تُستخدم النسخة المضمّنة.
     const [v, c] = NATIVE ? await both(LIVE).catch(() => both('')) : await both('');
@@ -182,47 +183,83 @@ function kidHome(cat) {
   bindCards(app, list);
 }
 const card = (v, i) => `<button class="vid" data-id="${v.id}"><div class="th"><img ${i > 7 ? 'loading="lazy"' : ''} src="${thumb(v.id)}" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'"></div><div class="tt">${esc(cleanTitle(v.t))}</div></button>`;
-function bindCards(root, list) { root.querySelectorAll('.vid').forEach(b => { b.oncontextmenu = e => e.preventDefault(); b.onclick = () => play(list.find(v => v.id === b.dataset.id) || S.added.find(v => v.id === b.dataset.id)); }); }
+function bindCards(root, list) { root.querySelectorAll('.vid').forEach(b => { b.oncontextmenu = e => e.preventDefault(); b.onclick = () => play(list.find(v => v.id === b.dataset.id) || S.added.find(v => v.id === b.dataset.id), list); }); }
 
 // ---------- المشغّل ----------
-let YTP = null, ytReady = null, tick = null, playing = null, sinceBreak = 0, lastLog = null;
-function loadYT() {
-  if (ytReady) return ytReady;
-  ytReady = new Promise(res => { window.onYouTubeIframeAPIReady = res; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = () => res(); document.head.append(s); });
-  return ytReady;
+// يعمل الفيديو داخل صفحة مشغّل على النطاق الحقيقي (player.html) لضمان التشغيل على الجوال وفي التطبيقات.
+const Y = { frame: null, ready: false, s: -1, t: 0, d: 0, vol: 100, muted: false, started: false, pending: null };
+let tick = null, playing = null, sinceBreak = 0, lastLog = null, queue = [], hideT = null, readyT = null;
+const P = {
+  el: $('#player'), over: $('#pOver'), play: $('#pPlay'), prog: $('#pProg'), knob: $('#pKnob'), seek: $('#pSeek'),
+  cur: $('#pCur'), dur: $('#pDur'), title: $('#pTitle'), clock: $('#pClock'), mute: $('#pMute'), full: $('#pFull'), zoom: $('#pZoom'), hint: $('#pHint')
+};
+const fmt = s => { s = Math.max(0, Math.floor(s || 0)); const m = Math.floor(s / 60), h = Math.floor(m / 60); return (h ? h + ':' + String(m % 60).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
+function cmd(c, extra) { try { Y.frame && Y.frame.contentWindow.postMessage(Object.assign({ kt: 1, cmd: c }, extra || {}), '*'); } catch {} }
+const YTP = { getPlayerState: () => Y.s, pauseVideo: () => cmd('pause'), playVideo: () => cmd('play'), stopVideo: () => cmd('stop') };
+window.addEventListener('message', e => {
+  if (!Y.frame || e.source !== Y.frame.contentWindow) return;
+  const m = e.data || {}; if (!m.kt) return;
+  if (m.ev === 'ready') { Y.ready = true; clearTimeout(readyT); if (Y.pending) { cmd('load', { v: Y.pending }); Y.pending = null; } }
+  else if (m.ev === 'state') onState(m.s);
+  else if (m.ev === 'time') { Y.t = m.t; Y.d = m.d; Y.vol = m.vol; Y.muted = m.muted; if (m.s !== Y.s) onState(m.s); drawTime(); }
+  else if (m.ev === 'error') unavailable(m.code);
+});
+function drawTime() {
+  const pc = Y.d ? Math.min(100, Y.t / Y.d * 100) : 0;
+  P.prog.style.width = pc + '%'; P.knob.style.left = pc + '%';
+  P.cur.textContent = fmt(Y.t); P.dur.textContent = fmt(Y.d);
+  P.mute.textContent = Y.muted || !Y.vol ? '🔇' : '🔊';
 }
-const P = { el: $('#player'), over: $('#pOver'), play: $('#pPlay'), prog: $('#pProg'), title: $('#pTitle'), clock: $('#pClock') };
-async function play(v) {
+function unavailable(code) {
+  clearTimeout(readyT);
+  const net = code === 'net' || code === 'timeout';
+  showOver(`<div class="bigemoji">${net ? '📶' : '🌟'}</div><h2>${net ? 'تعذّر الاتصال بالمشغّل' : 'هذا المقطع غير متاح الآن'}</h2><p>${net ? 'تأكدوا من الاتصال بالإنترنت ثم حاولوا مرة أخرى.' : 'لننتقل إلى مقطع آخر ممتع.'}</p><div class="row-btns">${queue.length > 1 ? '<button class="btn" id="oNext">المقطع التالي ⏭</button>' : ''}<button class="btn ghost" id="oBack">رجوع</button></div>`);
+  const n = $('#oNext'); if (n) n.onclick = () => step(1);
+}
+async function play(v, list) {
   const p = current; if (!p || !v) return;
   if (inBed(p) || !left(p)) return enterKid(p);
-  playing = v; P.el.hidden = false; P.over.hidden = true; P.title.textContent = cleanTitle(v.t); P.prog.style.width = '0';
-  document.documentElement.requestFullscreen?.().catch(() => {});
+  if (list && list.length) queue = list;
+  if (!queue.some(x => x.id === v.id)) queue = [v, ...queue];
+  playing = v; P.el.hidden = false; P.over.hidden = true; P.title.textContent = cleanTitle(v.t);
+  Y.t = 0; Y.d = 0; Y.started = false; drawTime(); setStarted(false); showCtl();
   lastLog = { pid: p.id, id: v.id, t: v.t, at: Date.now(), sec: 0 }; S.history.unshift(lastLog); S.history = S.history.slice(0, 400); save();
-  await loadYT();
-  if (!window.YT || !YT.Player) { showOver(`<div class="bigemoji">📶</div><h2>تعذّر تشغيل المقطع</h2><p>تأكدوا من الاتصال بالإنترنت ثم حاولوا مرة أخرى.</p><button class="btn" id="oBack">رجوع</button>`); $('#oBack').onclick = closePlayer; return; }
-  if (YTP) { YTP.loadVideoById(v.id); }
-  else YTP = new YT.Player('yt', {
-    host: 'https://www.youtube-nocookie.com', videoId: v.id,
-    playerVars: { autoplay: 1, controls: 0, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, playsinline: 1, cc_load_policy: 0, hl: 'ar', origin: location.origin },
-    events: { onStateChange: onState, onError: () => { showOver(`<div class="bigemoji">🌟</div><h2>هذا المقطع غير متاح الآن</h2><button class="btn" id="oBack">اختر مقطعاً آخر</button>`); $('#oBack').onclick = closePlayer; } }
-  });
+  if (Y.frame && Y.ready) cmd('load', { v: v.id });
+  else if (Y.frame) Y.pending = v.id;
+  else {
+    const f = document.createElement('iframe');
+    f.src = (NATIVE ? LIVE : '') + 'player.html?v=' + encodeURIComponent(v.id);
+    f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+    f.setAttribute('allowfullscreen', ''); f.title = 'مشغّل الفيديو';
+    $('#yt').replaceChildren(f); Y.frame = f; Y.ready = false;
+    clearTimeout(readyT); readyT = setTimeout(() => { if (!Y.ready) unavailable('timeout'); }, 25000);
+  }
   clearInterval(tick); tick = setInterval(onTick, 1000);
 }
-function onState(e) {
-  const st = e.data;
-  P.play.textContent = st === 1 ? '❚❚' : '▶';
+function setStarted(on) { P.el.classList.toggle('started', on); P.hint.hidden = on; }
+function onState(st) {
+  Y.s = st;
+  P.play.textContent = st === 1 || st === 3 ? '❚❚' : '▶';
+  P.play.setAttribute('aria-label', st === 1 ? 'إيقاف مؤقت' : 'تشغيل');
+  if (st === 1 && !Y.started) { Y.started = true; setStarted(true); }
+  if (st === 1) autoHide(); else showCtl(true);
   if (st === 0) endScreen();
 }
+function showCtl(stay) { P.el.classList.remove('idle'); clearTimeout(hideT); if (!stay) autoHide(); }
+function autoHide() { clearTimeout(hideT); hideT = setTimeout(() => { if (Y.s === 1 && P.over.hidden) P.el.classList.add('idle'); }, 4000); }
+function step(dir) {
+  const i = queue.findIndex(x => x.id === playing?.id);
+  if (dir < 0 && Y.t > 5) return cmd('seek', { t: 0 });
+  const n = queue[(i + dir + queue.length) % queue.length];
+  if (n) play(n);
+}
 function onTick() {
-  const p = current; if (!p || !YTP || !YTP.getPlayerState) return;
-  const st = YTP.getPlayerState();
-  if (st === 1) {
+  const p = current; if (!p || !Y.frame) return;
+  if (Y.s === 1) {
     const d = today(); (S.usage[d] ||= {})[p.id] = (S.usage[d][p.id] || 0) + 1;
     if (lastLog) lastLog.sec++;
     sinceBreak++;
     if (used(p.id) % 10 === 0) save();
-    const dur = YTP.getDuration?.() || 0, cur = YTP.getCurrentTime?.() || 0;
-    if (dur) P.prog.style.width = (cur / dur * 100) + '%';
     const L = left(p);
     P.clock.textContent = `⏳ ${Math.ceil(L / 60)} د`;
     if (!L) { YTP.pauseVideo(); save(); return showOver(`<div class="bigemoji">⏰</div><h2>انتهى وقت المشاهدة اليوم</h2><p>أحسنت يا ${esc(p.name)}! وقت اللعب والحركة الآن.</p><button class="btn" id="oBack">حسناً</button>`, () => { closePlayer(); enterKid(p); }); }
@@ -231,7 +268,7 @@ function onTick() {
     if (be && sinceBreak >= be) { YTP.pauseVideo(); sinceBreak = 0; breakScreen(); }
   }
 }
-function showOver(html, onBack) { P.over.innerHTML = html; P.over.hidden = false; const b = $('#oBack', P.over); if (b) b.onclick = onBack || closePlayer; }
+function showOver(html, onBack) { P.over.innerHTML = html; P.over.hidden = false; showCtl(true); const b = $('#oBack', P.over); if (b) b.onclick = onBack || closePlayer; }
 function breakScreen() {
   let s = Math.round((S.settings.breakLen || 1) * 60);
   showOver(`<div class="bigemoji">👀</div><h2>استراحة للعيون</h2><p>انظر بعيداً من النافذة، وتمدّد قليلاً، واشرب الماء.</p><h2 id="bc">${s}</h2>`);
@@ -246,16 +283,36 @@ function endScreen() {
   bindCards(P.over, pick);
 }
 function closePlayer() {
-  clearInterval(tick); save();
-  try { YTP && YTP.stopVideo(); } catch {}
-  P.el.hidden = true; P.over.hidden = true;
+  clearInterval(tick); clearTimeout(hideT); clearTimeout(readyT); save();
+  cmd('stop');
+  P.el.hidden = true; P.over.hidden = true; P.el.classList.remove('fill');
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   if (current) kidHome('all');
 }
-$('#pClose').onclick = closePlayer;
-P.play.onclick = () => { if (!YTP) return; YTP.getPlayerState() === 1 ? YTP.pauseVideo() : YTP.playVideo(); };
-$('#shield').onclick = () => P.play.click();
-document.addEventListener('visibilitychange', () => { if (document.hidden && YTP && YTP.pauseVideo) { try { YTP.pauseVideo(); } catch {} save(); } });
+// ---- أزرار التحكم ----
+const fsOK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+if (!fsOK) P.full.hidden = true;
+function toggleFull() {
+  const on = document.fullscreenElement || document.webkitFullscreenElement;
+  if (on) (document.exitFullscreen || document.webkitExitFullscreen).call(document)?.catch?.(() => {});
+  else { const r = (P.el.requestFullscreen || P.el.webkitRequestFullscreen)?.call(P.el); r?.then?.(() => screen.orientation?.lock?.('landscape').catch(() => {})).catch?.(() => {}); }
+}
+document.addEventListener('fullscreenchange', () => { P.full.textContent = document.fullscreenElement ? '🗗' : '⛶'; P.full.setAttribute('aria-label', document.fullscreenElement ? 'تصغير الشاشة' : 'ملء الشاشة'); });
+const on = (id, fn) => { $(id).onclick = e => { e.stopPropagation(); fn(); showCtl(); }; };
+on('#pClose', closePlayer);
+on('#pPlay', () => (Y.s === 1 || Y.s === 3) ? cmd('pause') : cmd('play'));
+on('#pBack', () => cmd('seek', { t: Y.t - 10 }));
+on('#pFwd', () => cmd('seek', { t: Math.min(Y.d - 1, Y.t + 10) }));
+on('#pPrev', () => step(-1));
+on('#pNext', () => step(1));
+on('#pVolDown', () => cmd('vol', { v: Math.max(0, (Y.muted ? 0 : Y.vol) - 20) }));
+on('#pVolUp', () => cmd('vol', { v: Math.min(100, (Y.muted ? 0 : Y.vol) + 20) }));
+on('#pMute', () => cmd(Y.muted || !Y.vol ? 'unmute' : 'mute'));
+on('#pFull', toggleFull);
+on('#pZoom', () => { const f = P.el.classList.toggle('fill'); P.zoom.textContent = f ? '🔍−' : '🔍+'; P.zoom.setAttribute('aria-label', f ? 'تصغير الصورة' : 'تكبير الصورة'); });
+P.seek.onclick = e => { e.stopPropagation(); const r = P.seek.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width; if (Y.d) cmd('seek', { t: Math.max(0, Math.min(1, x)) * Y.d }); showCtl(); };
+$('#shield').onclick = () => { if (P.el.classList.contains('idle')) return showCtl(); $('#pPlay').click(); };
+document.addEventListener('visibilitychange', () => { if (document.hidden && Y.frame) { cmd('pause'); save(); } });
 
 // ---------- بوابة أولياء الأمور ----------
 let fails = 0, lockUntil = 0;

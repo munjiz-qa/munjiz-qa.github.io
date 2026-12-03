@@ -24,10 +24,15 @@
 <div id="player" hidden>
   <div id="yt"></div>
   <div class="shield" id="shield"></div>
+  <div class="phint" id="pHint">اضغط على زر التشغيل في وسط الشاشة ▶</div>
   <div class="pbar"><button class="pbtn" id="pClose" aria-label="رجوع">✕</button><div class="ptitle" id="pTitle"></div><div class="pclock" id="pClock"></div></div>
-  <div class="pctl">
-    <button class="pbtn big" id="pPlay" aria-label="تشغيل أو إيقاف">❚❚</button>
-    <div class="prog"><i id="pProg"></i></div>
+  <div class="pctl" dir="ltr">
+    <div class="ptime"><span id="pCur">0:00</span><div class="prog" id="pSeek" role="slider" aria-label="شريط التقدّم"><i id="pProg"></i><b id="pKnob"></b></div><span id="pDur">0:00</span></div>
+    <div class="prow">
+      <div class="pgrp"><button class="pbtn" id="pVolDown" aria-label="خفض الصوت">🔉</button><button class="pbtn" id="pMute" aria-label="كتم الصوت">🔊</button><button class="pbtn" id="pVolUp" aria-label="رفع الصوت">🔊+</button></div>
+      <div class="pgrp main"><button class="pbtn" id="pPrev" aria-label="المقطع السابق">⏮</button><button class="pbtn" id="pBack" aria-label="رجوع 10 ثوانٍ">↺10</button><button class="pbtn big" id="pPlay" aria-label="تشغيل">▶</button><button class="pbtn" id="pFwd" aria-label="تقديم 10 ثوانٍ">10↻</button><button class="pbtn" id="pNext" aria-label="المقطع التالي">⏭</button></div>
+      <div class="pgrp"><button class="pbtn" id="pZoom" aria-label="تكبير الصورة">🔍+</button><button class="pbtn" id="pFull" aria-label="ملء الشاشة">⛶</button></div>
+    </div>
   </div>
   <div class="pover" id="pOver" hidden></div>
 </div>

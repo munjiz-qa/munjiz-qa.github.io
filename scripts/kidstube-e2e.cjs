@@ -36,6 +36,22 @@ const check = (c, m) => (c ? ok : bad).push(m);
     check(leak.length === 0, `${label}: لا عناوين محظورة في واجهة الطفل`);
     const links = await p.$$eval('#app a[href^="http"]', x => x.length);
     check(links === 0, `${label}: لا روابط خارجية في واجهة الطفل`);
+    // المشغّل وأدوات التحكم
+    await p.click('.vid'); await p.waitForSelector('#player:not([hidden])');
+    const fsrc = await p.$eval('#yt iframe', f => f.src).catch(() => '');
+    check(fsrc.includes('player.html?v='), `${label}: المشغّل يعمل عبر صفحة المشغّل الآمنة`);
+    const ctl = await p.$$eval('#player .pctl .pbtn', x => x.filter(b => !b.hidden && b.offsetWidth >= 40).map(b => b.getAttribute('aria-label')));
+    check(ctl.length >= 9, `${label}: أدوات التحكم الظاهرة (${ctl.length}): ${ctl.join('، ')}`);
+    const shieldOff = await p.$eval('#shield', e => getComputedStyle(e).pointerEvents === 'none');
+    check(shieldOff, `${label}: لمسة التشغيل الأولى تصل إلى الفيديو`);
+    await p.waitForTimeout(5000);
+    await p.screenshot({ path: `${OUT}/${label}-03b-player.png` });
+    await p.evaluate(() => { document.querySelector('#pOver').hidden = true; document.querySelector('#player').classList.remove('idle'); });
+    await p.click('#pZoom'); await p.waitForTimeout(400);
+    check(await p.$eval('#player', e => e.classList.contains('fill')), `${label}: زر تكبير الصورة يعمل`);
+    await p.click('#pZoom');
+    await p.click('#pClose'); await p.waitForSelector('#player[hidden]', { state: 'attached' });
+    check(true, `${label}: زر الرجوع يغلق المشغّل`);
     await p.click('.cat:nth-child(2)'); await p.waitForTimeout(300);
     await p.screenshot({ path: `${OUT}/${label}-04-kid-category.png` });
     // بوابة الوالدين برمز خاطئ ثم صحيح
