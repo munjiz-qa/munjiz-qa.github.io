@@ -54,7 +54,19 @@ def desks_home():
     lite['lite'] = True
     lite['desks'] = {k: dict(v, items=first(v.get('items') or [])) for k, v in (d.get('desks') or {}).items()}
     return json.dumps(lite, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
-for name, fn in (('wars-home.json', wars_home), ('desks-home.json', desks_home)):
+# الخلاصة للصفحة الرئيسية (data/brief-home.json): لا تعرض الرئيسية خريطة الطريق (وتعرض سجل المصادر كاملاً)،
+# فيُشتق لها من النسخة المنشورة من data/brief.json نسخة حرفية بلا خريطة الطريق وحدها. وتحمّل صفحة خريطة الطريق
+# وبقية الصفحات والأدوات الملف الكامل. يُكتب في الدفعة نفسها مع الملف الكامل، فيبقى مطابقاً له دائماً.
+def brief_home():
+    import json
+    src = os.path.join(DST, 'data', 'brief.json')
+    if not os.path.exists(src): return None
+    try: b = json.load(open(src, encoding='utf-8'))
+    except Exception: return None
+    if not isinstance(b.get('zones'), list): return None
+    lite = dict({k: v for k, v in b.items() if k != 'roadmap'}, lite=True)
+    return json.dumps(lite, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+for name, fn in (('wars-home.json', wars_home), ('desks-home.json', desks_home), ('brief-home.json', brief_home)):
     lite = fn()
     if lite is None: continue
     rel = os.path.join('data', name); t = os.path.join(DST, rel); seen.add(rel)

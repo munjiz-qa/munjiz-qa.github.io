@@ -72,13 +72,17 @@ const saved=()=>store.get('khabar-saved',{});
 
 /* ---------- data ---------- */
 const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+// الرئيسية تكفيها نسخة الخلاصة بلا خريطة الطريق (data/brief-home.json، تُشتق من brief.json عند كل مزامنة)،
+// وبقية الصفحات والأدوات تحمّل الملف الكامل (fullBrief). إن تعذّرت المختصرة يُحمَّل الملف الكامل تلقائياً.
+const prepBrief=b=>{b.zones.forEach(z=>{z.all=z.all||z.items;z.items=z.all.filter(i=>i[LANG])});return b};
+async function fullBrief(){if(!BRIEF||!BRIEF.lite)return;try{BRIEF=prepBrief(await getJSON('data/brief.json'))}catch(e){}}
 async function load(briefId){
-  const bu=briefId?`data/archive/${briefId}.json`:'data/brief.json';
-  const [b,h,a,ar,lg,ab,ms]=await Promise.all([getJSON(bu),getJSON('data/headlines.json').catch(()=>null),getJSON('data/admin.json').catch(()=>null),getJSON('data/archive/index.json').catch(()=>null),getJSON('data/ledger.json').catch(()=>null),getJSON('data/breaking.json').catch(()=>null),getJSON('data/marsad.json').catch(()=>null)]);
+  const bu=briefId?`data/archive/${briefId}.json`:'data/brief.json',lite=!briefId&&VIEW==='today';
+  const [b,h,a,ar,lg,ab,ms]=await Promise.all([lite?getJSON('data/brief-home.json').catch(()=>getJSON(bu)):getJSON(bu),getJSON('data/headlines.json').catch(()=>null),getJSON('data/admin.json').catch(()=>null),getJSON('data/archive/index.json').catch(()=>null),getJSON('data/ledger.json').catch(()=>null),getJSON('data/breaking.json').catch(()=>null),getJSON('data/marsad.json').catch(()=>null)]);
   // أخبار المناخ (كل خبر من جهتين مستقلتين) تُعرض مع كل خلاصة، ولا يتعطل شيء إن لم تتوفر
   CLIM=await getJSON('data/climate.json').catch(()=>null);
   // الخلاصة الآلية تحمل عناوين كل لغة من مصادرها، فلا يظهر في كل لغة إلا ما نُشر بها
-  b.zones.forEach(z=>{z.all=z.all||z.items;z.items=z.all.filter(i=>i[LANG])});
+  prepBrief(b);
   BRIEF=b;HEAD=h;if(a)ADMIN=Object.assign({breaking:null,hidden:[],marsad_hidden:[]},a);ARCH=ar;LEDGER=lg;AUTOB=ab;MARSAD=ms;
 }
 
@@ -613,6 +617,7 @@ async function route(){
   try{
     if(h.startsWith('b-')){await load(h.slice(2))}
     else if(!BRIEF||(prev.startsWith('b-'))){await load()}
+    if(h!=='today')await fullBrief();
   }catch(e){console.error(e);BRIEF=null}
   try{await loadMil()}catch(e){}
   try{if(window.KD)await KD.load()}catch(e){}

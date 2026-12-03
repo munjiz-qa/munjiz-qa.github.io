@@ -225,8 +225,9 @@ async function health(brief) {
   // ملخصا الحروب والأقسام للرئيسية (wars-home.json وdesks-home.json) يشتقهما mirror_abdo.py في abdo-news/ مع كل مزامنة،
   // فيجب أن يكونا من نسخة الملف الكامل المنشور معهما نفسها
   const pub = (f, d) => readJSON('../../abdo-news/data/' + f, d);
-  const lites = [['wars-home.json', 'wars.json'], ['desks-home.json', 'desks.json']].map(([a, b]) => { const x = pub(a, null), y = pub(b, null); return [a, !!x && !!y && x.lite === true && x.updated === y.updated] });
-  checks.push({name: 'ملخصا الحروب والأقسام للرئيسية مطابقان للملفات الكاملة', ok: lites.every(l => l[1]), detail: lites.every(l => l[1]) ? 'من النسخة نفسها' : 'غير مطابق: ' + lites.filter(l => !l[1]).map(l => l[0]).join('، ')});
+  // وملخص الخلاصة (brief-home.json) بلا خريطة الطريق يُطابَق بمعرّف الخلاصة ووقت نشرها
+  const lites = [['wars-home.json', 'wars.json'], ['desks-home.json', 'desks.json'], ['brief-home.json', 'brief.json']].map(([a, b]) => { const x = pub(a, null), y = pub(b, null); return [a, !!x && !!y && x.lite === true && x.updated === y.updated && x.id === y.id && x.published === y.published] });
+  checks.push({name: 'ملخصات الحروب والأقسام والخلاصة للرئيسية مطابقة للملفات الكاملة', ok: lites.every(l => l[1]), detail: lites.every(l => l[1]) ? 'من النسخة نفسها' : 'غير مطابق: ' + lites.filter(l => !l[1]).map(l => l[0]).join('، ')});
   const fc = readJSON('forecast.json', {}), fcA = (Date.now() - new Date(fc.updated)) / 3600e3, fcN = Object.keys(fc.countries || {}).length;
   const fcEv = readJSON('forecast/events.json', {events: []}).events || [], fcBad = fcEv.filter(e => new Set((e.sources || []).map(s => outlet(s.url))).size < 2).length;
   checks.push({name: 'التوقعات محسوبة حديثاً وكل حدث من جهتين', ok: fcA < 8 && fcN >= 20 && fcBad === 0, detail: `آخر حساب قبل ${isNaN(fcA) ? '—' : fcA.toFixed(1)} ساعة، ${fcN} دولة، ${fcEv.length} حدثاً، ${fcBad} دون جهتين`});
