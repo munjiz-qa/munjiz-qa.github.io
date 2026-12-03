@@ -9,7 +9,14 @@ const OUT = process.argv[3] || 'nujaima-shots';
     const ctx = await b.newContext({ ...opt, locale: 'ar' }); const p = await ctx.newPage();
     await p.addInitScript(() => { if (!localStorage.getItem('nujaima.v1')) localStorage.setItem('nujaima.v1', JSON.stringify({ v: 1, pin: '2468', pinChanged: true, profiles: [{ id: 'k1', name: 'يوسف', avatar: '🦁', age: '4-7', limit: 45, bedOn: false, bedFrom: '20:00', bedTo: '07:00', cats: [], noMusic: false }], hidden: [], added: [], history: [], usage: {}, settings: { breakEvery: 20, breakLen: 1 } })); });
     await p.goto(BASE); await p.click('.kid'); await p.waitForSelector('.vid');
-    await p.click('.vid'); await p.waitForTimeout(18000);
+    await p.click('.vid'); await p.waitForTimeout(9000);
+    let state = await p.evaluate(() => { try { return document.querySelector('iframe') && window.YT && YT.get ? null : null; } catch { return null; } });
+    const yf = p.frames().find(f => /youtube/.test(f.url()));
+    const info = yf ? await yf.evaluate(() => { const v = document.querySelector('video'); return { text: document.body.innerText.slice(0, 200), paused: v ? v.paused : null, t: v ? v.currentTime : null }; }).catch(e => ({ err: e.message })) : { noframe: 1 };
+    console.log(label, 'حالة المشغّل:', JSON.stringify(info));
+    if (!info.t) { await p.click('#pPlay'); await p.waitForTimeout(9000); }
+    const info2 = yf ? await yf.evaluate(() => { const v = document.querySelector('video'); return { paused: v ? v.paused : null, t: v ? v.currentTime : null }; }).catch(() => ({})) : {};
+    console.log(label, 'بعد الضغط:', JSON.stringify(info2));
     const st = await p.evaluate(() => { const f = document.querySelector('#yt'); return { iframe: !!document.querySelector('iframe#yt, #yt iframe, iframe'), src: (document.querySelector('iframe') || {}).src || '', used: Object.values(window.__nujaima.state.usage)[0] }; });
     const secs = st.used ? Object.values(st.used)[0] : 0;
     await p.screenshot({ path: `${OUT}/${label}-12-playing.png` });

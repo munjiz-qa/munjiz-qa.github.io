@@ -24,9 +24,14 @@ jobs:
       - run: node scripts/nujaima-e2e.cjs https://munjiz-qa.github.io/nujaima/ web-shots
       - name: Live playback check (YouTube embed plays inside the app)
         run: node scripts/nujaima-play-check.cjs https://munjiz-qa.github.io/nujaima/ web-shots
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - name: Publish test screenshots
         if: always()
-        with: { name: web-test, path: web-shots }
+        run: |
+          mkdir -p nujaima/qa && cp web-shots/*.png nujaima/qa/ 2>/dev/null || true
+          git config user.name "Munjiz Bot"; git config user.email "munijizqa@gmail.com"
+          git add nujaima/qa; git diff --cached --quiet && exit 0
+          git commit -qm "نُجيمة: صور الاختبار الشامل"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
 
   android:
     runs-on: ubuntu-latest
@@ -88,6 +93,16 @@ jobs:
             adb shell pidof qa.munjiz.nujaima
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with: { name: android-test, path: out/android-* }
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { path: repo }
+      - name: Publish emulator screenshot
+        working-directory: repo
+        run: |
+          mkdir -p nujaima/qa && cp ../out/android-home.png nujaima/qa/android-emulator.png
+          git config user.name "Munjiz Bot"; git config user.email "munijizqa@gmail.com"
+          git add nujaima/qa; git diff --cached --quiet && exit 0
+          git commit -qm "نُجيمة: صورة التشغيل على محاكي أندرويد"
+          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
 
   desktop:
     strategy:
