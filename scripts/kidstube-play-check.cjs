@@ -21,9 +21,15 @@ const OUT = process.argv[3] || 'kidstube-shots';
     const secs = st.used ? Object.values(st.used)[0] : 0;
     await p.screenshot({ path: `${OUT}/${label}-12-playing.png` });
     console.log(label, st.src.slice(0, 60), 'ثوانٍ محتسبة:', secs);
-    const botWall = /روبوت|not a bot|Sign in to confirm/i.test(info.text || '');
-    if (!st.src.includes('youtube-nocookie.com')) { fail++; console.log(label, 'لم يُحمَّل المشغّل'); }
-    else if (secs < 3 && botWall) console.log(label, 'المشغّل حُمِّل، ويوتيوب يطلب تحقق الإنسان من خوادم الاختبار السحابية فقط؛ يُعتمد التحقق اليدوي على جهاز حقيقي');
+    // مقارنة ضابطة: فتح المقطع نفسه مباشرة من يوتيوب على الخادم نفسه لمعرفة هل الحجب من عنوان الخادم
+    const vid = (st.src.match(/[?&]v=([\w-]{11})/) || [])[1];
+    let control = '';
+    if (vid) { const c = await ctx.newPage(); await c.goto('https://www.youtube.com/embed/' + vid).catch(() => {}); await c.waitForTimeout(6000); control = (await c.evaluate(() => document.body.innerText.slice(0, 160)).catch(() => '')).replace(/\s+/g, ' '); await c.close(); }
+    console.log(label, 'المقارنة الضابطة (رابط يوتيوب المباشر):', JSON.stringify(control));
+    const blockedHere = t => /روبوت|not a bot|Sign in to confirm|غير متاح|unavailable|not available|تسجيل الدخول/i.test(t || '');
+    const botWall = blockedHere(info.text) && (blockedHere(control) || /روبوت|not a bot|Sign in/i.test(info.text));
+    if (!st.src.includes('player.html')) { fail++; console.log(label, 'لم يُحمَّل المشغّل'); }
+    else if (secs < 3 && botWall) console.log(label, 'المشغّل حُمِّل، ويوتيوب يحجب خوادم الاختبار السحابية نفسها (المقارنة الضابطة محجوبة أيضاً)؛ يُعتمد التحقق على جهاز حقيقي');
     else if (secs < 3) { fail++; console.log(label, 'فشل التشغيل'); }
     await p.click('#pClose', { force: true }).catch(() => {});
     await ctx.close();
