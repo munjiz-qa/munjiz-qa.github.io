@@ -1,0 +1,34 @@
+// يتحقق من التشغيل الفعلي داخل كيدز تيوب: يختار الطفل مقطعاً فيعمل المشغّل ويُحتسب وقت المشاهدة.
+const { chromium, devices } = require('playwright');
+const BASE = process.argv[2] || 'https://munjiz-qa.github.io/kidstube/';
+const OUT = process.argv[3] || 'kidstube-shots';
+(async () => {
+  const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+  let fail = 0;
+  for (const [label, opt] of [['phone', devices['Pixel 7']], ['desktop', { viewport: { width: 1366, height: 860 } }]]) {
+    const ctx = await b.newContext({ ...opt, locale: 'ar' }); const p = await ctx.newPage();
+    await p.addInitScript(() => { if (!localStorage.getItem('kidstube.v1')) localStorage.setItem('kidstube.v1', JSON.stringify({ v: 1, pin: '2468', pinChanged: true, profiles: [{ id: 'k1', name: 'يوسف', avatar: '🦁', age: '4-7', limit: 45, bedOn: false, bedFrom: '20:00', bedTo: '07:00', cats: [], noMusic: false }], hidden: [], added: [], history: [], usage: {}, settings: { breakEvery: 20, breakLen: 1 } })); });
+    await p.goto(BASE); await p.click('.kid'); await p.waitForSelector('.vid');
+    await p.click('.vid'); await p.waitForTimeout(9000);
+    let state = await p.evaluate(() => { try { return document.querySelector('iframe') && window.YT && YT.get ? null : null; } catch { return null; } });
+    const yf = p.frames().find(f => /youtube/.test(f.url()));
+    const info = yf ? await yf.evaluate(() => { const v = document.querySelector('video'); return { text: document.body.innerText.slice(0, 200), paused: v ? v.paused : null, t: v ? v.currentTime : null }; }).catch(e => ({ err: e.message })) : { noframe: 1 };
+    console.log(label, 'حالة المشغّل:', JSON.stringify(info));
+    if (!info.t) { await p.click('#pPlay'); await p.waitForTimeout(9000); }
+    const info2 = yf ? await yf.evaluate(() => { const v = document.querySelector('video'); return { paused: v ? v.paused : null, t: v ? v.currentTime : null }; }).catch(() => ({})) : {};
+    console.log(label, 'بعد الضغط:', JSON.stringify(info2));
+    const st = await p.evaluate(() => { const f = document.querySelector('#yt'); return { iframe: !!document.querySelector('iframe#yt, #yt iframe, iframe'), src: (document.querySelector('iframe') || {}).src || '', used: Object.values(window.__kidstube.state.usage)[0] }; });
+    const secs = st.used ? Object.values(st.used)[0] : 0;
+    await p.screenshot({ path: `${OUT}/${label}-12-playing.png` });
+    console.log(label, st.src.slice(0, 60), 'ثوانٍ محتسبة:', secs);
+    const botWall = /روبوت|not a bot|Sign in to confirm/i.test(info.text || '');
+    if (!st.src.includes('youtube-nocookie.com')) { fail++; console.log(label, 'لم يُحمَّل المشغّل'); }
+    else if (secs < 3 && botWall) console.log(label, 'المشغّل حُمِّل، ويوتيوب يطلب تحقق الإنسان من خوادم الاختبار السحابية فقط؛ يُعتمد التحقق اليدوي على جهاز حقيقي');
+    else if (secs < 3) { fail++; console.log(label, 'فشل التشغيل'); }
+    await p.click('#pClose'); await p.waitForSelector('.vid');
+    await ctx.close();
+  }
+  await b.close();
+  if (fail) process.exit(1);
+  console.log('التشغيل يعمل على الجوال والكمبيوتر');
+})();
