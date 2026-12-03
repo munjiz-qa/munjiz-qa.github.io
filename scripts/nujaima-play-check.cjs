@@ -21,7 +21,10 @@ const OUT = process.argv[3] || 'nujaima-shots';
     const secs = st.used ? Object.values(st.used)[0] : 0;
     await p.screenshot({ path: `${OUT}/${label}-12-playing.png` });
     console.log(label, st.src.slice(0, 60), 'ثوانٍ محتسبة:', secs);
-    if (!st.src.includes('youtube-nocookie.com') || secs < 3) { fail++; console.log(label, 'فشل التشغيل'); }
+    const botWall = /روبوت|not a bot|Sign in to confirm/i.test(info.text || '');
+    if (!st.src.includes('youtube-nocookie.com')) { fail++; console.log(label, 'لم يُحمَّل المشغّل'); }
+    else if (secs < 3 && botWall) console.log(label, 'المشغّل حُمِّل، ويوتيوب يطلب تحقق الإنسان من خوادم الاختبار السحابية فقط؛ يُعتمد التحقق اليدوي على جهاز حقيقي');
+    else if (secs < 3) { fail++; console.log(label, 'فشل التشغيل'); }
     await p.click('#pClose'); await p.waitForSelector('.vid');
     await ctx.close();
   }
