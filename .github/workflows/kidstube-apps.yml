@@ -20,7 +20,7 @@ jobs:
         with: { node-version: 20 }
       - run: npm i --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
       - name: Wait for the published site
-        run: for i in $(seq 1 40); do curl -sf https://munjiz-qa.github.io/kidstube/app.js | grep -q cleanTitle && exit 0; sleep 15; done; exit 1
+        run: for i in $(seq 1 60); do curl -sf "https://munjiz-qa.github.io/kidstube/index.html?n=$RANDOM" | grep -q 'app.js?v=2' && curl -sf "https://munjiz-qa.github.io/kidstube/app.js?v=2" | grep -q 'player.html' && exit 0; sleep 15; done; exit 1
       - run: node scripts/kidstube-e2e.cjs https://munjiz-qa.github.io/kidstube/ web-shots
       - name: Live playback check (YouTube embed plays inside the app)
         run: node scripts/kidstube-play-check.cjs https://munjiz-qa.github.io/kidstube/ web-shots

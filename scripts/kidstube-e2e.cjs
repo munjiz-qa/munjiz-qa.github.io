@@ -12,7 +12,7 @@ const check = (c, m) => (c ? ok : bad).push(m);
     const ctx = await b.newContext({ ...ctxOpt, locale: 'ar' });
     const p = await ctx.newPage(); const errs = [];
     p.on('pageerror', e => errs.push(e.message));
-    await p.goto(BASE, { waitUntil: 'domcontentloaded' });
+    await p.goto(BASE + (BASE.includes('?') ? '' : '?r=' + Date.now()), { waitUntil: 'domcontentloaded' });
     // ولي الأمر: أول تشغيل
     await p.waitForSelector('#p1');
     await p.screenshot({ path: `${OUT}/${label}-01-welcome.png` });

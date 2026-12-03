@@ -1,6 +1,6 @@
 // كيدز تيوب: يحفظ واجهة التطبيق للعمل السريع، ويجلب المكتبة من الشبكة أولاً.
 const V = 'kidstube-v2';
-const CORE = ['./', 'index.html', 'app.js', 'assets/kidstube.css', 'assets/mark.svg', 'assets/icon-192.png', 'manifest.webmanifest', 'data/videos.json', 'data/channels.json', 'privacy.html', 'download.html', 'player.html'];
+const CORE = ['./', 'index.html', 'app.js?v=2', 'assets/kidstube.css?v=2', 'assets/mark.svg', 'assets/icon-192.png', 'manifest.webmanifest', 'data/videos.json', 'data/channels.json', 'privacy.html', 'download.html', 'player.html'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('kidstube-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
