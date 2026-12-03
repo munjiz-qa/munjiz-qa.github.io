@@ -1,0 +1,25 @@
+{
+  "name": "baytak",
+  "productName": "بيتك وعزبتك",
+  "version": "1.0.0",
+  "description": "بيتك وعزبتك: صيانة المنازل والعزب في قطر. أحد منتجات منجز",
+  "author": { "name": "Munjiz Business Services", "email": "munijizqa@gmail.com" },
+  "homepage": "https://munjiz-qa.github.io/baytak/",
+  "license": "UNLICENSED",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": { "prep": "node prep.mjs", "desktop": "electron-builder --publish never" },
+  "dependencies": { "@capacitor/android": "6.2.0", "@capacitor/core": "6.2.0" },
+  "devDependencies": { "@capacitor/cli": "6.2.0", "electron": "33.2.1", "electron-builder": "25.1.8" },
+  "build": {
+    "appId": "qa.munjiz.baytak",
+    "productName": "Baytak",
+    "copyright": "© 2026 Munjiz Business Services",
+    "directories": { "output": "dist" },
+    "files": ["electron/**", "www/**", "package.json"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "icon.png", "artifactName": "Baytak-Setup.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "shortcutName": "بيتك وعزبتك", "uninstallDisplayName": "بيتك وعزبتك" },
+    "mac": { "target": [{ "target": "dmg", "arch": ["universal"] }], "icon": "icon.png", "category": "public.app-category.lifestyle", "artifactName": "Baytak.${ext}", "identity": null },
+    "linux": { "target": ["AppImage"], "icon": "icon.png", "category": "Utility", "artifactName": "Baytak.${ext}" }
+  }
+}
