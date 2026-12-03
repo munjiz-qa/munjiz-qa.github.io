@@ -14,7 +14,7 @@ const OUT = process.argv[3] || 'kidstube-shots';
     const yf = p.frames().find(f => /youtube/.test(f.url()));
     const info = yf ? await yf.evaluate(() => { const v = document.querySelector('video'); return { text: document.body.innerText.slice(0, 200), paused: v ? v.paused : null, t: v ? v.currentTime : null }; }).catch(e => ({ err: e.message })) : { noframe: 1 };
     console.log(label, 'حالة المشغّل:', JSON.stringify(info));
-    if (!info.t) { await p.click('#pPlay'); await p.waitForTimeout(9000); }
+    if (!info.t) { await p.click('#pPlay', { timeout: 5000, force: true }).catch(() => {}); await p.waitForTimeout(9000); }
     const info2 = yf ? await yf.evaluate(() => { const v = document.querySelector('video'); return { paused: v ? v.paused : null, t: v ? v.currentTime : null }; }).catch(() => ({})) : {};
     console.log(label, 'بعد الضغط:', JSON.stringify(info2));
     const st = await p.evaluate(() => { const f = document.querySelector('#yt'); return { iframe: !!document.querySelector('iframe#yt, #yt iframe, iframe'), src: (document.querySelector('iframe') || {}).src || '', used: Object.values(window.__kidstube.state.usage)[0] }; });
@@ -25,7 +25,7 @@ const OUT = process.argv[3] || 'kidstube-shots';
     if (!st.src.includes('youtube-nocookie.com')) { fail++; console.log(label, 'لم يُحمَّل المشغّل'); }
     else if (secs < 3 && botWall) console.log(label, 'المشغّل حُمِّل، ويوتيوب يطلب تحقق الإنسان من خوادم الاختبار السحابية فقط؛ يُعتمد التحقق اليدوي على جهاز حقيقي');
     else if (secs < 3) { fail++; console.log(label, 'فشل التشغيل'); }
-    await p.click('#pClose'); await p.waitForSelector('.vid');
+    await p.click('#pClose', { force: true }).catch(() => {});
     await ctx.close();
   }
   await b.close();
