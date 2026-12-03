@@ -4,11 +4,22 @@
   "webDir": "www",
   "backgroundColor": "#2f2a7a",
   "server": {
-    "url": "https://munjiz-qa.github.io/nujaima/",
     "androidScheme": "https",
-    "errorPath": "offline.html",
-    "allowNavigation": ["munjiz-qa.github.io", "www.youtube.com", "www.youtube-nocookie.com", "*.ytimg.com", "*.googlevideo.com", "fonts.googleapis.com", "fonts.gstatic.com"]
+    "hostname": "localhost",
+    "allowNavigation": [
+      "www.youtube.com",
+      "www.youtube-nocookie.com",
+      "*.ytimg.com",
+      "*.googlevideo.com"
+    ]
   },
-  "android": { "allowMixedContent": false, "backgroundColor": "#2f2a7a" },
-  "ios": { "contentInset": "never", "backgroundColor": "#2f2a7a", "allowsLinkPreview": false }
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#2f2a7a"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#2f2a7a",
+    "allowsLinkPreview": false
+  }
 }

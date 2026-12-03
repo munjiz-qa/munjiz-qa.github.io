@@ -32,6 +32,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const adminCfg = () => { try { return JSON.parse(localStorage.getItem(ADMIN_KEY)) || {}; } catch { return {}; } };
 
 // ---------- المكتبة والمرشّح ----------
+const NATIVE = location.hostname === 'localhost' && !!window.Capacitor;
 let LIB = [], CH = { channels: [], blocked: [] }, libUpdated = '';
 const norm = s => String(s).toLowerCase().replace(/[ًٌٍَُِّْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
 const PRE = ['', 'و', 'ف', 'ب', 'ل', 'ك', 'ال', 'وال', 'بال', 'لل', 'فال', 'كال'];
@@ -46,7 +47,10 @@ function isBlocked(t) {
 async function loadLib() {
   const get = async u => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(u); return r.json(); };
   try {
-    const [v, c] = await Promise.all([get('data/videos.json'), get('data/channels.json')]);
+    const LIVE = 'https://munjiz-qa.github.io/nujaima/';
+    const both = base => Promise.all([get(base + 'data/videos.json'), get(base + 'data/channels.json')]);
+    // في تطبيقات الأجهزة تُجلب أحدث مكتبة من الموقع، وعند انقطاع الإنترنت تُستخدم النسخة المضمّنة.
+    const [v, c] = NATIVE ? await both(LIVE).catch(() => both('')) : await both('');
     CH = c; LIB = v.videos || []; libUpdated = v.updated || '';
   } catch { LIB = []; }
   const a = adminCfg();
@@ -371,7 +375,7 @@ function tSettings(el) {
 }
 
 // ---------- التشغيل ----------
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !NATIVE) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('contextmenu', e => { if (!e.target.closest('input,textarea')) e.preventDefault(); });
 loadLib().then(start);
 window.__nujaima = { get state() { return S; }, get lib() { return LIB; }, isBlocked };

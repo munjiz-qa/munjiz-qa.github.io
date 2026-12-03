@@ -4,7 +4,7 @@ name: Nujaima apps
 on:
   push:
     branches: [main]
-    paths: ['nujaima/native/**', '.github/workflows/nujaima-apps.yml']
+    paths: ['nujaima/native/**', 'nujaima/app.js', 'nujaima/index.html', 'nujaima/assets/**', '.github/workflows/nujaima-apps.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -85,8 +85,9 @@ jobs:
             adb install -r out/Nujaima.apk
             adb logcat -c
             adb shell am start -n qa.munjiz.nujaima/.MainActivity
-            sleep 40
+            sleep 30
             adb exec-out screencap -p > out/android-home.png
+            adb shell input tap 540 1400 || true
             adb shell pidof qa.munjiz.nujaima && echo APP_RUNNING
             adb logcat -d | grep -iE "FATAL|AndroidRuntime: |Capacitor/Console" | tail -60 > out/android-log.txt || true
             cat out/android-log.txt
