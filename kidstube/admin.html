@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إدارة كيدز تيوب</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#2f2a7a">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/kidstube.css">
+<style>body{-webkit-user-select:text;user-select:text}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid #f0edf7;text-align:right;vertical-align:middle}th{color:var(--ink2);font-weight:700}.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat div{background:#f6f4fd;border-radius:16px;padding:14px}.stat b{display:block;font-size:28px;color:var(--night)}.tag{display:inline-flex;align-items:center;gap:6px;background:#f0edfa;border-radius:999px;padding:4px 6px 4px 12px;margin:3px;font-size:14px}.tag button{width:22px;height:22px;border-radius:50%;background:#fff;font-size:12px}.scroll{overflow-x:auto;max-width:100%}td small{word-break:break-all}@media (max-width:560px){td small{display:none}}</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+(() => {
+'use strict';
+const HASH = '7c8b5c10baa13718d3824400e9c586e5ac9c0f6243b654c03c8661330ee1660c';
+const KEY = 'kidstube.admin.v1', APPKEY = 'kidstube.v1', SES = 'kidstube.admin.session';
+const $ = (s, r = document) => r.querySelector(s), app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pad2 = n => String(n).padStart(2, '0');
+const fmt = d => `${d.getFullYear()}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+const cfg = () => { try { return Object.assign({ offChannels: [], words: [], blockedIds: [], log: [] }, JSON.parse(localStorage.getItem(KEY)) || {}); } catch { return { offChannels: [], words: [], blockedIds: [], log: [] }; } };
+const put = (c, what) => { c.log = [{ at: fmt(new Date()), what }, ...(c.log || [])].slice(0, 100); localStorage.setItem(KEY, JSON.stringify(c)); };
+const toast = m => { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; document.body.append(t); setTimeout(() => t.remove(), 2200); };
+const CATN = { quran: 'قرآني', values: 'أخلاقي', learn: 'أتعلّم', songs: 'أناشيد', stories: 'حكايات', discover: 'أكتشف', fun: 'مرح' };
+let CH, VID;
+async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function login() {
+  app.innerHTML = `<div class="sky"><div class="center"><img class="logo" src="assets/mark.svg" alt="" style="width:90px;height:90px"><h1 style="font-size:30px">إدارة كيدز تيوب</h1>
+  <form class="panel" id="f"><label class="field"><span>البريد الإلكتروني</span><input id="e" type="email" dir="ltr" autocomplete="username" required></label>
+  <label class="field"><span>كلمة المرور</span><input id="p" type="password" dir="ltr" autocomplete="current-password" required></label><div class="err" id="er" style="color:var(--danger)"></div>
+  <button class="btn" style="width:100%">دخول</button></form><p style="margin-top:16px"><a href="./" style="color:#fff">العودة إلى التطبيق</a></p></div></div>`;
+  $('#f').onsubmit = async e => { e.preventDefault(); if (await sha($('#e').value.trim().toLowerCase() + ':' + $('#p').value) === HASH) { sessionStorage.setItem(SES, '1'); main('overview'); } else $('#er').textContent = 'بيانات الدخول غير صحيحة.'; };
+}
+const TABS = [['overview', 'نظرة عامة'], ['channels', 'القنوات'], ['words', 'المرشّح'], ['videos', 'حظر مقطع'], ['device', 'هذا الجهاز'], ['publish', 'النشر']];
+async function main(tab) {
+  if (!CH) { [CH, VID] = await Promise.all(['data/channels.json', 'data/videos.json'].map(u => fetch(u, { cache: 'no-cache' }).then(r => r.json()))); }
+  app.innerHTML = `<div class="parent"><div class="phead"><div class="wrap"><div class="row"><h2><img src="assets/mark.svg" alt="">إدارة كيدز تيوب</h2><span class="spacer"></span><a class="btn line sm" href="./">التطبيق</a><button class="btn sm" id="out">خروج</button></div>
+  <div class="tabs">${TABS.map(([k, n]) => `<button data-t="${k}" aria-selected="${k === tab}">${n}</button>`).join('')}</div></div></div><div class="wrap"><div class="cards" id="c"></div></div></div>`;
+  $('#out').onclick = () => { sessionStorage.removeItem(SES); login(); };
+  app.querySelectorAll('.tabs button').forEach(b => b.onclick = () => main(b.dataset.t));
+  ({ overview, channels, words, videos, device, publish })[tab]($('#c'));
+}
+function overview(el) {
+  const c = cfg(), v = VID.videos, by = k => v.reduce((a, x) => (a[x[k]] = (a[x[k]] || 0) + 1, a), {});
+  const cat = by('cat'), ch = by('ch');
+  el.innerHTML = `<div class="card"><h3>المكتبة</h3><div class="stat"><div><b>${v.length}</b>مقطعاً معتمداً</div><div><b>${CH.channels.length}</b>قناة معتمدة</div><div><b>${CH.blocked.length + c.words.length}</b>كلمة في المرشّح</div><div><b>${v.filter(x => x.ages.includes('1-3')).length}</b>لعمر 1 إلى 3</div><div><b>${v.filter(x => x.ages.includes('4-7')).length}</b>لعمر 4 إلى 7</div></div>
+  <p style="margin-top:12px">آخر تحديث تلقائي: ${esc(VID.updated)} (يومياً الساعة 05:17 بتوقيت قطر)</p></div>
+  <div class="card"><h3>حسب القسم</h3><div class="bars">${Object.entries(cat).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="bar"><span>${CATN[k] || k}</span><div class="bg"><i style="width:${n / v.length * 100}%"></i></div><span>${n}</span></div>`).join('')}</div></div>
+  <div class="card"><h3>سجل التعديلات على هذا الجهاز</h3>${(c.log || []).length ? `<div class="list">${c.log.slice(0, 20).map(l => `<div class="item"><div class="tx"><b>${esc(l.what)}</b><small>${esc(l.at)}</small></div></div>`).join('')}</div>` : '<p>لا توجد تعديلات بعد.</p>'}</div>`;
+}
+function channels(el) {
+  const c = cfg(), cnt = VID.videos.reduce((a, x) => (a[x.ch] = (a[x.ch] || 0) + 1, a), {});
+  el.innerHTML = `<div class="card"><h3>القنوات المعتمدة</h3><p>إيقاف قناة يحجب كل مقاطعها فوراً على هذا الجهاز. لنشر التغيير لكل المستخدمين استخدموا تبويب «النشر».</p><div class="scroll"><table><tr><th>القناة</th><th>العمر</th><th>القسم</th><th>المقاطع</th><th></th></tr>
+  ${CH.channels.map(x => { const off = c.offChannels.includes(x.id); return `<tr style="${off ? 'opacity:.5' : ''}"><td><b>${esc(x.name)}</b><br><small class="muted" dir="ltr">${x.id}</small></td><td>${x.ages.join('، ')}</td><td>${CATN[x.cat]}</td><td>${cnt[x.id] || 0}</td><td><button class="btn ${off ? '' : 'line'} sm" data-c="${x.id}">${off ? 'تفعيل' : 'إيقاف'}</button></td></tr>`; }).join('')}</table></div></div>
+  <div class="card"><h3>اقتراح قناة جديدة</h3><p>أدخلوا معرّف القناة (يبدأ بـ UC) لتُضاف إلى ملف النشر، وتدخل المكتبة في التحديث اليومي التالي بعد نشرها.</p>
+  <div class="two"><label class="field"><span>معرّف القناة</span><input id="ni" dir="ltr" placeholder="UC..."></label><label class="field"><span>الاسم</span><input id="nn"></label></div>
+  <div class="two"><label class="field"><span>العمر</span><select id="na"><option value="1-3">1 إلى 3</option><option value="4-7" selected>4 إلى 7</option><option value="both">الكل</option></select></label><label class="field"><span>القسم</span><select id="nc">${Object.entries(CATN).map(([k, n]) => `<option value="${k}">${n}</option>`).join('')}</select></label></div>
+  <div class="err" id="ne" style="color:var(--danger)"></div><button class="btn sm" id="nb">إضافة إلى ملف النشر</button>
+  ${(c.newChannels || []).length ? `<p style="margin-top:12px">بانتظار النشر: ${c.newChannels.map(n => esc(n.name)).join('، ')}</p>` : ''}</div>`;
+  el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const c = cfg(), id = b.dataset.c, n = CH.channels.find(x => x.id === id).name; const off = c.offChannels.includes(id); c.offChannels = off ? c.offChannels.filter(x => x !== id) : [...c.offChannels, id]; put(c, (off ? 'تفعيل قناة: ' : 'إيقاف قناة: ') + n); channels(el); toast('تم الحفظ'); });
+  $('#nb', el).onclick = () => { const id = $('#ni', el).value.trim(), name = $('#nn', el).value.trim(); if (!/^UC[\w-]{22}$/.test(id)) return $('#ne', el).textContent = 'معرّف القناة غير صحيح.'; if (name.length < 2) return $('#ne', el).textContent = 'اكتبوا اسم القناة.'; const a = $('#na', el).value; const c = cfg(); c.newChannels = [...(c.newChannels || []).filter(x => x.id !== id), { id, name, ages: a === 'both' ? ['1-3', '4-7'] : [a], cat: $('#nc', el).value }]; put(c, 'اقتراح قناة: ' + name); channels(el); toast('أضيفت إلى ملف النشر'); };
+}
+function words(el) {
+  const c = cfg();
+  el.innerHTML = `<div class="card"><h3>كلمات إضافية في المرشّح</h3><p>أي مقطع يحتوي عنوانه إحدى هذه الكلمات يُحجب فوراً.</p><div class="two"><label class="field"><span>كلمة أو عبارة</span><input id="w"></label><div style="align-self:end;margin-bottom:14px"><button class="btn sm" id="wa">إضافة</button></div></div>
+  <div>${c.words.map(w => `<span class="tag">${esc(w)}<button data-w="${esc(w)}" aria-label="حذف">✕</button></span>`).join('') || '<p class="muted">لا توجد كلمات إضافية.</p>'}</div></div>
+  <div class="card"><h3>المرشّح الأساسي (${CH.blocked.length} كلمة)</h3><div>${CH.blocked.map(w => `<span class="tag" style="padding:4px 12px">${esc(w)}</span>`).join('')}</div></div>`;
+  $('#wa', el).onclick = () => { const w = $('#w', el).value.trim(); if (w.length < 2) return; const c = cfg(); if (!c.words.includes(w)) c.words.push(w); put(c, 'إضافة كلمة للمرشّح: ' + w); words(el); toast('أضيفت'); };
+  el.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { const c = cfg(); c.words = c.words.filter(x => x !== b.dataset.w); put(c, 'حذف كلمة من المرشّح: ' + b.dataset.w); words(el); });
+}
+function videos(el) {
+  const c = cfg();
+  el.innerHTML = `<div class="card"><h3>حظر مقطع بعينه</h3><div class="two"><label class="field"><span>رابط المقطع أو معرّفه</span><input id="v" dir="ltr"></label><div style="align-self:end;margin-bottom:14px"><button class="btn sm" id="va">حظر</button></div></div><div class="err" id="ve" style="color:var(--danger)"></div>
+  <div class="list">${c.blockedIds.map(id => { const v = VID.videos.find(x => x.id === id); return `<div class="item"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt=""><div class="tx"><b>${esc(v ? v.t : id)}</b><small dir="ltr">${id}</small></div><button class="btn line sm" data-u="${id}">إلغاء الحظر</button></div>`; }).join('') || '<p class="muted">لا توجد مقاطع محظورة.</p>'}</div></div>`;
+  $('#va', el).onclick = () => { const u = $('#v', el).value.trim(); const m = u.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/) || u.match(/^([\w-]{11})$/); if (!m) return $('#ve', el).textContent = 'الرابط غير صحيح.'; const c = cfg(); if (!c.blockedIds.includes(m[1])) c.blockedIds.push(m[1]); put(c, 'حظر مقطع: ' + m[1]); videos(el); toast('تم الحظر'); };
+  el.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { const c = cfg(); c.blockedIds = c.blockedIds.filter(x => x !== b.dataset.u); put(c, 'إلغاء حظر مقطع: ' + b.dataset.u); videos(el); });
+}
+function device(el) {
+  let s = {}; try { s = JSON.parse(localStorage.getItem(APPKEY)) || {}; } catch {}
+  el.innerHTML = `<div class="card"><h3>بيانات التطبيق على هذا الجهاز</h3><div class="stat"><div><b>${(s.profiles || []).length}</b>طفل</div><div><b>${(s.history || []).length}</b>مشاهدة مسجّلة</div><div><b>${(s.hidden || []).length}</b>مقطع أخفاه الوالدان</div><div><b>${(s.added || []).length}</b>مقطع أضافه الوالدان</div></div></div>
+  <div class="card"><h3>استعادة رمز أولياء الأمور</h3><p>عند نسيان الرمز يمكن تعيين رمز جديد لهذا الجهاز.</p><div class="two"><label class="field"><span>الرمز الجديد (4 أرقام)</span><input id="np" inputmode="numeric" maxlength="4"></label><div style="align-self:end;margin-bottom:14px"><button class="btn sm" id="nb">تعيين</button></div></div><div class="err" id="ne" style="color:var(--danger)"></div></div>`;
+  $('#nb', el).onclick = () => { const p = $('#np', el).value.trim(); if (!/^\d{4}$/.test(p)) return $('#ne', el).textContent = 'الرمز أربعة أرقام.'; let s = {}; try { s = JSON.parse(localStorage.getItem(APPKEY)) || {}; } catch {} s.pin = p; s.pinChanged = true; localStorage.setItem(APPKEY, JSON.stringify(s)); const c = cfg(); put(c, 'تعيين رمز جديد لأولياء الأمور'); toast('تم تعيين الرمز'); $('#np', el).value = ''; };
+}
+function publish(el) {
+  const c = cfg();
+  const out = JSON.parse(JSON.stringify(CH));
+  out.updated = fmt(new Date()).slice(0, 10);
+  out.channels = out.channels.filter(x => !c.offChannels.includes(x.id)).concat((c.newChannels || []).filter(n => !out.channels.some(x => x.id === n.id)));
+  out.blocked = [...new Set([...out.blocked, ...c.words])];
+  const txt = JSON.stringify(out, null, 2);
+  el.innerHTML = `<div class="card"><h3>نشر التعديلات لكل المستخدمين</h3><p>تعديلات هذه اللوحة تسري فوراً على هذا الجهاز. لتعميمها على كل الأجهزة نزّلوا الملف التالي وضعوه مكان <span dir="ltr">kidstube/data/channels.json</span> في المستودع، فيُعاد بناء المكتبة تلقائياً خلال دقائق.</p>
+  <button class="btn sm" id="dl">تنزيل channels.json</button><pre dir="ltr" style="max-height:340px;overflow:auto;background:#f6f4fd;padding:12px;border-radius:12px;font-size:12px;margin-top:12px">${esc(txt)}</pre></div>`;
+  $('#dl', el).onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = 'channels.json'; a.click(); };
+}
+sessionStorage.getItem(SES) ? main('overview') : login();
+})();
+</script>
+</body>
+</html>

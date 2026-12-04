@@ -1,0 +1,25 @@
+{
+  "appId": "qa.munjiz.kidstube",
+  "appName": "كيدز تيوب",
+  "webDir": "www",
+  "backgroundColor": "#2f2a7a",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "localhost",
+    "allowNavigation": [
+      "www.youtube.com",
+      "www.youtube-nocookie.com",
+      "*.ytimg.com",
+      "*.googlevideo.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#2f2a7a"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#2f2a7a",
+    "allowsLinkPreview": false
+  }
+}

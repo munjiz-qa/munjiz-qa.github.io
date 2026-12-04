@@ -85,8 +85,9 @@
 <script src="assets/desks.js"></script>
 <script src="assets/countries.js"></script>
 <script src="assets/tools.js"></script>
-<script src="assets/report.js" defer></script>
-<script src="assets/listen.js" defer></script>
+<script>/* أداتا «تقرير» و«استمع» تُحمَّلان بعد ظهور أول خبر، فلا تنازعان بيانات الأخبار على شبكة الجوال البطيئة */
+(function(){var d=0;function go(){if(d)return;d=1;['assets/report.js','assets/listen.js'].forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.body.appendChild(e)})}
+function w(){if(!document.getElementById('loading'))go();else setTimeout(w,200)}w();setTimeout(go,10000)})();</script>
 <script src="pwa-install.js" defer></script>
 </body>
 </html>

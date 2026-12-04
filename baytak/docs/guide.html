@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>كتيب بيتك وعزبتك</title>
+<style>
+@font-face{font-family:'Readex Pro';font-weight:160 700;src:url(../fonts/readex-pro-arabic-wght-normal.woff2) format('woff2-variations');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Readex Pro';font-weight:160 700;src:url(../fonts/readex-pro-latin-wght-normal.woff2) format('woff2-variations');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+@page{size:A4;margin:18mm 16mm 20mm}
+@page :first{margin:0}
+:root{--navy:#16326f;--navy2:#0f2453;--gold:#d9a83a;--muted:#5d6b86;--line:#e2e7f1}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Readex Pro',sans-serif;color:#16213a;font-size:11.2pt;line-height:1.85;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{color:var(--navy2);line-height:1.4}
+h1{font-size:22pt;margin:0 0 6mm;padding-bottom:3mm;border-bottom:2.5px solid var(--gold)}
+h2{font-size:14.5pt;margin:7mm 0 2.5mm}
+h3{font-size:12pt;margin:5mm 0 1.5mm}
+p{margin:0 0 3mm;text-align:justify}
+ul,ol{margin:0 0 3mm;padding-inline-start:7mm}li{margin-bottom:1.2mm}
+.page{page-break-after:always;break-after:page}
+.cover{height:297mm;position:relative;overflow:hidden;background:linear-gradient(160deg,#0f2453 0%,#16326f 55%,#23468f 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20mm}
+.cover .bg{position:absolute;inset:auto 0 0 0;height:120mm;background:url(../assets/hero.svg) center bottom/cover;opacity:.95}
+.cover .box{position:relative;z-index:1;background:rgba(255,255,255,.96);color:var(--navy2);border-radius:10mm;padding:12mm 16mm;margin-top:-60mm;box-shadow:0 10mm 30mm rgba(0,0,0,.25)}
+.cover .logo svg{width:62mm;height:50mm}
+.cover b{display:block;font-size:34pt;line-height:1.2}
+.cover .tag{font-size:13pt;border-bottom:3px solid var(--gold);padding-bottom:3mm;margin-bottom:4mm}
+.cover .sub{font-size:15pt;font-weight:600}
+.cover .meta{font-size:10.5pt;color:var(--muted);margin-top:3mm}
+.center-page{min-height:250mm;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.dedication p{font-size:14pt;line-height:2.2;text-align:center;max-width:140mm}
+.quote{border-inline-start:4px solid var(--gold);background:#fbf6ea;padding:4mm 6mm;border-radius:3mm;margin:4mm 0;font-size:12pt}
+.quote small{display:block;color:var(--muted);font-size:9.5pt;margin-top:1mm}
+.ayah{font-size:15pt;color:var(--navy2);font-weight:600}
+table{width:100%;border-collapse:collapse;margin:2mm 0 5mm;font-size:10pt;page-break-inside:avoid}
+th{background:var(--navy);color:#fff;padding:2.2mm 3mm;text-align:start;font-weight:600}
+td{padding:2mm 3mm;border-bottom:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f6f8fc}
+.toc li{display:flex;justify-content:space-between;border-bottom:1px dotted #c9d2e3;padding:1.5mm 0;list-style:none}
+.toc{padding:0}
+.shots{display:flex;gap:5mm;justify-content:center;margin:4mm 0;page-break-inside:avoid}
+.shots figure{margin:0;text-align:center;flex:1}
+.shots img{width:100%;max-width:52mm;border-radius:4mm;border:1px solid var(--line);box-shadow:0 2mm 5mm rgba(22,50,111,.12)}
+.shots.wide img{max-width:100%}
+.shots figcaption{font-size:9pt;color:var(--muted);margin-top:1.5mm}
+.note{background:#eef4ff;border:1px solid #cfe0ff;border-radius:3mm;padding:3mm 5mm;margin:3mm 0;font-size:10.2pt}
+.steps{counter-reset:s;padding:0}
+.steps li{list-style:none;position:relative;padding-inline-start:10mm;margin-bottom:2.5mm}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:0;top:.6mm;width:6.5mm;height:6.5mm;border-radius:50%;background:var(--gold);color:var(--navy2);font-weight:700;font-size:9.5pt;display:grid;place-items:center;line-height:1}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.pill{display:inline-block;padding:.3mm 2.5mm;border-radius:10mm;background:#eef2fa;color:var(--navy);font-size:9pt;font-weight:600}
+.bio{display:flex;gap:7mm;align-items:flex-start}
+.bio .mark{flex:none;width:30mm;height:30mm;border-radius:50%;background:linear-gradient(135deg,var(--navy2),var(--navy));color:var(--gold);display:grid;place-items:center;font-size:20pt;font-weight:700}
+.end{margin-top:10mm;text-align:center;color:var(--muted);font-size:10pt}
+</style>
+</head>
+<body>
+
+<!-- الغلاف -->
+<section class="cover page">
+  <div class="bg"></div>
+  <div class="box">
+    <div class="logo" id="logo"></div>
+    <b>بيتك وعزبتك</b>
+    <div class="tag">راحتك علينا.. وصيانة عقارك مسؤوليتنا</div>
+    <div class="sub">الكتيب الرسمي: دليل الاستخدام والتشغيل</div>
+    <div class="meta">النسخة الأولى 1.0 · ديسمبر 2026 · أحد منتجات منجز · الدوحة، قطر</div>
+  </div>
+</section>
+
+<!-- الإهداء -->
+<section class="page center-page dedication">
+  <h1 style="border:0;font-size:26pt">الإهداء</h1>
+  <p>إلى والديّ الكريمين، أصلِ كل خير وبابِ كل توفيق،<br>
+  إلى أسرتي التي كانت السند والدافع،<br>
+  إلى كل صاحب بيتٍ أو عزبةٍ في قطر الخير، يرى في داره أمانةً يحفظها وأثراً يورّثه،<br>
+  وإلى كل فنيٍّ يتقن صنعته ويؤدي عمله بإخلاص،<br>
+  أهدي هذا العمل، راجياً أن يكون لبنةً نافعة في عمارة الأرض.</p>
+  <div class="quote" style="max-width:140mm;margin-top:10mm">«إنَّ اللهَ يُحبُّ إذا عمِلَ أحدُكم عملاً أن يُتقِنَه»<small>حديث شريف · رواه الطبراني والبيهقي</small></div>
+  <p style="margin-top:8mm;font-weight:600">د. مصطفى</p>
+</section>
+
+<!-- الفهرس -->
+<section class="page">
+  <h1>المحتويات</h1>
+  <ul class="toc">
+    <li><span>1. التعريف بالتطبيق</span><span>4</span></li>
+    <li><span>2. التثبيت على آيفون وأندرويد والكمبيوتر</span><span>5</span></li>
+    <li><span>3. دليل العميل</span><span>6</span></li>
+    <li><span>4. دورة حياة الطلب</span><span>9</span></li>
+    <li><span>5. دليل الفني</span><span>10</span></li>
+    <li><span>6. دليل الإدارة</span><span>11</span></li>
+    <li><span>7. الخدمات والأسعار الافتتاحية</span><span>13</span></li>
+    <li><span>8. توحيد البيانات والصيغ</span><span>14</span></li>
+    <li><span>9. الأمان والخصوصية</span><span>14</span></li>
+    <li><span>10. الأسئلة الشائعة</span><span>15</span></li>
+    <li><span>11. المراحل القادمة</span><span>16</span></li>
+    <li><span>نبذة عن المؤلف</span><span>17</span></li>
+  </ul>
+  <div class="quote" style="margin-top:12mm"><span class="ayah">﴿هُوَ أَنشَأَكُم مِّنَ الْأَرْضِ وَاسْتَعْمَرَكُمْ فِيهَا﴾</span><small>سورة هود، الآية 61</small></div>
+</section>
+
+<!-- 1 -->
+<section class="page">
+  <h1>1. التعريف بالتطبيق</h1>
+  <p><b>«بيتك وعزبتك»</b> تطبيق قطري لخدمات صيانة المنازل والفلل والعزب والاستراحات، يصدر عن <b>منجز لخدمات الأعمال</b>. يجمع في منصة واحدة صاحب العقار والفني المختص وفريق الإدارة، فيطلب العميل الخدمة بخطوات قليلة، ويتابع كل مرحلة لحظة بلحظة، ويعتمد أي تكلفة إضافية قبل تنفيذها، ويحتفظ بسجل صيانة كامل لكل عقار يملكه.</p>
+  <h2>لمن صُمّم التطبيق</h2>
+  <table><tr><th>الدور</th><th>ما يقدمه له التطبيق</th></tr>
+    <tr><td><b>الزائر</b></td><td>تصفح الخدمات الست وأسعارها التقديرية والباقات، ومراسلة الدعم دون حساب.</td></tr>
+    <tr><td><b>العميل</b></td><td>طلب الصيانة، «مدير عقاراتي»، مواعيد الصيانة، سجل الطلبات، الموافقة على عروض الأسعار، الفاتورة، التقييم، المحادثة مع الفني، الدعم الفني.</td></tr>
+    <tr><td><b>الفني</b></td><td>قائمة مهامه، تحديث مراحل التنفيذ، إرسال عرض سعر إضافي، إنهاء المهمة وتسجيل التحصيل، الملاحة إلى الموقع، التواصل مع العميل.</td></tr>
+    <tr><td><b>الإدارة</b></td><td>لوحة تحكم بالمؤشرات والتقارير، إسناد الطلبات، إدارة العملاء والفنيين، الأسعار والخدمات، رسائل الدعم، الإعدادات، تصدير البيانات.</td></tr></table>
+  <h2>الخدمات الست</h2>
+  <p>صيانة المنازل · التكييف والتبريد · التشطيبات والصيانة العامة · الكهرباء · السباكة · صيانة العزب والاستراحات.</p>
+  <h2>رابط التطبيق</h2>
+  <p class="ltr" style="font-size:13pt;font-weight:700;color:#16326f">https://munjiz-qa.github.io/baytak/</p>
+  <p>حساب واحد يعمل على كل الأجهزة، والبيانات محفوظة على خادم مركزي آمن، فيرى العميل والفني والإدارة الحالة نفسها في اللحظة نفسها.</p>
+  <div class="shots wide"><figure><img src="img/desktop-home.jpg" style="max-width:150mm"><figcaption>الواجهة الرئيسية على الكمبيوتر</figcaption></figure></div>
+</section>
+
+<!-- 2 -->
+<section class="page">
+  <h1>2. التثبيت</h1>
+  <h2>آيفون وآيباد</h2>
+  <ol class="steps"><li>افتح رابط التطبيق في متصفح <b>Safari</b>.</li><li>اضغط زر المشاركة أسفل الشاشة.</li><li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li><li>افتح التطبيق من أيقونته، ومن «الإشعارات» اضغط «تفعيل» لتصلك التنبيهات (iOS 16.4 أو أحدث).</li></ol>
+  <h2>أندرويد</h2>
+  <ol class="steps"><li>نزّل ملف <b>Baytak.apk</b> من صفحة «تثبيت التطبيق».</li><li>افتح الملف واسمح بالتثبيت من هذا المصدر عند السؤال.</li><li>اضغط «تثبيت» ثم «فتح». ويمكن بدلاً من ذلك تثبيته من Chrome عبر «تثبيت التطبيق».</li></ol>
+  <h2>الكمبيوتر (ويندوز وماك ولينكس)</h2>
+  <ol class="steps"><li>الأسهل: افتح الرابط في Chrome أو Edge واضغط أيقونة التثبيت في شريط العنوان.</li><li>أو نزّل البرنامج المستقل: <span class="ltr">Baytak-Setup.exe</span> لويندوز، و<span class="ltr">Baytak.dmg</span> لماك، و<span class="ltr">Baytak.AppImage</span> للينكس.</li></ol>
+  <div class="note">صفحة التثبيت بكل الروابط: <span class="ltr">munjiz-qa.github.io/baytak/install.html</span><br>نسخة متجر Google Play (ملف AAB) تُبنى تلقائياً مع كل إصدار، ونشر نسخة App Store يتطلب حساب مطوّر Apple باسم الشركة.</div>
+</section>
+
+<!-- 3 -->
+<section class="page">
+  <h1>3. دليل العميل</h1>
+  <h2>إنشاء الحساب</h2>
+  <ol class="steps"><li>من «حسابي» أو زر «تسجيل الدخول» اختر «أنشئ حساباً جديداً».</li><li>اكتب الاسم الكامل ورقم الجوال القطري (ثمانية أرقام) وكلمة مرور لا تقل عن 6 خانات.</li><li>وافق على الشروط وسياسة الخصوصية ثم اضغط «إنشاء الحساب».</li></ol>
+  <h2>مدير عقاراتي</h2>
+  <p>أضف كل منازلك وعزبك مرة واحدة: النوع (فيلا، منزل، شقة، عزبة، استراحة، مبنى)، والاسم، والبلدية من البلديات الثماني، والمنطقة، والعنوان الوطني كما في اللوحة الزرقاء (المنطقة والشارع والمبنى)، ويمكنك تحديد الموقع على الخريطة بلمسة. يعرض لكل عقار عدد طلباته وإجمالي تكلفة صيانته وتاريخ آخر طلب.</p>
+  <div class="shots"><figure><img src="img/home.jpg"><figcaption>الرئيسية</figcaption></figure><figure><img src="img/properties.jpg"><figcaption>مدير عقاراتي</figcaption></figure><figure><img src="img/wizard.jpg"><figcaption>معالج الطلب</figcaption></figure></div>
+</section>
+
+<section class="page">
+  <h2>طلب صيانة جديد (5 خطوات)</h2>
+  <ol class="steps"><li><b>الخدمة:</b> اختر إحدى الفئات الست.</li><li><b>الوصف:</b> اختر الخدمة الفرعية وصف المشكلة، وفعّل «طلب طارئ» عند الحاجة.</li><li><b>العقار:</b> اختر من عقاراتك أو أضف عقاراً جديداً.</li><li><b>الموعد:</b> اختر التاريخ والفترة (صباحاً، ظهراً، عصراً، مساءً، ليلاً).</li><li><b>المراجعة:</b> تظهر التكلفة التقديرية وطريقة الدفع، ثم «تأكيد الطلب».</li></ol>
+  <p>يصلك رقم طلب موحد بالشكل <span class="ltr">BW-2026-00001</span>، وإشعار عند كل مرحلة.</p>
+  <h2>متابعة الطلب</h2>
+  <p>صفحة الطلب تعرض شريط المراحل، وبيانات الفني مع زرّي الاتصال وواتساب، والتفاصيل، والتكلفة، والمحادثة المباشرة مع الفني، وسجلاً زمنياً لكل ما حدث في الطلب.</p>
+  <h2>عرض السعر الإضافي</h2>
+  <p>إذا احتاج العمل قطعاً أو أعمالاً إضافية يرسل الفني عرض سعر يظهر لك بإطار ذهبي، ولا يُنفَّذ شيء منه إلا بعد ضغطك «موافقة». ويمكنك الاعتذار فيُكمل الفني الزيارة الأساسية فقط.</p>
+  <div class="shots"><figure><img src="img/review.jpg"><figcaption>مراجعة الطلب</figcaption></figure><figure><img src="img/order.jpg"><figcaption>تفاصيل الطلب</figcaption></figure><figure><img src="img/invoice.jpg"><figcaption>الفاتورة والتقييم</figcaption></figure></div>
+</section>
+
+<section class="page">
+  <h2>الدفع والفاتورة</h2>
+  <p>الدفع نقداً أو بالبطاقة عند الزيارة، وتصدر فاتورة مفصلة لكل طلب مكتمل: رسوم الزيارة، ورسوم الطوارئ أو المسافة إن وُجدت، والأعمال الإضافية المعتمدة، والإجمالي، وحالة الدفع، ويمكن طباعتها أو حفظها PDF.</p>
+  <h2>التقييم</h2>
+  <p>بعد اكتمال الطلب قيّم الخدمة من 1 إلى 5 نجوم مع تعليق، ويظهر التقييم في ملف الفني، وتتابع الإدارة أي تقييم منخفض فوراً.</p>
+  <h2>مواعيد الصيانة وسجل الطلبات</h2>
+  <p>«مواعيد الصيانة» تعرض زياراتك القادمة مرتبة بالتاريخ، و«سجل الطلبات» يقسم طلباتك إلى جارية ومكتملة وملغاة، مع زر «إعادة الطلب» للطلبات السابقة.</p>
+  <h2>الإلغاء</h2>
+  <p>يمكن إلغاء الطلب مجاناً من صفحته قبل تحرك الفني إلى موقعك، مع اختيار سبب الإلغاء.</p>
+  <h2>الدعم الفني</h2>
+  <p>اتصال مباشر، وواتساب، ونموذج مراسلة يصل إلى فريق الإدارة، وتظهر لك الردود في الصفحة نفسها وفي الإشعارات، إضافة إلى الأسئلة الشائعة.</p>
+  <h2>باقات الصيانة الدورية</h2>
+  <table><tr><th>الباقة</th><th>لمن</th><th>ما تشمله</th></tr>
+    <tr><td>البيت</td><td>شقة أو منزل صغير</td><td>4 زيارات وقائية سنوياً، تنظيف المكيفات مرتين، خصم على الأعمال الإضافية</td></tr>
+    <tr><td>الفيلا</td><td>فيلا أو منزل كبير</td><td>6 زيارات، تنظيف المكيفات 3 مرات، أولوية في الطوارئ، فني ثابت</td></tr>
+    <tr><td>العزبة</td><td>عزبة أو استراحة</td><td>زيارات شهرية، المسبح والحديقة والري، المولد ومكافحة الحشرات، تجهيز قبل الموسم</td></tr>
+    <tr><td>المحفظة</td><td>مالك عدة عقارات أو شركة</td><td>سعر خاص لكل عقار، مدير حساب، تقرير شهري، فاتورة موحدة</td></tr></table>
+</section>
+
+<!-- 4 -->
+<section class="page">
+  <h1>4. دورة حياة الطلب</h1>
+  <p>كل انتقال يُسجَّل بوقته ومنفذه، ويُرسل إشعاراً للطرف المعني، ويحدّث لوحة الإدارة فوراً.</p>
+  <table><tr><th>المرحلة</th><th>من ينقل الطلب إليها</th><th>من يُبلَّغ</th></tr>
+    <tr><td><span class="pill">جديد</span></td><td>العميل عند تأكيد الطلب</td><td>العميل والإدارة</td></tr>
+    <tr><td><span class="pill">تم تعيين فني</span></td><td>الإدارة بإسناد الطلب</td><td>الفني والعميل</td></tr>
+    <tr><td><span class="pill">الفني في الطريق</span></td><td>الفني</td><td>العميل</td></tr>
+    <tr><td><span class="pill">جارٍ التنفيذ</span></td><td>الفني عند البدء أو عند إرسال عرض سعر</td><td>العميل</td></tr>
+    <tr><td><span class="pill">عرض سعر بانتظار الموافقة</span></td><td>الفني</td><td>العميل، ثم الفني بالرد</td></tr>
+    <tr><td><span class="pill">مكتمل</span></td><td>الفني مع ملخص العمل والتحصيل</td><td>العميل والإدارة</td></tr>
+    <tr><td><span class="pill">ملغى</span></td><td>العميل قبل تحرك الفني، أو الإدارة في أي وقت</td><td>الفني والطرف الآخر</td></tr></table>
+  <h2>طريقة احتساب المبلغ</h2>
+  <p><b>الإجمالي</b> = رسوم الزيارة والفحص + رسوم الطلب الطارئ (إن وُجد) + رسوم المسافة للمواقع البعيدة + قيمة عرض السعر الإضافي المعتمد.</p>
+  <div class="note">مثال من الاختبار: تكييف (زيارة 150 ر.ق) + عرض سعر معتمد 300 ر.ق = <b>450 ر.ق</b>.</div>
+</section>
+
+<!-- 5 -->
+<section class="page">
+  <h1>5. دليل الفني</h1>
+  <ol class="steps"><li>سجّل الدخول برقم جوالك وكلمة المرور التي سلمتك إياها الإدارة؛ تفتح صفحة «مهامي» مباشرة.</li>
+    <li>فعّل مفتاح «متاح لاستقبال المهام» عند بداية دوامك، وأوقفه عند انتهائه.</li>
+    <li>تظهر لك مؤشرات: مهام اليوم، المفتوحة، المنجزة، وتقييمك.</li>
+    <li>افتح المهمة لترى العميل والعنوان والوصف، واتصل به أو راسله، واستخدم «الملاحة إلى الموقع».</li>
+    <li>اضغط «أنا في الطريق» عند التحرك، ثم «بدء العمل» عند الوصول.</li>
+    <li>عند الحاجة لأعمال إضافية: «إرسال عرض سعر إضافي» بالمبلغ وما يشمله، وانتظر موافقة العميل.</li>
+    <li>بعد الإنجاز: «إنهاء المهمة» مع ملخص العمل، وحدد «تم تحصيل المبلغ» إذا استلمته.</li></ol>
+  <div class="shots"><figure><img src="img/tech-jobs.jpg"><figcaption>مهامي</figcaption></figure><figure><img src="img/tech-order.jpg"><figcaption>إرسال عرض السعر</figcaption></figure></div>
+</section>
+
+<!-- 6 -->
+<section class="page">
+  <h1>6. دليل الإدارة</h1>
+  <h2>نظرة عامة</h2>
+  <p>مؤشرات فورية: إيراد الشهر، طلبات اليوم، الطلبات المفتوحة، الطلبات بانتظار الإسناد، الطوارئ المفتوحة، متوسط التقييم، العملاء، رسائل الدعم المفتوحة. وتقارير بيانية: الطلبات حسب الحالة، الطلبات والإيراد حسب الخدمة، حسب البلدية، والأداء الشهري، وجدول أداء الفنيين.</p>
+  <div class="shots wide"><figure><img src="img/admin-dash.jpg" style="max-width:160mm"><figcaption>لوحة التحكم</figcaption></figure></div>
+  <h2>الطلبات</h2>
+  <p>جدول كل الطلبات مع البحث برقم الطلب أو اسم العميل أو جواله، والتصفية بالحالة والخدمة، و«تصدير Excel» بملف CSV يفتح مباشرة في Excel بالعربية. افتح أي طلب لإسناده إلى فني (يظهر الفنيون المختصون والمتاحون أولاً)، أو إعادة إسناده، أو إلغائه، أو تأكيد تحصيله، ومتابعة محادثته وسجله.</p>
+</section>
+
+<section class="page">
+  <h2>المستخدمون</h2>
+  <p>ثلاث فئات: العملاء، والفنيون، والإدارة. أضف فنياً جديداً بالاسم والجوال وكلمة المرور وتخصصاته، أو مديراً مساعداً، وعدّل البيانات أو أعد تعيين كلمة المرور، وأوقف أي حساب أو فعّله بضغطة.</p>
+  <h2>الخدمات والأسعار</h2>
+  <p>عدّل رسوم الزيارة لكل فئة، ورسوم الطوارئ والمسافة، وأسماء الخدمات الفرعية وأسعارها الابتدائية، وأضف خدمات جديدة أو أوقف خدمة، فتظهر التعديلات للعملاء فوراً.</p>
+  <h2>رسائل الدعم</h2>
+  <p>كل رسائل العملاء والزوار مرتبة بالجديد أولاً، مع الرد من داخل اللوحة (يصل العميلَ إشعاراً) أو التواصل المباشر بالاتصال وواتساب.</p>
+  <h2>الإعدادات وسجل العمليات</h2>
+  <p>هاتف الدعم وواتساب والبريد وساعات العمل ونص سياسة الإلغاء الظاهر للعميل، وسجل بكل عمليات الإدارة الحساسة: من عدّل ماذا ومتى.</p>
+  <div class="shots wide"><figure><img src="img/admin-orders.jpg" style="max-width:160mm"><figcaption>إدارة الطلبات</figcaption></figure></div>
+  <div class="note">بيانات دخول حساب الإدارة تُسلَّم لصاحب المنصة بشكل منفصل، ويُنصح بتغيير كلمة المرور من «حسابي ← تغيير كلمة المرور» عند أول دخول.</div>
+</section>
+
+<!-- 7 -->
+<section class="page">
+  <h1>7. الخدمات والأسعار الافتتاحية</h1>
+  <p>أسعار تقديرية بالريال القطري قابلة للتعديل من لوحة الإدارة. رسوم الزيارة تُخصم من قيمة العمل عند التنفيذ.</p>
+  <table><tr><th>الفئة</th><th>رسوم الزيارة</th><th>الخدمات الفرعية (يبدأ من)</th></tr>
+    <tr><td>صيانة المنازل</td><td>150 ر.ق</td><td>فحص شامل 250 · الأبواب والأقفال 120 · الستائر والإكسسوارات 100 · مكافحة الحشرات 300</td></tr>
+    <tr><td>التكييف والتبريد</td><td>150 ر.ق</td><td>تنظيف وتعقيم سبليت 120 · تعبئة غاز 200 · إصلاح عطل 150 · تركيب جديد 350 · مركزي 500</td></tr>
+    <tr><td>التشطيبات والصيانة العامة</td><td>200 ر.ق</td><td>دهانات 800 · جبس وأسقف 600 · بلاط 400 · نجارة 200 · عزل أسطح 1500</td></tr>
+    <tr><td>الكهرباء</td><td>120 ر.ق</td><td>إصلاح أعطال 120 · إنارة وثريات 100 · تمديدات ومقابس 150 · فحص اللوحة 200</td></tr>
+    <tr><td>السباكة</td><td>120 ر.ق</td><td>كشف تسربات 150 · سخانات 180 · تعقيم خزانات 350 · تسليك 200 · أدوات صحية 150</td></tr>
+    <tr><td>صيانة العزب والاستراحات</td><td>250 ر.ق</td><td>مسابح 400 · حدائق وري 350 · مولدات 300 · خيام ومجالس 600 · تجهيز الموسم 1200</td></tr></table>
+  <table><tr><th>رسوم إضافية</th><th>القيمة</th><th>متى تُطبّق</th></tr>
+    <tr><td>الطلب الطارئ</td><td>100 ر.ق</td><td>عند اختيار «طلب طارئ» للتنفيذ خلال ساعتين تقريباً</td></tr>
+    <tr><td>المسافة</td><td>50 ر.ق</td><td>للعقارات في الشمال والشحانية والخور والذخيرة</td></tr></table>
+</section>
+
+<!-- 8,9 -->
+<section class="page">
+  <h1>8. توحيد البيانات والصيغ</h1>
+  <table><tr><th>البيان</th><th>الصيغة الموحدة</th><th>مثال</th></tr>
+    <tr><td>رقم الجوال</td><td>رمز قطر ثم ثمانية أرقام</td><td class="ltr">+974 5512 3456</td></tr>
+    <tr><td>التاريخ</td><td>اليوم/الشهر/السنة بأرقام موحدة</td><td>الخميس 05/12/2026</td></tr>
+    <tr><td>الوقت</td><td>توقيت الدوحة</td><td>9:30 ص</td></tr>
+    <tr><td>المبالغ</td><td>الرقم ثم «ر.ق»</td><td>450 ر.ق</td></tr>
+    <tr><td>رقم الطلب</td><td>BW-السنة-الرقم التسلسلي</td><td class="ltr">BW-2026-00001</td></tr>
+    <tr><td>العنوان</td><td>المنطقة، البلدية · منطقة · شارع · مبنى</td><td>الدفنة، الدوحة · منطقة 66 · شارع 850 · مبنى 12</td></tr>
+    <tr><td>البلديات</td><td>الثماني بأسمائها الرسمية</td><td>الدوحة، الريان، الوكرة، أم صلال، الخور والذخيرة، الشمال، الظعاين، الشحانية</td></tr></table>
+  <h1 style="margin-top:10mm">9. الأمان والخصوصية</h1>
+  <ul><li>كل الاتصالات مشفرة (HTTPS)، وكلمات المرور محفوظة بتشفير لا يُسترجع.</li>
+    <li>لا يصل التطبيق إلى قاعدة البيانات مباشرة؛ كل عملية تمر بواجهة تتحقق من الجلسة والدور، فلا يرى العميل إلا طلباته ولا يرى الفني إلا مهامه.</li>
+    <li>حماية من تخمين كلمات المرور: إيقاف مؤقت بعد 8 محاولات خاطئة خلال ربع ساعة.</li>
+    <li>سجل عمليات للإدارة، وجلسات دخول تنتهي تلقائياً بعد 60 يوماً.</li>
+    <li>سياسة خصوصية وفق القانون القطري رقم (13) لسنة 2016، وشروط وأحكام منشورة داخل التطبيق.</li>
+    <li>اختبار آلي يومي للتطبيق المنشور بكل الأدوار على الجوال والكمبيوتر.</li></ul>
+</section>
+
+<!-- 10 -->
+<section class="page">
+  <h1>10. الأسئلة الشائعة</h1>
+  <h3>نسيت كلمة المرور، ماذا أفعل؟</h3><p>تواصل مع الدعم من صفحة «الدعم الفني»، ويعيد فريق الإدارة تعيينها لك بعد التحقق من رقم جوالك.</p>
+  <h3>هل يمكنني طلب خدمة لعقار لا أسكنه؟</h3><p>نعم، أضفه في «مدير عقاراتي» واكتب في الملاحظات طريقة الوصول أو اسم الحارس، ويتواصل الفني معك قبل الزيارة.</p>
+  <h3>هل تخدمون العزب خارج المدن؟</h3><p>نعم في البلديات الثماني، وتكفي إضافة الموقع على الخريطة إن لم يكن للعزبة عنوان وطني.</p>
+  <h3>كيف أعرف أن الفني في الطريق؟</h3><p>يصلك إشعار فور ضغط الفني «أنا في الطريق»، وتتغير حالة الطلب في التطبيق.</p>
+  <h3>كيف تصلني الإشعارات؟</h3><p>داخل التطبيق بجرس الإشعارات وعدّاده، وعلى الجهاز بعد تفعيلها من صفحة «الإشعارات».</p>
+  <h3>هل بياناتي محمية؟</h3><p>نعم، راجع القسم 9 وسياسة الخصوصية داخل التطبيق.</p>
+  <h3>كيف أنضم فنياً إلى المنصة؟</h3><p>من «الدعم الفني» اختر موضوع «الانضمام كفني»، ويتواصل معك فريق الإدارة.</p>
+</section>
+
+<!-- 11 -->
+<section class="page">
+  <h1>11. المراحل القادمة</h1>
+  <table><tr><th>الميزة</th><th>القيمة المضافة</th></tr>
+    <tr><td>التحقق برمز SMS عند التسجيل</td><td>تأكيد ملكية رقم الجوال واستعادة كلمة المرور ذاتياً (يتطلب التعاقد مع مزود رسائل قطري)</td></tr>
+    <tr><td>الدفع الإلكتروني</td><td>بطاقات NAPS وفيزا وماستركارد وApple Pay عبر بوابة دفع قطرية (يتطلب السجل التجاري وحساب البوابة)</td></tr>
+    <tr><td>تتبع الفني على الخريطة</td><td>موقع الفني ووقت الوصول المتوقع لحظياً</td></tr>
+    <tr><td>إشعارات فورية خارج التطبيق</td><td>تنبيهات أندرويد وآيفون حتى عند إغلاق التطبيق</td></tr>
+    <tr><td>العقود الدورية الآلية</td><td>إنشاء زيارات الباقات تلقائياً قبل موعدها</td></tr>
+    <tr><td>صور ومقاطع مع الطلب</td><td>يرفق العميل صورة العطل، ويرفق الفني صور ما قبل العمل وبعده</td></tr>
+    <tr><td>محفظة الفني والمقاولين</td><td>المستحقات والعمولات والتسويات الشهرية</td></tr>
+    <tr><td>النشر في المتاجر</td><td>Google Play (ملف AAB جاهز) وApp Store (يتطلب حساب مطوّر Apple)</td></tr>
+    <tr><td>الواجهة الإنجليزية</td><td>لخدمة المقيمين غير الناطقين بالعربية</td></tr></table>
+</section>
+
+<!-- نبذة عن المؤلف -->
+<section>
+  <h1>نبذة عن المؤلف</h1>
+  <div class="bio"><div class="mark">د. م</div><div>
+    <p><b>د. مصطفى</b>، باحثٌ متخصص في <b>الاقتصاد الإسلامي</b>، يجمع بين التأصيل العلمي والتطبيق العملي، ويؤمن بأن عمارة الأرض وإتقان العمل وصيانة الأمانات من صميم مقاصد الاقتصاد في الإسلام. يقود من خلال «منجز لخدمات الأعمال» في الدوحة مسيرةً من المنصات والتطبيقات العربية التي تخدم المجتمع وتيسّر حياة الناس.</p>
+    <p>وفي هذا اليوم، الثالث من ديسمبر 2026، أنجز:</p>
+    <ul><li>العرضَ الفني والتجاري الشامل لتطبيق «بيتك وعزبتك» لخدمات صيانة المنازل والعزب في السوق القطري.</li>
+      <li>إطلاقَ النسخة الأولى من «بيتك وعزبتك» بتطبيقات العميل والفني ولوحة الإدارة، على الويب وآيفون وأندرويد والكمبيوتر.</li>
+      <li>هذا الكتيبَ دليلاً رسمياً للاستخدام والتشغيل.</li>
+      <li>تطويرَ «نُجيمة من منجز» و«كيدز تيوب من منجز» للمشاهدة الآمنة للأطفال ونسخهما على الأجهزة.</li></ul>
+    <p>ومن أعماله في منجز: «بركات» النظام المصرفي الإسلامي، و«بصيرة كولر» لكشف هوية المتصل، و«سند»، و«مشوار» للملاحة العربية في قطر، وغيرها من المنصات المعرفية والخدمية، إلى جانب أبحاثه ومؤلفاته في الاقتصاد الإسلامي.</p>
+    <div class="quote">«الاقتصادُ في الإسلام عمارةٌ للأرض بالحق، وإتقانٌ للعمل، وحفظٌ للأمانة؛ وكلُّ بيتٍ يُصان هو نعمةٌ تُحفَظ وثروةٌ تُستبقى.»<small>د. مصطفى</small></div>
+  </div></div>
+  <div class="end">بيتك وعزبتك · أحد منتجات منجز لخدمات الأعمال · الدوحة، قطر<br><span class="ltr">+974 5160 0498</span> · munijizqa@gmail.com · <span class="ltr">munjiz-qa.github.io/baytak</span></div>
+</section>
+
+<script src="../assets/icons.js"></script>
+<script>document.getElementById('logo').innerHTML = ICONS.logo.replace(/var\(--navy\)/g,'#16326f').replace(/var\(--gold\)/g,'#d9a83a');</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "بيتك وعزبتك",
+  "short_name": "بيتك وعزبتك",
+  "description": "صيانة المنازل والعزب والاستراحات في قطر. أحد منتجات منجز.",
+  "id": "/baytak/",
+  "start_url": "/baytak/?source=pwa",
+  "scope": "/baytak/",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f1f4fa",
+  "theme_color": "#16326f",
+  "categories": ["lifestyle", "utilities", "business"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "طلب صيانة جديد", "url": "/baytak/#/new?reset=1", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "سجل الطلبات", "url": "/baytak/#/orders", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
