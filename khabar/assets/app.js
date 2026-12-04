@@ -78,9 +78,10 @@ const prepBrief=b=>{b.zones.forEach(z=>{z.all=z.all||z.items;z.items=z.all.filte
 async function fullBrief(){if(!BRIEF||!BRIEF.lite)return;try{BRIEF=prepBrief(await getJSON('data/brief.json'))}catch(e){}}
 async function load(briefId){
   const bu=briefId?`data/archive/${briefId}.json`:'data/brief.json',lite=!briefId&&VIEW==='today';
+  const cl=getJSON('data/climate.json').catch(()=>null);
   const [b,h,a,ar,lg,ab,ms]=await Promise.all([lite?getJSON('data/brief-home.json').catch(()=>getJSON(bu)):getJSON(bu),getJSON('data/headlines.json').catch(()=>null),getJSON('data/admin.json').catch(()=>null),getJSON('data/archive/index.json').catch(()=>null),getJSON('data/ledger.json').catch(()=>null),getJSON('data/breaking.json').catch(()=>null),getJSON('data/marsad.json').catch(()=>null)]);
   // أخبار المناخ (كل خبر من جهتين مستقلتين) تُعرض مع كل خلاصة، ولا يتعطل شيء إن لم تتوفر
-  CLIM=await getJSON('data/climate.json').catch(()=>null);
+  CLIM=await cl;
   // الخلاصة الآلية تحمل عناوين كل لغة من مصادرها، فلا يظهر في كل لغة إلا ما نُشر بها
   prepBrief(b);
   BRIEF=b;HEAD=h;if(a)ADMIN=Object.assign({breaking:null,hidden:[],marsad_hidden:[]},a);ARCH=ar;LEDGER=lg;AUTOB=ab;MARSAD=ms;
@@ -612,16 +613,19 @@ function render(){
   else viewToday();
   if(render.keep)scrollTo(0,y);render.keep=true;
 }
+const domReady=()=>document.readyState==='loading'?new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true})):Promise.resolve();
 async function route(){
   const h=location.hash.slice(1)||'today';const prev=VIEW;VIEW=h;if(h!==prev)QUERY='';
-  try{
+  // الخلاصة والقسم العسكري والأقسام والدول ملفات مستقلة، فتُطلب معاً لا واحداً بعد الآخر
+  await Promise.all([(async()=>{try{
     if(h.startsWith('b-')){await load(h.slice(2))}
     else if(!BRIEF||(prev.startsWith('b-'))){await load()}
     if(h!=='today')await fullBrief();
-  }catch(e){console.error(e);BRIEF=null}
-  try{await loadMil()}catch(e){}
-  try{if(window.KD)await KD.load()}catch(e){}
-  try{if(window.KC)await KC.load()}catch(e){}
+  }catch(e){console.error(e);BRIEF=null}})(),
+  loadMil().catch(()=>{}),
+  // ملفا الأقسام والدول (desks.js وcountries.js) يُنفَّذان بعد app.js، فيُنتظر اكتمال تحميل الصفحة قبل طلب بياناتهما
+  domReady().then(()=>window.KD&&KD.load()).catch(()=>{}),
+  domReady().then(()=>window.KC&&KC.load()).catch(()=>{})]);
   render.keep=false;render();if(prev!==VIEW)scrollTo(0,0);
   if(window.KD){KD.hit(VIEW);KD.ld()}
 }
