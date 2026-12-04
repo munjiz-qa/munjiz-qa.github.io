@@ -27,11 +27,13 @@ jobs:
       - name: Publish test screenshots
         if: always()
         run: |
-          mkdir -p kidstube/qa && cp web-shots/*.png kidstube/qa/ 2>/dev/null || true
           git config user.name "Munjiz Bot"; git config user.email "munijizqa@gmail.com"
-          git add kidstube/qa; git diff --cached --quiet && exit 0
-          git commit -qm "كيدز تيوب: صور الاختبار الشامل"
-          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p kidstube/qa && cp web-shots/*.png kidstube/qa/ 2>/dev/null || true
+            git add kidstube/qa; git diff --cached --quiet && exit 0
+            git commit -qm "كيدز تيوب: صور الاختبار الشامل" && git push -q origin HEAD:main && exit 0; sleep $((i*5))
+          done; exit 1
 
   android:
     runs-on: ubuntu-latest
@@ -99,11 +101,13 @@ jobs:
       - name: Publish emulator screenshot
         working-directory: repo
         run: |
-          mkdir -p kidstube/qa && cp ../out/android-home.png kidstube/qa/android-emulator.png
           git config user.name "Munjiz Bot"; git config user.email "munijizqa@gmail.com"
-          git add kidstube/qa; git diff --cached --quiet && exit 0
-          git commit -qm "كيدز تيوب: صورة التشغيل على محاكي أندرويد"
-          for i in 1 2 3 4; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep $((i*5)); done
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p kidstube/qa && cp ../out/android-home.png kidstube/qa/android-emulator.png
+            git add kidstube/qa; git diff --cached --quiet && exit 0
+            git commit -qm "كيدز تيوب: صورة التشغيل على محاكي أندرويد" && git push -q origin HEAD:main && exit 0; sleep $((i*5))
+          done; exit 1
 
   desktop:
     strategy:
