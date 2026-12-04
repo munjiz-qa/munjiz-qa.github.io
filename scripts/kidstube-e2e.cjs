@@ -109,6 +109,21 @@ const check = (c, m) => (c ? ok : bad).push(m);
     check(errs.length === 0, `${label}: لا أخطاء في الصفحة ${errs.join(' | ')}`);
     await ctx.close();
   }
+  // المحاكي التفاعلي (أسرة تجريبية مستقلة)
+  { const ctx = await b.newContext({ viewport: { width: 1440, height: 940 }, locale: 'ar' }); const p = await ctx.newPage();
+    await p.goto(BASE + 'simulator.html'); const f = p.frameLocator('#frame');
+    await f.locator('.kid').first().waitFor({ timeout: 20000 });
+    check(await f.locator('.kid').count() === 2, 'المحاكي: أسرة تجريبية بطفلين');
+    await p.screenshot({ path: `${OUT}/sim-01-pick.png` });
+    await f.locator('.kid').first().click(); await f.locator('.vid').first().waitFor(); await p.waitForTimeout(2500);
+    await p.screenshot({ path: `${OUT}/sim-02-kid.png` });
+    await f.locator('#lock').click(); for (const k of '1234') await f.locator(`.pad button[data-k="${k}"]`).click();
+    await f.locator('.tabs [data-t="report"]').click(); await p.click('#role [data-r="parent"]'); await p.waitForTimeout(800);
+    check(await f.locator('.tabs').count() === 1, 'المحاكي: دخول ولي الأمر بالرمز 1234');
+    await p.screenshot({ path: `${OUT}/sim-03-parent.png` });
+    await p.click('#dev [data-d="tablet"]'); await p.click('#role [data-r="admin"]'); await p.waitForTimeout(2500);
+    await p.screenshot({ path: `${OUT}/sim-04-admin-tablet.png` });
+    await ctx.close(); }
   await b.close();
   console.log('نجح:\n✓ ' + ok.join('\n✓ '));
   if (bad.length) { console.log('فشل:\n✗ ' + bad.join('\n✗ ')); process.exit(1); }
