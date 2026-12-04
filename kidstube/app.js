@@ -2,7 +2,9 @@
    البيانات كلها محفوظة في هذا الجهاز فقط. لا حسابات ولا تتبّع. */
 (() => {
 'use strict';
-const KEY = 'kidstube.v1', ADMIN_KEY = 'kidstube.admin.v1';
+// وضع المحاكاة (?demo): أسرة تجريبية في مخزن مستقل لا يمس بيانات الأسرة الحقيقية.
+const DEMO = /[?&]demo\b/.test(location.search);
+const KEY = DEMO ? 'kidstube.demo.v1' : 'kidstube.v1', ADMIN_KEY = 'kidstube.admin.v1';
 const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -28,6 +30,12 @@ const NO_MUSIC = /بدون موسيقى|بدون موسيقي|بدون ايقا�
 const blank = () => ({ v: 1, pin: '', created: today(), profiles: [], hidden: [], added: [], history: [], usage: {}, settings: { breakEvery: 20, breakLen: 1 }, pinChanged: false });
 function load() { try { return Object.assign(blank(), JSON.parse(localStorage.getItem(KEY)) || {}); } catch { return blank(); } }
 let S = load();
+if (DEMO && !S.pin) {
+  const u = {}; for (let i = 0; i < 7; i++) { const d = new Date(Date.now() - i * 864e5); u[fmtDate(d)] = { d1: 600 + ((i * 377) % 1500), d2: 300 + ((i * 211) % 700) }; }
+  S = Object.assign(blank(), { pin: '1234', pinChanged: true, usage: u, demoSeed: true, profiles: [
+    { id: 'd1', name: 'يوسف', avatar: '🦁', age: '4-7', limit: 45, bedOn: false, bedFrom: '20:00', bedTo: '07:00', cats: [], noMusic: false },
+    { id: 'd2', name: 'سلمى', avatar: '🐰', age: '1-3', limit: 20, bedOn: false, bedFrom: '19:30', bedTo: '07:00', cats: [], noMusic: false }] });
+}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const adminCfg = () => { try { return JSON.parse(localStorage.getItem(ADMIN_KEY)) || {}; } catch { return {}; } };
 
@@ -89,6 +97,7 @@ const footer = () => `<div class="foot">كيدز تيوب من <a href="https://
 // ---------- البداية ----------
 let current = null; // الطفل الحالي
 function start() {
+  if (DEMO && S.demoSeed && LIB.length) { S.demoSeed = false; LIB.slice(0, 8).forEach((v, i) => S.history.push({ pid: i % 3 ? 'd1' : 'd2', id: v.id, t: v.t, at: Date.now() - (i + 1) * 3.6e6, sec: 180 + i * 40 })); save(); }
   if (!S.pin) return welcome();
   if (!S.profiles.length) return editKid(null, true);
   pickKid();
@@ -434,6 +443,7 @@ function tSettings(el) {
 // ---------- التشغيل ----------
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !NATIVE) navigator.serviceWorker.register('sw.js').catch(() => {});
 document.addEventListener('contextmenu', e => { if (!e.target.closest('input,textarea')) e.preventDefault(); });
+if (DEMO) { const b = document.createElement('div'); b.className = 'demo-badge'; b.textContent = 'وضع المحاكاة · رمز ولي الأمر 1234'; document.body.append(b); }
 loadLib().then(start);
 window.__kidstube = { get state() { return S; }, get lib() { return LIB; }, isBlocked };
 })();

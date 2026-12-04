@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محاكي كيدز تيوب</title>
+<meta name="description" content="جرّب كيدز تيوب على الجوال والجهاز اللوحي والكمبيوتر بأدوار الطفل وولي الأمر والمدير، بأسرة تجريبية لا تمس بياناتك.">
+<link rel="icon" href="https://munjiz-qa.github.io/kidstube/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap">
+<style>
+:root{--night:#2f2a7a;--night2:#1d6f8f;--star:#ffc94d;--ink:#1d2340;--soft:#eef0fb;--line:#dfe3f3}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;background:linear-gradient(160deg,var(--night),var(--night2));color:#fff;min-height:100vh}
+header{display:flex;align-items:center;gap:14px;padding:16px 22px;flex-wrap:wrap}
+header img{width:46px;height:46px}
+header h1{font-size:24px;margin:0}
+header p{margin:0;opacity:.85;font-size:14px}
+.grow{flex:1}
+.seg{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:none;color:#fff;font:inherit;font-size:15px;padding:7px 16px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--star);color:#3a2600;font-weight:700}
+main{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:22px;padding:6px 22px 26px;align-items:start}
+.guide{background:#fff;color:var(--ink);border-radius:22px;padding:18px 20px;box-shadow:0 10px 30px #0003}
+.guide h2{margin:0 0 6px;font-size:20px}
+.guide .who{font-size:14px;color:#5a6286;margin-bottom:10px}
+.guide ol{margin:0;padding-inline-start:22px;line-height:1.9;font-size:15px}
+.guide .cred{margin-top:12px;background:var(--soft);border-radius:14px;padding:10px 12px;font-size:14px}
+.guide .cred b{direction:ltr;unicode-bidi:embed}
+.guide .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.guide .acts button,.guide .acts a{border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;background:var(--night);color:#fff}
+.guide .acts .ghost{background:var(--soft);color:var(--ink)}
+.stage{display:grid;place-items:center;min-height:calc(100vh - 120px)}
+.device{background:#0c0f22;border-radius:42px;padding:14px;box-shadow:0 30px 60px #0006,inset 0 0 0 2px #2c3157;transition:width .35s,height .35s,border-radius .35s;position:relative}
+.device iframe{width:100%;height:100%;border:0;border-radius:30px;background:#fff;display:block}
+.device.phone{width:390px;height:800px}
+.device.tablet{width:820px;height:640px;border-radius:34px}
+.device.tablet iframe{border-radius:22px}
+.device.desktop{width:min(1180px,100%);height:700px;border-radius:16px;padding:30px 12px 12px}
+.device.desktop iframe{border-radius:6px}
+.device.desktop::before{content:"";position:absolute;top:11px;right:16px;width:46px;height:9px;background:radial-gradient(circle,#ff6b6b 4px,transparent 5px) 0 0/16px 9px repeat-x}
+.note{font-size:13px;opacity:.85;text-align:center;margin-top:12px}
+@media (max-width:900px){main{grid-template-columns:1fr}.device.phone{width:min(390px,100%);height:740px}.device.tablet,.device.desktop{width:100%;height:600px}.stage{min-height:0}}
+</style></head>
+<body>
+<header>
+  <img src="https://munjiz-qa.github.io/kidstube/assets/mark.svg" alt="">
+  <div class="grow"><h1>محاكي كيدز تيوب</h1><p>تجربة كاملة بأسرة تجريبية، دون أي أثر على بيانات أسرتكم.</p></div>
+  <div class="seg" id="dev"><button data-d="phone" class="on">📱 جوال</button><button data-d="tablet">📲 جهاز لوحي</button><button data-d="desktop">💻 كمبيوتر</button></div>
+  <div class="seg" id="role"><button data-r="kid" class="on">🧒 الطفل</button><button data-r="parent">👨‍👩‍👧 ولي الأمر</button><button data-r="admin">🛡️ المدير</button></div>
+</header>
+<main>
+  <section class="guide" id="guide"></section>
+  <section><div class="stage"><div class="device phone" id="device"><iframe id="frame" title="كيدز تيوب" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe></div></div>
+  <p class="note">المحاكي يعرض التطبيق الحقيقي المنشور نفسه. المقاطع تعمل عند الاتصال بالإنترنت.</p></section>
+</main>
+<script>
+(function () {
+  var BASE = /munjiz-qa\.github\.io$/.test(location.hostname) || location.hostname === 'localhost' ? './' : 'https://munjiz-qa.github.io/kidstube/';
+  var ROLES = {
+    kid: { t: 'جولة الطفل', w: 'أسرة تجريبية فيها يوسف (4 إلى 7 سنوات) وسلمى (سنة إلى 3 سنوات).', src: 'index.html?demo',
+      steps: ['اختر صورة «يوسف» من شاشة «من سيشاهد الآن؟».', 'تنقّل بين الأقسام الملوّنة: قرآني، أخلاقي، أتعلّم، أناشيد...', 'اضغط أي مقطع، ثم زر التشغيل في وسط الشاشة.', 'جرّب الأزرار الكبيرة: تشغيل وإيقاف، ±10 ثوانٍ، السابق والتالي، الصوت، تكبير الصورة، ملء الشاشة.', 'ارجع واختر «سلمى» لترى واجهة الصغار المبسّطة بالصور فقط.'] },
+    parent: { t: 'جولة ولي الأمر', w: 'اضغط القفل 🔒 أعلى شاشة الطفل للدخول إلى لوحة أولياء الأمور.', src: 'index.html?demo', cred: 'رمز ولي الأمر في المحاكي: <b>1234</b>',
+      steps: ['اختر طفلاً، ثم اضغط القفل 🔒 وأدخل الرمز 1234.', 'تبويب «الأطفال»: عدّل الوقت اليومي ووقت النوم والأقسام المسموحة.', 'تبويب «التقرير»: دقائق المشاهدة في آخر سبعة أيام.', 'تبويب «السجل»: كل ما شوهد بتاريخه ووقته، مع زر الإخفاء.', 'تبويب «المكتبة»: ابحث وأخفِ أي مقطع، أو أضف مقطعاً تثق به.'] },
+    admin: { t: 'جولة مدير النظام', w: 'لوحة الجهة المشرفة: القنوات المعتمدة والمرشّح والحظر والنشر.', src: 'admin.html', cred: 'البريد: <b>admin@kidstube.qa</b><br>كلمة المرور: <b>KidsTube@2026</b>',
+      steps: ['سجّل الدخول ببيانات المدير الظاهرة أدناه.', '«نظرة عامة»: حجم المكتبة وتوزيعها على الأقسام والأعمار.', '«القنوات»: أوقف قناة فتختفي مقاطعها فوراً، أو اقترح قناة جديدة.', '«المرشّح» و«حظر مقطع»: أضف كلمات محظورة أو احظر مقطعاً برابطه.', '«النشر»: نزّل ملف الإعدادات الموحّد لتعميم التعديلات على كل الأجهزة.'] }
+  };
+  var role = 'kid', frame = document.getElementById('frame'), guide = document.getElementById('guide'), dev = document.getElementById('device');
+  function render() {
+    var r = ROLES[role];
+    guide.innerHTML = '<h2>' + r.t + '</h2><div class="who">' + r.w + '</div><ol>' + r.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' + (r.cred ? '<div class="cred">' + r.cred + '</div>' : '') +
+      '<div class="acts"><button id="reset">↺ بدء المحاكاة من جديد</button><a class="ghost" target="_blank" rel="noopener" href="' + BASE + (role === 'admin' ? 'admin.html' : '') + '">فتح التطبيق الحقيقي</a><a class="ghost" target="_blank" rel="noopener" href="' + BASE + 'download.html">تنزيل التطبيقات</a></div>';
+    document.getElementById('reset').onclick = function () { try { frame.contentWindow.localStorage.removeItem('kidstube.demo.v1'); } catch (e) {} load(true); };
+  }
+  function load(fresh) { frame.src = BASE + ROLES[role].src + (fresh ? (ROLES[role].src.indexOf('?') > 0 ? '&' : '?') + 'r=' + Date.now() : ''); }
+  function seg(id, fn) { var el = document.getElementById(id); el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; el.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); fn(b); }); }
+  seg('dev', function (b) { dev.className = 'device ' + b.dataset.d; });
+  seg('role', function (b) { var prev = ROLES[role].src; role = b.dataset.r; render(); if (ROLES[role].src !== prev) load(); });
+  if (innerWidth < 700) { dev.className = 'device phone'; }
+  render(); load();
+})();
+</script>
+</body></html>

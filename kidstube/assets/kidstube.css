@@ -172,3 +172,5 @@ h1{font-size:clamp(30px,6vw,44px);margin:12px 0 4px;font-weight:800}
 }
 @media (max-height:480px){.pctl{padding-top:20px;gap:6px}.pbtn{min-width:42px;height:42px;font-size:16px}.pbtn.big{width:56px;height:56px}.phint{bottom:130px}}
 [hidden]{display:none!important}
+.demo-badge{position:fixed;bottom:10px;left:10px;z-index:40;background:#1f2a5c;color:#ffd35c;font-size:12px;padding:5px 12px;border-radius:999px;box-shadow:0 2px 8px #0004;pointer-events:none}
+#player:not([hidden])~.demo-badge{display:none}
