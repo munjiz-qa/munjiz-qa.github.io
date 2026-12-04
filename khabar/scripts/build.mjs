@@ -6,6 +6,7 @@
 // الاستخدام: node khabar/scripts/build.mjs
 import {readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync} from 'node:fs';
 
+const OG_ALT = 'شعار عبدو نيوز (Abdo News) مع فقاعة حوار وعلامة تحقق، وعبارة «خلاصة يومك الموثّقة من الدوحة إلى العالم»';
 const K = 'khabar/', DATA = K + 'data/', SITE = 'https://munjiz-qa.github.io/abdo-news/';
 const rj = (f, d) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch (e) { return d; } };
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -83,8 +84,8 @@ mkdirSync(K + 's', {recursive: true});
 const share = (file, title, desc, to, date) => writeFileSync(K + 's/' + file, `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(cut(title, 90))} | عبدو نيوز</title><meta name="description" content="${esc(cut(desc, 200))}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="عبدو نيوز"><meta property="og:title" content="${esc(cut(title, 110))}"><meta property="og:description" content="${esc(cut(desc, 200))}">
-<meta property="og:image" content="${SITE}assets/og.png"><meta property="og:url" content="${SITE}s/${file}"><meta property="article:published_time" content="${esc(date)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(cut(title, 110))}"><meta name="twitter:description" content="${esc(cut(desc, 200))}"><meta name="twitter:image" content="${SITE}assets/og.png">
+<meta property="og:image" content="${SITE}assets/og.png"><meta property="og:image:alt" content="${OG_ALT}"><meta property="og:url" content="${SITE}s/${file}"><meta property="article:published_time" content="${esc(date)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(cut(title, 110))}"><meta name="twitter:description" content="${esc(cut(desc, 200))}"><meta name="twitter:image" content="${SITE}assets/og.png"><meta name="twitter:image:alt" content="${OG_ALT}">
 <link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0;url=../${to}"></head>
 <body style="font-family:Tahoma,sans-serif;padding:24px"><p>${esc(title)}</p><p><a href="../${to}">اقرأ الخبر بمصادره في «عبدو نيوز»</a></p></body></html>
 `);
