@@ -32,10 +32,20 @@ jobs:
         env:
           UPLOAD_KEYSTORE: ${{ secrets.BASIRA_UPLOAD_KEYSTORE }}
           UPLOAD_PASS: ${{ secrets.BASIRA_UPLOAD_PASS }}
+          DIRECT_KEYSTORE: ${{ secrets.BASIRA_CALLER_DIRECT_KEYSTORE }}
+          DIRECT_PASS: ${{ secrets.BASIRA_CALLER_DIRECT_PASS }}
         run: |
-          if [ -n "$UPLOAD_KEYSTORE" ]; then
-            echo "$UPLOAD_KEYSTORE" | base64 -d > "$RUNNER_TEMP/key.p12"
+          if [ -n "$UPLOAD_KEYSTORE" ] && [ -n "$UPLOAD_PASS" ]; then
+            echo "::add-mask::$UPLOAD_PASS"
+            printf '%s' "$UPLOAD_KEYSTORE" | base64 -d > "$RUNNER_TEMP/key.p12"
             echo "BC_KEYSTORE=$RUNNER_TEMP/key.p12" >> $GITHUB_ENV; echo "BC_KEY_PASS=$UPLOAD_PASS" >> $GITHUB_ENV; echo "BC_KEY_ALIAS=basira-upload" >> $GITHUB_ENV
+          elif [ -n "$DIRECT_KEYSTORE" ] && [ -n "$DIRECT_PASS" ]; then
+            echo "::add-mask::$DIRECT_PASS"
+            printf '%s' "$DIRECT_KEYSTORE" | base64 -d > "$RUNNER_TEMP/key.p12"
+            echo "BC_KEYSTORE=$RUNNER_TEMP/key.p12" >> $GITHUB_ENV; echo "BC_KEY_PASS=$DIRECT_PASS" >> $GITHUB_ENV; echo "BC_KEY_ALIAS=basira-caller" >> $GITHUB_ENV
+          else
+            echo "::error::مفتاح التوقيع غير متاح. أضف سرّي المستودع BASIRA_CALLER_DIRECT_KEYSTORE و BASIRA_CALLER_DIRECT_PASS."
+            exit 1
           fi
       - name: Build APK and AAB
         run: gradle --no-daemon -Pvc=${{ github.run_number }} assembleRelease bundleRelease
