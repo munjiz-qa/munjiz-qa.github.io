@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T05:55:53+03:00",
+ "updated": "2026-12-05T05:56:47+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -719,63 +719,57 @@
     "en": "Posted price, excluding workmanship"
    },
    "now": {
+    "d": "2026-12-05",
+    "v": 5770.0,
+    "src": [
+     "br-2026-12-05-am-dn-gold5"
+    ]
+   },
+   "prev": {
     "d": "2026-12-04",
     "v": 5765.0,
     "src": [
      "br-2026-12-04-nt-ew-g4p",
      "br-2026-12-04-nt-y7-g4p"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-03",
-    "v": 5820.0,
-    "src": [
-     "br-2026-12-04-am-wt-gold3",
-     "br-2026-12-04-am-mas-gold3"
     ],
-    "chg": -55.0,
-    "pct": -0.95
+    "chg": 5.0,
+    "pct": 0.09
    },
    "week": {
-    "d": "2026-11-27",
-    "v": 5810.0,
+    "d": "2026-11-28",
+    "v": 5800.0,
     "src": [
-     "br-2026-11-28-am-elb-gold27n",
-     "br-2026-11-28-am-msr-gold27n"
+     "br-2026-11-29-nt-y7-gold28n",
+     "br-2026-11-29-nt-ms-gold28b"
     ],
-    "chg": -45.0,
-    "pct": -0.77
+    "chg": -30.0,
+    "pct": -0.52
    },
    "month": {
-    "d": "2026-11-04",
-    "v": 6250.0,
+    "d": "2026-11-05",
+    "v": 6265.0,
     "src": [
-     "br-2026-11-05-md-c24-gold5",
-     "br-2026-11-05-md-om-gold4"
+     "br-2026-11-05-nt-bn-gold5c"
     ],
-    "chg": -485.0,
-    "pct": -7.76
+    "chg": -495.0,
+    "pct": -7.9
    },
    "est": {
     "tier": "b",
-    "lo": 5593.0,
-    "hi": 5937.0,
-    "until": "2026-12-11",
+    "lo": 5599.0,
+    "hi": 5941.0,
+    "until": "2026-12-12",
     "sessions": 20,
-    "avg_move": 1.34,
+    "avg_move": 1.33,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.34%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 1.34%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.33%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 1.33%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 44,
+   "sessions": 45,
    "spark": [
-    [
-     "2026-10-25",
-     6275
-    ],
     [
      "2026-10-26",
      6290
@@ -931,6 +925,10 @@
     [
      "2026-12-04",
      5765.0
+    ],
+    [
+     "2026-12-05",
+     5770.0
     ]
    ]
   },
@@ -1609,10 +1607,19 @@
   }
  ],
  "record": {
-  "total": 10,
+  "total": 11,
   "scored": 1,
   "hits": 1,
   "items": [
+   {
+    "id": "goldeg",
+    "made": "2026-12-05",
+    "base": 5770.0,
+    "tier": "b",
+    "lo": 5599.0,
+    "hi": 5941.0,
+    "until": "2026-12-12"
+   },
    {
     "id": "xau",
     "made": "2026-12-04",
@@ -1882,41 +1889,23 @@
    "date": "2026-11-30",
    "url": "https://www.qatar-tribune.com/article/267197/latest-news/qatarenergy-announces-fuel-prices-for-december"
   },
-  "br-2026-11-05-md-c24-gold5": {
-   "ar": "القاهرة 24",
-   "en": "Cairo 24",
+  "br-2026-11-05-nt-bn-gold5c": {
+   "ar": "بلدنا اليوم",
+   "en": "Baladna Elyoum",
    "date": "2026-11-05",
-   "url": "https://www.cairo24.com/2524058"
+   "url": "https://www.baladnaelyoum.com/1161473"
   },
-  "br-2026-11-05-md-om-gold4": {
-   "ar": "أصول مصر",
-   "en": "Osoul Misr",
-   "date": "2026-11-04",
-   "url": "https://www.osoulmisrmagazine.com/451771"
+  "br-2026-11-29-nt-y7-gold28n": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-11-28",
+   "url": "https://www.youm7.com/story/2026/11/28/x/7635860"
   },
-  "br-2026-11-28-am-elb-gold27n": {
-   "ar": "صدى البلد",
-   "en": "Sada El Balad",
-   "date": "2026-11-27",
-   "url": "https://www.elbalad.news/7196655"
-  },
-  "br-2026-11-28-am-msr-gold27n": {
+  "br-2026-11-29-nt-ms-gold28b": {
    "ar": "مصراوي",
    "en": "Masrawy",
-   "date": "2026-11-27",
-   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/27/3085279"
-  },
-  "br-2026-12-04-am-wt-gold3": {
-   "ar": "الوطن",
-   "en": "El Watan News",
-   "date": "2026-12-03",
-   "url": "https://www.elwatannews.com/news/details/8409590"
-  },
-  "br-2026-12-04-am-mas-gold3": {
-   "ar": "مصراوي",
-   "en": "Masrawy",
-   "date": "2026-12-03",
-   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/3/3088635/سعر-الذهب-اليوم-في-مصر-يواصل-الصعود-وعيار-21-يرتفع-110-جنيهات"
+   "date": "2026-11-28",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/28/3085735"
   },
   "br-2026-12-04-nt-ew-g4p": {
    "ar": "الوطن",
@@ -2043,6 +2032,12 @@
    "en": "Arab News",
    "date": "2026-12-03",
    "url": "https://www.arabnews.com/finance/closing-bell-saudi-stocks-edge-higher-tadawul-closes-at-10224-3015079"
+  },
+  "br-2026-12-05-am-dn-gold5": {
+   "ar": "الدولة نيوز",
+   "en": "Al Dawla News",
+   "date": "2026-12-05",
+   "url": "https://www.aldawlanews.com/1395027"
   }
  }
 }
