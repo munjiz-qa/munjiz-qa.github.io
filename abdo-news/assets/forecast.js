@@ -139,7 +139,7 @@ function renderResult(f) {
   const c = country(ST.c), box = $('#result'); box.textContent = '';
   const card = el('div', 'fc-card'); card.style.setProperty('--oc', f.color);
   const top = el('div', 'fc-card-top');
-  const h = el('h2', null, N(c)); const tag = el('span', 'fc-tag', N(OUT[f.outlook])); tag.style.background = f.color;
+  const h = el('h2', null, N(c)); const tag = el('span', 'fc-tag', N(OUT[f.outlook])); tag.style.setProperty('--fcc', f.color);
   top.append(h, tag);
   const sub = el('p', 'mute fc-sub', `${aspectName(ST.a)} · ${N(HZ[ST.h])} · ${N(SCN[ST.s])}`);
   const big = el('p', 'fc-big');

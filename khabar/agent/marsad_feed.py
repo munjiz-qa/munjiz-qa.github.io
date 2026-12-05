@@ -20,15 +20,20 @@ SERIES = ROOT / 'marsad' / 'series.json'
 
 # معرّف المؤشر في «الأسواق» ← معرّف المرصد، والوحدة المتوقعة (بداية نص الوحدة العربية)، وأقصى تغير معقول بين قراءتين متتاليتين،
 # وكلمة يجب أن ترد في ملاحظة الرقم ليطابق مقياس المؤشر (لا تُخلط في سلسلة واحدة قراءتان بمقياسين مختلفين).
-# لا يُغذّى من الخلاصات: برنت (المرصد يسجل سعر التسوية، والخلاصة سعر التداول)، والأونصة (المرصد الإغلاق الفوري،
+# برنت يُغذّى فقط حين تنص الملاحظة على أن الرقم سعر التسوية (بدايتها «تسوية»)، فهو مقياس المرصد.
+# لا يُغذّى من الخلاصات: الأونصة (المرصد الإغلاق الفوري،
 # والخلاصة العقود الآجلة)، والدولار أمام الجنيه (المرصد سعر البنك المركزي، والخلاصة سعر البنك الأهلي).
 MAP = {
     'qse': ('qse', 'نقطة', 0.15, 'إغلاق'), 'tasi': ('tasi', 'نقطة', 0.15, 'إغلاق'), 'dfm': ('dfm', 'نقطة', 0.15, 'إغلاق'),
     'egx30': ('egx30', 'نقطة', 0.15, 'إغلاق'), 'spx': ('spx', 'نقطة', 0.15, 'إغلاق'),
+    'brent': ('brent', 'دولار', 0.25, re.compile(r'^\s*(سعر\s+)?(ال)?تسوية')),
     'goldeg': ('goldeg', 'جنيه', 0.15, ''), 'gold21eg': ('goldeg', 'جنيه', 0.15, ''),
     'goldqa': ('goldqa', 'ريال', 0.15, ''),
     'qasuper': ('fuel95', 'ريال', 0.2, ''),
 }
+
+
+MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر']
 
 
 def num(s):
@@ -66,7 +71,8 @@ def main():
                 continue
             v = num(m.get('value'))
             src = [x for x in (m.get('src') or []) if x in (b.get('sources') or {})]
-            if must and must not in ((m.get('note') or {}).get('ar') or ''):
+            note = (m.get('note') or {}).get('ar') or ''
+            if must and not (must.search(note) if hasattr(must, 'search') else must in note):
                 skipped.append((b['id'], m['id'], 'ليس سعر إغلاق')); continue
             if v is None or len(src) < 1 or not (m.get('unit') or {}).get('ar', '').startswith(unit):
                 skipped.append((b['id'], m['id'], 'قيمة أو وحدة أو مصدر')); continue
@@ -78,6 +84,15 @@ def main():
             if (ds[-1] - ds[0]).days > 2 or any(not str(x.get('url', '')).startswith('https://') for x in S):
                 skipped.append((b['id'], m['id'], 'تواريخ متباعدة أو رابط')); continue
             d = ds[0].isoformat()
+            # إن نصّت الملاحظة على يوم القراءة («إغلاق الخميس 3 ديسمبر») وكان قريباً من تاريخ المصادر، يُعتمد هو
+            nd = re.search(r'(\d{1,2})\s+(' + '|'.join(MONTHS) + ')', note)
+            if nd:
+                try:
+                    x = date(ds[0].year, MONTHS.index(nd.group(2)) + 1, int(nd.group(1)))
+                    if x > ds[-1]: x = x.replace(year=x.year - 1)
+                    if 0 <= (ds[-1] - x).days <= 3: d = x.isoformat()
+                except ValueError:
+                    pass
             if mid == 'fuel95':
                 # سعر شهري يُعلن آخر الشهر للشهر التالي: يُسجَّل بتاريخ سريانه (أول الشهر)، كبقية قراءات المؤشر
                 x = ds[0]
