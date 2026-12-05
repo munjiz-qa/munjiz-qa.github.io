@@ -9,8 +9,9 @@ const $ = (s, r = document) => r.querySelector(s);
 const app = $('#app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = n => String(n).padStart(2, '0');
-// صيغة موحّدة في كل التطبيق: 2026/12/03 و 18:45
+// مفتاح التخزين اليومي بصيغة 2026/12/03 (لا يتغير حفاظاً على السجل المحفوظ)، والعرض بصيغة منجز الموحّدة 03/12/2026 و 18:45
 const fmtDate = d => `${d.getFullYear()}/${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}`;
+const showDate = k => String(k).split('/').reverse().join('/');
 const fmtTime = d => `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
 const today = () => fmtDate(new Date());
 const mins = s => Math.floor(s / 60);
@@ -384,7 +385,7 @@ function tReport(el) {
   el.innerHTML = S.profiles.map(p => {
     const vals = days.map(d => (S.usage[d] || {})[p.id] || 0), mx = Math.max(p.limit * 60, ...vals, 1);
     const top = Object.entries(S.history.filter(h => h.pid === p.id).reduce((a, h) => (a[h.id] = (a[h.id] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]).slice(0, 3);
-    return `<div class="card"><h3>${p.avatar} ${esc(p.name)}: آخر 7 أيام</h3><div class="bars">${days.map((d, i) => `<div class="bar"><span>${d}</span><div class="bg"><i style="width:${vals[i] / mx * 100}%"></i></div><span>${mins(vals[i])} د</span></div>`).join('')}</div>
+    return `<div class="card"><h3>${p.avatar} ${esc(p.name)}: آخر 7 أيام</h3><div class="bars">${days.map((d, i) => `<div class="bar"><span>${showDate(d)}</span><div class="bg"><i style="width:${vals[i] / mx * 100}%"></i></div><span>${mins(vals[i])} د</span></div>`).join('')}</div>
     <p style="margin-top:12px">المجموع: ${fmtDur(vals.reduce((a, b) => a + b, 0))} · الحد اليومي ${p.limit} دقيقة</p>
     ${top.length ? `<p>الأكثر مشاهدة: ${top.map(([id, n]) => esc(cleanTitle((S.history.find(h => h.id === id) || {}).t || '')) + ` (${n})`).join('، ')}</p>` : ''}</div>`;
   }).join('');
@@ -392,7 +393,7 @@ function tReport(el) {
 function tHistory(el) {
   const hid = new Set(S.hidden);
   el.innerHTML = `<div class="card"><h3>ما شاهده الأطفال</h3><p>يمكنكم إخفاء أي مقطع فلا يظهر مرة أخرى.</p><div class="list">${S.history.slice(0, 120).map(h => { const p = S.profiles.find(x => x.id === h.pid) || {}; const d = new Date(h.at);
-    return `<div class="item ${hid.has(h.id) ? 'off' : ''}"><img src="${thumb(h.id)}" alt="" loading="lazy"><div class="tx"><b>${esc(cleanTitle(h.t))}</b><small>${p.avatar || ''} ${esc(p.name || '')} · ${fmtDate(d)} ${fmtTime(d)} · ${fmtDur(h.sec || 0)}</small></div><button class="btn line sm" data-h="${h.id}">${hid.has(h.id) ? 'إظهار' : 'إخفاء'}</button></div>`; }).join('') || '<p>لا يوجد سجل بعد.</p>'}</div>
+    return `<div class="item ${hid.has(h.id) ? 'off' : ''}"><img src="${thumb(h.id)}" alt="" loading="lazy"><div class="tx"><b>${esc(cleanTitle(h.t))}</b><small>${p.avatar || ''} ${esc(p.name || '')} · ${showDate(fmtDate(d))} ${fmtTime(d)} · ${fmtDur(h.sec || 0)}</small></div><button class="btn line sm" data-h="${h.id}">${hid.has(h.id) ? 'إظهار' : 'إخفاء'}</button></div>`; }).join('') || '<p>لا يوجد سجل بعد.</p>'}</div>
     ${S.history.length ? '<button class="btn line sm" id="clr" style="margin-top:12px">مسح السجل</button>' : ''}</div>`;
   el.querySelectorAll('[data-h]').forEach(b => b.onclick = () => { toggleHide(b.dataset.h); tHistory(el); });
   if ($('#clr', el)) $('#clr', el).onclick = e => { if (e.target.dataset.sure) { S.history = []; save(); tHistory(el); } else { e.target.dataset.sure = 1; e.target.textContent = 'اضغط مرة أخرى للتأكيد'; } };
