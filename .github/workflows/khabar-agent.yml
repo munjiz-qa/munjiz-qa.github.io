@@ -51,7 +51,10 @@ jobs:
         run: python3 khabar/agent/verify.py
       - name: Marsad (مرصد المقارنات)
         if: steps.m.outputs.mode == 'verify' || steps.m.outputs.mode == 'brief'
-        run: python3 khabar/agent/marsad.py build
+        run: |
+          # تغذية المرصد بأرقام «الأسواق» المنشورة في الخلاصات، كلٌّ بمصادره، ثم البناء
+          python3 khabar/agent/marsad_feed.py
+          python3 khabar/agent/marsad.py build
       - name: Commit if changed
         if: steps.m.outputs.mode != 'skip'
         run: |

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05T05:50:10+03:00",
+ "updated": "2026-12-05T05:55:53+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -17,76 +17,181 @@
     "en": "Session close"
    },
    "now": {
-    "d": "2026-10-25",
-    "v": 8615.48,
+    "d": "2026-12-03",
+    "v": 10289.41,
     "src": [
-     "sharq-qse-1025"
+     "br-2026-12-04-nt-sh-qse3p",
+     "br-2026-12-04-nt-qna-qse3p"
     ]
    },
    "prev": {
-    "d": "2026-10-22",
-    "v": 8611.1,
+    "d": "2026-12-02",
+    "v": 10262.45,
     "src": [
-     "alamssar-qse-1022"
+     "br-2026-12-03-am-qna-qse2p"
     ],
-    "chg": 4.38,
-    "pct": 0.05
+    "chg": 26.96,
+    "pct": 0.26
    },
    "week": {
-    "d": "2026-10-18",
-    "v": 8633.57,
+    "d": "2026-11-26",
+    "v": 10020.18,
     "src": [
-     "sharq-qse-1018"
+     "br-2026-11-29-md-mars-qse26",
+     "br-2026-11-29-md-mub-qsew26"
     ],
-    "chg": -18.09,
-    "pct": -0.21
+    "chg": 269.23,
+    "pct": 2.69
    },
    "month": {
-    "d": "2026-09-23",
-    "v": 9545.54,
+    "d": "2026-11-03",
+    "v": 9614.07,
     "src": [
-     "sharq-qse-0923"
+     "br-2026-11-04-am-eb-qse",
+     "br-2026-11-04-am-br-gulf4"
     ],
-    "chg": -930.06,
-    "pct": -9.74
+    "chg": 675.34,
+    "pct": 7.02
    },
    "est": {
-    "tier": "c",
-    "have": 4,
-    "need": 15,
-    "reason": {
-     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 4.",
-     "en": "Estimates start automatically after 15 documented sessions; 4 recorded so far."
+    "tier": "b",
+    "lo": 10126.58,
+    "hi": 10452.24,
+    "until": "2026-12-10",
+    "sessions": 20,
+    "avg_move": 0.71,
+    "basis": {
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.71%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 0.71%, extended over 5 sessions around the latest value."
     }
    },
-   "note": {
-    "ar": "تحرك المؤشر في نطاق ضيق خلال الأسبوع، لكنه ما زال أدنى بنحو عُشر قيمته مما كان عليه قبل شهر، فالهبوط الكبير وقع قبل منتصف أكتوبر.",
-    "en": "The index moved in a narrow range this week, but it is still about a tenth below its level a month ago: the big drop came before mid-October.",
-    "src": [
-     "sharq-qse-1025",
-     "sharq-qse-1018",
-     "sharq-qse-0923"
-    ],
-    "date": "2026-10-26"
-   },
-   "stale": true,
-   "sessions": 4,
+   "note": null,
+   "stale": false,
+   "sessions": 34,
    "spark": [
-    [
-     "2026-09-23",
-     9545.54
-    ],
-    [
-     "2026-10-18",
-     8633.57
-    ],
-    [
-     "2026-10-22",
-     8611.1
-    ],
     [
      "2026-10-25",
      8615.48
+    ],
+    [
+     "2026-10-26",
+     8852.0
+    ],
+    [
+     "2026-10-27",
+     9151.0
+    ],
+    [
+     "2026-10-28",
+     9214.0
+    ],
+    [
+     "2026-10-29",
+     9151.18
+    ],
+    [
+     "2026-11-01",
+     9575.48
+    ],
+    [
+     "2026-11-02",
+     9590.72
+    ],
+    [
+     "2026-11-03",
+     9614.07
+    ],
+    [
+     "2026-11-04",
+     9884.17
+    ],
+    [
+     "2026-11-05",
+     10066.0
+    ],
+    [
+     "2026-11-08",
+     10014.83
+    ],
+    [
+     "2026-11-09",
+     10108.0
+    ],
+    [
+     "2026-11-10",
+     10177.0
+    ],
+    [
+     "2026-11-11",
+     10124.0
+    ],
+    [
+     "2026-11-12",
+     10028.38
+    ],
+    [
+     "2026-11-15",
+     9848.0
+    ],
+    [
+     "2026-11-16",
+     10107.0
+    ],
+    [
+     "2026-11-17",
+     10079.41
+    ],
+    [
+     "2026-11-18",
+     10078.06
+    ],
+    [
+     "2026-11-19",
+     10062.79
+    ],
+    [
+     "2026-11-21",
+     9919.0
+    ],
+    [
+     "2026-11-22",
+     9955.0
+    ],
+    [
+     "2026-11-23",
+     9977.81
+    ],
+    [
+     "2026-11-24",
+     10051.53
+    ],
+    [
+     "2026-11-25",
+     10024.44
+    ],
+    [
+     "2026-11-26",
+     10020.18
+    ],
+    [
+     "2026-11-29",
+     10024.39
+    ],
+    [
+     "2026-11-30",
+     10250.76
+    ],
+    [
+     "2026-12-01",
+     10227.2
+    ],
+    [
+     "2026-12-02",
+     10262.45
+    ],
+    [
+     "2026-12-03",
+     10289.41
     ]
    ]
   },
@@ -106,55 +211,43 @@
     "en": "Morning posted price"
    },
    "now": {
-    "d": "2026-10-25",
-    "v": 409.28,
+    "d": "2026-11-08",
+    "v": 416.98,
     "src": [
-     "banker-goldqa-1025"
+     "br-2026-12-04-nt-kfh-goldqa8"
     ]
    },
    "prev": {
-    "d": "2026-10-24",
-    "v": 412.19,
+    "d": "2026-11-05",
+    "v": 414.4,
     "src": [
-     "banker-goldqa-1024"
+     "br-2026-11-08-am-bn-goldqa"
     ],
-    "chg": -2.91,
-    "pct": -0.71
+    "chg": 2.58,
+    "pct": 0.62
    },
-   "week": {
-    "d": "2026-10-18",
-    "v": 426.33,
-    "src": [
-     "cmub-goldqa-1018"
-    ],
-    "chg": -17.05,
-    "pct": -4.0
-   },
+   "week": null,
    "month": null,
    "est": {
     "tier": "c",
-    "have": 3,
+    "have": 6,
     "need": 15,
     "reason": {
-     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 3.",
-     "en": "Estimates start automatically after 15 documented sessions; 3 recorded so far."
+     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 6.",
+     "en": "Estimates start automatically after 15 documented sessions; 6 recorded so far."
     }
    },
-   "note": {
-    "ar": "تبع الذهب في قطر الهبوط العالمي، فخسر جرام عيار 21 نحو 4% في أسبوع.",
-    "en": "Gold in Qatar followed the global decline: the 21K gram lost about 4% in a week.",
-    "src": [
-     "banker-goldqa-1025",
-     "cmub-goldqa-1018"
-    ],
-    "date": "2026-10-26"
-   },
+   "note": null,
    "stale": true,
-   "sessions": 3,
+   "sessions": 6,
    "spark": [
     [
      "2026-10-18",
      426.33
+    ],
+    [
+     "2026-10-23",
+     420.78
     ],
     [
      "2026-10-24",
@@ -163,6 +256,14 @@
     [
      "2026-10-25",
      409.28
+    ],
+    [
+     "2026-11-05",
+     414.4
+    ],
+    [
+     "2026-11-08",
+     416.98
     ]
    ]
   },
@@ -182,24 +283,21 @@
     "en": "Monthly price set by QatarEnergy"
    },
    "now": {
-    "d": "2026-10-01",
+    "d": "2026-12-01",
     "v": 2.1,
     "src": [
-     "marsal-fuel-0930"
+     "br-2026-12-04-nt-pen-fuel30p",
+     "br-2026-12-04-nt-qt-fuel30p"
     ]
    },
    "prev": null,
    "week": null,
    "month": {
-    "d": "2026-09-01",
+    "d": "2026-11-01",
     "v": 2.1,
     "src": [
-     "marsal-fuel-0930"
+     "br-2026-11-30-md-to-fuel"
     ],
-    "note": {
-     "ar": "ثابت دون تغيير في أكتوبر وفق المصدر",
-     "en": "Unchanged in October per the source"
-    },
     "chg": 0.0,
     "pct": 0.0
    },
@@ -210,23 +308,16 @@
      "en": "A price set by monthly decision, so no statistical estimate."
     }
    },
-   "note": {
-    "ar": "ثبّتت قطر للطاقة سعر السوبر 95 والديزل لشهر أكتوبر وخفّضت الممتاز 91. وتُعلن أسعار نوفمبر في آخر أيام أكتوبر.",
-    "en": "QatarEnergy held Super 95 and diesel for October and cut Premium 91. November prices are announced at the end of October.",
-    "src": [
-     "marsal-fuel-0930"
-    ],
-    "date": "2026-10-26"
-   },
-   "stale": true,
-   "sessions": 2,
+   "note": null,
+   "stale": false,
+   "sessions": 4,
    "spark": [
     [
-     "2026-09-01",
+     "2026-11-01",
      2.1
     ],
     [
-     "2026-10-01",
+     "2026-12-01",
      2.1
     ]
    ]
@@ -247,75 +338,162 @@
     "en": "Session close"
    },
    "now": {
-    "d": "2026-10-25",
-    "v": 9438,
+    "d": "2026-12-03",
+    "v": 10223.76,
     "src": [
-     "dora-tasi-1025"
+     "br-2026-12-04-nt-an-tasi3p"
     ]
    },
    "prev": {
-    "d": "2026-10-22",
-    "v": 9695.86,
+    "d": "2026-12-02",
+    "v": 10208.54,
     "src": [
-     "alsaudi-tasi-1022"
+     "br-2026-12-03-md-an-tasi2p"
     ],
-    "chg": -257.86,
-    "pct": -2.66
+    "chg": 15.22,
+    "pct": 0.15
    },
    "week": {
-    "d": "2026-10-18",
-    "v": 10189.77,
+    "d": "2026-11-26",
+    "v": 9923.65,
     "src": [
-     "slaati-tasi-1018"
+     "br-2026-11-29-md-urg-tasi26"
     ],
-    "chg": -751.77,
-    "pct": -7.38
+    "chg": 300.11,
+    "pct": 3.02
    },
    "month": {
-    "d": "2026-09-27",
-    "v": 10681.84,
+    "d": "2026-11-03",
+    "v": 9876.0,
     "src": [
-     "madina-tasi-0927"
+     "br-2026-11-04-am-br-gulf4"
     ],
-    "chg": -1243.84,
-    "pct": -11.64
+    "chg": 347.76,
+    "pct": 3.52
    },
    "est": {
-    "tier": "c",
-    "have": 4,
-    "need": 15,
-    "reason": {
-     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 4.",
-     "en": "Estimates start automatically after 15 documented sessions; 4 recorded so far."
+    "tier": "b",
+    "lo": 10070.93,
+    "hi": 10376.59,
+    "until": "2026-12-10",
+    "sessions": 20,
+    "avg_move": 0.67,
+    "basis": {
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.67%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 0.67%, extended over 5 sessions around the latest value."
     }
    },
-   "note": {
-    "ar": "فقد المؤشر نحو 411 نقطة في الأسبوع المنتهي يوم الخميس وفق الوطن السعودية، ثم تراجع بقوة مجدداً يوم الأحد.",
-    "en": "The index lost about 411 points in the week to Thursday, according to Al Watan, then fell sharply again on Sunday.",
-    "src": [
-     "watan-tasi-1024",
-     "dora-tasi-1025"
-    ],
-    "date": "2026-10-26"
-   },
-   "stale": true,
-   "sessions": 4,
+   "note": null,
+   "stale": false,
+   "sessions": 30,
    "spark": [
-    [
-     "2026-09-27",
-     10681.84
-    ],
-    [
-     "2026-10-18",
-     10189.77
-    ],
-    [
-     "2026-10-22",
-     9695.86
-    ],
     [
      "2026-10-25",
      9438
+    ],
+    [
+     "2026-10-26",
+     9761.78
+    ],
+    [
+     "2026-10-27",
+     9986.0
+    ],
+    [
+     "2026-10-28",
+     10023.0
+    ],
+    [
+     "2026-10-29",
+     9922.0
+    ],
+    [
+     "2026-11-01",
+     9838.28
+    ],
+    [
+     "2026-11-02",
+     9883.0
+    ],
+    [
+     "2026-11-03",
+     9876.0
+    ],
+    [
+     "2026-11-04",
+     10039.0
+    ],
+    [
+     "2026-11-05",
+     10095.0
+    ],
+    [
+     "2026-11-08",
+     10016.92
+    ],
+    [
+     "2026-11-09",
+     10107.0
+    ],
+    [
+     "2026-11-10",
+     10168.1
+    ],
+    [
+     "2026-11-11",
+     10308.0
+    ],
+    [
+     "2026-11-12",
+     10326.47
+    ],
+    [
+     "2026-11-15",
+     10258.0
+    ],
+    [
+     "2026-11-16",
+     10264.0
+    ],
+    [
+     "2026-11-17",
+     10253.0
+    ],
+    [
+     "2026-11-18",
+     10200.16
+    ],
+    [
+     "2026-11-19",
+     10158.9
+    ],
+    [
+     "2026-11-22",
+     9960.44
+    ],
+    [
+     "2026-11-25",
+     9914.0
+    ],
+    [
+     "2026-11-26",
+     9923.65
+    ],
+    [
+     "2026-11-29",
+     10009.22
+    ],
+    [
+     "2026-11-30",
+     10121.91
+    ],
+    [
+     "2026-12-02",
+     10208.54
+    ],
+    [
+     "2026-12-03",
+     10223.76
     ]
    ]
   },
@@ -335,42 +513,105 @@
     "en": "Session close"
    },
    "now": {
-    "d": "2026-10-23",
-    "v": 5734.19,
+    "d": "2026-12-04",
+    "v": 6755.66,
     "src": [
-     "ey-dfm-1024"
-    ],
-    "note": {
-     "ar": "إغلاق الأسبوع",
-     "en": "Weekly close"
-    }
+     "br-2026-12-04-nt-bu-uae4n",
+     "br-2026-12-04-nt-brec-uae4n"
+    ]
    },
-   "prev": null,
-   "week": null,
-   "month": null,
+   "prev": {
+    "d": "2026-11-30",
+    "v": 6754.21,
+    "src": [
+     "br-2026-12-01-am-edge-mkt30n"
+    ],
+    "chg": 1.45,
+    "pct": 0.02
+   },
+   "week": {
+    "d": "2026-11-27",
+    "v": 6575.0,
+    "src": [
+     "br-2026-11-30-pm-kt-dfm27",
+     "br-2026-11-30-pm-tn-dfm27"
+    ],
+    "chg": 180.66,
+    "pct": 2.75
+   },
+   "month": {
+    "d": "2026-11-04",
+    "v": 6041.0,
+    "src": [
+     "br-2026-11-05-md-br-gulf5"
+    ],
+    "chg": 714.66,
+    "pct": 11.83
+   },
    "est": {
     "tier": "c",
-    "have": 1,
+    "have": 14,
     "need": 15,
     "reason": {
-     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 1.",
-     "en": "Estimates start automatically after 15 documented sessions; 1 recorded so far."
+     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 14.",
+     "en": "Estimates start automatically after 15 documented sessions; 14 recorded so far."
     }
    },
-   "note": {
-    "ar": "أول قراءة في سجل المرصد لهذا المؤشر، وتكتمل المقارنات مع تسجيل الجلسات القادمة.",
-    "en": "The first reading of this index in the Marsad ledger. Comparisons fill in as new sessions are recorded.",
-    "src": [
-     "ey-dfm-1024"
-    ],
-    "date": "2026-10-26"
-   },
-   "stale": true,
-   "sessions": 1,
+   "note": null,
+   "stale": false,
+   "sessions": 14,
    "spark": [
     [
-     "2026-10-23",
-     5734.19
+     "2026-10-29",
+     5818.0
+    ],
+    [
+     "2026-11-02",
+     5808.0
+    ],
+    [
+     "2026-11-03",
+     5811.0
+    ],
+    [
+     "2026-11-04",
+     6041.0
+    ],
+    [
+     "2026-11-05",
+     6043.0
+    ],
+    [
+     "2026-11-09",
+     6087.0
+    ],
+    [
+     "2026-11-10",
+     6170.0
+    ],
+    [
+     "2026-11-11",
+     6221.0
+    ],
+    [
+     "2026-11-16",
+     6212.0
+    ],
+    [
+     "2026-11-17",
+     6248.0
+    ],
+    [
+     "2026-11-27",
+     6575.0
+    ],
+    [
+     "2026-11-30",
+     6754.21
+    ],
+    [
+     "2026-12-04",
+     6755.66
     ]
    ]
   },
@@ -478,73 +719,59 @@
     "en": "Posted price, excluding workmanship"
    },
    "now": {
-    "d": "2026-10-26",
-    "v": 6290,
+    "d": "2026-12-04",
+    "v": 5765.0,
     "src": [
-     "khf-gold-1026"
+     "br-2026-12-04-nt-ew-g4p",
+     "br-2026-12-04-nt-y7-g4p"
     ]
    },
    "prev": {
-    "d": "2026-10-25",
-    "v": 6275,
+    "d": "2026-12-03",
+    "v": 5820.0,
     "src": [
-     "c24-gold-1025"
+     "br-2026-12-04-am-wt-gold3",
+     "br-2026-12-04-am-mas-gold3"
     ],
-    "chg": 15,
-    "pct": 0.24
+    "chg": -55.0,
+    "pct": -0.95
    },
    "week": {
-    "d": "2026-10-19",
-    "v": 6270,
+    "d": "2026-11-27",
+    "v": 5810.0,
     "src": [
-     "dostor-gold-1019"
+     "br-2026-11-28-am-elb-gold27n",
+     "br-2026-11-28-am-msr-gold27n"
     ],
-    "chg": 20,
-    "pct": 0.32
+    "chg": -45.0,
+    "pct": -0.77
    },
    "month": {
-    "d": "2026-09-24",
-    "v": 6235,
+    "d": "2026-11-04",
+    "v": 6250.0,
     "src": [
-     "ahram-gold-0924"
+     "br-2026-11-05-md-c24-gold5",
+     "br-2026-11-05-md-om-gold4"
     ],
-    "note": {
-     "ar": "سعر الشراء المعلن",
-     "en": "Posted buy price"
-    },
-    "chg": 55,
-    "pct": 0.88
+    "chg": -485.0,
+    "pct": -7.76
    },
    "est": {
-    "tier": "c",
-    "have": 4,
-    "need": 15,
-    "reason": {
-     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 4.",
-     "en": "Estimates start automatically after 15 documented sessions; 4 recorded so far."
+    "tier": "b",
+    "lo": 5593.0,
+    "hi": 5937.0,
+    "until": "2026-12-11",
+    "sessions": 20,
+    "avg_move": 1.34,
+    "basis": {
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.34%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 1.34%, extended over 5 sessions around the latest value."
     }
    },
-   "note": {
-    "ar": "رغم هبوط الأونصة عالمياً خلال الأسبوع، بقي جرام عيار 21 في مصر شبه ثابت، لأن صعود الدولار أمام الجنيه عوّض أثر الهبوط العالمي على السعر المحلي.",
-    "en": "Although the ounce fell globally this week, the 21K gram in Egypt barely moved, because the dollar's rise against the pound offset the global drop in the local price.",
-    "src": [
-     "khf-gold-1026",
-     "mgc-gold-2026-10",
-     "alain-usd-1026"
-    ],
-    "date": "2026-10-26"
-   },
-   "stale": true,
-   "sessions": 4,
+   "note": null,
+   "stale": false,
+   "sessions": 44,
    "spark": [
-    [
-     "2026-09-24",
-     6235
-    ],
-    [
-     "2026-10-19",
-     6270
-    ],
     [
      "2026-10-25",
      6275
@@ -552,6 +779,158 @@
     [
      "2026-10-26",
      6290
+    ],
+    [
+     "2026-10-27",
+     6325.0
+    ],
+    [
+     "2026-10-28",
+     6395.0
+    ],
+    [
+     "2026-10-29",
+     6360.0
+    ],
+    [
+     "2026-10-30",
+     6345.0
+    ],
+    [
+     "2026-10-31",
+     6160.0
+    ],
+    [
+     "2026-11-01",
+     6125.0
+    ],
+    [
+     "2026-11-02",
+     6130.0
+    ],
+    [
+     "2026-11-03",
+     6140.0
+    ],
+    [
+     "2026-11-04",
+     6250.0
+    ],
+    [
+     "2026-11-05",
+     6265.0
+    ],
+    [
+     "2026-11-06",
+     6240.0
+    ],
+    [
+     "2026-11-07",
+     6210.0
+    ],
+    [
+     "2026-11-08",
+     6225.0
+    ],
+    [
+     "2026-11-09",
+     6245.0
+    ],
+    [
+     "2026-11-10",
+     6170.0
+    ],
+    [
+     "2026-11-11",
+     6100.0
+    ],
+    [
+     "2026-11-12",
+     5975.0
+    ],
+    [
+     "2026-11-13",
+     5975.0
+    ],
+    [
+     "2026-11-14",
+     5960.0
+    ],
+    [
+     "2026-11-15",
+     5975.0
+    ],
+    [
+     "2026-11-16",
+     5910.0
+    ],
+    [
+     "2026-11-17",
+     5905.0
+    ],
+    [
+     "2026-11-18",
+     5795.0
+    ],
+    [
+     "2026-11-19",
+     5730.0
+    ],
+    [
+     "2026-11-20",
+     5475.0
+    ],
+    [
+     "2026-11-21",
+     5465.0
+    ],
+    [
+     "2026-11-22",
+     5520.0
+    ],
+    [
+     "2026-11-23",
+     5720.0
+    ],
+    [
+     "2026-11-24",
+     5640.0
+    ],
+    [
+     "2026-11-25",
+     5495.0
+    ],
+    [
+     "2026-11-26",
+     5630.0
+    ],
+    [
+     "2026-11-27",
+     5810.0
+    ],
+    [
+     "2026-11-28",
+     5800.0
+    ],
+    [
+     "2026-11-30",
+     5810.0
+    ],
+    [
+     "2026-12-01",
+     5810.0
+    ],
+    [
+     "2026-12-02",
+     5760.0
+    ],
+    [
+     "2026-12-03",
+     5820.0
+    ],
+    [
+     "2026-12-04",
+     5765.0
     ]
    ]
   },
@@ -571,75 +950,181 @@
     "en": "Session close"
    },
    "now": {
-    "d": "2026-10-25",
-    "v": 49234,
+    "d": "2026-12-03",
+    "v": 50909.0,
     "src": [
-     "c24-egx-1025"
+     "br-2026-12-04-nt-mas-egx3p",
+     "br-2026-12-04-nt-shr-egxw3p"
     ]
    },
    "prev": {
-    "d": "2026-10-22",
-    "v": 51052,
+    "d": "2026-12-02",
+    "v": 51108.0,
     "src": [
-     "c24-egx-1022"
+     "br-2026-12-03-md-mas-egx2p",
+     "br-2026-12-03-md-y7-egx2p"
     ],
-    "chg": -1818,
-    "pct": -3.56
+    "chg": -199.0,
+    "pct": -0.39
    },
    "week": {
-    "d": "2026-10-19",
-    "v": 51098.83,
+    "d": "2026-11-26",
+    "v": 50311.0,
     "src": [
-     "youlyou-egx-1019"
+     "br-2026-11-29-md-mw-egx26",
+     "br-2026-11-29-md-c24-egxc26"
     ],
-    "chg": -1864.83,
-    "pct": -3.65
+    "chg": 598.0,
+    "pct": 1.19
    },
    "month": {
-    "d": "2026-09-24",
-    "v": 53776.69,
+    "d": "2026-11-03",
+    "v": 49255.0,
     "src": [
-     "youlyou-egx-0924"
+     "br-2026-11-04-am-c24-egx"
     ],
-    "chg": -4542.69,
-    "pct": -8.45
+    "chg": 1654.0,
+    "pct": 3.36
    },
    "est": {
-    "tier": "c",
-    "have": 4,
-    "need": 15,
-    "reason": {
-     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 4.",
-     "en": "Estimates start automatically after 15 documented sessions; 4 recorded so far."
+    "tier": "b",
+    "lo": 50055.27,
+    "hi": 51762.73,
+    "until": "2026-12-10",
+    "sessions": 20,
+    "avg_move": 0.75,
+    "basis": {
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.75%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 0.75%, extended over 5 sessions around the latest value."
     }
    },
-   "note": {
-    "ar": "جاءت خسارة الأسبوع كلها تقريباً في جلستين: الخميس بتراجع 3.41% ثم الأحد بتراجع 3.56%.",
-    "en": "Almost all of the week's loss came in two sessions: Thursday, down 3.41%, then Sunday, down 3.56%.",
-    "src": [
-     "c24-egx-1022",
-     "c24-egx-1025"
-    ],
-    "date": "2026-10-26"
-   },
-   "stale": true,
-   "sessions": 4,
+   "note": null,
+   "stale": false,
+   "sessions": 34,
    "spark": [
-    [
-     "2026-09-24",
-     53776.69
-    ],
-    [
-     "2026-10-19",
-     51098.83
-    ],
-    [
-     "2026-10-22",
-     51052
-    ],
     [
      "2026-10-25",
      49234
+    ],
+    [
+     "2026-10-26",
+     48416.0
+    ],
+    [
+     "2026-10-27",
+     50104.0
+    ],
+    [
+     "2026-10-28",
+     49281.0
+    ],
+    [
+     "2026-10-29",
+     49596.0
+    ],
+    [
+     "2026-11-01",
+     48744.01
+    ],
+    [
+     "2026-11-02",
+     48403.14
+    ],
+    [
+     "2026-11-03",
+     49255.0
+    ],
+    [
+     "2026-11-04",
+     50650.0
+    ],
+    [
+     "2026-11-05",
+     51152.0
+    ],
+    [
+     "2026-11-08",
+     50812.0
+    ],
+    [
+     "2026-11-09",
+     51414.0
+    ],
+    [
+     "2026-11-10",
+     52483.0
+    ],
+    [
+     "2026-11-11",
+     52500.47
+    ],
+    [
+     "2026-11-12",
+     52023.37
+    ],
+    [
+     "2026-11-13",
+     52023.0
+    ],
+    [
+     "2026-11-15",
+     52187.0
+    ],
+    [
+     "2026-11-16",
+     52199.0
+    ],
+    [
+     "2026-11-17",
+     51681.62
+    ],
+    [
+     "2026-11-18",
+     51544.8
+    ],
+    [
+     "2026-11-19",
+     51458.0
+    ],
+    [
+     "2026-11-22",
+     49989.79
+    ],
+    [
+     "2026-11-23",
+     50711.0
+    ],
+    [
+     "2026-11-24",
+     50885.33
+    ],
+    [
+     "2026-11-25",
+     50538.66
+    ],
+    [
+     "2026-11-26",
+     50311.0
+    ],
+    [
+     "2026-11-29",
+     50747.0
+    ],
+    [
+     "2026-11-30",
+     51151.0
+    ],
+    [
+     "2026-12-01",
+     51439.0
+    ],
+    [
+     "2026-12-02",
+     51108.0
+    ],
+    [
+     "2026-12-03",
+     50909.0
     ]
    ]
   },
@@ -960,85 +1445,255 @@
     "en": "Session close"
    },
    "now": {
-    "d": "2026-10-23",
-    "v": 7623.68,
+    "d": "2026-12-04",
+    "v": 7296.86,
     "src": [
-     "yahoo-spx-1023"
+     "br-2026-12-04-nt-yf-gspc4n"
     ]
    },
    "prev": {
-    "d": "2026-10-22",
-    "v": 7663.43,
+    "d": "2026-12-03",
+    "v": 7405.7,
     "src": [
-     "abc-spx-1022"
+     "br-2026-12-04-pm-qna-ws4",
+     "br-2026-12-04-pm-wtop-ws4"
     ],
-    "chg": -39.75,
-    "pct": -0.52
+    "chg": -108.84,
+    "pct": -1.47
    },
    "week": {
-    "d": "2026-10-16",
-    "v": 7659.44,
+    "d": "2026-11-27",
+    "v": 7297.49,
     "src": [
-     "abc-spx-1016"
+     "br-2026-11-30-nt-jb-ws27",
+     "br-2026-11-30-nt-tk-ws27"
     ],
-    "chg": -35.76,
-    "pct": -0.47
+    "chg": -0.63,
+    "pct": -0.01
    },
    "month": {
-    "d": "2026-09-25",
-    "v": 7743.41,
+    "d": "2026-11-04",
+    "v": 7688.62,
     "src": [
-     "krmg-spx-0925"
+     "br-2026-11-05-pm-st-close4",
+     "br-2026-11-05-pm-sg-close4"
     ],
-    "chg": -119.73,
-    "pct": -1.55
+    "chg": -391.76,
+    "pct": -5.1
    },
    "est": {
-    "tier": "c",
-    "have": 4,
-    "need": 15,
-    "reason": {
-     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 4.",
-     "en": "Estimates start automatically after 15 documented sessions; 4 recorded so far."
+    "tier": "b",
+    "lo": 7058.66,
+    "hi": 7535.06,
+    "until": "2026-12-11",
+    "sessions": 20,
+    "avg_move": 1.46,
+    "basis": {
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.46%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 1.46%, extended over 5 sessions around the latest value."
     }
    },
-   "note": {
-    "ar": "أنهى المؤشر الأسبوع قرب مستواه قبل أسبوع، وهو أدنى قليلاً مما كان عليه قبل شهر.",
-    "en": "The index ended the week close to its level a week earlier, and slightly below where it stood a month ago.",
-    "src": [
-     "yahoo-spx-1023",
-     "abc-spx-1016",
-     "krmg-spx-0925"
-    ],
-    "date": "2026-10-26"
-   },
-   "stale": true,
-   "sessions": 4,
+   "note": null,
+   "stale": false,
+   "sessions": 31,
    "spark": [
     [
-     "2026-09-25",
-     7743.41
+     "2026-10-26",
+     7677.0
     ],
     [
-     "2026-10-16",
-     7659.44
+     "2026-10-27",
+     7722.6
     ],
     [
-     "2026-10-22",
-     7663.43
+     "2026-10-28",
+     7744.38
     ],
     [
-     "2026-10-23",
-     7623.68
+     "2026-10-29",
+     7720.0
+    ],
+    [
+     "2026-10-30",
+     7580.07
+    ],
+    [
+     "2026-11-02",
+     7541.4
+    ],
+    [
+     "2026-11-03",
+     7568.92
+    ],
+    [
+     "2026-11-04",
+     7688.62
+    ],
+    [
+     "2026-11-05",
+     7353.73
+    ],
+    [
+     "2026-11-06",
+     7376.86
+    ],
+    [
+     "2026-11-09",
+     7549.94
+    ],
+    [
+     "2026-11-11",
+     7619.38
+    ],
+    [
+     "2026-11-12",
+     7592.4
+    ],
+    [
+     "2026-11-13",
+     7561.67
+    ],
+    [
+     "2026-11-16",
+     7416.59
+    ],
+    [
+     "2026-11-17",
+     7340.53
+    ],
+    [
+     "2026-11-18",
+     7323.63
+    ],
+    [
+     "2026-11-19",
+     7175.83
+    ],
+    [
+     "2026-11-20",
+     6910.77
+    ],
+    [
+     "2026-11-23",
+     7237.71
+    ],
+    [
+     "2026-11-24",
+     7201.62
+    ],
+    [
+     "2026-11-25",
+     7182.78
+    ],
+    [
+     "2026-11-27",
+     7297.49
+    ],
+    [
+     "2026-11-30",
+     7344.73
+    ],
+    [
+     "2026-12-02",
+     7401.26
+    ],
+    [
+     "2026-12-03",
+     7405.7
+    ],
+    [
+     "2026-12-04",
+     7296.86
     ]
    ]
   }
  ],
  "record": {
-  "total": 1,
-  "scored": 0,
-  "hits": 0,
+  "total": 10,
+  "scored": 1,
+  "hits": 1,
   "items": [
+   {
+    "id": "xau",
+    "made": "2026-12-04",
+    "base": 3810.1,
+    "tier": "b",
+    "lo": 3638.7,
+    "hi": 3981.5,
+    "until": "2026-12-11"
+   },
+   {
+    "id": "spx",
+    "made": "2026-12-04",
+    "base": 7296.86,
+    "tier": "b",
+    "lo": 7058.5,
+    "hi": 7535.22,
+    "until": "2026-12-11"
+   },
+   {
+    "id": "goldeg",
+    "made": "2026-12-04",
+    "base": 5765.0,
+    "tier": "b",
+    "lo": 5593.0,
+    "hi": 5937.0,
+    "until": "2026-12-11"
+   },
+   {
+    "id": "dfm",
+    "made": "2026-12-04",
+    "base": 6755.66,
+    "tier": "b",
+    "lo": 6551.18,
+    "hi": 6960.14,
+    "until": "2026-12-11"
+   },
+   {
+    "id": "brent",
+    "made": "2026-12-04",
+    "base": 91.56,
+    "tier": "b",
+    "lo": 87.52,
+    "hi": 95.6,
+    "until": "2026-12-11"
+   },
+   {
+    "id": "usdegp",
+    "made": "2026-12-03",
+    "base": 53.97,
+    "tier": "b",
+    "lo": 53.64,
+    "hi": 54.3,
+    "until": "2026-12-10"
+   },
+   {
+    "id": "tasi",
+    "made": "2026-12-03",
+    "base": 10223.76,
+    "tier": "b",
+    "lo": 10065.13,
+    "hi": 10382.39,
+    "until": "2026-12-10"
+   },
+   {
+    "id": "qse",
+    "made": "2026-12-03",
+    "base": 10289.41,
+    "tier": "b",
+    "lo": 10126.58,
+    "hi": 10452.24,
+    "until": "2026-12-10"
+   },
+   {
+    "id": "egx30",
+    "made": "2026-12-03",
+    "base": 50909.0,
+    "tier": "b",
+    "lo": 50055.27,
+    "hi": 51762.73,
+    "until": "2026-12-10"
+   },
    {
     "id": "xau",
     "made": "2026-10-24",
@@ -1046,95 +1701,19 @@
     "tier": "b",
     "lo": 3943.35,
     "hi": 4048.39,
-    "until": "2026-10-31"
+    "until": "2026-10-31",
+    "result": {
+     "d": "2026-11-02",
+     "v": 3956.9,
+     "src": [
+      "br-2026-11-03-pm-cap-close2"
+     ],
+     "hit": true
+    }
    }
   ]
  },
  "sources": {
-  "sharq-qse-1025": {
-   "ar": "الشرق",
-   "en": "Al Sharq",
-   "date": "2026-10-25",
-   "url": "https://al-sharq.com/article/25/10/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D9%85%D8%B1%D8%AA%D9%81%D8%B9%D8%A7-77"
-  },
-  "alamssar-qse-1022": {
-   "ar": "الأمصار",
-   "en": "Al Amssar",
-   "date": "2026-10-22",
-   "url": "https://www.alamssar.com/500305"
-  },
-  "sharq-qse-1018": {
-   "ar": "الشرق",
-   "en": "Al Sharq",
-   "date": "2026-10-18",
-   "url": "https://al-sharq.com/article/18/10/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D9%85%D9%86%D8%AE%D9%81%D8%B6%D8%A7-128"
-  },
-  "sharq-qse-0923": {
-   "ar": "الشرق",
-   "en": "Al Sharq",
-   "date": "2026-09-23",
-   "url": "https://al-sharq.com/article/23/09/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D8%B9%D9%84%D9%89-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-24"
-  },
-  "banker-goldqa-1025": {
-   "ar": "البنكر",
-   "en": "Banker News",
-   "date": "2026-10-25",
-   "url": "https://www.banker.news/157454"
-  },
-  "banker-goldqa-1024": {
-   "ar": "البنكر",
-   "en": "Banker News",
-   "date": "2026-10-24",
-   "url": "https://www.banker.news/157339"
-  },
-  "cmub-goldqa-1018": {
-   "ar": "القاهرة مباشر",
-   "en": "Cairo Mubasher",
-   "date": "2026-10-18",
-   "url": "https://www.cairomubasher.com/242775"
-  },
-  "marsal-fuel-0930": {
-   "ar": "مرسال قطر",
-   "en": "Marsal Qatar",
-   "date": "2026-09-30",
-   "url": "https://marsalqatar.qa/post/91031/%D9%82%D8%B7%D8%B1-%D9%84%D9%84%D8%B7%D8%A7%D9%82%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D9%82%D9%88%D8%AF-%D9%84"
-  },
-  "dora-tasi-1025": {
-   "ar": "صحيفة درة",
-   "en": "Dora",
-   "date": "2026-10-25",
-   "url": "https://dora.sa/508976/"
-  },
-  "alsaudi-tasi-1022": {
-   "ar": "السعودية الإخبارية",
-   "en": "Alsaudi News",
-   "date": "2026-10-22",
-   "url": "https://alsaudi.news/ecconomy/tadawul/2210/111933"
-  },
-  "slaati-tasi-1018": {
-   "ar": "صحيفة سلطي",
-   "en": "Slaati",
-   "date": "2026-10-18",
-   "url": "https://slaati.com/2026/10/18/p2874218.html"
-  },
-  "madina-tasi-0927": {
-   "ar": "المدينة",
-   "en": "Al Madina",
-   "date": "2026-09-27",
-   "url": "https://www.al-madina.com/article/1006951/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/%D8%AA%D8%A7%D8%B3%D9%8A-%D9%8A%D8%BA%D9%84%D9%82-%D9%85%D8%B1%D8%AA%D9%81%D8%B9%D8%A7-%D8%B9%D9%86%D8%AF-%D9%85%D8%B3%D8%AA%D9%88%D9%89-10681-%D9%86%D9%82%D8%B7%D8%A9"
-  },
-  "watan-tasi-1024": {
-   "ar": "الوطن السعودية",
-   "en": "Al Watan (Saudi)",
-   "date": "2026-10-24",
-   "url": "https://www.alwatan.com.sa/article/1187811"
-  },
-  "ey-dfm-1024": {
-   "ar": "الإمارات اليوم",
-   "en": "Emarat Al Youm",
-   "date": "2026-10-24",
-   "url": "https://www.emaratalyoum.com/business/local/2026-10-24-1.2095591"
-  },
   "alain-usd-1026": {
    "ar": "العين الإخبارية",
    "en": "Al Ain News",
@@ -1164,54 +1743,6 @@
    "en": "Alborsaa News",
    "date": "2026-09-24",
    "url": "https://www.alborsaanews.com/2026/09/24/1994733"
-  },
-  "khf-gold-1026": {
-   "ar": "خلف الحدث",
-   "en": "Khalf Elhadth",
-   "date": "2026-10-26",
-   "url": "https://khalfelhadth.com/148528"
-  },
-  "c24-gold-1025": {
-   "ar": "القاهرة 24",
-   "en": "Cairo 24",
-   "date": "2026-10-25",
-   "url": "https://www.cairo24.com/2517760"
-  },
-  "dostor-gold-1019": {
-   "ar": "الدستور",
-   "en": "Al Dostor",
-   "date": "2026-10-19",
-   "url": "https://www.dostor.org/5744728"
-  },
-  "ahram-gold-0924": {
-   "ar": "بوابة الأهرام",
-   "en": "Al-Ahram Gate",
-   "date": "2026-09-24",
-   "url": "https://gate.ahram.org.eg/News/5933286.aspx"
-  },
-  "c24-egx-1025": {
-   "ar": "القاهرة 24",
-   "en": "Cairo 24",
-   "date": "2026-10-25",
-   "url": "https://www.cairo24.com/2517844"
-  },
-  "c24-egx-1022": {
-   "ar": "القاهرة 24",
-   "en": "Cairo 24",
-   "date": "2026-10-22",
-   "url": "https://www.cairo24.com/2516335"
-  },
-  "youlyou-egx-1019": {
-   "ar": "يوليو",
-   "en": "Youlyou",
-   "date": "2026-10-19",
-   "url": "https://www.youlyou.com/76167"
-  },
-  "youlyou-egx-0924": {
-   "ar": "يوليو",
-   "en": "Youlyou",
-   "date": "2026-09-24",
-   "url": "https://www.youlyou.com/60155"
   },
   "asiaone-brent-1023": {
    "ar": "رويترز عبر آسيا ون",
@@ -1249,29 +1780,269 @@
    "date": "2026-09-30",
    "url": "https://mygoldcalc.com/gold-price/2026/09"
   },
-  "yahoo-spx-1023": {
+  "br-2026-11-04-am-br-gulf4": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-03",
+   "url": "https://www.brecorder.com/news/40447229/gulf-bourses-mixed-as-fears-over-us-strikes-offset-iran-saudi-talks"
+  },
+  "br-2026-11-05-md-br-gulf5": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-04",
+   "url": "https://www.brecorder.com/news/40447401/dubai-leads-gulf-gains-as-investors-assess-us-midterm-fallout-and-iran-standoff"
+  },
+  "br-2026-11-30-pm-kt-dfm27": {
+   "ar": "خليج تايمز",
+   "en": "Khaleej Times",
+   "date": "2026-11-27",
+   "url": "https://www.khaleejtimes.com/business/dubai-stocks-wipe-out-all-war-losses-as-banks-and-property-lead-rally"
+  },
+  "br-2026-11-30-pm-tn-dfm27": {
+   "ar": "ذا ناشيونال",
+   "en": "The National",
+   "date": "2026-11-27",
+   "url": "https://www.thenationalnews.com/business/markets/2026/11/27/dubais-stock-market-rises-14-per-cent-in-november/"
+  },
+  "br-2026-12-01-am-edge-mkt30n": {
+   "ar": "ذا إيدج للاستشارات",
+   "en": "The Edge Consultancy",
+   "date": "2026-11-30",
+   "url": "https://edgeconsultancykw.com/middle-east-market-wrap-30-november-2026/"
+  },
+  "br-2026-12-04-nt-bu-uae4n": {
+   "ar": "بزنس أبترن",
+   "en": "Business Upturn",
+   "date": "2026-12-04",
+   "url": "https://businessupturn.com/asia/middle-east-asia/united-arab-emirates/dubai-and-abu-dhabi-stocks-close-higher-on-friday-2/"
+  },
+  "br-2026-12-04-nt-brec-uae4n": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-12-04",
+   "url": "https://www.brecorder.com/news/40452104/uae-markets-climb-as-dib-fab-lead-post-holiday-rebound"
+  },
+  "br-2026-11-04-am-c24-egx": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-03",
+   "url": "https://www.cairo24.com/2523160"
+  },
+  "br-2026-11-29-md-mw-egx26": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-26",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/26/3084942/%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%85%D8%B9-%D8%AE%D8%AA%D8%A7%D9%85-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%AC%D9%84%D8%B3%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A"
+  },
+  "br-2026-11-29-md-c24-egxc26": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-26",
+   "url": "https://www.cairo24.com/2536394"
+  },
+  "br-2026-12-03-md-mas-egx2p": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-02",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/2/3088054/%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%85%D8%B9-%D8%AE%D8%AA%D8%A7%D9%85-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%AC%D9%84%D8%B3%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1"
+  },
+  "br-2026-12-03-md-y7-egx2p": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-02",
+   "url": "https://www.youm7.com/story/2026/12/2/%D9%86%D9%87%D8%A7%D9%8A%D8%A9-%D8%B3%D9%84%D8%B3%D9%84%D8%A9-%D8%B5%D8%B9%D9%88%D8%AF-%D9%84%D9%803-%D8%AC%D9%84%D8%B3%D8%A7%D8%AA-%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D8%A7%D9%86%D8%A8-%D8%AA%D8%B6%D8%BA%D8%B7-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9/7640783"
+  },
+  "br-2026-12-04-nt-mas-egx3p": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-03",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/3/3088582/%D9%87%D8%A8%D9%88%D8%B7-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A-%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%85%D8%B9-%D8%AE%D8%AA%D8%A7%D9%85-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%AC%D9%84%D8%B3%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3"
+  },
+  "br-2026-12-04-nt-shr-egxw3p": {
+   "ar": "الشروق",
+   "en": "Shorouk News",
+   "date": "2026-12-03",
+   "url": "https://www.shorouknews.com/news/view.aspx?cdate=03122026&id=5137a661-102b-4ad1-a405-3e193e25d724"
+  },
+  "br-2026-11-30-md-to-fuel": {
+   "ar": "تايم آوت الدوحة",
+   "en": "Time Out Doha",
+   "date": "2026-11-01",
+   "url": "https://www.timeoutdoha.com/news/qatar-fuel-prices-november-2026-revealed"
+  },
+  "br-2026-12-04-nt-pen-fuel30p": {
+   "ar": "بنينسولا",
+   "en": "The Peninsula",
+   "date": "2026-11-30",
+   "url": "https://thepeninsulaqatar.com/article/30/11/2026/qatarenergy-announces-fuel-prices-for-december-2026"
+  },
+  "br-2026-12-04-nt-qt-fuel30p": {
+   "ar": "قطر تريبيون",
+   "en": "Qatar Tribune",
+   "date": "2026-11-30",
+   "url": "https://www.qatar-tribune.com/article/267197/latest-news/qatarenergy-announces-fuel-prices-for-december"
+  },
+  "br-2026-11-05-md-c24-gold5": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-05",
+   "url": "https://www.cairo24.com/2524058"
+  },
+  "br-2026-11-05-md-om-gold4": {
+   "ar": "أصول مصر",
+   "en": "Osoul Misr",
+   "date": "2026-11-04",
+   "url": "https://www.osoulmisrmagazine.com/451771"
+  },
+  "br-2026-11-28-am-elb-gold27n": {
+   "ar": "صدى البلد",
+   "en": "Sada El Balad",
+   "date": "2026-11-27",
+   "url": "https://www.elbalad.news/7196655"
+  },
+  "br-2026-11-28-am-msr-gold27n": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-27",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/27/3085279"
+  },
+  "br-2026-12-04-am-wt-gold3": {
+   "ar": "الوطن",
+   "en": "El Watan News",
+   "date": "2026-12-03",
+   "url": "https://www.elwatannews.com/news/details/8409590"
+  },
+  "br-2026-12-04-am-mas-gold3": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-03",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/3/3088635/سعر-الذهب-اليوم-في-مصر-يواصل-الصعود-وعيار-21-يرتفع-110-جنيهات"
+  },
+  "br-2026-12-04-nt-ew-g4p": {
+   "ar": "الوطن",
+   "en": "El Watan News",
+   "date": "2026-12-04",
+   "url": "https://www.elwatannews.com/news/details/8409937"
+  },
+  "br-2026-12-04-nt-y7-g4p": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-04",
+   "url": "https://www.youm7.com/story/2026/12/4/سعر-الذهب-اليوم-هبوط-المعدن-الأصفر-رغم-استمرار-مشتريات-البنوك/7642825"
+  },
+  "br-2026-11-08-am-bn-goldqa": {
+   "ar": "بانكير نيوز",
+   "en": "Banker News",
+   "date": "2026-11-05",
+   "url": "https://www.banker.news/158998"
+  },
+  "br-2026-12-04-nt-kfh-goldqa8": {
+   "ar": "خلف الحدث",
+   "en": "Khalf El Hadath",
+   "date": "2026-11-08",
+   "url": "https://khalfelhadth.com/154718"
+  },
+  "br-2026-11-04-am-eb-qse": {
+   "ar": "صدى البلد",
+   "en": "Sada El Balad",
+   "date": "2026-11-03",
+   "url": "https://www.elbalad.news/7166627"
+  },
+  "br-2026-11-29-md-mars-qse26": {
+   "ar": "مرسال قطر (قنا)",
+   "en": "Marsal Qatar (QNA)",
+   "date": "2026-11-26",
+   "url": "https://marsalqatar.qa/post/93418/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D9%85"
+  },
+  "br-2026-11-29-md-mub-qsew26": {
+   "ar": "مباشر",
+   "en": "Mubasher",
+   "date": "2026-11-26",
+   "url": "https://www.mubasher.info/news/21589679/%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D8%AA%D9%86%D8%AE%D9%81%D8%B6-0-42-%D8%AE%D9%84%D8%A7%D9%84-%D8%A3%D8%B3%D8%A8%D9%88%D8%B9"
+  },
+  "br-2026-12-03-am-qna-qse2p": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-02",
+   "url": "https://qna.org.qa/en/news/news-details?id=qse-index-closes-higher&date=2/12/2026"
+  },
+  "br-2026-12-04-nt-sh-qse3p": {
+   "ar": "الشرق",
+   "en": "Al Sharq",
+   "date": "2026-12-03",
+   "url": "https://www.al-sharq.com/article/03/12/2026/مؤشر-بورصة-قطر-يغلق-تداولاته-مرتفعا-83"
+  },
+  "br-2026-12-04-nt-qna-qse3p": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-03",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-12/3/qse-index-closes-higher"
+  },
+  "br-2026-11-03-pm-cap-close2": {
+   "ar": "كاب نوتس «Closing Look»",
+   "en": "Capp Notes \"Closing Look\"",
+   "date": "2026-11-02",
+   "url": "https://cappnotes.substack.com/p/closing-look-monday-november-2-2026"
+  },
+  "br-2026-11-05-pm-st-close4": {
+   "ar": "ستوك تايتان",
+   "en": "Stocktitan",
+   "date": "2026-11-04",
+   "url": "https://www.stocktitan.net/articles/stock-market-today-live-november-4-2026"
+  },
+  "br-2026-11-05-pm-sg-close4": {
+   "ar": "ستراتيجيتز",
+   "en": "Strategitz",
+   "date": "2026-11-04",
+   "url": "https://strategitz.substack.com/p/global-markets-close-november-4-2026"
+  },
+  "br-2026-11-30-nt-jb-ws27": {
+   "ar": "جي بيز نيوز",
+   "en": "JBizNews",
+   "date": "2026-11-27",
+   "url": "https://jbiznews.com/u-s-stocks-close-sharply-higher-in-shortened-black-friday-session-and-post-big-weekly-gains-dow-jones-industrial-average-up-1-18-sp-500-up-1-60-nasdaq-composite-up-2-31/"
+  },
+  "br-2026-11-30-nt-tk-ws27": {
+   "ar": "تريدنغ كي",
+   "en": "TradingKey",
+   "date": "2026-11-27",
+   "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262325775-nasdaq-leads-black-friday-rally-dow-posts-best-week-since-2022-tradingkey"
+  },
+  "br-2026-12-04-pm-qna-ws4": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-04",
+   "url": "https://qna.org.qa/ar-QA/News-Area/News/2026-12/4/موشرات-الاسهم-الامريكية-تغلق-على-تباين"
+  },
+  "br-2026-12-04-pm-wtop-ws4": {
+   "ar": "دبليو تي أو بي (أسوشيتد برس)",
+   "en": "WTOP (AP)",
+   "date": "2026-12-03",
+   "url": "https://wtop.com/news/2026/12/how-major-us-stock-indexes-fared-thursday-12-3-2026/"
+  },
+  "br-2026-12-04-nt-yf-gspc4n": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
-   "date": "2026-10-23",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-october-23-dow-sp-500-nasdaq-tesla-meta-093000521.html"
+   "date": "2026-12-04",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
-  "abc-spx-1022": {
-   "ar": "إيه بي سي نيوز (أسوشيتد برس)",
-   "en": "ABC News (AP)",
-   "date": "2026-10-22",
-   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-10222026-137490327"
+  "br-2026-11-29-md-urg-tasi26": {
+   "ar": "أرجنت نيوز (واس)",
+   "en": "Urgent News (SPA)",
+   "date": "2026-11-26",
+   "url": "https://urgent.news/2026/11/26/saudi-stock-market-closes-higher-at-9-923-points-with-sar-2-4bn-trades"
   },
-  "abc-spx-1016": {
-   "ar": "إيه بي سي نيوز (أسوشيتد برس)",
-   "en": "ABC News (AP)",
-   "date": "2026-10-16",
-   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-friday-10162026-137331951"
+  "br-2026-12-03-md-an-tasi2p": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-12-02",
+   "url": "https://www.arabnews.com/finance/closing-bell-saudi-stocks-gain-051-as-tadawul-reaches-11-session-peak-3014910"
   },
-  "krmg-spx-0925": {
-   "ar": "KRMG (أسوشيتد برس)",
-   "en": "KRMG (AP)",
-   "date": "2026-09-25",
-   "url": "https://krmg.com/2026/09/25/how-major-us-stock-indexes-fared-friday-9-25-2026/"
+  "br-2026-12-04-nt-an-tasi3p": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-12-03",
+   "url": "https://www.arabnews.com/finance/closing-bell-saudi-stocks-edge-higher-tadawul-closes-at-10224-3015079"
   }
  }
 }
