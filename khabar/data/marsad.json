@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T00:17:26+03:00",
+ "updated": "2026-12-06T05:51:23+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -715,22 +715,22 @@
     "en": "Posted price, excluding workmanship"
    },
    "now": {
+    "d": "2026-12-06",
+    "v": 5900.0,
+    "src": [
+     "br-2026-12-06-am-y7-gold6",
+     "br-2026-12-06-am-mas-gold5e"
+    ]
+   },
+   "prev": {
     "d": "2026-12-05",
     "v": 5900.0,
     "src": [
      "br-2026-12-05-nt-elw-gold5",
      "br-2026-12-05-nt-msr-gold5"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-04",
-    "v": 5765.0,
-    "src": [
-     "br-2026-12-04-nt-ew-g4p",
-     "br-2026-12-04-nt-y7-g4p"
     ],
-    "chg": 135.0,
-    "pct": 2.34
+    "chg": 0.0,
+    "pct": 0.0
    },
    "week": {
     "d": "2026-11-28",
@@ -743,34 +743,30 @@
     "pct": 1.72
    },
    "month": {
-    "d": "2026-11-05",
-    "v": 6265.0,
+    "d": "2026-11-06",
+    "v": 6240.0,
     "src": [
-     "br-2026-11-05-nt-bn-gold5c"
+     "br-2026-11-06-pm-eb-gold6e"
     ],
-    "chg": -365.0,
-    "pct": -5.83
+    "chg": -340.0,
+    "pct": -5.45
    },
    "est": {
     "tier": "b",
-    "lo": 5709.0,
-    "hi": 6091.0,
-    "until": "2026-12-12",
+    "lo": 5710.0,
+    "hi": 6090.0,
+    "until": "2026-12-13",
     "sessions": 20,
-    "avg_move": 1.45,
+    "avg_move": 1.44,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.45%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 1.45%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.44%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 1.44%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 45,
+   "sessions": 46,
    "spark": [
-    [
-     "2026-10-26",
-     6290
-    ],
     [
      "2026-10-27",
      6325.0
@@ -925,6 +921,10 @@
     ],
     [
      "2026-12-05",
+     5900.0
+    ],
+    [
+     "2026-12-06",
      5900.0
     ]
    ]
@@ -1656,10 +1656,19 @@
   }
  ],
  "record": {
-  "total": 11,
+  "total": 12,
   "scored": 1,
   "hits": 1,
   "items": [
+   {
+    "id": "goldeg",
+    "made": "2026-12-06",
+    "base": 5900.0,
+    "tier": "b",
+    "lo": 5710.0,
+    "hi": 6090.0,
+    "until": "2026-12-13"
+   },
    {
     "id": "goldeg",
     "made": "2026-12-05",
@@ -1956,11 +1965,11 @@
    "date": "2026-11-30",
    "url": "https://www.qatar-tribune.com/article/267197/latest-news/qatarenergy-announces-fuel-prices-for-december"
   },
-  "br-2026-11-05-nt-bn-gold5c": {
-   "ar": "بلدنا اليوم",
-   "en": "Baladna Elyoum",
-   "date": "2026-11-05",
-   "url": "https://www.baladnaelyoum.com/1161473"
+  "br-2026-11-06-pm-eb-gold6e": {
+   "ar": "صدى البلد",
+   "en": "Sada Elbalad",
+   "date": "2026-11-06",
+   "url": "https://www.elbalad.news/7170076"
   },
   "br-2026-11-29-nt-y7-gold28n": {
    "ar": "اليوم السابع",
@@ -1973,18 +1982,6 @@
    "en": "Masrawy",
    "date": "2026-11-28",
    "url": "https://www.masrawy.com/news/news_economy/details/2026/11/28/3085735"
-  },
-  "br-2026-12-04-nt-ew-g4p": {
-   "ar": "الوطن",
-   "en": "El Watan News",
-   "date": "2026-12-04",
-   "url": "https://www.elwatannews.com/news/details/8409937"
-  },
-  "br-2026-12-04-nt-y7-g4p": {
-   "ar": "اليوم السابع",
-   "en": "Youm7",
-   "date": "2026-12-04",
-   "url": "https://www.youm7.com/story/2026/12/4/سعر-الذهب-اليوم-هبوط-المعدن-الأصفر-رغم-استمرار-مشتريات-البنوك/7642825"
   },
   "br-2026-12-05-nt-elw-gold5": {
    "ar": "الوطن",
@@ -2117,6 +2114,18 @@
    "en": "Arab News",
    "date": "2026-12-03",
    "url": "https://www.arabnews.com/finance/closing-bell-saudi-stocks-edge-higher-tadawul-closes-at-10224-3015079"
+  },
+  "br-2026-12-06-am-y7-gold6": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-06",
+   "url": "https://www.youm7.com/story/2026/12/6/x/7644215"
+  },
+  "br-2026-12-06-am-mas-gold5e": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-05",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/5/3089437/x"
   }
  }
 }
