@@ -17,18 +17,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="assets/mm.css?v=20261125a">
+<link rel="stylesheet" href="assets/mm.css?v=20261206a">
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 80 80" aria-hidden="true"><rect x="5" y="5" width="70" height="70" rx="18" fill="none" stroke="#b8923a" stroke-width="5"/><path d="M22 42l12 12 24-28" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>منجز<small>سجل الطلاب ومجموعات العمل</small></span></a>
-  <nav aria-label="روابط"><a href="#" data-go="register">التسجيل</a><a href="#" data-go="edit">تعديل بياناتي</a><a href="admin.html">الإدارة</a></nav>
+  <nav aria-label="روابط"><a href="#" data-go="register">التسجيل</a><a href="#" data-go="groups">المجموعات</a><a href="#" data-go="copy">نسخ البيانات</a></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
   <span class="uni">🎓 جامعة المنصورة · الدراسات العليا</span>
   <h1>ماجستير <em>الدفعة الثانية 2026</em></h1>
-  <p>سجّل بياناتك مرة واحدة واختر رقم مجموعة العمل التي تنضم إليها. يمكنك العودة في أي وقت لتعديل بياناتك أو تغيير مجموعتك برقم هاتفك.</p>
+  <p>سجّل بياناتك واختر مجموعة عملك (5 طلاب كحد أقصى لكل مجموعة). تستطيع الانتقال بين المجموعات، وكتابة وصف مشروع مجموعتك، ونسخ قوائم الطلاب، كل ذلك برقم هاتفك فقط دون أي حساب أو كلمة مرور.</p>
   <div class="stats">
     <div class="stat"><b class="num" id="sTotal">—</b><span>طالب مسجّل</span></div>
     <div class="stat"><b class="num" id="sGroups">—</b><span>مجموعة عمل</span></div>
@@ -36,8 +36,9 @@
   </div>
   <div class="tabs" role="tablist" aria-label="الأقسام">
     <button role="tab" id="t-register" aria-controls="p-register" aria-selected="true">التسجيل</button>
+    <button role="tab" id="t-groups" aria-controls="p-groups" aria-selected="false">المجموعات والانتقال</button>
+    <button role="tab" id="t-copy" aria-controls="p-copy" aria-selected="false">نسخ البيانات</button>
     <button role="tab" id="t-edit" aria-controls="p-edit" aria-selected="false">تعديل بياناتي</button>
-    <button role="tab" id="t-groups" aria-controls="p-groups" aria-selected="false">المجموعات</button>
   </div>
 </div></section>
 
@@ -89,7 +90,7 @@
         <label class="f full">ملاحظات<textarea name="notes" maxlength="500"></textarea></label>
       </div>
       <div id="editMsg" class="msg" hidden></div>
-      <div class="actions"><button class="btn pri" type="submit">حفظ التعديلات</button></div>
+      <div class="actions"><button class="btn pri" type="submit">حفظ التعديلات</button><button class="btn danger" type="button" id="delMe">حذف تسجيلي</button></div>
     </form>
   </section>
 
@@ -97,20 +98,46 @@
   <section id="p-groups" role="tabpanel" aria-labelledby="t-groups" hidden>
     <div class="card">
       <h2>مجموعات العمل</h2>
-      <p class="sub" id="groupsSub">عدد الطلاب في كل مجموعة يتحدّث لحظياً مع كل تسجيل.</p>
+      <p class="sub" id="groupsSub">كل مجموعة 5 طلاب كحد أقصى. للانتقال اضغط «انتقل إلى هنا» على المجموعة التي تريدها واكتب رقم هاتفك، ولكتابة وصف مشروع مجموعتك اضغط «وصف المشروع».</p>
+      <div class="toolbar"><input type="search" id="gq" placeholder="ابحث عن اسم طالب أو كلمة في وصف المشروع" aria-label="بحث في المجموعات"><select id="gf" aria-label="عرض"><option value="">كل المجموعات</option><option value="open">المجموعات التي بها أماكن</option><option value="full">المجموعات المكتملة</option><option value="noproj">بلا وصف مشروع</option></select></div>
       <div class="groups" id="groupsView"></div>
+    </div>
+  </section>
+
+  <!-- نسخ البيانات -->
+  <section id="p-copy" role="tabpanel" aria-labelledby="t-copy" hidden>
+    <div class="card">
+      <h2>نسخ بيانات الطلاب بأرقام المجموعات</h2>
+      <p class="sub">اختر المجموعة وطريقة الترتيب ثم اضغط «نسخ» والصق القائمة في واتساب أو Word أو Excel. أرقام الهواتف والبريد لا تظهر هنا حفاظاً على خصوصية الطلاب، لأن رقم الهاتف هو مفتاح تعديل بيانات كل طالب.</p>
+      <div class="grid">
+        <label class="f">المجموعة<select id="cg"><option value="">كل المجموعات</option></select></label>
+        <label class="f">الشكل<select id="cfmt"><option value="list">قائمة مرتبة حسب المجموعة</option><option value="table">جدول (رقم المجموعة، الاسم) للصق في Excel</option></select></label>
+        <label class="switch"><input type="checkbox" id="cproj" checked> تضمين وصف المشروع</label>
+        <label class="switch"><input type="checkbox" id="cempty"> تضمين المجموعات الفارغة</label>
+      </div>
+      <label class="f" style="margin-top:14px">المعاينة<textarea id="cout" readonly rows="12" style="min-height:240px;font-size:14.5px"></textarea></label>
+      <div class="actions"><button class="btn pri" type="button" id="cbtn">نسخ القائمة</button><button class="btn ghost" type="button" id="ccsv">تنزيل ملف Excel (CSV)</button></div>
     </div>
   </section>
 </div></main>
 
+<dialog id="act"><form id="actForm" method="dialog" novalidate>
+  <h3 id="actTitle"></h3>
+  <p class="sub" id="actSub" style="color:var(--mute);margin:-4px 0 12px;font-size:14.5px"></p>
+  <label class="f">رقم هاتفك المسجّل <small>للتأكد أنك أحد طلاب الدفعة، مثل 01012345678</small><input name="phone" class="ltrin" inputmode="tel" autocomplete="tel" required maxlength="20"></label>
+  <label class="f" id="actProjWrap" style="margin-top:12px">وصف المشروع <small>عنوان المشروع وفكرته وتوزيع المهام، حتى 1500 حرف</small><textarea name="project" maxlength="1500" rows="6"></textarea></label>
+  <div id="actMsg" class="msg" hidden></div>
+  <div class="actions"><button class="btn pri" type="submit" id="actGo"></button><button class="btn ghost" type="button" id="actCancel">إلغاء</button></div>
+</form></dialog>
+
 <footer><div class="wrap">
   <span>منجز · سجل طلاب ماجستير جامعة المنصورة، الدفعة الثانية 2026</span>
-  <a href="admin.html">دخول الإدارة</a>
+  <a href="#" data-go="copy">نسخ بيانات الطلاب</a>
 </div></footer>
 
-<script src="assets/config.js?v=20261125a"></script>
-<script src="assets/mm.js?v=20261125a"></script>
-<script src="assets/app.js?v=20261125a"></script>
+<script src="assets/config.js?v=20261206a"></script>
+<script src="assets/mm.js?v=20261206a"></script>
+<script src="assets/app.js?v=20261206a"></script>
 <script src="pwa-install.js" defer></script>
 <script>if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
