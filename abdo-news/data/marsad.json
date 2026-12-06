@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06T05:51:23+03:00",
+ "updated": "2026-12-06T11:51:34+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -334,44 +334,45 @@
     "en": "Session close"
    },
    "now": {
+    "d": "2026-12-06",
+    "v": 10212.82,
+    "src": [
+     "br-2026-12-06-md-yf-tasi6m"
+    ]
+   },
+   "prev": {
     "d": "2026-12-03",
     "v": 10223.76,
     "src": [
      "br-2026-12-05-nt-an-tasi3p"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-02",
-    "v": 10208.54,
-    "src": [
-     "br-2026-12-03-md-an-tasi2p"
     ],
-    "chg": 15.22,
-    "pct": 0.15
+    "chg": -10.94,
+    "pct": -0.11
    },
    "week": {
-    "d": "2026-11-26",
-    "v": 9923.65,
+    "d": "2026-11-29",
+    "v": 10009.22,
     "src": [
-     "br-2026-11-29-md-urg-tasi26"
+     "br-2026-11-30-md-aq-tasi29",
+     "br-2026-11-30-md-aw-tasi29"
     ],
-    "chg": 300.11,
-    "pct": 3.02
+    "chg": 203.6,
+    "pct": 2.03
    },
    "month": {
-    "d": "2026-11-03",
-    "v": 9876.0,
+    "d": "2026-11-05",
+    "v": 10095.0,
     "src": [
-     "br-2026-11-04-am-br-gulf4"
+     "br-2026-11-08-md-br-gulf5c"
     ],
-    "chg": 347.76,
-    "pct": 3.52
+    "chg": 117.82,
+    "pct": 1.17
    },
    "est": {
     "tier": "b",
-    "lo": 10070.72,
-    "hi": 10376.8,
-    "until": "2026-12-10",
+    "lo": 10059.53,
+    "hi": 10366.11,
+    "until": "2026-12-13",
     "sessions": 20,
     "avg_move": 0.67,
     "basis": {
@@ -381,16 +382,8 @@
    },
    "note": null,
    "stale": false,
-   "sessions": 30,
+   "sessions": 31,
    "spark": [
-    [
-     "2026-10-25",
-     9438
-    ],
-    [
-     "2026-10-26",
-     9761.78
-    ],
     [
      "2026-10-27",
      9986.0
@@ -490,6 +483,10 @@
     [
      "2026-12-03",
      10223.76
+    ],
+    [
+     "2026-12-06",
+     10212.82
     ]
    ]
   },
@@ -1656,10 +1653,19 @@
   }
  ],
  "record": {
-  "total": 12,
+  "total": 13,
   "scored": 1,
   "hits": 1,
   "items": [
+   {
+    "id": "tasi",
+    "made": "2026-12-06",
+    "base": 10212.82,
+    "tier": "b",
+    "lo": 10059.53,
+    "hi": 10366.11,
+    "until": "2026-12-13"
+   },
    {
     "id": "goldeg",
     "made": "2026-12-06",
@@ -2097,17 +2103,23 @@
    "date": "2026-12-04",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
-  "br-2026-11-29-md-urg-tasi26": {
-   "ar": "أرجنت نيوز (واس)",
-   "en": "Urgent News (SPA)",
-   "date": "2026-11-26",
-   "url": "https://urgent.news/2026/11/26/saudi-stock-market-closes-higher-at-9-923-points-with-sar-2-4bn-trades"
+  "br-2026-11-08-md-br-gulf5c": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-05",
+   "url": "https://www.brecorder.com/news/40447593/most-gulf-equities-gain-on-easing-iran-fears-after-us-midterms-earnings"
   },
-  "br-2026-12-03-md-an-tasi2p": {
-   "ar": "عرب نيوز",
-   "en": "Arab News",
-   "date": "2026-12-02",
-   "url": "https://www.arabnews.com/finance/closing-bell-saudi-stocks-gain-051-as-tadawul-reaches-11-session-peak-3014910"
+  "br-2026-11-30-md-aq-tasi29": {
+   "ar": "الاقتصاد",
+   "en": "Al Eqtsad",
+   "date": "2026-11-29",
+   "url": "https://www.aleqtsad.org/%D8%AA%D8%A7%D8%B3%D9%8A-%D9%8A%D8%B3%D8%AA%D8%B9%D9%8A%D8%AF-%D8%AD%D8%A7%D8%AC%D8%B2-10-%D8%A2%D9%84%D8%A7%D9%81-%D9%86%D9%82%D8%B7%D8%A9-%D9%84%D8%A3%D9%88%D9%84-%D9%85%D8%B1%D8%A9-%D9%81%D9%8A/"
+  },
+  "br-2026-11-30-md-aw-tasi29": {
+   "ar": "الشرق الأوسط",
+   "en": "Asharq Al-Awsat",
+   "date": "2026-11-29",
+   "url": "https://aawsat.com/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/5346933-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%BA%D9%84%D9%82-%D9%85%D8%B1%D8%AA%D9%81%D8%B9%D8%A9-09-%D9%81%D9%88%D9%82-10-%D8%A2%D9%84%D8%A7%D9%81-%D9%86%D9%82%D8%B7%D8%A9"
   },
   "br-2026-12-05-nt-an-tasi3p": {
    "ar": "عرب نيوز",
@@ -2126,6 +2138,12 @@
    "en": "Masrawy",
    "date": "2026-12-05",
    "url": "https://www.masrawy.com/news/news_economy/details/2026/12/5/3089437/x"
+  },
+  "br-2026-12-06-md-yf-tasi6m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-06",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
   }
  }
 }
