@@ -1,33 +1,33 @@
 {
- "updated": "2026-12-09T08:50:35.605Z",
+ "updated": "2026-12-09T14:51:02.299Z",
  "rule": "two_independent_outlets",
  "window_h": 48,
  "feeds": {
   "un:en": 0,
-  "reliefweb:en": 0,
+  "reliefweb:en": 3,
   "guardian:en": "error",
   "bbc:en": 2,
-  "aljazeera:en": 0,
-  "icn:en": 1,
-  "grist:en": 3,
-  "chn:en": 2,
-  "yale:en": 1,
+  "aljazeera:en": 2,
+  "icn:en": 0,
+  "grist:en": 1,
+  "chn:en": 1,
+  "yale:en": 0,
   "cbs:en": 0,
   "sciam:en": 2,
   "france24:en": 0,
   "dw:en": 1,
-  "google:en": 176,
+  "google:en": 174,
   "un:ar": 0,
   "bbc:ar": 0,
   "aljazeera:ar": 0,
   "dw:ar": 0,
-  "france24:ar": 0,
+  "france24:ar": 1,
   "aawsat:ar": 0,
-  "annahar:ar": 1,
+  "annahar:ar": 0,
   "alquds:ar": 0,
   "youm7:ar": 0,
   "skynews:ar": 0,
-  "google:ar": 102
+  "google:ar": 111
  },
  "ar": [
   {
@@ -110,33 +110,6 @@
     }
    ],
    "data": null
-  },
-  {
-   "id": "ar-2026120708-ngd6ym",
-   "title": "تليفزيون بريكس: تشيلي تختبر تقنية حديثة تهدف إلى خفض انبعاثات غاز الميثان أثناء زراعة الأرز",
-   "date": "2026-12-07T08:54:00.000Z",
-   "outlets": 2,
-   "grade": "confirmed",
-   "methods": [
-    "outlets"
-   ],
-   "sources": [
-    {
-     "name": "صدى البلد",
-     "title": "تليفزيون بريكس: تشيلي تختبر تقنية حديثة تهدف إلى خفض انبعاثات غاز الميثان أثناء زراعة الأرز",
-     "url": "https://www.elbalad.news/7208219",
-     "date": "2026-12-07",
-     "official": false
-    },
-    {
-     "name": "الاستاد الرياضي",
-     "title": "تشيلي تختبر تقنية حديثة لخفض انبعاثات غاز الميثان أثناء زراعة الأرز",
-     "url": "https://www.alestad.com/177796/%D8%AA%D8%B4%D9%8A%D9%84%D9%8A-%D8%AA%D8%AE%D8%AA%D8%A8%D8%B1-%D8%AA%D9%82%D9%86%D9%8A%D8%A9-%D8%AD%D8%AF%D9%8A%D8%AB%D8%A9-%D9%84%D8%AE%D9%81%D8%B6-%D8%A7%D9%86%D8%A8%D8%B9%D8%A7%D8%AB%D8%A7%D8%AA/",
-     "date": "2026-12-07",
-     "official": false
-    }
-   ],
-   "data": null
   }
  ],
  "en": [
@@ -144,10 +117,11 @@
    "id": "en-2026120905-crtbjw",
    "title": "India news: Cyclone Kaani likely to intensify",
    "date": "2026-12-09T05:52:00.000Z",
-   "outlets": 4,
+   "outlets": 3,
    "grade": "strong",
    "methods": [
-    "outlets"
+    "outlets",
+    "data"
    ],
    "sources": [
     {
@@ -158,28 +132,27 @@
      "official": false
     },
     {
-     "name": "Pune City Live",
-     "title": "Cyclone Kaani Alert: Deep Depression Near Equator Set to Intensify into Cyclonic Storm Tomorrow; Strong Winds to Hit Coastal Areas, Check IMD Forecast",
-     "url": "https://punecitylive.in/top-stories/cyclone-kaani-alert-equator-depression-cyclonic-storm-imd-forecast-december-2026/",
+     "name": "Urban Acres",
+     "title": "Cyclone Kaani: Sri Lanka issues coastal warnings",
+     "url": "https://urbanacres.in/cyclone-kaani-threat-prompts-ua38fc7213fe36875f/",
      "date": "2026-12-08",
      "official": false
     },
     {
-     "name": "Hiru News",
-     "title": "Red warning issued as Cyclone Kaani set to intensify into severe storm near Sri Lanka",
-     "url": "https://www.hirunews.lk/en/505954/red-warning-issued-as-cyclone-kaani-set-to-intensify-into-severe-storm-near-sri-lanka",
-     "date": "2026-12-09",
-     "official": false
-    },
-    {
-     "name": "ETV Bharat",
-     "title": "Cyclone Kaani Likely To Cross Maldives On December 11, No Heavy Rain Warning For India",
-     "url": "https://www.etvbharat.com/en/bharat/cyclone-kaani-likely-to-cross-maldives-on-december-11-no-heavy-rain-warning-for-india-enn26120901153",
+     "name": "Kerala Kaumudi",
+     "title": "Cyclone Kaani intensifies, wind speed may reach 130 kmph; warning issued for Kerala",
+     "url": "https://www.keralakaumudi.com/en/kerala/general/cyclone-kaani-intensifies-1834951",
      "date": "2026-12-09",
      "official": false
     }
    ],
-   "data": null
+   "data": {
+    "name": "GDACS",
+    "title": "Tropical Cyclone KAANI-26",
+    "alert": "Green",
+    "url": "https://www.gdacs.org/report.aspx?eventid=1001355&episodeid=5&eventtype=TC",
+    "date": "2026-12-09"
+   }
   },
   {
    "id": "en-2026120723-xy2fp8",
@@ -213,78 +186,10 @@
      "official": false
     },
     {
-     "name": "Deccan Herald",
-     "title": "India waiting for names of missing nationals declared dead following Nepal floods: Randhir Jaiswal",
-     "url": "https://www.deccanherald.com/india/india-waiting-for-names-of-missing-nationals-declared-dead-following-nepal-floods-randhir-jaiswal-4246846",
+     "name": "ThePrint",
+     "title": "India waiting for names of missing nationals declared dead following Nepal floods",
+     "url": "https://theprint.in/india/india-waiting-for-names-of-missing-nationals-declared-dead-following-nepal-floods/3121177/",
      "date": "2026-12-08",
-     "official": false
-    }
-   ],
-   "data": null
-  },
-  {
-   "id": "en-2026120714-uged0t",
-   "title": "Dozens displaced and injured after flash floods hit Azores",
-   "date": "2026-12-07T14:25:43.000Z",
-   "outlets": 4,
-   "grade": "strong",
-   "methods": [
-    "outlets"
-   ],
-   "sources": [
-    {
-     "name": "Euronews.com",
-     "title": "Dozens displaced and injured after flash floods hit Azores",
-     "url": "https://www.euronews.com/2026/12/07/dozens-displaced-and-18-injured-after-flash-floods-hit-portugals-azores-islands",
-     "date": "2026-12-07",
-     "official": false
-    },
-    {
-     "name": "Yahoo News UK",
-     "title": "Dozens displaced and 18 injured after flash floods hit Portugal's Azores islands",
-     "url": "https://uk.news.yahoo.com/dozens-displaced-18-injured-flash-142543071.html",
-     "date": "2026-12-07",
-     "official": false
-    },
-    {
-     "name": "The Weather Network",
-     "title": "Rain forecast after flash floods hit Portugal's Azores archipelago",
-     "url": "https://www.theweathernetwork.com/en/news/weather/severe/rain-forecast-after-flash-floods-hit-portugals-azores-archipelago",
-     "date": "2026-12-07",
-     "official": false
-    },
-    {
-     "name": "Travel Tomorrow",
-     "title": "Flash floods in Portugal’s Azores leave nearly 100 displaced and cause millions in damage",
-     "url": "https://traveltomorrow.com/flash-floods-in-portugals-azores-leave-nearly-100-displaced-and-cause-millions-in-damage/",
-     "date": "2026-12-07",
-     "official": false
-    }
-   ],
-   "data": null
-  },
-  {
-   "id": "en-2026120907-yvmksk",
-   "title": "Germany's surging gas burn reverses Europe's power emissions cuts: Maguire",
-   "date": "2026-12-09T07:00:00.000Z",
-   "outlets": 2,
-   "grade": "confirmed",
-   "methods": [
-    "outlets"
-   ],
-   "sources": [
-    {
-     "name": "TradingView",
-     "title": "Germany's surging gas burn reverses Europe's power emissions cuts: Maguire",
-     "url": "https://www.tradingview.com/news/reuters.com,2026:newsml_L1N47I11O:0-germany-s-surging-gas-burn-reverses-europe-s-power-emissions-cuts-maguire/",
-     "date": "2026-12-09",
-     "official": false
-    },
-    {
-     "name": "Reuters",
-     "title": "COMMENTARY: Germany's surging gas burn reverses Europe's power emissions cuts",
-     "url": "https://www.reuters.com/commentary/reuters-open-interest/germanys-surging-gas-burn-reverses-europes-power-emissions-cuts-2026-12-09/",
-     "date": "2026-12-09",
      "official": false
     }
    ],
@@ -293,8 +198,8 @@
   {
    "id": "en-2026120904-r6nezi",
    "title": "Scotland ‘not prepared’ for climate risks",
-   "date": "2026-12-09T04:01:16.000Z",
-   "outlets": 3,
+   "date": "2026-12-09T04:01:58.000Z",
+   "outlets": 4,
    "grade": "strong",
    "methods": [
     "outlets"
@@ -320,6 +225,101 @@
      "url": "https://www.thenational.scot/news/26801086.stark-warning-scottish-government-lack-climate-action/",
      "date": "2026-12-09",
      "official": false
+    },
+    {
+     "name": "Energy Voice",
+     "title": "Climate change: Scotland ‘not prepared for conditions now, let alone the future’",
+     "url": "https://www.energyvoice.com/renewables-energy-transition/608213/scotland-climate-change-warning/",
+     "date": "2026-12-09",
+     "official": false
+    }
+   ],
+   "data": null
+  },
+  {
+   "id": "en-2026120912-ajctkx",
+   "title": "Global carbon emissions from fossil fuel companies hit record high last year, data shows",
+   "date": "2026-12-09T12:10:00.000Z",
+   "outlets": 2,
+   "grade": "confirmed",
+   "methods": [
+    "outlets"
+   ],
+   "sources": [
+    {
+     "name": "The Guardian",
+     "title": "Global carbon emissions from fossil fuel companies hit record high last year, data shows",
+     "url": "https://www.theguardian.com/environment/2026/dec/09/carbon-emissions-hit-record-high-2025-coal-gas",
+     "date": "2026-12-09",
+     "official": false
+    },
+    {
+     "name": "Anadolu Ajansı",
+     "title": "Global fossil fuel emissions hit record high in 2025, data show",
+     "url": "https://www.aa.com.tr/en/economy/global-fossil-fuel-emissions-hit-record-high-in-2025-data-show/4153297",
+     "date": "2026-12-09",
+     "official": false
+    }
+   ],
+   "data": null
+  },
+  {
+   "id": "en-2026120911-facak3",
+   "title": "Collapse of key Atlantic current is ‘existential threat’, warns Iceland’s climate minister",
+   "date": "2026-12-09T11:06:00.000Z",
+   "outlets": 2,
+   "grade": "confirmed",
+   "methods": [
+    "outlets"
+   ],
+   "sources": [
+    {
+     "name": "The Independent",
+     "title": "Collapse of key Atlantic current is ‘existential threat’, warns Iceland’s climate minister",
+     "url": "https://www.independent.co.uk/climate-change/atlantic-current-europe-iceland-climate-minister-b3099403.html",
+     "date": "2026-12-09",
+     "official": false
+    },
+    {
+     "name": "The Guardian",
+     "title": "Collapse of vital Atlantic current is ‘existential threat’, says Iceland’s climate minister",
+     "url": "https://www.theguardian.com/environment/2026/dec/09/collapse-atlantic-current-amoc-existential-threat-iceland-climate",
+     "date": "2026-12-09",
+     "official": false
+    }
+   ],
+   "data": null
+  },
+  {
+   "id": "en-2026120714-jtrp27",
+   "title": "Rain forecast after flash floods hit Portugal's Azores archipelago",
+   "date": "2026-12-07T14:53:00.000Z",
+   "outlets": 3,
+   "grade": "strong",
+   "methods": [
+    "outlets"
+   ],
+   "sources": [
+    {
+     "name": "The Weather Network",
+     "title": "Rain forecast after flash floods hit Portugal's Azores archipelago",
+     "url": "https://www.theweathernetwork.com/en/news/weather/severe/rain-forecast-after-flash-floods-hit-portugals-azores-archipelago",
+     "date": "2026-12-07",
+     "official": false
+    },
+    {
+     "name": "MSN",
+     "title": "Dozens displaced and 18 injured after flash floods hit Portugal's Azores islands",
+     "url": "https://www.msn.com/en-xl/news/other/dozens-displaced-and-18-injured-after-flash-floods-hit-portugal-s-azores-islands/ar-AA2j2t5Z",
+     "date": "2026-12-07",
+     "official": false
+    },
+    {
+     "name": "Travel Tomorrow",
+     "title": "Flash floods in Portugal’s Azores leave nearly 100 displaced and cause millions in damage",
+     "url": "https://traveltomorrow.com/flash-floods-in-portugals-azores-leave-nearly-100-displaced-and-cause-millions-in-damage/",
+     "date": "2026-12-07",
+     "official": false
     }
    ],
    "data": null
@@ -328,8 +328,8 @@
    "id": "en-2026120813-xesu5o",
    "title": "New Climate and Nature Board to help shape Wales’s first action plan",
    "date": "2026-12-08T13:41:10.000Z",
-   "outlets": 3,
-   "grade": "strong",
+   "outlets": 2,
+   "grade": "confirmed",
    "methods": [
     "outlets"
    ],
@@ -338,13 +338,6 @@
      "name": "gov.wales",
      "title": "New Climate and Nature Board to help shape Wales’s first action plan",
      "url": "https://www.gov.wales/new-climate-and-nature-board-help-shape-waless-first-action-plan",
-     "date": "2026-12-08",
-     "official": false
-    },
-    {
-     "name": "Nation.Cymru",
-     "title": "Welsh Government announce Climate and Nature Board to help shape Wales’ first action plan",
-     "url": "https://nation.cymru/news/emargo-tuesday-8-dec-2026-2300-welsh-government-announce-climate-and-nature-board-to-help-shape-wales-first-action-plan",
      "date": "2026-12-08",
      "official": false
     },
@@ -359,22 +352,15 @@
    "data": null
   },
   {
-   "id": "en-2026120711-6i7jeg",
-   "title": "Heavy rain floods tents of displaced Palestinians in Gaza's Deir al-Balah",
-   "date": "2026-12-07T11:15:37.000Z",
-   "outlets": 3,
-   "grade": "strong",
+   "id": "en-2026120720-s0duci",
+   "title": "Gaza floods deepen suffering for displaced Palestinians",
+   "date": "2026-12-07T20:20:00.000Z",
+   "outlets": 2,
+   "grade": "confirmed",
    "methods": [
     "outlets"
    ],
    "sources": [
-    {
-     "name": "Anadolu Ajansı",
-     "title": "Heavy rain floods tents of displaced Palestinians in Gaza's Deir al-Balah",
-     "url": "https://www.aa.com.tr/en/vg/video-galeri/heavy-rain-floods-tents-of-displaced-palestinians-in-gazas-deir-al-balah",
-     "date": "2026-12-07",
-     "official": false
-    },
     {
      "name": "Modern Ghana",
      "title": "Gaza floods deepen suffering for displaced Palestinians",
@@ -391,37 +377,10 @@
     }
    ],
    "data": null
-  },
-  {
-   "id": "en-2026120821-19gtkp",
-   "title": "LMA Launches Climate Scenario Playbook -",
-   "date": "2026-12-08T21:53:39.000Z",
-   "outlets": 2,
-   "grade": "confirmed",
-   "methods": [
-    "outlets"
-   ],
-   "sources": [
-    {
-     "name": "Insurance Edge",
-     "title": "LMA Launches Climate Scenario Playbook -",
-     "url": "https://insurance-edge.net/2026/12/08/lma-launches-climate-scenario-playbook/",
-     "date": "2026-12-08",
-     "official": false
-    },
-    {
-     "name": "Insurance Business",
-     "title": "LMA playbook pushes climate scenario analysis into the underwriting room",
-     "url": "https://www.insurancebusinessmag.com/uk/news/environmental/lma-playbook-pushes-climate-scenario-analysis-into-the-underwriting-room-600419.aspx",
-     "date": "2026-12-09",
-     "official": false
-    }
-   ],
-   "data": null
   }
  ],
  "dropped": {
-  "ar": 35,
+  "ar": 44,
   "en": 0
  }
 }
