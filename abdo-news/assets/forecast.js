@@ -297,7 +297,7 @@ function renderBoard() {
   const tiles = $('#tiles'); tiles.textContent = '';
   for (const {id, f} of rows) {
     const p = TILE[id]; if (!p) continue;
-    const b = el('button', 'fc-tile'); b.type = 'button'; b.setAttribute('role', 'listitem'); b.style.gridColumn = String(p[0]); b.style.gridRow = String(p[1]); b.style.setProperty('--oc', f.color); if (inkOn(f.color)) b.style.color = '#14212E';
+    const b = el('button', 'fc-tile'); b.type = 'button'; b.style.gridColumn = String(p[0]); b.style.gridRow = String(p[1]); b.style.setProperty('--oc', f.color); if (inkOn(f.color)) b.style.color = '#14212E';
     if (id === ST.c) b.setAttribute('aria-current', 'true');
     b.append(el('span', 'fc-tile-n', N(F.countries[id])), el('b', 'num', pc(f.p_worse)));
     b.setAttribute('aria-label', `${N(F.countries[id])}: ${N(OUT[f.outlook])}، ${pc(f.p_worse)}`);
