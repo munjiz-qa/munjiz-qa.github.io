@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T17:52:44+03:00",
+ "updated": "2026-12-12T00:03:49+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -1481,46 +1481,47 @@
     "en": "Session close"
    },
    "now": {
+    "d": "2026-12-11",
+    "v": 7066.09,
+    "src": [
+     "br-2026-12-11-nt-yf-spx11n"
+    ]
+   },
+   "prev": {
     "d": "2026-12-10",
     "v": 7046.53,
     "src": [
      "br-2026-12-10-nt-yf-spx10n",
      "br-2026-12-10-nt-bor-ws10n"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-09",
-    "v": 7258.05,
-    "src": [
-     "br-2026-12-09-nt-yf-spx9n"
     ],
-    "chg": -211.52,
-    "pct": -2.91
+    "chg": 19.56,
+    "pct": 0.28
    },
    "week": {
-    "d": "2026-12-03",
-    "v": 7405.7,
+    "d": "2026-12-04",
+    "v": 7297.07,
     "src": [
-     "br-2026-12-04-pm-qna-ws4",
-     "br-2026-12-04-pm-wtop-ws4"
+     "br-2026-12-05-nt-pt-ws4",
+     "br-2026-12-05-nt-yf-gspc4n"
     ],
-    "chg": -359.17,
-    "pct": -4.85
+    "chg": -230.98,
+    "pct": -3.17
    },
    "month": {
-    "d": "2026-11-10",
-    "v": 7520.93,
+    "d": "2026-11-11",
+    "v": 7619.38,
     "src": [
-     "br-2026-11-11-pm-ebn-mkt10"
+     "br-2026-11-12-pm-yf-close11",
+     "br-2026-11-12-pm-cp24-ws12"
     ],
-    "chg": -474.4,
-    "pct": -6.31
+    "chg": -553.29,
+    "pct": -7.26
    },
    "est": {
     "tier": "b",
-    "lo": 6855.85,
-    "hi": 7237.21,
-    "until": "2026-12-17",
+    "lo": 6875.48,
+    "hi": 7256.7,
+    "until": "2026-12-18",
     "sessions": 20,
     "avg_move": 1.21,
     "basis": {
@@ -1530,7 +1531,7 @@
    },
    "note": null,
    "stale": false,
-   "sessions": 37,
+   "sessions": 38,
    "spark": [
     [
      "2026-11-02",
@@ -1643,15 +1644,28 @@
     [
      "2026-12-10",
      7046.53
+    ],
+    [
+     "2026-12-11",
+     7066.09
     ]
    ]
   }
  ],
  "record": {
-  "total": 34,
-  "scored": 4,
-  "hits": 3,
+  "total": 35,
+  "scored": 5,
+  "hits": 4,
   "items": [
+   {
+    "id": "spx",
+    "made": "2026-12-11",
+    "base": 7066.09,
+    "tier": "b",
+    "lo": 6875.48,
+    "hi": 7256.7,
+    "until": "2026-12-18"
+   },
    {
     "id": "tasi",
     "made": "2026-12-10",
@@ -1884,7 +1898,15 @@
     "tier": "b",
     "lo": 7058.5,
     "hi": 7535.22,
-    "until": "2026-12-11"
+    "until": "2026-12-11",
+    "result": {
+     "d": "2026-12-11",
+     "v": 7066.09,
+     "src": [
+      "br-2026-12-11-nt-yf-spx11n"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "goldeg",
@@ -2212,23 +2234,29 @@
    "date": "2026-11-02",
    "url": "https://cappnotes.substack.com/p/closing-look-monday-november-2-2026"
   },
-  "br-2026-11-11-pm-ebn-mkt10": {
-   "ar": "يوراسيا بيزنس نيوز",
-   "en": "Eurasia Business News",
+  "br-2026-11-12-pm-yf-close11": {
+   "ar": "ياهو فاينانس (أسوشيتد برس)",
+   "en": "Yahoo Finance (AP)",
    "date": "2026-11-11",
-   "url": "https://eurasiabusinessnews.com/2026/11/11/stock-market-today-dow-jones-nasdaq-sp-500-fall-on-november-10-2026-oil-and-gold-retreat/"
+   "url": "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211834867.html"
   },
-  "br-2026-12-04-pm-qna-ws4": {
-   "ar": "وكالة الأنباء القطرية",
-   "en": "Qatar News Agency",
+  "br-2026-11-12-pm-cp24-ws12": {
+   "ar": "سي بي 24 (أسوشيتد برس)",
+   "en": "CP24 (AP)",
+   "date": "2026-11-12",
+   "url": "https://www.cp24.com/news/money/2026/11/12/nvidia-shares-plunge-13-at-open-after-ceo-jensen-huang-resigns/"
+  },
+  "br-2026-12-05-nt-pt-ws4": {
+   "ar": "بورتفوليو تيرمينال",
+   "en": "Portfolio Terminal",
    "date": "2026-12-04",
-   "url": "https://qna.org.qa/ar-QA/News-Area/News/2026-12/4/موشرات-الاسهم-الامريكية-تغلق-على-تباين"
+   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-4-2026"
   },
-  "br-2026-12-04-pm-wtop-ws4": {
-   "ar": "دبليو تي أو بي (أسوشيتد برس)",
-   "en": "WTOP (AP)",
-   "date": "2026-12-03",
-   "url": "https://wtop.com/news/2026/12/how-major-us-stock-indexes-fared-thursday-12-3-2026/"
+  "br-2026-12-05-nt-yf-gspc4n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-04",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "br-2026-11-11-md-an-tasi10": {
    "ar": "عرب نيوز",
@@ -2290,12 +2318,6 @@
    "date": "2026-12-09",
    "url": "https://amwalalghad.com/2026/12/09/%d9%85%d8%a4%d8%b4%d8%b1-%d8%aa%d8%a7%d8%b3%d9%8a-%d9%8a%d8%aa%d8%b1%d8%a7%d8%ac%d8%b9-0-54-%d9%81%d9%8a-%d8%ae%d8%aa%d8%a7%d9%85-%d8%aa%d8%b9%d8%a7%d9%85%d9%84%d8%a7%d8%aa-%d8%a7%d9%84/"
   },
-  "br-2026-12-09-nt-yf-spx9n": {
-   "ar": "ياهو فاينانس",
-   "en": "Yahoo Finance",
-   "date": "2026-12-09",
-   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
-  },
   "br-2026-12-10-am-y7-gld10a": {
    "ar": "اليوم السابع",
    "en": "Youm7",
@@ -2349,6 +2371,12 @@
    "en": "Alborsa News",
    "date": "2026-12-10",
    "url": "https://alborsaanews.com/2026/12/10/2012819"
+  },
+  "br-2026-12-11-nt-yf-spx11n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-11",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   }
  }
 }
