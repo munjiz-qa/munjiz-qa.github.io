@@ -135,7 +135,7 @@ function inboxPanel(){
 /* ---------- التصحيحات ---------- */
 function corrPanel(){
   const s=panel('سجل التصحيحات','كل تصحيح يُنشر علناً في صفحة «سجل التصحيحات» بالتاريخ والسبب، مع الصيغة الأصلية والمصحّحة.');
-  const fld=(id,label,ta,ph)=>{const f=el('div','field');f.append(el('label',null,label));const i=el(ta?'textarea':'input');i.id=id;if(ta)i.rows=3;if(ph)i.placeholder=ph;f.append(i);return f};
+  const fld=(id,label,ta,ph)=>{const f=el('div','field');const lb=el('label',null,label);lb.htmlFor=id;f.append(lb);const i=el(ta?'textarea':'input');i.id=id;if(ta)i.rows=3;if(ph)i.placeholder=ph;f.append(i);return f};
   s.append(fld('c-brief','معرّف الخلاصة (اختياري)',false,'2026-11-17-pm'),fld('c-before','الصيغة الأصلية',true),fld('c-after','الصيغة بعد التصحيح',true),fld('c-reason','سبب التصحيح',false,'مثال: رقم خاطئ في المصدر الثاني'),fld('c-src','روابط المصادر الصحيحة (رابط في كل سطر)',true,'https://…'));
   const b=el('button','btn','انشر التصحيح');b.type='button';const m=el('p','msg');m.id='corr-msg';m.hidden=true;s.append(b,m);
   b.onclick=async()=>{const v=id=>$('#'+id).value.trim();if(!v('c-before')||!v('c-after')||!v('c-reason')){say('#corr-msg','اكتب الصيغتين وسبب التصحيح.',false);return}
@@ -151,9 +151,9 @@ function opinionPanel(){
   const list=el('ul','hide-list');const draw=()=>{list.textContent='';(OPN.articles||[]).forEach((a,i)=>{const li=el('li');const d=el('div');d.style.cssText='display:flex;gap:10px;justify-content:space-between;align-items:center;padding:6px 10px;border:1px solid var(--line);border-radius:10px';
     const au=(OPN.authors||[]).find(x=>x.id===a.author)||{};d.append(el('span',null,`${a.date} · ${au.name||a.author} · ${a.title}`));const x=el('button','btn ghost','حذف');x.type='button';x.onclick=async()=>{OPN.articles.splice(i,1);await save('حذف مقال رأي');draw()};d.append(x);li.append(d);list.append(li)});
     if(!(OPN.articles||[]).length)list.append(el('li','mute','لا مقالات منشورة بعد.'))};
-  const fld=(id,label,ta,ph)=>{const f=el('div','field');f.append(el('label',null,label));const i=el(ta?'textarea':'input');i.id=id;if(ta)i.rows=ta;if(ph)i.placeholder=ph;f.append(i);return f};
+  const fld=(id,label,ta,ph)=>{const f=el('div','field');const lb=el('label',null,label);lb.htmlFor=id;f.append(lb);const i=el(ta?'textarea':'input');i.id=id;if(ta)i.rows=ta;if(ph)i.placeholder=ph;f.append(i);return f};
   const authSel=el('select');authSel.id='o-author';const fillA=()=>{authSel.textContent='';(OPN.authors||[]).forEach(a=>{const o=el('option',null,a.name);o.value=a.id;authSel.append(o)});const o=el('option',null,'+ كاتب جديد');o.value='__new';authSel.append(o)};fillA();
-  const fa=el('div','field');fa.append(el('label',null,'الكاتب'),authSel);
+  const fa=el('div','field');const fal=el('label',null,'الكاتب');fal.htmlFor='o-author';fa.append(fal,authSel);
   s.append(list,el('b',null,'مقال جديد:'),fa,fld('o-name','اسم الكاتب الجديد (إن اخترت كاتباً جديداً)'),fld('o-bio','صفته ونبذة قصيرة'),fld('o-title','عنوان المقال'),fld('o-body','نص المقال',8),fld('o-src','روابط مصادر المعلومات الواردة (رابط في كل سطر)',3,'https://…'));
   const consent=el('label','switch');const cc=el('input');cc.type='checkbox';cc.id='o-consent';consent.append(cc,'لديّ موافقة الكاتب المكتوبة على النشر باسمه');s.append(consent);
   const b=el('button','btn','انشر المقال');b.type='button';const m=el('p','msg');m.id='op-msg';m.hidden=true;s.append(b,m);
