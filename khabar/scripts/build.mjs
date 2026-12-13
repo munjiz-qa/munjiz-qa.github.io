@@ -43,10 +43,10 @@ writeFileSync(DATA + 'transparency.json', JSON.stringify({updated: new Date().to
 
 // ---------- RSS ----------
 mkdirSync(K + 'feeds', {recursive: true});
-const rss = (title, link, desc, lang, items) => `<?xml version="1.0" encoding="UTF-8"?>
+const rss = (title, link, desc, lang, items, file) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>${esc(title)}</title><link>${esc(link)}</link><description>${esc(desc)}</description><language>${lang}</language>
-<atom:link href="${esc(SITE + 'feeds/')}" rel="self" type="application/rss+xml"/>
+<atom:link href="${esc(SITE + 'feeds/' + file)}" rel="self" type="application/rss+xml"/>
 ${items.map(i => `<item><title>${esc(i.title)}</title><link>${esc(i.link)}</link><guid isPermaLink="false">${esc(i.guid)}</guid><pubDate>${new Date(i.date).toUTCString()}</pubDate><description>${esc(i.desc)}</description></item>`).join('\n')}
 </channel></rss>
 `;
@@ -56,12 +56,14 @@ if (brief) for (const lang of ['ar', 'en']) {
     const src = (i.src || []).map(s => brief.sources[s]).filter(Boolean);
     return {title: cut(i.h?.[lang] || i[lang], 140), link: SITE + '#i-' + i.id, guid: brief.id + '/' + i.id, date: brief.published, desc: i[lang] + '\n\n' + (lang === 'ar' ? 'المصادر: ' : 'Sources: ') + src.map(s => `${s[lang] || s.ar} ${s.url}`).join(' · ')};
   }));
-  writeFileSync(`${K}feeds/brief${lang === 'en' ? '-en' : ''}.xml`, rss(lang === 'ar' ? 'عبدو نيوز: الخلاصة اليومية الموثّقة' : 'Abdo News: the verified daily brief', SITE, lang === 'ar' ? 'كل خبر بمصدره ورابطه الأصلي' : 'Every story with its source and original link', lang, items));
+  const file = `brief${lang === 'en' ? '-en' : ''}.xml`;
+  writeFileSync(`${K}feeds/${file}`, rss(lang === 'ar' ? 'عبدو نيوز: الخلاصة اليومية الموثّقة' : 'Abdo News: the verified daily brief', SITE, lang === 'ar' ? 'كل خبر بمصدره ورابطه الأصلي' : 'Every story with its source and original link', lang, items, file));
 }
 if (desks) for (const m of desks.meta) for (const lang of ['ar', 'en']) {
   const items = (desks.desks[m.id]?.items || []).filter(i => i.lang === lang).map(i => ({title: i.title, link: SITE + '#d-' + m.id, guid: i.id, date: i.t,
     desc: (lang === 'ar' ? 'مؤكد من جهتين مستقلتين على الأقل. المصادر: ' : 'Confirmed by at least two independent outlets. Sources: ') + i.sources.map(s => `${s.name} ${s.url}`).join(' · ')}));
-  writeFileSync(`${K}feeds/${m.id}${lang === 'en' ? '-en' : ''}.xml`, rss(`${lang === 'ar' ? 'عبدو نيوز' : 'Abdo News'}: ${m[lang]}`, SITE + '#d-' + m.id, m[lang], lang, items));
+  const file = `${m.id}${lang === 'en' ? '-en' : ''}.xml`;
+  writeFileSync(`${K}feeds/${file}`, rss(`${lang === 'ar' ? 'عبدو نيوز' : 'Abdo News'}: ${m[lang]}`, SITE + '#d-' + m.id, m[lang], lang, items, file));
 }
 
 // ---------- خرائط الموقع ----------
