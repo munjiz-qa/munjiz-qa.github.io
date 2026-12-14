@@ -143,7 +143,7 @@ body.has-bar .toast{bottom:calc(120px + env(safe-area-inset-bottom,0px))}
   </form>
 
   <form class="panel login" id="token-form" hidden>
-    <h2>مفتاح النشر</h2>
+    <h1 style="font-size:1.2rem;margin:0">مفتاح النشر</h1>
     <p class="lead">تُحفظ التعديلات في مستودع الموقع على GitHub فتبقى دائمة وتظهر لكل الزوار. أدخل مفتاحاً دقيق الصلاحيات (Fine-grained token) على المستودع munjiz-qa/munjiz-qa.github.io بصلاحية Contents: Read and write.</p>
     <div class="field"><label for="tok">المفتاح</label><input id="tok" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_…" required><small>يبقى في هذه الجلسة فقط ويزول بإغلاق المتصفح، ولا يُرسل إلا إلى GitHub.</small></div>
     <p class="msg err" id="tok-err" hidden></p>
@@ -151,6 +151,7 @@ body.has-bar .toast{bottom:calc(120px + env(safe-area-inset-bottom,0px))}
   </form>
 
   <div id="app" hidden class="stack">
+    <h1 style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0">إدارة محتوى «عبدو نيوز»</h1>
     <nav class="cms-tabs" id="tabs" role="tablist" aria-label="أقسام إدارة المحتوى"></nav>
     <p class="msg info statusline" id="gate-line" hidden></p>
     <div id="view" class="stack"></div>

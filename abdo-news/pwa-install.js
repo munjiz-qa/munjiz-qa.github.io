@@ -80,6 +80,7 @@
     pill = document.createElement('button'); pill.type = 'button'; pill.className = 'pwi-pill'; pill.innerHTML = ico + esc(T.app); pill.title = T.head(name); pill.onclick = install;
     document.body.appendChild(pill);
     render();
+    document.documentElement.classList.remove('pwi-pre');
     // إن غطّى رأسُ الصفحة الثابت الشريطَ يُعرض الشريط عائماً أسفل الشاشة حتى يبقى ظاهراً
     requestAnimationFrame(() => setTimeout(() => {
       if (!bar || bar.hidden || !bar.offsetHeight) return; const r = bar.getBoundingClientRect(), el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);

@@ -6,7 +6,7 @@ on:
     - cron: '41 4 * * *'
   push:
     branches: [main]
-    paths: ['baytak/**', '!baytak/native/**', '!baytak/docs/**', 'scripts/baytak-e2e.cjs', '.github/workflows/baytak-health.yml']
+    paths: ['baytak/**', '!baytak/native/**', '!baytak/docs/**', 'scripts/baytak-e2e.cjs', 'scripts/baytak-demo-e2e.cjs', '.github/workflows/baytak-health.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
       - name: التحقق من أن الملفات المنشورة مطابقة للمستودع
         run: |
           base=https://munjiz-qa.github.io/baytak
-          for f in index.html config.js assets/app.js assets/app.css assets/icons.js privacy.html terms.html install.html manifest.webmanifest sw.js; do
+          for f in index.html config.js assets/demo.js assets/app.js assets/app.css assets/icons.js privacy.html terms.html install.html manifest.webmanifest sw.js; do
             code=$(curl -s -o /tmp/f -w '%{http_code}' --retry 3 --retry-delay 10 "$base/$f?t=$(date +%s)")
             same=$(cmp -s /tmp/f "baytak/$f" && echo مطابق || echo مختلف)
             echo "$code $same $f"
@@ -41,7 +41,8 @@ jobs:
         run: |
           [ -z "$BTK_ADMIN_PHONE" ] && unset BTK_ADMIN_PHONE BTK_ADMIN_PASS
           [ -z "$BTK_TECH_PHONE" ] && unset BTK_TECH_PHONE BTK_TECH_PASS
-          node scripts/baytak-e2e.cjs shots-live
+          # نسخة العرض (demo: true في config.js) تُختبر دون كلمات مرور، ونسخة الخادم بالحسابات الفعلية
+          if grep -q "demo: true" baytak/config.js; then node scripts/baytak-demo-e2e.cjs shots-live; else node scripts/baytak-e2e.cjs shots-live; fi
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with: { name: baytak-shots, path: shots-live, retention-days: 7 }

@@ -139,7 +139,7 @@ function renderResult(f) {
   const c = country(ST.c), box = $('#result'); box.textContent = '';
   const card = el('div', 'fc-card'); card.style.setProperty('--oc', f.color);
   const top = el('div', 'fc-card-top');
-  const h = el('h2', null, N(c)); const tag = el('span', 'fc-tag', N(OUT[f.outlook])); tag.style.background = f.color;
+  const h = el('h2', null, N(c)); const tag = el('span', 'fc-tag', N(OUT[f.outlook])); tag.style.setProperty('--fcc', f.color);
   top.append(h, tag);
   const sub = el('p', 'mute fc-sub', `${aspectName(ST.a)} · ${N(HZ[ST.h])} · ${N(SCN[ST.s])}`);
   const big = el('p', 'fc-big');
@@ -297,7 +297,7 @@ function renderBoard() {
   const tiles = $('#tiles'); tiles.textContent = '';
   for (const {id, f} of rows) {
     const p = TILE[id]; if (!p) continue;
-    const b = el('button', 'fc-tile'); b.type = 'button'; b.setAttribute('role', 'listitem'); b.style.gridColumn = String(p[0]); b.style.gridRow = String(p[1]); b.style.setProperty('--oc', f.color); if (inkOn(f.color)) b.style.color = '#14212E';
+    const b = el('button', 'fc-tile'); b.type = 'button'; b.style.gridColumn = String(p[0]); b.style.gridRow = String(p[1]); b.style.setProperty('--oc', f.color); if (inkOn(f.color)) b.style.color = '#14212E';
     if (id === ST.c) b.setAttribute('aria-current', 'true');
     b.append(el('span', 'fc-tile-n', N(F.countries[id])), el('b', 'num', pc(f.p_worse)));
     b.setAttribute('aria-label', `${N(F.countries[id])}: ${N(OUT[f.outlook])}، ${pc(f.p_worse)}`);

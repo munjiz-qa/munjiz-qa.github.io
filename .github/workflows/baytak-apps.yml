@@ -25,7 +25,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: node prep.mjs
       - run: npx cap add android
-      - run: python3 android-res/patch.py ${{ github.run_number }} 1.0.${{ github.run_number }}
+      - run: python3 android-res/patch.py ${{ github.run_number }} 2.0.${{ github.run_number }}
       - run: npx cap sync android
       - name: Signing key
         env:

@@ -1,5 +1,5 @@
 /* يتيح فتح ماجستير المنصورة دون اتصال بعد أول زيارة. الملفات تُجلب من الشبكة أولاً فتصل التحديثات فوراً، والنسخة المحفوظة احتياط عند انقطاع الاتصال فقط. البيانات من الخادم لا تُحفظ هنا. */
-const CACHE = "mansoura-masters-20261130", CORE = ["./", "index.html", "manifest.webmanifest", "assets/logo.svg", "assets/icon-192.png", "pwa-install.js"];
+const CACHE = "mansoura-masters-20261206", CORE = ["./", "index.html", "manifest.webmanifest", "assets/logo.svg", "assets/icon-192.png", "pwa-install.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("mansoura-masters-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

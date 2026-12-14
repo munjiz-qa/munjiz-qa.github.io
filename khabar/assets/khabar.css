@@ -47,7 +47,7 @@ p{margin:0}
 .breaking b{font-family:var(--display)}
 .breaking a{color:#fff;font-size:.82rem;opacity:.9}
 .tabs{background:var(--deep);border-top:1px solid rgba(255,255,255,.08)}
-.tabs-row{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:6px}
+.tabs-row{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:6px;min-height:3.16rem}
 .tabs-row::-webkit-scrollbar{display:none}
 .tab{flex:none;padding:6px 14px;border-radius:999px;color:var(--deep-ink);opacity:.75;text-decoration:none;font-size:.92rem;white-space:nowrap;display:flex;align-items:center;gap:7px}
 .tab i{width:8px;height:8px;border-radius:50%;display:inline-block}
@@ -55,7 +55,12 @@ p{margin:0}
 .tab[aria-current="page"]{background:var(--deep-ink);color:var(--deep);opacity:1;font-weight:700}
 
 main{padding-block:22px 40px;display:grid;gap:28px;outline:none}
-.loading{color:var(--mute);padding-block:40px}
+.loading{color:var(--mute);padding-block:40px;min-height:100vh}
+/* مكان زرّي «تقرير» و«استمع» (35px + هامش 10 + فجوة 6 لكل زر) محجوز حتى يُضافا */
+html.tp .ed-head>.listen{display:none}
+html.tp #main>.ed-head:not(:has(.kr-inline)):not(:has(.ls-inline)){padding-bottom:102px}
+html.tp #main>.ed-head:has(.kr-inline):not(:has(.ls-inline)),html.tp #main>.ed-head:has(.ls-inline):not(:has(.kr-inline)){padding-bottom:51px}
+@media (max-width:760px){html.pwi-pre body{border-top:61px solid #14212E}}
 
 /* edition head */
 .ed-head{display:grid;gap:6px}

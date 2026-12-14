@@ -29,7 +29,8 @@ main.fc{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-block:
 .fc-card{border:1px solid var(--line);border-top:6px solid var(--oc);border-radius:14px;background:var(--surface);padding:18px;display:grid;gap:10px}
 .fc-card-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .fc-card-top h2{font-size:clamp(1.5rem,4vw,2rem)}
-.fc-tag{color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
+/* لون حالة التوقع من البيانات يُغمَّق خلف النص الأبيض ليحقق تباين WCAG AA (فحص 6 ديسمبر 2026) */
+.fc-tag{background:color-mix(in srgb,var(--fcc,#555) 60%,#000);color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
 .fc-sub{font-size:.9rem}
 .fc-big{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .fc-big b{font-size:clamp(2.2rem,8vw,3.2rem);line-height:1;color:var(--oc)}
