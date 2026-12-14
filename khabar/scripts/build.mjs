@@ -67,10 +67,11 @@ if (desks) for (const m of desks.meta) for (const lang of ['ar', 'en']) {
 }
 
 // ---------- خرائط الموقع ----------
-const urls = ['', 'weather/', 'forecast/', '#desks', '#military', '#wars', '#method', ...(desks ? desks.meta.map(m => '#d-' + m.id) : [])];
+// الصفحات القابلة للفهرسة فقط (embed/ وaccount/ وadmin/ تحمل noindex فلا تُدرج)، ومعها تاريخ آخر تحديث للخلاصة
+const lastmod = brief?.published ? `<lastmod>${esc(brief.published)}</lastmod>` : '';
 writeFileSync(K + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', 'weather/', 'forecast/', 'newsletter/', 'embed/', 'partners/'].map(u => `<url><loc>${SITE}${u}</loc><changefreq>hourly</changefreq></url>`).join('\n')}
+${['', 'weather/', 'forecast/', 'special/', 'newsletter/', 'partners/'].map(u => `<url><loc>${SITE}${u}</loc>${u === '' ? lastmod : ''}<changefreq>${u === 'newsletter/' || u === 'partners/' ? 'weekly' : 'hourly'}</changefreq></url>`).join('\n')}
 </urlset>
 `);
 // Google News: خلاصات اليومين الأخيرين
@@ -105,4 +106,3 @@ for (const f of readdirSync(K + 's')) {
   if (!keep.has(f) && (!m || Date.now() - new Date(m[1]) > 4 * 864e5) && !(f.startsWith('d-') && keep.size && !keep.has(f) && false)) { try { unlinkSync(K + 's/' + f); } catch (e) {} }
 }
 console.log(`فهرس البحث ${search.length} خبراً من ${briefs.length} خلاصة؛ الشفافية ${Object.keys(months).length} أشهر؛ RSS ${readdirSync(K + 'feeds').length} ملفاً.`);
-void urls;
