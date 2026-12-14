@@ -1,6 +1,6 @@
 // عامل الخدمة لـ«بيتك وعزبتك»: يفتح التطبيق بسرعة ودون إنترنت، ولا يخزّن أي بيانات من الخادم.
-const CACHE = 'baytak-v1.0.0';
-const SHELL = ['./', 'index.html', 'config.js', 'assets/app.css', 'assets/app.js', 'assets/icons.js', 'assets/hero.svg', 'fonts/readex-pro-arabic-wght-normal.woff2', 'fonts/readex-pro-latin-wght-normal.woff2', 'icons/icon-192.png', 'manifest.webmanifest'];
+const CACHE = 'baytak-v2.0.0';
+const SHELL = ['./', 'index.html', 'config.js', 'assets/app.css', 'assets/app.js', 'assets/icons.js', 'assets/demo.js', 'assets/hero.svg', 'fonts/readex-pro-arabic-wght-normal.woff2', 'fonts/readex-pro-latin-wght-normal.woff2', 'icons/icon-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('baytak-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

@@ -32,6 +32,26 @@
   const FLOW = ['new', 'assigned', 'on_way', 'in_progress', 'completed'];
   const ROLE = { customer: 'عميل', technician: 'فني', admin: 'مدير' };
   const TOPICS = ['استفسار عام', 'مشكلة في طلب', 'اشتراك في باقة صيانة', 'اقتراح', 'شكوى', 'الانضمام كفني'];
+  // تقويم الصيانة الموسمي في قطر: ما يُنصح به في كل شهر، والخدمات المرتبطة به
+  const SEASON = [
+    ['يناير', 'ذروة موسم البر والعزب', 'فحص المولدات والخيام والمجالس، وصيانة سخانات المياه في أبرد أشهر السنة.', ['izba', 'plumb']],
+    ['فبراير', 'السخانات والكهرباء الخارجية', 'فحص السخانات وتمديدات الإنارة الخارجية، ومكافحة الحشرات قبل الربيع.', ['plumb', 'elec', 'home']],
+    ['مارس', 'الوقت الأمثل لتنظيف المكيفات', 'نظّف المكيفات وعقّمها قبل ارتفاع الحرارة وازدحام المواعيد، وافحص العزل.', ['ac', 'finish']],
+    ['أبريل', 'الاستعداد للصيف', 'صيانة المكيفات المركزية وتعبئة الغاز، وعزل الأسطح قبل موجات الحر.', ['ac', 'finish']],
+    ['مايو', 'خزانات المياه والمسابح', 'تنظيف خزانات المياه العلوية وتعقيمها، وصيانة المسابح ومضخاتها.', ['plumb', 'izba']],
+    ['يونيو', 'ذروة الحر', 'متابعة أداء المكيفات وفحص لوحة الكهرباء من الأحمال الزائدة.', ['ac', 'elec']],
+    ['يوليو', 'متابعة العقار أثناء السفر', 'فحص التسربات والمكيفات بانتظام أثناء غياب الأسرة، وصيانة المسابح.', ['ac', 'plumb', 'home']],
+    ['أغسطس', 'الرطوبة والعودة من السفر', 'تنظيف مصارف المكيفات ومعالجة العفن، وتجهيز المنزل لبداية العام الدراسي.', ['ac', 'home']],
+    ['سبتمبر', 'الدهانات والتشطيبات', 'تجديد الدهانات وإصلاح الجبس والبلاط بعد الصيف، وتنظيف الخزانات.', ['finish', 'plumb']],
+    ['أكتوبر', 'تجهيز العزب قبل الموسم', 'صيانة المسابح والحدائق وأنظمة الري، وفحص المولدات قبل افتتاح الموسم.', ['izba', 'elec']],
+    ['نوفمبر', 'بداية موسم البر والأمطار', 'تجهيز الخيام والمجالس، وعزل الأسطح وتصريف مياه الأمطار.', ['izba', 'finish']],
+    ['ديسمبر', 'الأمطار والشتاء', 'فحص تسربات الأسطح والنوافذ، وصيانة السخانات والإنارة الخارجية.', ['finish', 'plumb', 'elec']]
+  ];
+  const monthQA = () => +new Date().toLocaleDateString('en-US', { timeZone: TZ, month: 'numeric' });
+  const csvDownload = (name, head, rows) => {
+    const csv = '\ufeff' + [head, ...rows].map(r => r.map(c => `"${String(c ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  };
   const pill = (st) => `<span class="pill ${st}">${STATUS[st] || st}</span>`;
   const catName = (c) => (S.meta?.categories.find(x => x.code === c) || {}).name || c;
   const stars = (n) => n ? `<span class="rate-show" title="${n} من 5">${Array.from({ length: 5 }, (_, i) => i < n ? ICON('star') : '').join('')}</span>` : '';
@@ -49,6 +69,15 @@
   const ABORT = new Error('abort'); S.gen = 0;
   async function api(action, p = {}, opts = {}) {
     let res; const g = S.gen;
+    if (CFG.demo && window.BTK_DEMO) {
+      await new Promise(r => setTimeout(r, 120));
+      let data;
+      try { data = window.BTK_DEMO.call(action, S.token || null, p); }
+      catch (e) { if (/انتهت الجلسة/.test(e.message) && !opts.quiet) { setSession(null, null); go('#/login'); } throw e; }
+      if (!opts.any && g !== S.gen) throw ABORT;
+      if (data && data.error) throw new Error(data.error);
+      return data;
+    }
     try {
       res = await fetch(CFG.url + '/rest/v1/rpc/btk', {
         method: 'POST',
@@ -81,7 +110,7 @@
   const homeOf = (u) => !u ? '#/' : u.role === 'admin' ? '#/admin' : u.role === 'technician' ? '#/tech' : '#/';
 
   function tabsFor(u) {
-    if (u && u.role === 'admin') return [['#/admin', 'gauge', 'لوحة التحكم'], ['#/admin/orders', 'orders', 'الطلبات'], ['#/admin/users', 'team', 'المستخدمون'], ['#/admin/tickets', 'support', 'الدعم'], ['#/account', 'user', 'حسابي']];
+    if (u && u.role === 'admin') return [['#/admin', 'gauge', 'لوحة التحكم'], ['#/admin/orders', 'orders', 'الطلبات'], ['#/admin/schedule', 'calendar', 'الجدول'], ['#/admin/users', 'team', 'المستخدمون'], ['#/account', 'user', 'حسابي']];
     if (u && u.role === 'technician') return [['#/tech', 'orders', 'مهامي'], ['#/notifications', 'bell', 'الإشعارات'], ['#/support', 'support', 'الدعم الفني'], ['#/account', 'user', 'حسابي']];
     return [['#/', 'house', 'الرئيسية'], ['#/account', 'user', 'حسابي'], ['#/appointments', 'calendar', 'مواعيد الصيانة'], ['#/orders', 'orders', 'سجل الطلبات'], ['#/support', 'support', 'الدعم الفني']];
   }
@@ -90,7 +119,11 @@
     const r = parseHash(); const cur = '#' + r.path;
     const tabs = tabsFor(S.user);
     const isOn = (h) => h === cur || (h !== '#/' && h !== '#/admin' && cur.startsWith(h + '/'));
-    APP.innerHTML = `
+    const dr = S.user ? S.user.role : 'visitor';
+    const demoBar = CFG.demo ? `<div class="demo-bar no-print" role="region" aria-label="نسخة العرض"><b>${ICON('gift')} نسخة العرض</b><span class="dl">تنقّل بين الأدوار مباشرة دون كلمات مرور:</span>
+        <div class="dr">${[['visitor', 'زائر'], ['customer', 'عميل'], ['technician', 'فني'], ['admin', 'مدير']].map(([k, t]) => `<button type="button" data-demo="${k}" class="${dr === k ? 'on' : ''}" aria-pressed="${dr === k}">${t}</button>`).join('')}</div>
+        <button type="button" class="dreset" data-demo-reset title="إعادة بيانات العرض إلى حالتها الأولى" aria-label="إعادة ضبط بيانات العرض">↺<span class="dl"> إعادة الضبط</span></button></div>` : '';
+    APP.innerHTML = `${demoBar}
       <header class="topbar">
         <a class="brand" href="${homeOf(S.user)}" aria-label="بيتك وعزبتك، الرئيسية">${ICON('logo')}<span>بيتك وعزبتك<small>أحد منتجات منجز</small></span></a>
         <nav class="desknav" aria-label="التنقل الرئيسي">${tabs.map(([h, , t]) => `<a href="${h}" class="${isOn(h) ? 'on' : ''}">${t}</a>`).join('')}</nav>
@@ -173,11 +206,19 @@
         </section>
         <div>
           ${current ? `<div style="margin-top:14px">${current}</div>` : ''}
+          <div class="search-box"><input type="search" id="hs" placeholder="ابحث عن خدمة: مكيف، تسرب، مسبح، دهان…" aria-label="البحث عن خدمة" autocomplete="off"><div id="hsr" class="list"></div></div>
           <div class="cats">${S.meta.categories.map(c => `<a class="cat" href="#/cat/${c.code}">${ICON(c.code)}<span>${esc(c.name)}</span></a>`).join('')}</div>
+          <a class="sos" href="#/new?urgent=1&reset=1">${ICON('timer')}<div class="txt"><b>طوارئ الصيانة</b><span>تسرب، انقطاع كهرباء، مكيف متوقف · فني خلال ساعتين تقريباً</span></div>${ICON('chevron')}</a>
           <div class="cta">${ICON('timer')}<div class="txt"><b>طلب صيانة جديد</b><span>اطلب فنياً الآن وحدد موقعك وموعدك</span></div><a class="btn" href="#/new">ابدأ الآن ${ICON('chevron')}</a></div>
           <a class="banner" href="#/properties">${ICON('building')}<div class="txt"><b>مدير عقاراتي</b><span>إدارة جميع منازلك وعزبك ومتابعة الصيانة</span></div><span class="btn gold sm">عرض التفاصيل ${ICON('chevron')}</span></a>
         </div>
       </div>
+      <div class="tools">
+        <a class="tool" href="#/estimate">${ICON('chart', 'big')}<b>حاسبة التكلفة</b><span>اعرف التكلفة التقديرية قبل الطلب</span></a>
+        <a class="tool" href="#/season">${ICON('calendar', 'big')}<b>تقويم الصيانة القطري</b><span>ماذا يحتاج عقارك هذا الشهر؟</span></a>
+        <a class="tool" href="#/packages">${ICON('gift', 'big')}<b>عقود الصيانة الدورية</b><span>زيارات منتظمة وأولوية في الطوارئ</span></a>
+      </div>
+      ${(() => { const m = SEASON[monthQA() - 1]; return `<a class="card season-now" href="#/season">${ICON('calendar', 'big')}<div><div class="muted small">نصيحة شهر ${m[0]}</div><b>${m[1]}</b><p class="small" style="margin:2px 0 0">${m[2]}</p></div></a>`; })()}
       <div class="section-h"><h2>باقات الصيانة الدورية</h2><a href="#/packages">كل الباقات</a></div>
       <div class="grid2">
         <a class="card pkg" href="#/packages" style="display:block;color:inherit"><h3>باقة العزبة</h3><p class="muted small">زيارات شهرية للمسبح والحديقة والري والمولد، وتجهيز قبل الموسم الشتوي.</p></a>
@@ -192,6 +233,13 @@
       ${installTip()}
     `);
     bindInstall();
+    const hs = $('#hs'), hr = $('#hsr');
+    if (hs) hs.oninput = () => {
+      const q = hs.value.trim(); if (q.length < 2) { hr.innerHTML = ''; return; }
+      const hit = S.meta.services.filter(sv => sv.name.includes(q) || catName(sv.cat).includes(q)).slice(0, 6);
+      hr.innerHTML = hit.length ? hit.map(sv => `<a class="item" href="#/new?cat=${sv.cat}&s=${sv.id}">${ICON(sv.cat, 'big')}<div class="body"><div class="t">${esc(sv.name)}</div><div class="s">${esc(catName(sv.cat))} · يبدأ من ${F.money(sv.price_from)}</div></div><span class="btn sm">اطلب</span></a>`).join('')
+        : `<div class="notice">لم نجد خدمة بهذا الاسم. <a href="#/support?msg=${encodeURIComponent('أحتاج خدمة: ' + q)}">أرسل لنا طلبك</a> وسنتواصل معك.</div>`;
+    };
   };
 
   function installTip() {
@@ -222,8 +270,8 @@
   V.new = async (r) => {
     if (!S.user) return go('#/login?next=' + encodeURIComponent('#/new' + (r.q.toString() ? '?' + r.q : '')));
     if (S.user.role !== 'customer') { layout(`<div class="card">إنشاء الطلبات متاح لحسابات العملاء. يمكن للإدارة متابعة كل الطلبات من لوحة التحكم.</div>`, { title: 'طلب صيانة جديد', back: true }); return; }
-    if (!S.wizard || r.q.get('reset') || r.q.get('cat') || r.q.get('prop')) {
-      S.wizard = { step: 1, cat: r.q.get('cat') || '', service_id: r.q.get('s') ? +r.q.get('s') : null, description: '', urgent: false, property_id: r.q.get('prop') ? +r.q.get('prop') : null, pref_date: addDays(todayQA(), 1), pref_slot: '', payment_method: 'cash' };
+    if (!S.wizard || r.q.get('reset') || r.q.get('cat') || r.q.get('prop') || r.q.get('urgent')) {
+      S.wizard = { step: 1, cat: r.q.get('cat') || '', service_id: r.q.get('s') ? +r.q.get('s') : null, description: '', urgent: r.q.get('urgent') === '1', property_id: r.q.get('prop') ? +r.q.get('prop') : null, pref_date: addDays(todayQA(), 1), pref_slot: '', payment_method: 'cash' };
       if (S.wizard.cat) S.wizard.step = 2;
       if (r.q.toString()) history.replaceState(null, '', '#/new');
     }
@@ -240,7 +288,7 @@
     let body = '';
     const cat = S.meta.categories.find(c => c.code === W.cat);
     if (W.step === 1) {
-      body = `<h2>ما نوع الخدمة؟</h2><div class="choices">${S.meta.categories.map(c => `<button type="button" class="choice ${W.cat === c.code ? 'on' : ''}" data-cat="${c.code}">${ICON(c.code)}<b>${esc(c.name)}</b><span>زيارة ${F.money(c.visit_fee)}</span></button>`).join('')}</div>`;
+      body = `${W.urgent ? `<div class="notice urgent-note">${ICON('timer')} طلب طارئ: نرسل أقرب فني متاح خلال ساعتين تقريباً، برسوم إضافية ${F.money(S.meta.settings.urgent_fee)}.</div>` : ''}<h2>ما نوع الخدمة؟</h2><div class="choices">${S.meta.categories.map(c => `<button type="button" class="choice ${W.cat === c.code ? 'on' : ''}" data-cat="${c.code}">${ICON(c.code)}<b>${esc(c.name)}</b><span>زيارة ${F.money(c.visit_fee)}</span></button>`).join('')}</div>`;
     } else if (W.step === 2) {
       const sv = S.meta.services.filter(s => s.cat === W.cat);
       body = `<h2>${esc(cat.name)}</h2>
@@ -354,7 +402,7 @@
       <button class="btn gold block" data-add style="margin-bottom:14px">${ICON('plus')} إضافة عقار</button>
       ${props.length ? `<div class="list">${props.map(p => `<div class="card"><div class="row"><div class="grow"><h3 style="margin:0">${esc(p.name)} <span class="pill">${KINDS[p.kind]}</span></h3><div class="muted small">${ICON('pin')} ${esc(addr(p))}</div></div></div>
         <dl class="kv small" style="margin:10px 0"><dt>الطلبات</dt><dd>${p.orders_count}</dd><dt>تكلفة الصيانة</dt><dd>${F.money(p.spent)}</dd><dt>آخر طلب</dt><dd>${p.last_order ? F.date(p.last_order) : 'لا يوجد'}</dd>${p.ac_units ? `<dt>المكيفات</dt><dd>${p.ac_units}</dd>` : ''}</dl>
-        <div class="row"><a class="btn sm" href="#/new?prop=${p.id}">طلب صيانة</a><button class="btn sm ghost" data-edit="${p.id}">تعديل</button><a class="btn sm ghost" href="${mapUrl(p)}" target="_blank" rel="noopener">الخريطة</a><button class="btn sm danger" data-del="${p.id}">حذف</button></div></div>`).join('')}</div>`
+        <div class="row"><a class="btn sm" href="#/new?prop=${p.id}">طلب صيانة</a><a class="btn sm ghost" href="#/report/${p.id}">${ICON('chart')} تقرير الصيانة</a><button class="btn sm ghost" data-edit="${p.id}">تعديل</button><a class="btn sm ghost" href="${mapUrl(p)}" target="_blank" rel="noopener">الخريطة</a><button class="btn sm danger" data-del="${p.id}">حذف</button></div></div>`).join('')}</div>`
         : `<div class="empty">${ICON('house')}<p>لم تُضف أي عقار بعد. أضف منزلك أو عزبتك لتطلب الصيانة بسرعة وتتابع تكاليفها.</p></div>`}`;
     $('#main').onclick = async (e) => {
       const b = e.target.closest('button'); if (!b) return;
@@ -488,10 +536,17 @@
     const t = todayQA(); const tab = r.q.get('t') || 'open';
     const open = jobs.filter(j => !['completed', 'cancelled'].includes(j.status)), done = jobs.filter(j => j.status === 'completed');
     const rated = done.filter(j => j.rating); const avg = rated.length ? (rated.reduce((a, j) => a + j.rating, 0) / rated.length).toFixed(1) : '—';
+    const ym = t.slice(0, 7), monthDone = done.filter(j => j.completed_at && new Date(j.completed_at).toLocaleDateString('en-CA', { timeZone: TZ }).slice(0, 7) === ym);
+    const monthValue = monthDone.reduce((a, j) => a + +j.total, 0), unpaid = done.filter(j => !j.paid).reduce((a, j) => a + +j.total, 0);
+    const route = open.filter(j => j.pref_date <= t).sort((a, b) => a.pref_date.localeCompare(b.pref_date) || SLOTS.indexOf(a.pref_slot) - SLOTS.indexOf(b.pref_slot));
     $('#main').innerHTML = `
       <div class="card row"><div class="grow"><b>${esc(S.user.name)}</b><div class="muted small">${S.user.specialties.map(catName).join('، ')}</div></div>
         <span class="small">${S.user.available ? 'متاح لاستقبال المهام' : 'غير متاح'}</span><label class="switch"><input type="checkbox" id="avail" ${S.user.available ? 'checked' : ''} aria-label="حالة التوفر"><span></span></label></div>
       <div class="kpis"><div class="kpi gold"><span>مهام اليوم</span><b>${open.filter(j => j.pref_date === t).length}</b></div><div class="kpi"><span>مهام مفتوحة</span><b>${open.length}</b></div><div class="kpi"><span>مهام منجزة</span><b>${done.length}</b></div><div class="kpi"><span>تقييمي</span><b>${avg}</b></div></div>
+      <div class="grid2">
+        <div class="card"><h3>${ICON('pin')} مسار اليوم</h3>${route.length ? `<ol class="route">${route.map(j => `<li><a href="#/order/${j.id}"><b>${esc(j.pref_slot)}</b> · ${esc(j.cat_name)} · ${esc(j.property.area_name || j.property.municipality)}</a><a class="btn sm ghost" href="${mapUrl(j.property)}" target="_blank" rel="noopener">${ICON('pin')} الملاحة</a></li>`).join('')}</ol>` : '<p class="muted small">لا توجد زيارات مجدولة اليوم.</p>'}</div>
+        <div class="card"><h3>${ICON('chart')} إنجازي هذا الشهر</h3><dl class="kv"><dt>مهام منجزة</dt><dd>${monthDone.length}</dd><dt>قيمة الأعمال المنجزة</dt><dd><b>${F.money(monthValue)}</b></dd><dt>بانتظار التحصيل</dt><dd>${F.money(unpaid)}</dd></dl></div>
+      </div>
       <div class="tabs"><button class="${tab === 'open' ? 'on' : ''}" data-t="open">الحالية (${open.length})</button><button class="${tab === 'done' ? 'on' : ''}" data-t="done">المنجزة (${done.length})</button></div>
       ${(tab === 'open' ? open : done).length ? `<div class="list">${(tab === 'open' ? open : done).map(o => orderItem(o, 'admin')).join('')}</div>` : `<div class="empty">${ICON('orders')}<p>${tab === 'open' ? 'لا توجد مهام حالية. ستصلك المهام الجديدة فور إسنادها إليك.' : 'لا توجد مهام منجزة بعد.'}</p></div>`}`;
     $$('[data-t]').forEach(b => b.onclick = () => go('#/tech?t=' + b.dataset.t));
@@ -548,7 +603,96 @@
       ['باقة المحفظة', 'مالك عدة عقارات أو شركة', ['سعر خاص لكل عقار', 'مدير حساب مخصص', 'تقرير شهري لكل العقارات', 'فاتورة موحدة']]];
     layout(`<p class="muted">عقود صيانة دورية بالريال القطري، سنوية أو نصف سنوية، يُحدد سعرها حسب نوع العقار ومساحته بعد معاينة مجانية.</p>
       <div class="grid2">${P.map(([n, w, l]) => `<div class="card pkg"><h3>${n}</h3><div class="muted small">${w}</div><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>
-        <a class="btn block" href="#/support?topic=${encodeURIComponent('اشتراك في باقة صيانة')}&msg=${encodeURIComponent('أرغب في الاشتراك في ' + n + '، أرجو التواصل معي لتحديد موعد المعاينة.')}">اطلب عرض سعر</a></div>`).join('')}</div>`, { title: 'باقات الصيانة الدورية', back: true });
+        <a class="btn block" href="#/support?topic=${encodeURIComponent('اشتراك في باقة صيانة')}&msg=${encodeURIComponent('أرغب في الاشتراك في ' + n + '، أرجو التواصل معي لتحديد موعد المعاينة.')}">اطلب عرض سعر</a></div>`).join('')}</div>
+      <div class="card"><h3>مقارنة الباقات</h3><div class="tbl-wrap" style="box-shadow:none"><table class="tbl cmp"><thead><tr><th>الميزة</th>${P.map(x => `<th>${x[0]}</th>`).join('')}</tr></thead><tbody>
+        ${[['الزيارات الوقائية سنوياً', ['4', '6', '12', 'حسب العقار']], ['تنظيف المكيفات', ['مرتان', '3 مرات', 'قبل الصيف', 'حسب الجدول']], ['أولوية الطوارئ', ['—', '✓', '✓', '✓']],
+           ['خصم على الأعمال الإضافية', ['✓', '✓', '✓', 'سعر خاص']], ['المسبح والحديقة والمولد', ['—', '—', '✓', 'حسب العقار']], ['تقرير دوري', ['سنوي', 'نصف سنوي', 'شهري', 'شهري لكل عقار']], ['مدير حساب مخصص', ['—', '—', '—', '✓']]]
+          .map(([f, v]) => `<tr><td><b>${f}</b></td>${v.map(x => `<td class="center">${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+        <p class="small muted" style="margin:8px 0 0">المعاينة مجانية، ويُحدد سعر العقد بالريال القطري بعد المعاينة حسب نوع العقار ومساحته وعدد المكيفات.</p></div>`, { title: 'باقات الصيانة الدورية', back: true });
+  };
+
+  // ---- حاسبة التكلفة (متاحة للجميع) ----
+  V.estimate = (r) => {
+    const st = S.meta.settings;
+    const cat0 = r.q.get('cat') || S.meta.categories[0].code;
+    layout(`<p class="muted">تقدير مبدئي شفاف بالريال القطري قبل أن تطلب. السعر النهائي يؤكده الفني بعد المعاينة، ولا يُنفَّذ أي عمل إضافي دون موافقتك.</p>
+      <div class="grid2"><form id="ef" class="card" novalidate>
+        <div class="field"><label for="e-c">نوع الخدمة</label><select id="e-c" name="cat">${S.meta.categories.map(c => `<option value="${c.code}" ${c.code === cat0 ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></div>
+        <div class="field"><label for="e-s">الخدمة المطلوبة</label><select id="e-s" name="sv"></select></div>
+        <div class="grid2"><div class="field"><label for="e-q">العدد</label><input id="e-q" name="qty" type="number" min="1" max="50" value="1" inputmode="numeric"><div class="hint">مثل عدد المكيفات أو الغرف</div></div>
+          <div class="field"><label for="e-m">البلدية</label><select id="e-m" name="muni">${MUNIS.map(m => `<option>${m}</option>`).join('')}</select></div></div>
+        <label class="check"><input type="checkbox" id="e-u" name="urgent"><span><b>طلب طارئ</b> خلال ساعتين تقريباً</span></label>
+      </form>
+      <div class="card" id="eout" aria-live="polite"></div></div>`, { title: 'حاسبة التكلفة', back: true });
+    const f = $('#ef');
+    const fill = () => { const sv = S.meta.services.filter(x => x.cat === f.cat.value); f.sv.innerHTML = sv.map(x => `<option value="${x.id}">${esc(x.name)} · يبدأ من ${F.money(x.price_from)}</option>`).join(''); };
+    const calc = () => {
+      const c = S.meta.categories.find(x => x.code === f.cat.value), sv = S.meta.services.find(x => x.id === +f.sv.value);
+      const qty = Math.min(50, Math.max(1, +f.qty.value || 1)), work = sv ? +sv.price_from * qty : 0;
+      const urgent = f.urgent.checked ? +st.urgent_fee : 0, dist = st.far_municipalities.includes(f.muni.value) ? +st.distance_fee : 0;
+      const base = Math.max(+c.visit_fee, work), total = base + urgent + dist;
+      $('#eout').innerHTML = `<h3>التكلفة التقديرية</h3><table class="inv">
+        <tr><td>قيمة العمل${sv ? ' · ' + esc(sv.name) : ''}${qty > 1 ? ' × ' + qty : ''}</td><td>${F.money(work)}</td></tr>
+        <tr><td>رسوم الزيارة والفحص <span class="small muted">(تُخصم من قيمة العمل)</span></td><td>${F.money(c.visit_fee)}</td></tr>
+        ${urgent ? `<tr><td>رسوم الطلب الطارئ</td><td>${F.money(urgent)}</td></tr>` : ''}${dist ? `<tr><td>رسوم المسافة (${esc(f.muni.value)})</td><td>${F.money(dist)}</td></tr>` : ''}
+        <tr class="total"><td>الإجمالي التقديري يبدأ من</td><td id="etot">${F.money(total)}</td></tr></table>
+        <p class="small muted" style="margin:8px 0 12px">الأسعار تبدأ منها الخدمة وتختلف حسب الحالة والقطع المطلوبة. الضريبة غير مطبقة حالياً.</p>
+        <a class="btn gold block" href="#/new?cat=${c.code}${sv ? '&s=' + sv.id : ''}${urgent ? '&urgent=1' : ''}">${ICON('check')} اطلب بهذا التقدير</a>`;
+    };
+    fill(); calc();
+    f.oninput = (e) => { if (e.target.name === 'cat') fill(); calc(); };
+    f.onchange = f.oninput; f.onsubmit = (e) => e.preventDefault();
+  };
+
+  // ---- تقويم الصيانة القطري ----
+  V.season = () => {
+    const cur = monthQA();
+    layout(`<p class="muted">مناخ قطر يفرض على كل عقار احتياجات مختلفة على مدار العام. هذا التقويم يساعدك على الصيانة الوقائية في وقتها، قبل أن تتحول إلى أعطال مكلفة.</p>
+      <div class="season">${SEASON.map(([m, t, d, cats], i) => `<div class="card sm-card ${i + 1 === cur ? 'now' : ''}" ${i + 1 === cur ? 'aria-current="date"' : ''}>
+        <div class="row"><span class="mon">${m}</span>${i + 1 === cur ? '<span class="pill gold">الشهر الحالي</span>' : ''}</div><h3>${t}</h3><p class="small">${d}</p>
+        <div class="row">${cats.map(c => `<a class="btn sm ghost" href="#/new?cat=${c}">${ICON(c)} ${esc(catName(c))}</a>`).join('')}</div></div>`).join('')}</div>
+      <div class="notice blue" style="margin-top:14px">اشترك في <a href="#/packages"><b>عقد صيانة دورية</b></a> لنتولى هذا التقويم عنك بزيارات مجدولة وتذكير قبل كل زيارة.</div>`, { title: 'تقويم الصيانة القطري', back: true });
+  };
+
+  // ---- تقرير صيانة العقار (للعميل، قابل للطباعة) ----
+  V.report = async (r) => {
+    if (!S.user) return go('#/login?next=' + encodeURIComponent('#/report/' + r.parts[1]));
+    loading('تقرير صيانة العقار', true);
+    let props, orders; try { [props, orders] = await Promise.all([api('properties'), api('orders_mine')]); } catch (e) { if (e === ABORT) return; $('#main').innerHTML = errBox(e); return; }
+    const p = props.find(x => x.id === +r.parts[1]); if (!p) return go('#/properties');
+    const os = orders.filter(o => o.property.id === p.id), done = os.filter(o => o.status === 'completed');
+    const spent = done.reduce((a, o) => a + +o.total, 0), rated = done.filter(o => o.rating);
+    const byCat = S.meta.categories.map(c => ({ name: c.name, n: done.filter(o => o.cat === c.code).length, v: done.filter(o => o.cat === c.code).reduce((a, o) => a + +o.total, 0) })).filter(x => x.n);
+    const max = Math.max(1, ...byCat.map(x => x.v));
+    $('#main').innerHTML = `<div class="card report-head"><div class="row"><div class="grow"><div class="muted small">تقرير صيانة · ${F.date(todayQA())}</div><h2 style="margin:2px 0">${esc(p.name)} <span class="pill">${KINDS[p.kind]}</span></h2><div class="small">${ICON('pin')} ${esc(addr(p))}</div></div>
+        <button class="btn sm ghost no-print" data-print>${ICON('print')} طباعة أو حفظ PDF</button></div></div>
+      <div class="kpis"><div class="kpi"><span>إجمالي الطلبات</span><b>${os.length}</b></div><div class="kpi"><span>المكتملة</span><b>${done.length}</b></div>
+        <div class="kpi gold"><span>تكلفة الصيانة</span><b>${F.money(spent)}</b></div><div class="kpi"><span>متوسط التقييم</span><b>${rated.length ? (rated.reduce((a, o) => a + o.rating, 0) / rated.length).toFixed(1) : '—'}</b></div></div>
+      ${byCat.length ? `<div class="card"><h3>التكلفة حسب نوع الخدمة</h3><div class="bars">${byCat.map(x => `<div class="bar"><span>${esc(x.name)}</span><span class="tr"><i class="g" style="width:${(x.v / max * 100).toFixed(1)}%"></i></span><b>${F.money(x.v)}</b></div>`).join('')}</div></div>` : ''}
+      <div class="card"><h3>سجل الصيانة</h3>${os.length ? `<div class="tbl-wrap" style="box-shadow:none"><table class="tbl"><thead><tr><th>التاريخ</th><th>رقم الطلب</th><th>الخدمة</th><th>الفني</th><th>الحالة</th><th>المبلغ</th></tr></thead><tbody>
+        ${os.map(o => `<tr><td>${F.date(o.pref_date)}</td><td><a href="#/order/${o.id}">${esc(o.code)}</a></td><td>${esc(o.cat_name)}${o.service ? `<div class="small muted">${esc(o.service)}</div>` : ''}</td><td>${o.technician ? esc(o.technician.name) : '—'}</td><td>${pill(o.status)}</td><td class="money">${o.total != null ? F.money(o.total) : '—'}</td></tr>`).join('')}</tbody></table></div>`
+        : '<p class="muted">لا توجد طلبات صيانة لهذا العقار بعد.</p>'}</div>
+      <div class="row no-print"><a class="btn" href="#/new?prop=${p.id}">طلب صيانة لهذا العقار</a><a class="btn ghost" href="#/properties">العودة إلى عقاراتي</a></div>`;
+    $('[data-print]').onclick = () => window.print();
+  };
+
+  // ---- جدول الزيارات للإدارة ----
+  V.adm_schedule = async (r) => {
+    layout(admNav('#/admin/schedule') + '<div class="loader"><i></i></div>', { title: 'جدول الزيارات' });
+    let list, techs; try { [list, techs] = await Promise.all([api('orders_all', {}), api('users', { role: 'technician' })]); } catch (e) { if (e === ABORT) return; $('#main').innerHTML = admNav('#/admin/schedule') + errBox(e); return; }
+    const tf = r.q.get('tech') || '', t0 = todayQA();
+    const days = Array.from({ length: 7 }, (_, i) => addDays(t0, i));
+    const open = list.filter(o => o.status !== 'cancelled' && (o.status !== 'completed' || o.pref_date >= t0) && (!tf || String(o.technician?.id || '') === tf || (tf === 'none' && !o.technician)));
+    const late = open.filter(o => o.pref_date < t0 && o.status !== 'completed');
+    const slotIdx = (s) => { const i = SLOTS.indexOf(s); return i < 0 ? -1 : i; };
+    const card = (o) => `<a class="sch ${o.technician ? '' : 'unassigned'} ${o.urgent ? 'urg' : ''}" href="#/order/${o.id}"><b>${esc(o.pref_slot)}</b><span>${esc(o.code)} · ${esc(o.cat_name)}</span><span>${esc(o.property.municipality)} · ${esc(o.customer.name)}</span><span class="who">${o.technician ? ICON('user') + ' ' + esc(o.technician.name) : 'غير مسند'}</span>${pill(o.status)}</a>`;
+    $('#main').innerHTML = admNav('#/admin/schedule') + `<div class="toolbar no-print"><select id="stf" aria-label="تصفية حسب الفني"><option value="">كل الفنيين</option><option value="none" ${tf === 'none' ? 'selected' : ''}>غير مسندة</option>${techs.filter(t => t.active).map(t => `<option value="${t.id}" ${String(t.id) === tf ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>
+        <button class="btn ghost" data-print>${ICON('print')} طباعة الجدول</button></div>
+      ${late.length ? `<div class="notice">${ICON('timer')} <b>${late.length} زيارة متأخرة عن موعدها</b> ولم تكتمل بعد: ${late.map(o => `<a href="#/order/${o.id}">${esc(o.code)}</a>`).join('، ')}</div>` : ''}
+      <div class="week">${days.map((d, i) => { const items = open.filter(o => o.pref_date === d).sort((a, b) => slotIdx(a.pref_slot) - slotIdx(b.pref_slot));
+        return `<section class="day ${i === 0 ? 'today' : ''}"><h3>${i === 0 ? 'اليوم · ' : i === 1 ? 'غداً · ' : ''}${F.day(d)}</h3><div class="muted small">${items.length ? items.length + ' زيارة' : 'لا زيارات'}${items.filter(o => !o.technician).length ? ` · <b style="color:var(--danger)">${items.filter(o => !o.technician).length} غير مسندة</b>` : ''}</div>${items.map(card).join('')}</section>`; }).join('')}</div>`;
+    $('#stf').onchange = (e) => go('#/admin/schedule' + (e.target.value ? '?tech=' + e.target.value : ''));
+    $('[data-print]').onclick = () => window.print();
   };
 
   // ---- الحساب ----
@@ -569,7 +713,7 @@
         ${u.role === 'admin' ? `<a class="item" href="#/admin">${ICON('gauge', 'big')}<div class="body"><div class="t">لوحة التحكم</div></div></a>` : ''}
         <a class="item" href="#/notifications">${ICON('bell', 'big')}<div class="body"><div class="t">الإشعارات</div></div>${S.unread ? `<span class="pill urgent">${S.unread}</span>` : ''}</a>
         <button class="item" data-profile style="width:100%;text-align:start">${ICON('user', 'big')}<div class="body"><div class="t">تعديل بياناتي</div></div></button>
-        <button class="item" data-pass style="width:100%;text-align:start">${ICON('shield', 'big')}<div class="body"><div class="t">تغيير كلمة المرور</div></div></button>
+        ${CFG.demo ? '' : `<button class="item" data-pass style="width:100%;text-align:start">${ICON('shield', 'big')}<div class="body"><div class="t">تغيير كلمة المرور</div></div></button>`}
         <a class="item" href="install.html">${ICON('download', 'big')}<div class="body"><div class="t">تثبيت التطبيق</div><div class="s">آيفون، أندرويد، كمبيوتر</div></div></a>
         <a class="item" href="privacy.html">${ICON('shield', 'big')}<div class="body"><div class="t">سياسة الخصوصية</div></div></a>
         <a class="item" href="terms.html">${ICON('orders', 'big')}<div class="body"><div class="t">الشروط والأحكام</div></div></a>
@@ -591,12 +735,16 @@
   // ---- الدخول والتسجيل ----
   V.login = (r) => {
     if (S.user) return go(homeOf(S.user));
-    layout(`<div class="card" style="max-width:460px;margin:0 auto"><div class="center">${ICON('logo')}</div>
+    const demoPick = CFG.demo ? `<div class="demo-pick"><h2 class="center">ادخل مباشرة دون كلمة مرور</h2><p class="center muted small">نسخة عرض للشركاء ببيانات تجريبية واقعية، اختر الدور الذي تريد استعراضه.</p>
+        <div class="choices">${[['customer', 'user', 'عميل', 'حمد علي الهاجري · فيلا وعزبة'], ['technician', 'gear', 'فني', 'محمد سالم الكعبي · تكييف وكهرباء'], ['admin', 'gauge', 'مدير المنصة', 'لوحة التحكم الكاملة']]
+          .map(([k, i, t, d]) => `<button type="button" class="choice" data-demo="${k}">${ICON(i)}<b>الدخول كـ${t}</b><span>${d}</span></button>`).join('')}</div>
+        <p class="center muted small" style="margin-top:12px">أو ادخل برقم جوال أي حساب مسجّل:</p></div>` : '';
+    layout(`<div class="card" style="max-width:560px;margin:0 auto"><div class="center">${ICON('logo')}</div>${demoPick}
       <form id="lf" novalidate>${phoneField('phone')}
-        <div class="field"><label for="l-p">كلمة المرور</label><input id="l-p" name="password" type="password" autocomplete="current-password" required></div>
+        ${CFG.demo ? '' : `<div class="field"><label for="l-p">كلمة المرور</label><input id="l-p" name="password" type="password" autocomplete="current-password" required></div>`}
         <div id="lerr"></div><button class="btn block" type="submit">دخول</button></form>
       <p class="center" style="margin-top:14px">ليس لديك حساب؟ <a href="#/register${r.q.get('next') ? '?next=' + encodeURIComponent(r.q.get('next')) : ''}"><b>أنشئ حساباً جديداً</b></a></p>
-      <p class="center small muted">نسيت كلمة المرور؟ <a href="#/support">تواصل مع الدعم</a></p></div>`, { title: 'تسجيل الدخول' });
+      ${CFG.demo ? '' : '<p class="center small muted">نسيت كلمة المرور؟ <a href="#/support">تواصل مع الدعم</a></p>'}</div>`, { title: 'تسجيل الدخول' });
     $('.card .ic').style.cssText = 'width:110px;height:88px';
     const f = $('#lf');
     f.onsubmit = (e) => { e.preventDefault(); $('#lerr').innerHTML = ''; submitting(f.querySelector('.btn'), async () => {
@@ -611,7 +759,7 @@
         <div class="field"><label for="r-n">الاسم الكامل</label><input id="r-n" name="name" type="text" maxlength="80" autocomplete="name" required></div>
         ${phoneField('phone')}
         <div class="field"><label for="r-e">البريد الإلكتروني (اختياري)</label><input id="r-e" name="email" type="email" maxlength="120" dir="ltr" autocomplete="email"></div>
-        <div class="field"><label for="r-p">كلمة المرور</label><input id="r-p" name="password" type="password" minlength="6" autocomplete="new-password" required><div class="hint">6 خانات على الأقل</div></div>
+        ${CFG.demo ? '' : `<div class="field"><label for="r-p">كلمة المرور</label><input id="r-p" name="password" type="password" minlength="6" autocomplete="new-password" required><div class="hint">6 خانات على الأقل</div></div>`}
         <label class="check" style="margin-bottom:14px"><input type="checkbox" name="agree" value="true"><span>أوافق على <a href="terms.html" target="_blank">الشروط والأحكام</a> و<a href="privacy.html" target="_blank">سياسة الخصوصية</a></span></label>
         <div id="rerr"></div><button class="btn gold block" type="submit">إنشاء الحساب</button></form>
       <p class="center" style="margin-top:14px">لديك حساب؟ <a href="#/login${r.q.get('next') ? '?next=' + encodeURIComponent(r.q.get('next')) : ''}"><b>سجّل الدخول</b></a></p></div>`, { title: 'حساب جديد', back: true });
@@ -623,7 +771,7 @@
   };
 
   // =============== لوحة الإدارة ===============
-  const admNav = (cur) => `<nav class="adm-nav no-print">${[['#/admin', 'gauge', 'نظرة عامة'], ['#/admin/orders', 'orders', 'الطلبات'], ['#/admin/users', 'team', 'المستخدمون'], ['#/admin/pricing', 'tag', 'الخدمات والأسعار'], ['#/admin/tickets', 'support', 'رسائل الدعم'], ['#/admin/settings', 'gear', 'الإعدادات']]
+  const admNav = (cur) => `<nav class="adm-nav no-print">${[['#/admin', 'gauge', 'نظرة عامة'], ['#/admin/orders', 'orders', 'الطلبات'], ['#/admin/schedule', 'calendar', 'جدول الزيارات'], ['#/admin/users', 'team', 'المستخدمون'], ['#/admin/pricing', 'tag', 'الخدمات والأسعار'], ['#/admin/tickets', 'support', 'رسائل الدعم'], ['#/admin/settings', 'gear', 'الإعدادات']]
     .map(([h, i, t]) => `<a href="${h}" class="${cur === h ? 'on' : ''}">${ICON(i)}${t}</a>`).join('')}</nav>`;
   const needAdmin = () => { if (!S.user || S.user.role !== 'admin') { go(S.user ? homeOf(S.user) : '#/login?next=%23%2Fadmin'); return false; } return true; };
   const bars = (rows, key, label, gold) => { const max = Math.max(1, ...rows.map(r => +r[key])); return `<div class="bars">${rows.map(r => `<div class="bar"><span>${esc(r.name || r.month)}</span><span class="tr"><i class="${gold ? 'g' : ''}" style="width:${(+r[key] / max * 100).toFixed(1)}%"></i></span><b>${label(r[key])}</b></div>`).join('')}</div>`; };
@@ -636,25 +784,36 @@
   };
   V.admin_home = async () => {
     layout(admNav('#/admin') + '<div class="loader"><i></i></div>', { title: 'لوحة التحكم' });
-    let d; try { d = await api('dash'); } catch (e) { if (e === ABORT) return; $('#main').innerHTML = admNav('#/admin') + errBox(e); return; }
+    let d, all; try { [d, all] = await Promise.all([api('dash'), api('orders_all', {})]); } catch (e) { if (e === ABORT) return; $('#main').innerHTML = admNav('#/admin') + errBox(e); return; }
+    const al = [
+      [all.filter(o => o.status === 'new'), 'طلب بانتظار الإسناد إلى فني', '#/admin/orders?status=new', 'danger'],
+      [all.filter(o => o.urgent && !['completed', 'cancelled'].includes(o.status)), 'طلب طارئ مفتوح', '#/admin/schedule', 'danger'],
+      [all.filter(o => o.quote_status === 'pending'), 'عرض سعر بانتظار موافقة العميل', '#/admin/orders?status=in_progress', 'warn'],
+      [all.filter(o => o.status === 'completed' && !o.paid), 'طلب مكتمل لم يُحصَّل مبلغه', '#/admin/orders?status=completed', 'warn'],
+      [all.filter(o => o.rating && o.rating <= 2), 'تقييم منخفض يحتاج متابعة جودة', '#/admin/orders?status=completed', 'warn']
+    ].filter(x => x[0].length);
+    const alerts = `<div class="card alerts"><div class="row"><h3 class="grow" style="margin:0">${ICON('bell')} تنبيهات تشغيلية</h3><button class="btn sm ghost no-print" data-print>${ICON('print')} طباعة التقرير</button></div>
+      ${al.length ? `<div class="list" style="margin-top:10px">${al.map(([xs, t, h, k]) => `<a class="item al-${k}" href="${h}"><b class="al-n">${xs.length}</b><div class="body"><div class="t">${t}</div><div class="s">${xs.slice(0, 4).map(o => esc(o.code)).join('، ')}${xs.length > 4 ? '…' : ''}</div></div>${ICON('chevron')}</a>`).join('')}</div>` : '<p class="muted" style="margin:8px 0 0">لا توجد تنبيهات، كل الطلبات تسير وفق الخطة.</p>'}</div>`;
     const bs = d.by_status, open = (bs.new || 0) + (bs.assigned || 0) + (bs.on_way || 0) + (bs.in_progress || 0);
     $('#main').innerHTML = admNav('#/admin') + `
+      <p class="muted small print-only">تقرير لوحة التحكم · ${F.dt(new Date().toISOString())}</p>
       <div class="kpis">
         <div class="kpi gold"><span>إيراد الشهر</span><b>${F.money(d.revenue_month)}</b></div><div class="kpi"><span>طلبات اليوم</span><b>${d.today}</b></div>
         <div class="kpi"><span>طلبات مفتوحة</span><b>${open}</b></div><div class="kpi"><span>بانتظار الإسناد</span><b style="color:${bs.new ? 'var(--danger)' : ''}">${bs.new || 0}</b></div>
         <div class="kpi"><span>طوارئ مفتوحة</span><b>${d.urgent_open}</b></div><div class="kpi"><span>متوسط التقييم</span><b>${d.rating ?? '—'}</b></div>
         <div class="kpi"><span>العملاء</span><b>${d.customers}</b></div><div class="kpi"><span>رسائل دعم مفتوحة</span><b>${d.open_tickets}</b></div>
-      </div>
+      </div>${alerts}
       <div class="grid2">
         <div class="card"><h3>الطلبات حسب الحالة</h3>${bars(FLOW.concat('cancelled').map(s => ({ name: STATUS[s], c: bs[s] || 0 })), 'c', v => v)}</div>
         <div class="card"><h3>الطلبات والإيراد حسب الخدمة</h3>${bars(d.by_cat, 'orders', v => v)}<hr style="border:0;border-top:1px solid var(--line);margin:12px 0">${bars(d.by_cat, 'revenue', F.money, true)}</div>
         <div class="card"><h3>الطلبات حسب البلدية</h3>${d.by_muni.length ? bars(d.by_muni, 'orders', v => v) : '<p class="muted">لا توجد بيانات بعد.</p>'}</div>
-        <div class="card"><h3>الأداء الشهري</h3>${d.by_month.length ? bars(d.by_month, 'revenue', F.money, true) : '<p class="muted">لا توجد بيانات بعد.</p>'}
+        <div class="card"><h3>الأداء الشهري</h3>${d.by_month.length ? bars(d.by_month.map(m => ({ ...m, month: m.month.slice(5) + '/' + m.month.slice(0, 4) })), 'revenue', F.money, true) : '<p class="muted">لا توجد بيانات بعد.</p>'}
           <p class="small muted" style="margin-top:10px">إجمالي الإيراد ${F.money(d.revenue_total)} · متوسط قيمة الطلب ${F.money(d.avg_order)} · العقارات المسجلة ${d.properties}</p></div>
       </div>
       <div class="card"><div class="row"><h3 class="grow">الفنيون</h3><a class="btn sm ghost" href="#/admin/users?role=technician">إدارة الفنيين</a></div>
         <div class="tbl-wrap" style="box-shadow:none"><table class="tbl" style="min-width:480px"><thead><tr><th>الفني</th><th>الحالة</th><th>مهام مفتوحة</th><th>منجزة</th><th>التقييم</th></tr></thead><tbody>
         ${d.techs.map(t => `<tr><td>${esc(t.name)}</td><td><span class="pill ${t.available ? 'in_progress' : 'cancelled'}">${t.available ? 'متاح' : 'غير متاح'}</span></td><td>${t.open}</td><td>${t.done}</td><td>${t.rating ?? '—'}</td></tr>`).join('')}</tbody></table></div></div>`;
+    $('[data-print]').onclick = () => window.print();
   };
 
   V.adm_orders = async (r) => {
@@ -684,7 +843,7 @@
   V.adm_users = async (r) => {
     const role = r.q.get('role') || 'customer';
     layout(admNav('#/admin/users') + `<div class="tabs">${[['customer', 'العملاء'], ['technician', 'الفنيون'], ['admin', 'الإدارة']].map(([k, t]) => `<button class="${role === k ? 'on' : ''}" data-role="${k}">${t}</button>`).join('')}</div>
-      <button class="btn gold" data-add style="margin-bottom:12px">${ICON('plus')} إضافة ${role === 'technician' ? 'فني' : role === 'admin' ? 'مدير' : 'عميل'}</button><div id="ul"><div class="loader"><i></i></div></div>`, { title: 'المستخدمون' });
+      <div class="row" style="margin-bottom:12px"><button class="btn gold" data-add>${ICON('plus')} إضافة ${role === 'technician' ? 'فني' : role === 'admin' ? 'مدير' : 'عميل'}</button><button class="btn ghost" data-ucsv>${ICON('download')} تصدير Excel (CSV)</button></div><div id="ul"><div class="loader"><i></i></div></div>`, { title: 'المستخدمون' });
     let list; try { list = await api('users', { role }); } catch (e) { if (e === ABORT) return; $('#ul').innerHTML = errBox(e); return; }
     $('#ul').innerHTML = list.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>الاسم</th><th>الجوال</th><th>${role === 'technician' ? 'التخصصات' : role === 'customer' ? 'العقارات' : 'البريد'}</th><th>الطلبات</th><th>آخر دخول</th><th>الحالة</th><th></th></tr></thead><tbody>
       ${list.map(u => `<tr><td><b>${esc(u.name)}</b><div class="small muted">منذ ${F.date(u.created_at)}</div></td><td>${F.phoneHtml(u.phone)}</td><td>${role === 'technician' ? u.specialties.map(catName).join('، ') : role === 'customer' ? u.properties : esc(u.email || '')}</td><td>${u.orders}</td><td>${u.last_login ? F.dt(u.last_login) : '—'}</td>
@@ -696,7 +855,7 @@
         ${u ? `<p class="small">الجوال: ${F.phoneHtml(u.phone)}</p>` : phoneField('phone')}
         <div class="field"><label for="uf-e">البريد (اختياري)</label><input id="uf-e" name="email" type="email" dir="ltr" maxlength="120" value="${esc(u?.email)}"></div>
         <div class="field" id="uf-sp"><label>التخصصات (للفنيين)</label><div class="choices">${S.meta.categories.map(c => `<label class="choice ${u?.specialties.includes(c.code) ? 'on' : ''}" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="sp" value="${c.code}" ${u?.specialties.includes(c.code) ? 'checked' : ''}><b>${esc(c.name)}</b></label>`).join('')}</div></div>
-        <div class="field"><label for="uf-p">${u ? 'كلمة مرور جديدة (اتركها فارغة للإبقاء على الحالية)' : 'كلمة المرور'}</label><input id="uf-p" name="password" type="text" minlength="6" autocomplete="off" dir="ltr"></div>
+        <div class="field ${CFG.demo ? 'hidden' : ''}"><label for="uf-p">${u ? 'كلمة مرور جديدة (اتركها فارغة للإبقاء على الحالية)' : 'كلمة المرور'}</label><input id="uf-p" name="password" type="text" minlength="6" autocomplete="off" dir="ltr"></div>
         <button class="btn block">حفظ</button></form>`, (bg, close) => {
       const f = $('#uf', bg); const sp = () => $('#uf-sp', bg).classList.toggle('hidden', f.role.value !== 'technician'); sp(); f.role.onchange = sp;
       f.onchange = (e) => { if (e.target.name === 'sp') e.target.closest('.choice').classList.toggle('on', e.target.checked); };
@@ -710,6 +869,8 @@
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.role) go('#/admin/users?role=' + b.dataset.role);
       if (b.hasAttribute('data-add')) form(null);
+      if (b.hasAttribute('data-ucsv')) csvDownload(`baytak-${role}-${todayQA()}.csv`, ['الاسم', 'الجوال', 'البريد', 'الدور', 'التخصصات', 'العقارات', 'الطلبات', 'تاريخ التسجيل', 'آخر دخول', 'الحالة'],
+        list.map(u => [u.name, F.phone(u.phone), u.email || '', ROLE[u.role], u.specialties.map(catName).join('، '), u.properties, u.orders, F.date(u.created_at), u.last_login ? F.dt(u.last_login) : '', u.active ? 'نشط' : 'موقوف']));
       if (b.dataset.edit) form(list.find(u => u.id === +b.dataset.edit));
       if (b.dataset.tog) { try { await api('user_toggle', { id: +b.dataset.tog }); toast('تم تحديث حالة الحساب'); render(); } catch (er) { toast(er.message, true); } }
     };
@@ -783,6 +944,23 @@
   }
   function startPolling() { clearInterval(pollT); poll(); pollT = setInterval(() => { if (!document.hidden) poll(); }, 25000); }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+
+  // ---------- وضع العرض: التنقل بين الأدوار ----------
+  async function demoSwitch(role) {
+    if (role === 'visitor') {
+      if (S.token) { try { await api('logout', {}, { quiet: true, any: true }); } catch (e) {} }
+      setSession(null, null); clearInterval(pollT); toast('تتصفح الآن بصفتك زائراً'); return go('#/');
+    }
+    const d = await api('demo_login', { role }, { any: true });
+    setSession(d.token, d.user); S.wizard = null; startPolling();
+    toast('دخلت بدور ' + ROLE[d.user.role] + ': ' + d.user.name); go(homeOf(d.user));
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-demo]');
+    if (b && CFG.demo) { e.preventDefault(); demoSwitch(b.dataset.demo).catch(er => toast(er.message, true)); return; }
+    const r = e.target.closest('[data-demo-reset]');
+    if (r && CFG.demo && confirm('إعادة بيانات العرض إلى حالتها الأولى؟')) { window.BTK_DEMO.reset(); setSession(null, null); clearInterval(pollT); S.wizard = null; toast('أُعيدت بيانات العرض إلى حالتها الأولى'); go('#/'); }
+  });
 
   // ---------- العرض ----------
   async function render() {
