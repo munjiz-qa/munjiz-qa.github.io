@@ -1,24 +1,24 @@
 {
- "id": "2026-12-14-md",
- "edition": "md",
+ "id": "2026-12-14-pm",
+ "edition": "pm",
  "date": "2026-12-14",
- "published": "2026-12-14T11:48:56+03:00",
+ "published": "2026-12-14T17:49:44+03:00",
  "title": {
-  "ar": "خلاصة الظهيرة",
-  "en": "Midday Brief"
+  "ar": "خلاصة المساء",
+  "en": "Evening Brief"
  },
  "thread": {
-  "ar": "في قطر، يصدر المصرف المركزي التصنيف الوطني للتمويل المستدام وتُخصص 7 مليارات ريال لـ22 مدرسة. وفي الخليج، يعلن الحرس الثوري استهداف قاعدة علي السالم وتصيب قذيفة ناقلة قرب ليما. وفي مصر، يصل السيسي إلى ميامي ويتراجع الدولار إلى 54.05 جنيهاً. وفي العالم، يضرب عطل عالمي خدمات «ميتا» ويتجه بنكا إنجلترا والأوروبي إلى رفع الفائدة.",
-  "en": "In Qatar, the central bank issues the National Taxonomy for Sustainable Finance and QR7 billion is set for 22 schools. In the Gulf, the IRGC claims a strike on Ali Al Salem and a projectile hits a tanker near Limah. In Egypt, Sisi arrives in Miami and the dollar eases to EGP 54.05. Worldwide, a global outage hits Meta services and the Bank of England and ECB head for rate hikes.",
+  "ar": "في قطر، تغلق البورصة فوق 10,500 نقطة وتدين الدوحة الاعتداءات الإيرانية على الكويت. وفي الخليج، يجتمع رؤساء الأركان استثنائياً في الرياض ويزور الزيدي الكويت. وفي مصر، تخسر البورصة 73 مليار جنيه ويعود الدولار إلى الارتفاع. وفي العالم، تقر إسرائيل تحقيقاً في 7 أكتوبر وتعلن روسيا هدنات الأعياد.",
+  "en": "In Qatar, the bourse closes above 10,500 and Doha condemns Iranian attacks on Kuwait. In the Gulf, chiefs of staff meet in an extraordinary session in Riyadh and Al-Zaidi visits Kuwait. In Egypt, the bourse loses EGP73 billion and the dollar rises again. Worldwide, Israel approves an inquiry into 7 October and Russia announces holiday truces.",
   "src": [
-   "pen-tax14m",
-   "sh-sch14m",
-   "aje-kw14m",
-   "gn-tnk14m",
-   "elw-sisi14m",
-   "elw-usd14m",
-   "an-meta14m",
-   "aaw-boe14m"
+   "qna-qse14p",
+   "qna-kw14p",
+   "sh-cos14p",
+   "kt-irq14p",
+   "vet-egx14p",
+   "elw-usd14p",
+   "aje-oct14p",
+   "mt-tru14p"
   ]
  },
  "markets": [
@@ -26,99 +26,97 @@
    "id": "qse",
    "ar": "مؤشر بورصة قطر",
    "en": "QE Index",
-   "value": "10,475.57",
+   "value": "10,513.65",
    "unit": {
     "ar": "نقطة",
     "en": "pts"
    },
-   "chg": "+0.16%",
+   "chg": "+0.52%",
    "dir": "up",
    "note": {
-    "ar": "منتصف جلسة الاثنين 14 ديسمبر (متأخر نحو 20 دقيقة) مقابل إغلاق 10,459.22",
-    "en": "Monday 14 December mid-session (about 20 minutes delayed) vs 10,459.22 close"
+    "ar": "إغلاق الاثنين 14 ديسمبر مقابل 10,459.22",
+    "en": "Monday 14 December close vs 10,459.22"
    },
    "src": [
-    "yf-qse14m",
-    "qna-qse14m"
+    "qna-qse14p",
+    "yf-qse14p"
    ]
   },
   {
    "id": "brent",
    "ar": "خام برنت",
    "en": "Brent crude",
-   "value": "85.36",
+   "value": "85.47",
    "unit": {
     "ar": "دولار/برميل",
     "en": "$/bbl"
    },
-   "chg": "+0.70%",
+   "chg": "+0.83%",
    "dir": "up",
    "note": {
-    "ar": "عقد فبراير ظهر الاثنين 14 ديسمبر مقابل تسوية 84.77",
-    "en": "February contract Monday 14 December midday vs 84.77 settlement"
+    "ar": "عقد فبراير مساء الاثنين 14 ديسمبر مقابل تسوية 84.77",
+    "en": "February contract Monday 14 December evening vs 84.77 settlement"
    },
    "src": [
-    "yf-bz14m",
-    "an-oil14m"
+    "yf-bz14p"
    ]
   },
   {
    "id": "wti",
    "ar": "الخام الأميركي",
    "en": "US crude (WTI)",
-   "value": "77.82",
+   "value": "78.13",
    "unit": {
     "ar": "دولار/برميل",
     "en": "$/bbl"
    },
-   "chg": "+0.80%",
+   "chg": "+1.20%",
    "dir": "up",
    "note": {
-    "ar": "ظهر الاثنين 14 ديسمبر مقابل تسوية 77.20",
-    "en": "Monday 14 December midday vs 77.20 settlement"
+    "ar": "مساء الاثنين 14 ديسمبر مقابل تسوية 77.20",
+    "en": "Monday 14 December evening vs 77.20 settlement"
    },
    "src": [
-    "yf-cl14m",
-    "qt-oil14m"
+    "yf-cl14p"
    ]
   },
   {
    "id": "xau",
    "ar": "الذهب (الأونصة)",
    "en": "Gold (oz)",
-   "value": "3,712.90",
+   "value": "3,716.30",
    "unit": {
     "ar": "دولار",
     "en": "$"
    },
-   "chg": "−0.82%",
+   "chg": "−0.73%",
    "dir": "down",
    "note": {
-    "ar": "العقود الآجلة ظهر الاثنين 14 ديسمبر مقابل تسوية 3,743.70",
-    "en": "Futures Monday 14 December midday vs 3,743.70 settlement"
+    "ar": "العقود الآجلة مساء الاثنين 14 ديسمبر مقابل تسوية 3,743.70",
+    "en": "Futures Monday 14 December evening vs 3,743.70 settlement"
    },
    "src": [
-    "yf-gc14m"
+    "yf-gc14p"
    ]
   },
   {
    "id": "usdegp",
    "ar": "الدولار مقابل الجنيه",
    "en": "USD/EGP",
-   "value": "54.05",
+   "value": "54.37",
    "unit": {
     "ar": "جنيه",
     "en": "EGP"
    },
-   "chg": "−0.06%",
-   "dir": "down",
+   "chg": "",
+   "dir": "up",
    "note": {
-    "ar": "سعر البيع في البنك المركزي صباح الاثنين 14 ديسمبر مقابل 54.08 ختام الأحد",
-    "en": "Central bank selling rate Monday 14 December morning vs 54.08 at Sunday close"
+    "ar": "سعر البيع في البنك الأهلي المصري ختام الاثنين 14 ديسمبر؛ الأعلى 54.42 والأدنى 54.10",
+    "en": "National Bank of Egypt selling rate at Monday 14 December close; high 54.42, low 54.10"
    },
    "src": [
-    "elw-usd14m",
-    "bor-usd14m"
+    "elw-usd14p",
+    "bor-usd14p"
    ]
   },
   {
@@ -245,39 +243,39 @@
    "id": "gold21eg",
    "ar": "ذهب عيار 21 (مصر)",
    "en": "Gold 21K (Egypt)",
-   "value": "5,890",
+   "value": "5,875",
    "unit": {
     "ar": "جنيه/غرام",
     "en": "EGP/g"
    },
-   "chg": "−0.17%",
+   "chg": "−0.59%",
    "dir": "down",
    "note": {
-    "ar": "سعر الشراء مستهل تعاملات الاثنين 14 ديسمبر مقابل 5,900 مساء الأحد؛ البيع 5,870 والأوقية نحو 3,729 دولاراً",
-    "en": "Buying price at Monday 14 December open versus 5,900 on Sunday evening; selling 5,870, ounce near $3,729"
+    "ar": "ظهر الاثنين 14 ديسمبر مقابل 5,910 ختام السبت؛ الأونصة نحو 3,687 دولاراً",
+    "en": "Monday 14 December midday vs 5,910 at Saturday close; ounce near $3,687"
    },
    "src": [
-    "elw-gld14a"
+    "elw-gld14p"
    ]
   },
   {
    "id": "egx30",
    "ar": "مؤشر البورصة المصرية EGX30",
    "en": "EGX30",
-   "value": "50,116",
+   "value": "49,667",
    "unit": {
     "ar": "نقطة",
     "en": "pts"
    },
-   "chg": "−1.20%",
+   "chg": "−0.90%",
    "dir": "down",
    "note": {
-    "ar": "إغلاق الأحد 13 ديسمبر؛ رأس المال السوقي 4.035 تريليون جنيه",
-    "en": "Sunday 13 December close; market cap EGP 4.035 trillion"
+    "ar": "إغلاق الاثنين 14 ديسمبر؛ رأس المال السوقي 3.962 تريليون جنيه",
+    "en": "Monday 14 December close; market cap EGP3.962 trillion"
    },
    "src": [
-    "amw-egx13p",
-    "shr-egx13p"
+    "vet-egx14p",
+    "amw-egx14p"
    ]
   },
   {
@@ -323,19 +321,20 @@
    "id": "tasi",
    "ar": "مؤشر السوق السعودية",
    "en": "TASI",
-   "value": "10,022.86",
+   "value": "9,992.91",
    "unit": {
     "ar": "نقطة",
     "en": "pts"
    },
-   "chg": "−0.87%",
+   "chg": "−1.16%",
    "dir": "down",
    "note": {
-    "ar": "منتصف جلسة الاثنين 14 ديسمبر مقابل إغلاق 10,110.56",
-    "en": "Monday 14 December mid-session vs 10,110.56 close"
+    "ar": "إغلاق الاثنين 14 ديسمبر مقابل 10,110.56",
+    "en": "Monday 14 December close vs 10,110.56"
    },
    "src": [
-    "yf-tasi14m"
+    "qna-tasi14p",
+    "an-tasi14p"
    ]
   },
   {
@@ -380,76 +379,76 @@
    "id": "ixic",
    "ar": "ناسداك",
    "en": "Nasdaq",
-   "value": "23,587.96",
+   "value": "23,866.55",
    "unit": {
     "ar": "نقطة",
     "en": "pts"
    },
-   "chg": "+1.09%",
+   "chg": "+1.18%",
    "dir": "up",
    "note": {
-    "ar": "إغلاق الجمعة 11 ديسمبر مقابل 23,334.34",
-    "en": "Friday 11 December close vs 23,334.34"
+    "ar": "مستهل جلسة الاثنين 14 ديسمبر مقابل إغلاق 23,587.96",
+    "en": "Early Monday 14 December session vs 23,587.96 close"
    },
    "src": [
-    "yf-ixic11n"
+    "yf-ixic14p"
    ]
   },
   {
    "id": "spx",
    "ar": "ستاندرد آند بورز 500",
    "en": "S&P 500",
-   "value": "7,066.17",
+   "value": "7,113.70",
    "unit": {
     "ar": "نقطة",
     "en": "pts"
    },
-   "chg": "+0.28%",
+   "chg": "+0.67%",
    "dir": "up",
    "note": {
-    "ar": "إغلاق الجمعة 11 ديسمبر مقابل 7,046.57",
-    "en": "Friday 11 December close vs 7,046.57"
+    "ar": "مستهل جلسة الاثنين 14 ديسمبر مقابل إغلاق 7,066.17",
+    "en": "Early Monday 14 December session vs 7,066.17 close"
    },
    "src": [
-    "yf-spx11n"
+    "yf-spx14p"
    ]
   },
   {
    "id": "dji",
    "ar": "داو جونز",
    "en": "Dow Jones",
-   "value": "48,993.88",
+   "value": "49,038.61",
    "unit": {
     "ar": "نقطة",
     "en": "pts"
    },
-   "chg": "−0.31%",
-   "dir": "down",
+   "chg": "+0.09%",
+   "dir": "up",
    "note": {
-    "ar": "إغلاق الجمعة 11 ديسمبر مقابل 49,148.59",
-    "en": "Friday 11 December close vs 49,148.59"
+    "ar": "مستهل جلسة الاثنين 14 ديسمبر مقابل إغلاق 48,993.88",
+    "en": "Early Monday 14 December session vs 48,993.88 close"
    },
    "src": [
-    "yf-dji11n"
+    "yf-dji14p"
    ]
   },
   {
    "id": "us10y",
    "ar": "عائد السندات الأميركية لعشر سنوات",
    "en": "US 10-year yield",
-   "value": "4.93",
+   "value": "4.87",
    "unit": {
     "ar": "%",
     "en": "%"
    },
-   "chg": "−0.01",
+   "chg": "−0.02",
    "dir": "down",
    "note": {
-    "ar": "إغلاق الخميس 10 ديسمبر",
-    "en": "Thursday 10 December close"
+    "ar": "مساء الاثنين 14 ديسمبر",
+    "en": "Monday 14 December evening"
    },
    "src": [
-    "yf-tnx10n"
+    "yf-tnx14p"
    ]
   },
   {
@@ -515,19 +514,19 @@
    "id": "dxy",
    "ar": "مؤشر الدولار",
    "en": "US Dollar Index",
-   "value": "105.62",
+   "value": "105.76",
    "unit": {
     "ar": "نقطة",
     "en": "pts"
    },
-   "chg": "+0.11%",
+   "chg": "+0.24%",
    "dir": "up",
    "note": {
-    "ar": "ظهر الاثنين 14 ديسمبر مقابل 105.51",
-    "en": "Monday 14 December midday vs 105.51"
+    "ar": "مساء الاثنين 14 ديسمبر مقابل 105.51",
+    "en": "Monday 14 December evening vs 105.51"
    },
    "src": [
-    "yf-dxy14m"
+    "yf-dxy14p"
    ]
   },
   {
@@ -827,19 +826,20 @@
    "id": "egx70",
    "ar": "مؤشر EGX70",
    "en": "EGX70",
-   "value": "16,779",
+   "value": "16,162",
    "unit": {
     "ar": "نقطة",
     "en": "pts"
    },
-   "chg": "−1.66%",
+   "chg": "−3.68%",
    "dir": "down",
    "note": {
-    "ar": "إغلاق الأحد 13 ديسمبر",
-    "en": "Sunday 13 December close"
+    "ar": "إغلاق الاثنين 14 ديسمبر",
+    "en": "Monday 14 December close"
    },
    "src": [
-    "amw-egx13p"
+    "vet-egx14p",
+    "amw-egx14p"
    ]
   },
   {
@@ -981,38 +981,38 @@
    "id": "stoxx",
    "ar": "مؤشر يورو ستوكس 50",
    "en": "Euro Stoxx 50",
-   "value": "6,075.43",
+   "value": "6,091.67",
    "unit": {
     "ar": "نقطة",
     "en": "pts"
    },
-   "chg": "−0.74%",
-   "dir": "down",
+   "chg": "+0.27%",
+   "dir": "up",
    "note": {
-    "ar": "إغلاق الجمعة 11 ديسمبر مقابل 6,120.96",
-    "en": "Friday 11 December close vs 6,120.96"
+    "ar": "جلسة الاثنين 14 ديسمبر حتى 5:30 مساءً بتوقيت الدوحة مقابل 6,075.43",
+    "en": "Monday 14 December session to 5:30 pm Doha vs 6,075.43"
    },
    "src": [
-    "yf-stx11n"
+    "yf-stx14p"
    ]
   },
   {
    "id": "dax",
    "ar": "مؤشر داكس الألماني",
    "en": "DAX",
-   "value": "25,315.60",
+   "value": "25,405.67",
    "unit": {
     "ar": "نقطة",
     "en": "pts"
    },
-   "chg": "−1.13%",
-   "dir": "down",
+   "chg": "+0.36%",
+   "dir": "up",
    "note": {
-    "ar": "إغلاق الجمعة 11 ديسمبر مقابل 25,605.05",
-    "en": "Friday 11 December close vs 25,605.05"
+    "ar": "جلسة الاثنين 14 ديسمبر حتى 5:30 مساءً بتوقيت الدوحة مقابل 25,315.60",
+    "en": "Monday 14 December session to 5:30 pm Doha vs 25,315.60"
    },
    "src": [
-    "yf-dax11n"
+    "yf-dax14p"
    ]
   },
   {
@@ -1076,19 +1076,19 @@
    "id": "btc",
    "ar": "بيتكوين",
    "en": "Bitcoin",
-   "value": "47,402.31",
+   "value": "46,719.39",
    "unit": {
     "ar": "دولار",
     "en": "$"
    },
-   "chg": "+1.00%",
-   "dir": "up",
+   "chg": "−1.81%",
+   "dir": "down",
    "note": {
-    "ar": "تعاملات السبت 12 ديسمبر حتى 5:45 صباحاً بتوقيت الدوحة مقابل 46,934.47",
-    "en": "Saturday 12 December trade to 5:45 am Doha vs 46,934.47"
+    "ar": "مساء الاثنين 14 ديسمبر مقابل 47,582.46",
+    "en": "Monday 14 December evening vs 47,582.46"
    },
    "src": [
-    "yf-btc12a"
+    "yf-btc14p"
    ]
   },
   {
@@ -1454,19 +1454,18 @@
     {
      "id": "q1",
      "cat": {
-      "ar": "اقتصاد",
-      "en": "Economy"
+      "ar": "دبلوماسية",
+      "en": "Diplomacy"
      },
      "h": {
-      "ar": "المصرف المركزي يصدر التصنيف الوطني للتمويل المستدام",
-      "en": "QCB issues the National Taxonomy for Sustainable Finance"
+      "ar": "قطر تدين بأشد العبارات تجدد الاعتداءات الإيرانية على الكويت",
+      "en": "Qatar strongly condemns renewed Iranian attacks on Kuwait"
      },
-     "ar": "أصدر مصرف قطر المركزي اليوم الاثنين التصنيف الوطني للتمويل المستدام، مرجعاً يحدد الأنشطة الخضراء المؤهلة للتمويل. ويغطي التصنيف تسعة قطاعات، منها المباني والنقل والطاقة والصناعة والتقنية الرقمية وإدارة المياه والنفايات، ويستند إلى الاستراتيجية الوطنية للبيئة والتغير المناخي، ضمن الاستراتيجية الثالثة للقطاع المالي ورؤية قطر الوطنية 2030.",
-     "en": "Qatar Central Bank on Monday issued the National Taxonomy for Sustainable Finance, a reference that defines green activities eligible for financing. It covers nine sectors, including buildings, transport, energy, manufacturing, digital technology, water and waste management, and draws on the National Environment and Climate Change Strategy, under the Third Financial Sector Strategy and Qatar National Vision 2030.",
+     "ar": "أدانت وزارة الخارجية القطرية اليوم الاثنين تجدد الاعتداءات الإيرانية على الكويت، وآخرها بطائرات مسيّرة صباح اليوم، ووصفتها بانتهاك صارخ لسيادة الكويت وللقانون الدولي وميثاق الأمم المتحدة. وحذرت الوزارة من أن استمرار هذه الاعتداءات تصعيد خطير يعقّد جهود احتواء التوتر ويقوّض المساعي الدبلوماسية، مؤكدة تضامن قطر الكامل مع الكويت.",
+     "en": "Qatar’s Foreign Ministry on Monday condemned renewed Iranian attacks on Kuwait, most recently with drones this morning, calling them a flagrant violation of Kuwait’s sovereignty, international law and the UN Charter. The ministry warned that continued attacks are a dangerous escalation that complicates efforts to contain tension and undermines diplomacy, affirming Qatar’s full solidarity with Kuwait.",
      "src": [
-      "pen-tax14m",
-      "sh-tax14m",
-      "qt-tax14m"
+      "qna-kw14p",
+      "gt-kw14p"
      ]
     },
     {
@@ -1476,136 +1475,135 @@
       "en": "Economy"
      },
      "h": {
-      "ar": "بورصة قطر تفتتح الأسبوع على مكاسب بدعم التأمين والنقل",
-      "en": "Qatar bourse opens the week higher, led by insurance and transport"
+      "ar": "بورصة قطر تغلق فوق 10,500 نقطة بمكاسب 0.52%",
+      "en": "Qatar bourse closes above 10,500 points, up 0.52%"
      },
-     "ar": "افتتح مؤشر بورصة قطر تعاملات الاثنين مرتفعاً 7.01 نقطة إلى 10,466 نقطة، بدعم خمسة قطاعات تقدمها التأمين بنسبة 0.87% والنقل بنسبة 0.30%. وبلغت التداولات بحلول العاشرة صباحاً 272.47 مليون ريال، وواصل المؤشر صعوده إلى نحو 10,476 نقطة قرب منتصف الجلسة.",
-     "en": "The Qatar index opened Monday up 7.01 points at 10,466, supported by five sectors led by insurance, up 0.87%, and transport, up 0.30%. Turnover reached QR272.47 million by 10am, and the index extended gains to about 10,476 around mid-session.",
+     "ar": "أغلق مؤشر بورصة قطر جلسة الاثنين مرتفعاً 54.43 نقطة، أي بنسبة 0.52%، عند 10,513.65 نقطة. وبلغت قيمة التداول نحو 399.1 مليون ريال عبر 25,734 صفقة، وارتفعت أسهم 29 شركة مقابل تراجع 17. وصعدت القيمة السوقية إلى نحو 643.4 مليار ريال من 641 ملياراً في الجلسة السابقة.",
+     "en": "The Qatar index closed Monday up 54.43 points, or 0.52%, at 10,513.65. Turnover reached about QR399.1 million across 25,734 trades, with 29 stocks rising and 17 falling. Market capitalisation rose to about QR643.4 billion from QR641 billion in the previous session.",
      "src": [
-      "qna-qse14m",
-      "sh-qse14m",
-      "yf-qse14m"
+      "qna-qse14p",
+      "yf-qse14p"
      ]
     },
     {
      "id": "q3",
      "cat": {
-      "ar": "تعليم",
-      "en": "Education"
+      "ar": "اقتصاد",
+      "en": "Economy"
      },
      "h": {
-      "ar": "7 مليارات ريال لإنشاء 22 مدرسة حكومية بالشراكة مع القطاع الخاص",
-      "en": "QR7bn to build 22 public schools in partnership with the private sector"
+      "ar": "المصرف المركزي يصدر صكوك إجارة حكومية بملياري ريال",
+      "en": "QCB issues QR2 billion in government Ijara sukuk"
      },
-     "ar": "كشف وكيل وزارة التربية والتعليم الدكتور إبراهيم النعيمي عن استثمار نحو 7 مليارات ريال لإنشاء 22 مدرسة حكومية حتى 2030 بالشراكة مع القطاع الخاص، الذي يتولى البناء والتشغيل سنوات قبل انتقالها إلى الوزارة. وأوضح أن الوزارة استقطبت أكثر من 1,200 معلم بينهم نحو 500 قطري، وافتتحت 6 مدارس جديدة في 2026.",
-     "en": "Undersecretary of the Ministry of Education and Higher Education Dr Ibrahim bin Saleh Al Nuaimi said about QR7 billion will be invested to build 22 public schools by 2030 in partnership with the private sector, which will build and run them for several years before handing them to the ministry. He said the ministry recruited more than 1,200 teachers, about 500 of them Qatari, and opened six new schools in 2026.",
+     "ar": "أصدر مصرف قطر المركزي اليوم صكوك إجارة حكومية بقيمة ملياري ريال نيابة عن وزارة المالية. وتوزع الإصدار على شريحتين بمليار ريال لكل منهما أُضيفتا إلى إصدارين قائمين: الأولى تستحق في 16 يناير 2029 بعائد 5.65%، والثانية في 19 أغسطس 2031 بعائد 5.72%.",
+     "en": "Qatar Central Bank on Monday issued QR2 billion in government Ijara sukuk on behalf of the Ministry of Finance. The issue was split into two QR1 billion tranches added to existing issues: one maturing on 16 January 2029 at a 5.65% yield and the other on 19 August 2031 at 5.72%.",
      "src": [
-      "sh-sch14m",
-      "raya-sch14m"
+      "qna-suk14p",
+      "raya-suk14p"
      ]
     },
     {
      "id": "q4",
      "cat": {
-      "ar": "رياضة",
-      "en": "Sport"
+      "ar": "طاقة",
+      "en": "Energy"
      },
      "h": {
-      "ar": "قطر تحرز ذهبية الفردي وفضية الفرق في بطولة الخليج للغولف",
-      "en": "Qatar wins individual gold and team silver at the GCC Golf Championship"
+      "ar": "الكعبي يبحث الطاقة مع مبعوث رئيسة وزراء اليابان وأمين عام أوبك",
+      "en": "Al Kaabi discusses energy with Japan PM’s envoy and OPEC chief"
      },
-     "ar": "أحرز لاعب منتخب قطر دانييل سوكولوف ذهبية الفردي، ونال المنتخب فضية الفرق في بطولة مجلس التعاون الثامنة والعشرين للغولف للرجال، التي استضافها نادي غلا في مسقط من 8 إلى 11 ديسمبر. وأنهى سوكولوف المنافسات على 72 حفرة بمجموع 278 ضربة، بفارق 10 ضربات تحت المعدل.",
-     "en": "Qatar’s Daniil Sokolov won the individual gold medal and Qatar took team silver at the 28th GCC Men’s Golf Championship, hosted by Ghala Golf Club in Muscat from 8 to 11 December. Sokolov completed the 72 holes on 278 strokes, 10 under par.",
+     "ar": "اجتمع وزير الدولة لشؤون الطاقة المهندس سعد بن شريدة الكعبي في الدوحة اليوم، كلاً على حدة، مع ياسوتوشي نيشيمورا المبعوث الخاص لرئيسة وزراء اليابان، وهيثم الغيص الأمين العام لمنظمة أوبك. وتناول اللقاء الأول التعاون في الطاقة بين قطر واليابان، فيما بحث الثاني قضايا أسواق الطاقة العالمية.",
+     "en": "Minister of State for Energy Affairs Saad bin Sherida Al Kaabi met separately in Doha on Monday with Yasutoshi Nishimura, special envoy of Japan’s prime minister, and OPEC Secretary General Haitham Al Ghais. The first meeting covered Qatar-Japan energy cooperation, while the second addressed global energy market issues.",
      "src": [
-      "pen-glf14m",
-      "qt-glf14m"
+      "qna-nrg14p",
+      "raya-nrg14p"
      ]
     },
     {
      "id": "q5",
      "cat": {
-      "ar": "دبلوماسية",
-      "en": "Diplomacy"
+      "ar": "رياضة",
+      "en": "Sport"
      },
      "h": {
-      "ar": "المريخي يمثل قطر في الاجتماع الوزاري الخليجي الأوروبي الثلاثين",
-      "en": "Al Muraikhi represents Qatar at the 30th GCC-EU ministerial meeting"
+      "ar": "الدوحة تستضيف كأس السوبر المصري لأربعة مواسم",
+      "en": "Doha to host the Egyptian Super Cup for four seasons"
      },
-     "ar": "شاركت قطر مساء الأحد في الاجتماع الوزاري المشترك الثلاثين بين مجلس التعاون والاتحاد الأوروبي في بروكسل، ممثلة بوزير الدولة للشؤون الخارجية سلطان بن سعد المريخي. وبحث الاجتماع سبل تعزيز العلاقات بين الجانبين، وعدداً من القضايا الإقليمية والدولية ذات الاهتمام المشترك.",
-     "en": "Qatar took part on Sunday evening in the 30th GCC-EU Joint Ministerial Meeting in Brussels, represented by Minister of State for Foreign Affairs Sultan bin Saad Al Muraikhi. The meeting discussed ways to strengthen relations between the two sides and regional and international issues of common concern.",
+     "ar": "وافق مجلس إدارة الاتحاد المصري لكرة القدم على العرض القطري لاستضافة كأس السوبر المصري في المواسم الأربعة المقبلة، لتنتقل البطولة إلى الدوحة بعد إقامة نسخها الأربع الماضية في الإمارات. ويمنح الاتفاق الاتحاد استقراراً تنظيمياً دون تفاوض قبل كل نسخة، ويُنتظر إعلان لائحة البطولة الجديدة الأسبوع المقبل.",
+     "en": "The Egyptian Football Association board approved Qatar’s offer to host the Egyptian Super Cup for the next four seasons, moving the tournament to Doha after its last four editions in the UAE. The deal gives the association organisational stability without negotiating before each edition, and new tournament rules are expected next week.",
      "src": [
-      "qt-eu14m",
-      "raya-eu14m"
+      "sh-sup14p",
+      "bal-sup14p"
      ]
     },
     {
      "id": "q6",
      "cat": {
-      "ar": "صحة",
-      "en": "Health"
+      "ar": "رياضة",
+      "en": "Sport"
      },
      "h": {
-      "ar": "الهلال الأحمر القطري يفتتح قسم الطوارئ بمستشفى حمد بن خليفة في موريتانيا",
-      "en": "Qatar Red Crescent opens emergency department at Hamad bin Khalifa Hospital in Mauritania"
+      "ar": "السد والريان يتواجهان الليلة في نهائي كأس قطر",
+      "en": "Al Sadd and Al Rayyan meet tonight in Qatar Cup final"
      },
-     "ar": "افتتح الهلال الأحمر القطري قسم الحالات المستعجلة في مستشفى حمد بن خليفة بمدينة بوتلميت الموريتانية، بحضور سفير قطر شاهين بن علي الكعبي وممثل عن وزارة الصحة الموريتانية. وشمل المشروع إعادة تهيئة القسم وتجهيزه وفق متطلبات الرعاية الطبية الحديثة، لتحسين استقبال الحالات الطارئة.",
-     "en": "Qatar Red Crescent Society opened the emergency department at Hamad bin Khalifa Hospital in Boutilimit, Mauritania, in the presence of Qatar’s Ambassador Shaheen bin Ali Al Kaabi and a representative of the Mauritanian health ministry. The project refurbished and equipped the department to modern medical care standards to improve the handling of emergencies.",
+     "ar": "يلتقي السد حامل اللقب والريان في نهائي كأس قطر على استاد خليفة الدولي الساعة 7 مساءً بتوقيت الدوحة. ويسعى السد إلى لقبه الخامس في البطولة دون هدافه أكرم عفيف المصاب في الركبة، فيما يطمح الريان إلى أول تتويج بالكأس منذ تغيير اسمها.",
+     "en": "Holders Al Sadd face Al Rayyan in the Qatar Cup final at Khalifa International Stadium at 7pm Doha time. Al Sadd chase a fifth title without top scorer Akram Afif, who has a knee injury, while Al Rayyan seek their first triumph since the tournament was renamed.",
      "src": [
-      "pen-qrc14m",
-      "raya-qrc14m"
+      "pen-cup14p",
+      "qt-cup14p"
      ]
     }
    ],
    "analysis": {
-    "ar": "يرسّخ التصنيف الوطني للتمويل المستدام إطاراً يوجّه الائتمان المصرفي نحو المشاريع الخضراء، فيما تحوّل خطة المدارس الـ22 الشراكة مع القطاع الخاص إلى رافعة للبنية التعليمية. وتفتتح البورصة الأسبوع بحذر إيجابي قبل عطلة اليوم الوطني.",
-    "en": "The National Taxonomy for Sustainable Finance sets a framework that steers bank lending toward green projects, while the 22-school plan turns private-sector partnership into a lever for education infrastructure. The bourse opens the week with cautious gains ahead of the National Day holiday.",
+    "ar": "يعكس إغلاق البورصة فوق 10,500 نقطة وتغطية صكوك الإجارة بعوائد دون 5.75% ثقة في متانة المالية العامة رغم التصعيد الإقليمي. وتجمع الدوحة بين موقف حازم من الاعتداءات على الكويت ودبلوماسية طاقة نشطة مع اليابان وأوبك، فيما تتسع حصتها من الاستضافات الرياضية بانتقال السوبر المصري إليها.",
+    "en": "The bourse closing above 10,500 and Ijara sukuk priced below 5.75% reflect confidence in public finances despite regional escalation. Doha combines a firm stance on attacks against Kuwait with active energy diplomacy with Japan and OPEC, while its share of sports hosting grows as the Egyptian Super Cup moves there.",
     "src": [
-     "pen-tax14m",
-     "sh-sch14m",
-     "qna-qse14m"
+     "qna-qse14p",
+     "qna-suk14p",
+     "qna-kw14p",
+     "qna-nrg14p",
+     "sh-sup14p"
     ]
    },
    "technical": {
-    "ar": "صعد مؤشر بورصة قطر 0.16% إلى نحو 10,475.57 نقطة قرب منتصف جلسة الاثنين، بعد افتتاح عند 10,466 نقطة، متحركاً بين 10,445 و10,491 نقطة. ويستعيد المؤشر جزءاً من خسارة الأحد، وتبقى 10,500 نقطة مقاومة أولى و10,400 نقطة دعماً.",
-    "en": "The Qatar index rose 0.16% to about 10,475.57 around mid-session on Monday after opening at 10,466, trading between 10,445 and 10,491. It recovers part of Sunday’s loss, with 10,500 as first resistance and 10,400 as support.",
+    "ar": "أغلق مؤشر بورصة قطر عند 10,513.65 نقطة بارتفاع 0.52%، وهو أعلى مستوى الجلسة، بعد أن تحرك بين 10,445 و10,514 نقطة. ويؤكد الإغلاق فوق مقاومة 10,500 نقطة زخماً إيجابياً، لتصبح 10,500 نقطة دعماً أول و10,600 نقطة المقاومة التالية.",
+    "en": "The Qatar index closed at 10,513.65, up 0.52% and at the session high, after trading between 10,445 and 10,514. Closing above 10,500 resistance confirms positive momentum, turning 10,500 into first support with 10,600 the next resistance.",
     "src": [
-     "qna-qse14m",
-     "yf-qse14m"
+     "qna-qse14p",
+     "yf-qse14p"
     ]
    },
    "outlook": [
     {
-     "ar": "يُتوقع أن تبدأ البنوك القطرية تصنيف محافظ التمويل الأخضر وفق القطاعات التسعة في التصنيف الجديد.",
-     "en": "Qatari banks are expected to start classifying green financing portfolios according to the new taxonomy’s nine sectors.",
+     "ar": "يُرجح أن يحافظ مؤشر البورصة على مستوى 10,500 نقطة في جلسات ما قبل عطلة اليوم الوطني.",
+     "en": "The index is likely to hold 10,500 in the sessions before the National Day holiday.",
      "src": [
-      "pen-tax14m",
-      "qt-tax14m"
+      "qna-qse14p",
+      "yf-qse14p"
      ]
     },
     {
-     "ar": "يُرجح أن تتداول البورصة في نطاق ضيق دون 10,500 نقطة حتى عطلة اليوم الوطني في 18 ديسمبر.",
-     "en": "The bourse is likely to trade in a narrow range below 10,500 until the National Day holiday on 18 December.",
+     "ar": "يُتوقع أن تعلن لائحة السوبر المصري الجديدة الأسبوع المقبل مع موعد أول نسخة في الدوحة.",
+     "en": "The new Egyptian Super Cup rules are expected next week with the date of the first edition in Doha.",
      "src": [
-      "qna-qse14m",
-      "yf-qse14m"
+      "sh-sup14p",
+      "bal-sup14p"
      ]
     }
    ],
    "src": [
-    "pen-tax14m",
-    "sh-tax14m",
-    "qt-tax14m",
-    "qna-qse14m",
-    "sh-qse14m",
-    "yf-qse14m",
-    "sh-sch14m",
-    "raya-sch14m",
-    "pen-glf14m",
-    "qt-glf14m",
-    "qt-eu14m",
-    "raya-eu14m",
-    "pen-qrc14m",
-    "raya-qrc14m"
+    "qna-kw14p",
+    "gt-kw14p",
+    "qna-qse14p",
+    "yf-qse14p",
+    "qna-suk14p",
+    "raya-suk14p",
+    "qna-nrg14p",
+    "raya-nrg14p",
+    "sh-sup14p",
+    "bal-sup14p",
+    "pen-cup14p",
+    "qt-cup14p"
    ]
   },
   {
@@ -1618,19 +1616,19 @@
     {
      "id": "g1",
      "cat": {
-      "ar": "أمن",
-      "en": "Security"
+      "ar": "دبلوماسية",
+      "en": "Diplomacy"
      },
      "h": {
-      "ar": "الحرس الثوري يعلن استهداف قاعدة علي السالم والكويت تندد",
-      "en": "IRGC claims strike on Ali Al Salem base as Kuwait condemns"
+      "ar": "رئيس الوزراء العراقي في الكويت لبحث الحدود البحرية والتنسيق الأمني",
+      "en": "Iraqi PM in Kuwait to discuss maritime border and security coordination"
      },
-     "ar": "أعلن الحرس الثوري الإيراني اليوم الاثنين استهداف مركز اتصالات في قاعدة علي السالم الجوية بالكويت، قال إنه يوجّه مسيّرات أميركية، رداً على غارة أميركية «فاشلة» على برج اتصالات في جزيرة هنجام. وأدانت الخارجية الكويتية «الاعتداءات الإيرانية المتكررة»، وأكدت احتفاظ البلاد بحق الدفاع عن النفس، في أول هجوم معلن على الكويت منذ أسابيع.",
-     "en": "Iran’s Revolutionary Guards said on Monday they targeted a communications centre at Kuwait’s Ali Al Salem airbase that they said guides US drones, in response to an “unsuccessful” US strike on a telecoms tower on Hengam Island. Kuwait’s foreign ministry condemned the “repeated Iranian attacks” and said the country reserves its right to self-defence, in the first announced attack on Kuwait in weeks.",
+     "ar": "وصل رئيس الوزراء العراقي علي فالح الزيدي اليوم الاثنين إلى الكويت في زيارة رسمية، وعقد في قصر بيان جلسة مباحثات مع نظيره الشيخ أحمد عبدالله الأحمد الصباح. وتتصدر الزيارة ملفات ترسيم الحدود البحرية وتنظيم الملاحة في خور عبدالله والمياه، وتتزامن مع إدانة بغداد الهجمات التي استهدفت الكويت.",
+     "en": "Iraqi Prime Minister Ali Falih Al-Zaidi arrived in Kuwait on Monday on an official visit and held talks at Bayan Palace with his counterpart Sheikh Ahmad Abdullah Al-Ahmad Al-Sabah. The maritime border, navigation in Khor Abdullah and water issues top the agenda, and the visit coincides with Baghdad’s condemnation of the attacks on Kuwait.",
      "src": [
-      "aje-kw14m",
-      "c24-kw14m",
-      "at-kw14m"
+      "kt-irq14p",
+      "rai-irq14p",
+      "aaw-irq14p"
      ]
     },
     {
@@ -1640,162 +1638,119 @@
       "en": "Security"
      },
      "h": {
-      "ar": "مقذوف مجهول يصيب ناقلة قرب ليما العُمانية ويشعل حريقاً",
-      "en": "Unknown projectile hits tanker off Oman’s Limah, sparking fire"
+      "ar": "رؤساء أركان دول مجلس التعاون يعقدون اجتماعاً استثنائياً في الرياض",
+      "en": "GCC chiefs of staff hold extraordinary meeting in Riyadh"
      },
-     "ar": "أفادت هيئة عمليات التجارة البحرية البريطانية بأن ناقلة تعرضت فجر الاثنين لإصابة بمقذوف مجهول في جانبها الأيمن أثناء خروجها من مضيق هرمز، على بعد نحو 11 ميلاً بحرياً شمال شرقي ليما في سلطنة عُمان. واندلع حريق على متنها دون إصابات، فيما لم تُعرف هوية المقذوف وحجم الأضرار.",
-     "en": "UK Maritime Trade Operations said a tanker was struck on its starboard side by an unknown projectile early Monday while leaving the Strait of Hormuz, about 11 nautical miles northeast of Limah in Oman. A fire broke out on board with no casualties, while the projectile’s identity and the extent of damage remain unknown.",
+     "ar": "عقدت اللجنة العسكرية العليا لرؤساء أركان القوات المسلحة بدول مجلس التعاون اجتماعاً استثنائياً اليوم بمقر الأمانة العامة في الرياض، بحثت فيه المستجدات الأمنية وتعزيز منظومة الدفاع الخليجي المشترك. وشارك فيه رئيس أركان القوات المسلحة القطرية الفريق الركن جاسم بن محمد المناعي ورئيس الأركان الكويتي الفريق الركن خالد الشريعان.",
+     "en": "The GCC Supreme Military Committee of armed forces chiefs of staff held an extraordinary meeting on Monday at the General Secretariat in Riyadh, discussing security developments and strengthening the joint Gulf defence system. Qatar’s chief of staff Lt Gen Jassim bin Mohammed Al Mannai and Kuwait’s chief of staff Lt Gen Khaled Al-Shuraian took part.",
      "src": [
-      "gn-tnk14m",
-      "alb-tnk14m"
+      "sh-cos14p",
+      "rai-cos14p"
      ]
     },
     {
      "id": "g3",
      "cat": {
-      "ar": "دبلوماسية",
-      "en": "Diplomacy"
+      "ar": "اقتصاد",
+      "en": "Economy"
      },
      "h": {
-      "ar": "خالد بن سلمان يبحث مع ترمب في ميامي خفض التصعيد",
-      "en": "Khalid bin Salman discusses de-escalation with Trump in Miami"
+      "ar": "مؤشر السوق السعودية يهبط دون 10,000 نقطة",
+      "en": "Saudi index falls below 10,000 points"
      },
-     "ar": "التقى وزير الدفاع السعودي الأمير خالد بن سلمان الرئيس الأميركي دونالد ترمب في ميامي، على هامش قمة مجموعة العشرين، وبحثا العلاقات الاستراتيجية وجهود خفض التصعيد في المنطقة. وأبدى ترمب استياءه من هجمات الحوثيين على السعودية، ولوّح بإجراء ضدهم إن استمرت، وشدد على ضرورة إنهاء الحرب مع إيران.",
-     "en": "Saudi Defence Minister Prince Khalid bin Salman met US President Donald Trump in Miami on the sidelines of the G20 summit, discussing strategic relations and efforts to de-escalate regional tensions. Trump voiced displeasure at Houthi attacks on Saudi Arabia, threatened action if they continue, and stressed the need to end the war with Iran.",
+     "ar": "أغلق مؤشر السوق السعودية الرئيسي جلسة الاثنين منخفضاً 117.65 نقطة، أي بنسبة 1.16%، عند 9,992.91 نقطة، بتداولات قيمتها نحو 2.97 مليار ريال. وتراجعت أسهم 248 شركة مقابل ارتفاع 19، فيما صعد مؤشر السوق الموازية «نمو» 0.44% إلى 21,545.22 نقطة.",
+     "en": "The main Saudi index closed Monday down 117.65 points, or 1.16%, at 9,992.91, on turnover of about SR2.97 billion. Shares of 248 companies fell against 19 that rose, while the parallel Nomu market gained 0.44% to 21,545.22.",
      "src": [
-      "aaw-kbs14m",
-      "ia-kbs14m",
-      "an-kbs14m"
+      "qna-tasi14p",
+      "an-tasi14p"
      ]
     },
     {
      "id": "g4",
      "cat": {
-      "ar": "اقتصاد",
-      "en": "Economy"
+      "ar": "طاقة",
+      "en": "Energy"
      },
      "h": {
-      "ar": "«إي آند» تستحوذ على 25% من «آي كيو» العراقية بـ85 مليون دولار",
-      "en": "e& to buy 25% of Iraq’s iQ Group for $85 million"
+      "ar": "أوبك: إمدادات السعودية ترتفع إلى 9.534 مليون برميل يومياً في نوفمبر",
+      "en": "OPEC: Saudi supply rises to 9.534 million barrels a day in November"
      },
-     "ar": "وقّعت مجموعة «إي آند» الإماراتية اتفاقاً ملزماً للاستحواذ على 25% من مجموعة «آي كيو» العراقية للبنية الرقمية، بتقييم 300 مليون دولار قبل الاستثمار. وتدفع المجموعة 85 مليون دولار، منها 40 مليوناً أسهماً جديدة و45 مليوناً للمساهمين، مع خيار لرفع حصتها إلى 51% في 2028، سعياً إلى مسار ربط بري بين الشرق الأوسط وأوروبا.",
-     "en": "UAE group e& signed a binding agreement to acquire 25% of Iraqi digital infrastructure firm iQ Group at a pre-money valuation of $300 million. It will pay $85 million, including $40 million in new shares and $45 million to existing shareholders, with an option to raise its stake to 51% in 2028, as it seeks an overland route linking the Middle East and Europe.",
+     "ar": "أفاد تقرير أوبك الشهري الصادر اليوم بأن إمدادات السعودية من الخام ارتفعت 3.6% في نوفمبر إلى 9.534 مليون برميل يومياً. وخفضت المنظمة توقعها لنمو الطلب العالمي في 2026 إلى 120 ألف برميل يومياً من 180 ألفاً، وأبقت توقع 2027 عند 2.55 مليون برميل يومياً.",
+     "en": "OPEC’s monthly report released on Monday said Saudi crude supply rose 3.6% in November to 9.534 million barrels a day. The group cut its 2026 global demand growth forecast to 120,000 barrels a day from 180,000 and kept its 2027 forecast at 2.55 million barrels a day.",
      "src": [
-      "kht-iq14m",
-      "et-iq14m",
-      "yf-iq14m"
+      "sg-opec14p",
+      "shr-opec14p",
+      "arg-opec14p"
      ]
     },
     {
      "id": "g5",
      "cat": {
-      "ar": "تقنية",
-      "en": "Technology"
+      "ar": "مجتمع",
+      "en": "Society"
      },
      "h": {
-      "ar": "«عمانتل» تقود تحالفاً لإنشاء مركز بيانات بـ1.5 مليار دولار في صلالة",
-      "en": "Omantel leads consortium to build $1.5bn data centre in Salalah"
+      "ar": "عُمان توسّع الحد الأدنى للأجور إلى القطاعين العام والخاص",
+      "en": "Oman extends the minimum wage to the public and private sectors"
      },
-     "ar": "أعلنت «عمانتل» قيادة تحالف يستثمر أكثر من 1.5 مليار دولار في مركز بيانات للذكاء الاصطناعي بقدرة 150 ميغاواط في صلالة، بمشاركة «راديانت» التابعة لـ«بروكفيلد» و«أوكيو للطاقة البديلة» وصندوق سيادي عُماني. ويُتوقع تشغيل المرحلة الأولى بقدرة 50 ميغاواط في النصف الأول من 2028، ويُصمم المركز لرقائق «إنفيديا».",
-     "en": "Omantel said it will lead a consortium investing more than $1.5 billion in a 150-megawatt AI data centre in Salalah, with Brookfield’s Radiant, OQ Alternative Energy and an Omani sovereign fund. The first 50MW phase is expected online in the first half of 2028, and the centre is designed for Nvidia chips.",
+     "ar": "أعلن وكيل وزارة العمل العُمانية خالد بن سالم الغماري أن الحد الأدنى للأجور سيشمل القطاعين العام والخاص، وأن المقترحات التي أقرها مجلس الوزراء تُعرض على لجنة الحوار المشترك في 30 ديسمبر قبل إعلان الحد الجديد. وقال الاتحاد العام لعمال عُمان إن قرار رفعه سيصدر قريباً جداً.",
+     "en": "Oman’s Labour Ministry undersecretary Khalid bin Salem Al-Ghamari said the minimum wage will cover both the public and private sectors, and that cabinet-approved proposals go to the Joint Dialogue Committee on 30 December before the new level is announced. The General Federation of Oman Workers said a decision to raise it will be issued very soon.",
      "src": [
-      "nat-sll14m",
-      "zw-sll14m"
-     ]
-    },
-    {
-     "id": "g6",
-     "cat": {
-      "ar": "تقنية",
-      "en": "Technology"
-     },
-     "h": {
-      "ar": "دبي تنفذ أول رحلة تجريبية للتاكسي الجوي بين المطار ودبي مارينا",
-      "en": "Dubai flies first air taxi trial between the airport and Dubai Marina"
-     },
-     "ar": "نشر ولي عهد دبي الشيخ حمدان بن محمد اليوم الاثنين مقطعاً يوثق أول رحلة تشغيل تجريبي للتاكسي الجوي بين محطتي مطار دبي الدولي ودبي مارينا. وتقدّر هيئة الطرق والمواصلات زمن الرحلة بأقل من 10 دقائق مقابل نحو 35 دقيقة بالسيارة، وتستوعب محطة مارينا 21,000 هبوط سنوياً.",
-     "en": "Dubai Crown Prince Sheikh Hamdan bin Mohammed on Monday shared a video of the first trial flight of an air taxi between the Dubai International Airport and Dubai Marina stations. The RTA puts the journey at under 10 minutes, compared with about 35 minutes by road, and the Marina vertiport can handle 21,000 landings a year.",
-     "src": [
-      "gn-tax14m",
-      "alb-tax14m"
-     ]
-    },
-    {
-     "id": "g7",
-     "cat": {
-      "ar": "طاقة",
-      "en": "Energy"
-     },
-     "h": {
-      "ar": "النفط يتعافى من أدنى مستوياته في أربعة أشهر مع مخاوف الحوثيين",
-      "en": "Oil recovers from four-month lows on Houthi concerns"
-     },
-     "ar": "ارتفعت أسعار النفط صباح الاثنين متعافية من أدنى مستوياتها منذ أغسطس، إذ صعد برنت نحو 0.8% إلى قرابة 85.42 دولاراً للبرميل، والخام الأميركي إلى نحو 77.71 دولاراً. وجاء الصعود بعد هبوط الخامين 6% يوم الجمعة وخسائر أسبوعية تجاوزت 7%، وسط مخاوف من هجمات حوثية جديدة.",
-     "en": "Oil prices rose on Monday morning, recovering from their lowest since August, with Brent up about 0.8% to around $85.42 a barrel and US crude at about $77.71. The gains followed a 6% fall in both benchmarks on Friday and weekly losses of more than 7%, amid concern over further Houthi attacks.",
-     "src": [
-      "an-oil14m",
-      "qt-oil14m",
-      "sh-oil14m"
+      "too-wage14p",
+      "oo-wage14p"
      ]
     }
    ],
    "analysis": {
-    "ar": "يعيد الهجوم الإيراني على قاعدة علي السالم وإصابة ناقلة قرب ليما التوتر إلى الممرات البحرية، فيما تسعى الرياض في ميامي إلى خفض التصعيد. وتتجه الاستثمارات الخليجية إلى مسارات بديلة عن هرمز، من صفقة «إي آند» في العراق إلى مركز بيانات صلالة.",
-    "en": "Iran’s attack on Ali Al Salem and the tanker hit near Limah bring tension back to sea lanes, while Riyadh seeks de-escalation in Miami. Gulf investment is turning to routes that bypass Hormuz, from e&’s Iraq deal to the Salalah data centre.",
+    "ar": "تنقل الهجمات على الكويت الثقل الخليجي إلى التنسيق العسكري، كما يظهر في اجتماع رؤساء الأركان الاستثنائي وفي زيارة الزيدي. وتكشف أرقام أوبك تعافي الإمدادات السعودية، غير أن السوق السعودية تفقد مستوى 10,000 نقطة تحت ضغط المخاطر الإقليمية.",
+    "en": "The attacks on Kuwait shift Gulf weight toward military coordination, as the extraordinary chiefs of staff meeting and Al-Zaidi’s visit show. OPEC data reveal a recovery in Saudi supply, yet the Saudi market loses the 10,000 level under regional risk.",
     "src": [
-     "aje-kw14m",
-     "gn-tnk14m",
-     "aaw-kbs14m",
-     "et-iq14m",
-     "zw-sll14m"
+     "sh-cos14p",
+     "kt-irq14p",
+     "sg-opec14p",
+     "an-tasi14p"
     ]
    },
    "technical": {
-    "ar": "هبط مؤشر السوق السعودية 0.87% إلى نحو 10,022.86 نقطة قرب منتصف الجلسة، كاسراً دعم 10,100 نقطة ومقترباً من مستوى 10,000 النفسي. في المقابل، ارتفع برنت 0.70% إلى 85.36 دولاراً متعافياً من أدنى مستوى في أربعة أشهر.",
-    "en": "The Saudi index fell 0.87% to about 10,022.86 around mid-session, breaking 10,100 support and nearing the psychological 10,000. Brent rose 0.70% to $85.36, recovering from a four-month low.",
+    "ar": "كسر مؤشر السوق السعودية مستوى 10,000 نقطة النفسي وأغلق عند 9,992.91 نقطة بعد أدنى مستوى عند 9,973 نقطة، ما يفتح المجال لاختبار 9,900 نقطة. في المقابل، صعد برنت 0.83% إلى 85.47 دولاراً، ويبقى 86 دولاراً مقاومة قريبة.",
+    "en": "The Saudi index broke the psychological 10,000 level and closed at 9,992.91 after a low of 9,973, opening the way to test 9,900. Brent rose 0.83% to $85.47, with $86 as near resistance.",
     "src": [
-     "yf-tasi14m",
-     "yf-bz14m",
-     "an-oil14m"
+     "an-tasi14p",
+     "yf-tasi14p",
+     "yf-bz14p"
     ]
    },
    "outlook": [
     {
-     "ar": "يُتوقع أن يستمر تبادل الضربات بين إيران والقوات الأميركية في محيط الكويت وهرمز ما لم يُتفق على تهدئة.",
-     "en": "Strikes between Iran and US forces around Kuwait and Hormuz are expected to continue unless a de-escalation is agreed.",
+     "ar": "يُتوقع أن تتواصل الإدانات الخليجية والتنسيق العسكري ما استمرت الهجمات على الكويت.",
+     "en": "Gulf condemnations and military coordination are expected to continue as long as attacks on Kuwait persist.",
      "src": [
-      "aje-kw14m",
-      "at-kw14m"
+      "sh-cos14p",
+      "qna-gcc14p"
      ]
     },
     {
-     "ar": "يُرجح أن تتسارع الاستثمارات الخليجية في الكابلات ومراكز البيانات خارج مضيق هرمز.",
-     "en": "Gulf investment in cables and data centres outside the Strait of Hormuz is likely to accelerate.",
+     "ar": "يُرجح أن تعلن عُمان الحد الأدنى الجديد للأجور بعد اجتماع لجنة الحوار في 30 ديسمبر.",
+     "en": "Oman is likely to announce the new minimum wage after the dialogue committee meets on 30 December.",
      "src": [
-      "et-iq14m",
-      "zw-sll14m"
+      "too-wage14p",
+      "oo-wage14p"
      ]
     }
    ],
    "src": [
-    "aje-kw14m",
-    "c24-kw14m",
-    "at-kw14m",
-    "gn-tnk14m",
-    "alb-tnk14m",
-    "aaw-kbs14m",
-    "ia-kbs14m",
-    "an-kbs14m",
-    "kht-iq14m",
-    "et-iq14m",
-    "yf-iq14m",
-    "nat-sll14m",
-    "zw-sll14m",
-    "gn-tax14m",
-    "alb-tax14m",
-    "an-oil14m",
-    "qt-oil14m",
-    "sh-oil14m"
+    "kt-irq14p",
+    "rai-irq14p",
+    "aaw-irq14p",
+    "sh-cos14p",
+    "rai-cos14p",
+    "qna-tasi14p",
+    "an-tasi14p",
+    "sg-opec14p",
+    "shr-opec14p",
+    "arg-opec14p",
+    "too-wage14p",
+    "oo-wage14p"
    ]
   },
   {
@@ -1808,19 +1763,18 @@
     {
      "id": "e1",
      "cat": {
-      "ar": "دبلوماسية",
-      "en": "Diplomacy"
+      "ar": "اقتصاد",
+      "en": "Economy"
      },
      "h": {
-      "ar": "السيسي يصل إلى ميامي ويلقي كلمة في الجلسة الأولى لقمة العشرين",
-      "en": "Sisi arrives in Miami to address the G20’s first session"
+      "ar": "البورصة المصرية تخسر 73 مليار جنيه وEGX30 يهبط 0.9%",
+      "en": "Egyptian bourse loses EGP73 billion as EGX30 drops 0.9%"
      },
-     "ar": "وصل الرئيس عبد الفتاح السيسي اليوم الاثنين إلى ميامي للمشاركة في قمة مجموعة العشرين يومي 14 و15 ديسمبر، بدعوة من الرئيس الأميركي دونالد ترمب. ويلقي كلمة في الجلسة الأولى عن تعزيز النمو الاقتصادي والازدهار العالمي عبر تخفيف الأعباء والقيود التنظيمية، ثم يشارك مساءً في حفل استقبال يقيمه ترمب لرؤساء الوفود.",
-     "en": "President Abdel Fattah El Sisi arrived in Miami on Monday for the G20 summit on 14 and 15 December, at the invitation of US President Donald Trump. He will address the first session on boosting economic growth and global prosperity by easing burdens and regulatory constraints, then attend an evening reception Trump hosts for heads of delegation.",
+     "ar": "أغلقت البورصة المصرية جلسة الاثنين على تراجع جماعي، إذ هبط المؤشر الرئيسي EGX30 بنسبة 0.9% إلى 49,667 نقطة، وانخفض مؤشر الشركات الصغيرة والمتوسطة EGX70 بنسبة 3.68% إلى 16,162 نقطة. وتراجع رأس المال السوقي 73 مليار جنيه إلى 3.962 تريليون جنيه، مع اتجاه المصريين والأجانب إلى البيع.",
+     "en": "The Egyptian Exchange closed Monday with broad losses, as the benchmark EGX30 fell 0.9% to 49,667 and the small and mid-cap EGX70 dropped 3.68% to 16,162. Market capitalisation fell EGP73 billion to EGP3.962 trillion, with Egyptian and foreign investors net sellers.",
      "src": [
-      "elw-sisi14m",
-      "shr-sisi14m",
-      "vet-sisi14m"
+      "vet-egx14p",
+      "amw-egx14p"
      ]
     },
     {
@@ -1830,48 +1784,48 @@
       "en": "Economy"
      },
      "h": {
-      "ar": "الرقابة المالية تعتمد 80 سهماً للبيع على المكشوف بدءاً من الخميس",
-      "en": "FRA approves 80 stocks for short selling from Thursday"
+      "ar": "الدولار يعود إلى الارتفاع ويغلق عند 54.37 جنيهاً في البنك الأهلي",
+      "en": "Dollar rises again, closing at EGP54.37 at National Bank of Egypt"
      },
-     "ar": "اعتمدت الهيئة العامة للرقابة المالية قائمة تضم 80 سهماً من مكونات مؤشر EGX100 متاحة للإقراض بغرض البيع على المكشوف، قبل إطلاق الآلية رسمياً الخميس 17 ديسمبر. ويحدد القرار رقم 155 لسنة 2026 سقف الأوراق المتاحة للإقراض بنسبة 40% من الأسهم حرة التداول، عبر نظام إقراض مركزي يربط شركات السمسرة بمصر للمقاصة والبورصة.",
-     "en": "The Financial Regulatory Authority approved a list of 80 EGX100 stocks available for lending for short selling, ahead of the mechanism’s official launch on Thursday 17 December. Decision 155 of 2026 caps lendable securities at 40% of free-float shares, through a central lending system linking brokers with Misr for Central Clearing and the exchange.",
+     "ar": "ارتفع الدولار في ختام تعاملات البنوك المصرية اليوم الاثنين، مسجلاً 54.37 جنيهاً للبيع و54.27 جنيهاً للشراء في البنك الأهلي المصري. وبلغ أعلى سعر للبيع 54.42 جنيهاً في مصرف أبوظبي الإسلامي، وأدناه 54.10 جنيهاً في بنك أبوظبي التجاري.",
+     "en": "The dollar rose at the close of Egyptian bank trading on Monday, at EGP54.37 to sell and EGP54.27 to buy at the National Bank of Egypt. The highest selling rate was EGP54.42 at Abu Dhabi Islamic Bank and the lowest EGP54.10 at Abu Dhabi Commercial Bank.",
      "src": [
-      "amw-shs14m",
-      "bor-shs14m"
+      "elw-usd14p",
+      "bor-usd14p"
      ]
     },
     {
      "id": "e3",
      "cat": {
-      "ar": "سياسة",
-      "en": "Politics"
+      "ar": "تعليم",
+      "en": "Education"
      },
      "h": {
-      "ar": "مجلس النواب يناقش تعديل قانون الأزهر واتفاقاً مع البنك الدولي",
-      "en": "House debates Al-Azhar law amendment and World Bank agreement"
+      "ar": "مدبولي يشهد توقيع اتفاقيات لإنشاء 60 مدرسة تكنولوجية مع القطاع الخاص",
+      "en": "Madbouly witnesses agreements for 60 technology schools with the private sector"
      },
-     "ar": "ناقش مجلس النواب في جلسته العامة اليوم الاثنين، برئاسة المستشار هشام بدوي، مشروع الحكومة لتعديل القانون 103 لسنة 1961 بشأن إعادة تنظيم الأزهر، بهدف استقرار العملية التعليمية في المعاهد الأزهرية ومساواة معلميها بنظرائهم. ويتضمن جدول الأعمال اتفاق المرحلة الثانية من برنامج تمويل سياسات التنمية مع البنك الدولي، واتفاق تعاون اقتصادي وفني مع الصين.",
-     "en": "Egypt’s House of Representatives, chaired by Counsellor Hisham Badawi, on Monday debated a government bill amending Law 103 of 1961 on reorganising Al-Azhar, aimed at stabilising education in Azhar institutes and equalising its teachers with their peers. The agenda includes the second phase of a development policy financing agreement with the World Bank and an economic and technical cooperation agreement with China.",
+     "ar": "شهد رئيس الوزراء مصطفى مدبولي اليوم توقيع اتفاقيات لإنشاء وتطوير 60 مدرسة للتكنولوجيا التطبيقية بالشراكة مع القطاع الخاص وشركاء من إيطاليا وألمانيا والمملكة المتحدة. وتجمع المدارس بين الدراسة والتدريب في مواقع الإنتاج وتعليم اللغات الأجنبية، وتتيح لخريجيها شهادات دولية معتمدة.",
+     "en": "Prime Minister Mostafa Madbouly on Monday witnessed the signing of agreements to build and develop 60 applied technology schools with the private sector and partners from Italy, Germany and the UK. The schools combine study with on-site industrial training and foreign languages, and offer graduates accredited international certificates.",
      "src": [
-      "c24-azh14m",
-      "y7-azh14m"
+      "elw-sch14p",
+      "c24-sch14p"
      ]
     },
     {
      "id": "e4",
      "cat": {
-      "ar": "اقتصاد",
-      "en": "Economy"
+      "ar": "سياسة",
+      "en": "Politics"
      },
      "h": {
-      "ar": "مصر للطيران وبنك مصر يطلقان أول بطاقة ائتمان مشتركة",
-      "en": "EgyptAir and Banque Misr launch first co-branded credit card"
+      "ar": "مجلس النواب يقر نهائياً تعديلات قانون تنظيم الأزهر",
+      "en": "House gives final approval to Al-Azhar law amendments"
      },
-     "ar": "أطلقت مصر للطيران بالتعاون مع بنك مصر وشركة «فيزا» أول بطاقة ائتمان مشتركة باسم EGYPTAIR &Beyond، تتيح كسب أميال برنامج EGYPTAIR Plus واستبدالها ومزايا سفر حصرية. ويأتي الإطلاق ضمن استراتيجية الناقل الوطني لتنويع مصادر الإيرادات، امتداداً لشراكته مع «فيزا» الموقعة في مايو 2025.",
-     "en": "EgyptAir, with Banque Misr and Visa, launched its first co-branded credit card, EGYPTAIR &Beyond, which lets holders earn and redeem EGYPTAIR Plus miles and enjoy exclusive travel benefits. The launch is part of the national carrier’s strategy to diversify revenue, extending its partnership with Visa signed in May 2025.",
+     "ar": "وافق مجلس النواب نهائياً اليوم على تعديل أحكام القانون رقم 103 لسنة 1961 بشأن إعادة تنظيم الأزهر. وتشمل التعديلات قواعد جديدة لترقية أعضاء هيئة التعليم، واحتساب الإجازات المرضية وإجازة رعاية الطفل في مدد الترقية، وإجازة مد خدمة المعلمين بعد سن التقاعد لسد العجز في المعاهد الأزهرية.",
+     "en": "The House of Representatives on Monday gave final approval to amendments to Law 103 of 1961 on reorganising Al-Azhar. They include new promotion rules for teaching staff, counting sick and childcare leave toward promotion periods, and allowing teachers to serve beyond retirement age to fill shortages in Azhar institutes.",
      "src": [
-      "vet-ea14m",
-      "shr-ea14m"
+      "y7-azh14p",
+      "elw-azh14p"
      ]
     },
     {
@@ -1881,88 +1835,105 @@
       "en": "Economy"
      },
      "h": {
-      "ar": "الدولار يتراجع إلى 54.05 جنيهاً في البنك المركزي",
-      "en": "Dollar eases to EGP 54.05 at the central bank"
+      "ar": "مجموعة «صحتنا» القطرية تبدأ إنشاء مصنع أدوية بمليار جنيه في برج العرب",
+      "en": "Qatar’s Sehatna group starts EGP1 billion pharma plant in Borg El Arab"
      },
-     "ar": "سجل الدولار 53.95 جنيهاً للشراء و54.05 جنيهاً للبيع في البنك المركزي المصري مع بداية تعاملات الاثنين، مقابل 54.08 جنيهاً للبيع في ختام الأحد. وانخفض في أربعة بنوك بما بين قرشين و5 قروش، بعد تراجعه 24 قرشاً الأحد عقب إتاحة صندوق النقد 2.3 مليار دولار لمصر.",
-     "en": "The dollar stood at EGP 53.95 to buy and 54.05 to sell at the Central Bank of Egypt as Monday trading opened, against 54.08 to sell at Sunday’s close. It fell by two to five piastres in four banks, after dropping 24 piastres on Sunday when the IMF made $2.3 billion available to Egypt.",
+     "ar": "بدأت مجموعة «صحتنا» القطرية إجراءات إنشاء مصنع لإنتاج الأدوية في مدينة برج العرب بالإسكندرية، باستثمارات مبدئية تبلغ مليار جنيه، منها 250 مليون جنيه للمرحلة الأولى على مساحة 4,200 متر مربع. وأسست المجموعة شركة «صحتنا فارما» لتنفيذ المشروع، وتستهدف التصدير إلى الأسواق الأفريقية والعربية.",
+     "en": "Qatar’s Sehatna group has begun procedures to build a pharmaceutical plant in Borg El Arab, Alexandria, with initial investment of EGP1 billion, including EGP250 million for a 4,200-square-metre first phase. The group set up Sehatna Pharma to carry out the project and targets exports to African and Arab markets.",
      "src": [
-      "elw-usd14m",
-      "mas-usd14m",
-      "bor-usd14m"
+      "amw-sht14p",
+      "bor-sht14p"
      ]
     },
     {
      "id": "e6",
      "cat": {
-      "ar": "طقس",
-      "en": "Weather"
+      "ar": "مجتمع",
+      "en": "Society"
      },
      "h": {
-      "ar": "منخفض جوي يمطر القاهرة و15 محافظة ويضطرب البحر المتوسط",
-      "en": "Low-pressure system brings rain to Cairo and 15 governorates, rough Mediterranean"
+      "ar": "«أوبر مصر» ترفع أسعار الرحلات بعد زيادة أسعار الوقود",
+      "en": "Uber Egypt raises fares after fuel price increase"
      },
-     "ar": "أعلنت الهيئة العامة للأرصاد الجوية أن منخفضاً جوياً يجلب أمطاراً اليوم الاثنين على السواحل الشمالية وشمال الدلتا، تمتد خفيفة إلى القاهرة الكبرى والجيزة وجنوب الوجه البحري. وحذر مركز معلومات تغير المناخ من اضطراب الملاحة من السلوم إلى العريش، مع رياح بين 40 و70 كيلومتراً في الساعة وأمواج بين 2.5 و4 أمتار.",
-     "en": "The Egyptian Meteorological Authority said a low-pressure system is bringing rain on Monday to the northern coasts and the northern Delta, extending lightly to Greater Cairo, Giza and the southern Delta. The Climate Change Information Centre warned of rough seas from Salloum to Arish, with winds of 40 to 70 kilometres an hour and waves of 2.5 to 4 metres.",
+     "ar": "بدأت «أوبر مصر» اليوم الاثنين تطبيق زيادة على أسعار رحلاتها، وأخطرت السائقين بها عبر التطبيق دون إعلان نسبتها. وتأتي الزيادة بعد رفع أسعار الوقود الأربعاء الماضي، حين بلغ لتر بنزين 92 نحو 24.50 جنيهاً ولتر السولار 22.50 جنيهاً.",
+     "en": "Uber Egypt on Monday began applying a fare increase, notifying drivers through the app without disclosing the rate. The rise follows last Wednesday’s fuel price increase, which took a litre of 92-octane petrol to EGP24.50 and diesel to EGP22.50.",
      "src": [
-      "elw-wx14m",
-      "y7-wx14m"
+      "mas-ubr14p",
+      "mal-ubr14p"
+     ]
+    },
+    {
+     "id": "e7",
+     "cat": {
+      "ar": "طاقة",
+      "en": "Energy"
+     },
+     "h": {
+      "ar": "وزير الكهرباء: الطاقة المتجددة تغطي 30% من أحمال الشبكة",
+      "en": "Electricity minister: renewables cover 30% of grid load"
+     },
+     "ar": "قال وزير الكهرباء والطاقة المتجددة محمود عصمت اليوم إن 30% من أحمال الشبكة القومية تأتي حالياً من الطاقات المتجددة، بعد مشروعات بلغت استثماراتها نحو 5 تريليونات جنيه. وأضاف، في مؤتمر لأمن الطاقة نظمته مؤسسة الأهرام، أن ترشيد التشغيل وفّر 65 مليار متر مكعب من الغاز تتجاوز قيمتها 38 مليار دولار.",
+     "en": "Electricity and Renewable Energy Minister Mahmoud Esmat said on Monday that 30% of national grid load now comes from renewables, after projects worth about EGP5 trillion. Speaking at an energy security conference organised by Al-Ahram, he said efficient operation saved 65 billion cubic metres of gas worth more than $38 billion.",
+     "src": [
+      "bor-elc14p",
+      "amw-elc14p"
      ]
     }
    ],
    "analysis": {
-    "ar": "تحضر مصر قمة العشرين بخطاب اقتصادي عن تخفيف القيود، فيما تستعد البورصة لأداة البيع على المكشوف بعد جلسة هبوط. ويواصل الجنيه تحسنه الطفيف بدعم شريحة صندوق النقد، وتتقدم التشريعات والاتفاقات الدولية في البرلمان.",
-    "en": "Egypt attends the G20 with an economic message on easing restrictions, while the exchange prepares for short selling after a losing session. The pound keeps edging up on the IMF tranche, and legislation and international agreements advance in parliament.",
+    "ar": "تتعرض البورصة لضغط بيع واسع يتركز في الأسهم الصغيرة، فيما يعود الدولار إلى الارتفاع مع قوة العملة الأميركية عالمياً. وتنتقل كلفة زيادة الوقود إلى خدمات النقل، في حين تراهن الحكومة على التعليم التكنولوجي والاستثمار الخليجي لدعم الصناعة.",
+    "en": "The bourse faces broad selling concentrated in small caps, while the dollar rises again as the US currency strengthens globally. The cost of the fuel increase passes through to transport services, as the government bets on technology education and Gulf investment to support industry.",
     "src": [
-     "vet-sisi14m",
-     "bor-shs14m",
-     "bor-usd14m",
-     "c24-azh14m"
+     "vet-egx14p",
+     "elw-usd14p",
+     "mas-ubr14p",
+     "elw-sch14p",
+     "amw-sht14p"
     ]
    },
    "technical": {
-    "ar": "تراجع الدولار إلى 54.05 جنيهاً للبيع في البنك المركزي صباح الاثنين، مواصلاً هبوطه بعد شريحة صندوق النقد، ويبقى 54 جنيهاً دعماً قريباً. وأغلق EGX30 الأحد عند 50,116 نقطة قرب دعم 50,000 نقطة، وقد يدعم إطلاق البيع على المكشوف الخميس السيولة تدريجياً.",
-    "en": "The dollar eased to EGP 54.05 to sell at the central bank on Monday morning, extending its decline after the IMF tranche, with EGP 54 as near support. The EGX30 closed Sunday at 50,116 near 50,000 support, and Thursday’s short-selling launch may gradually support liquidity.",
+    "ar": "هبط EGX30 بنسبة 0.9% إلى 49,667 نقطة، كاسراً دعم 50,000 نقطة، ويُعد مستوى 49,250 نقطة، أدنى الجلسة، الدعم التالي. وصعد الدولار إلى 54.37 جنيهاً في البنك الأهلي، فيما تراجع ذهب عيار 21 إلى 5,875 جنيهاً للغرام مع هبوط الأونصة.",
+    "en": "The EGX30 fell 0.9% to 49,667, breaking 50,000 support, with the session low near 49,250 as the next support. The dollar rose to EGP54.37 at the National Bank of Egypt, while 21-carat gold slipped to EGP5,875 a gram as the ounce fell.",
     "src": [
-     "elw-usd14m",
-     "bor-usd14m",
-     "bor-egx14m",
-     "bor-shs14m"
+     "vet-egx14p",
+     "amw-egx14p",
+     "elw-usd14p",
+     "elw-gld14p"
     ]
    },
    "outlook": [
     {
-     "ar": "يُتوقع أن يبدأ البيع على المكشوف الخميس بتداولات محدودة تتسع مع اكتساب المستثمرين الخبرة.",
-     "en": "Short selling is expected to start on Thursday with limited volumes that grow as investors gain experience.",
+     "ar": "يُتوقع أن تتبع شركات نقل ذكي أخرى «أوبر» في رفع الأسعار بعد زيادة الوقود.",
+     "en": "Other ride-hailing firms are expected to follow Uber in raising fares after the fuel increase.",
      "src": [
-      "bor-shs14m",
-      "amw-shs14m"
+      "mas-ubr14p",
+      "mal-ubr14p"
      ]
     },
     {
-     "ar": "يُرجح أن تستمر الأمطار واضطراب الملاحة على السواحل الشمالية خلال الأيام المقبلة.",
-     "en": "Rain and rough seas on the northern coasts are likely to continue in the coming days.",
+     "ar": "يُرجح أن يبقى EGX30 تحت ضغط ما لم يستعد مستوى 50,000 نقطة.",
+     "en": "The EGX30 is likely to stay under pressure unless it regains 50,000.",
      "src": [
-      "elw-wx14m",
-      "y7-wx14m"
+      "vet-egx14p",
+      "amw-egx14p"
      ]
     }
    ],
    "src": [
-    "elw-sisi14m",
-    "shr-sisi14m",
-    "vet-sisi14m",
-    "amw-shs14m",
-    "bor-shs14m",
-    "c24-azh14m",
-    "y7-azh14m",
-    "vet-ea14m",
-    "shr-ea14m",
-    "elw-usd14m",
-    "mas-usd14m",
-    "bor-usd14m",
-    "elw-wx14m",
-    "y7-wx14m"
+    "vet-egx14p",
+    "amw-egx14p",
+    "elw-usd14p",
+    "bor-usd14p",
+    "elw-sch14p",
+    "c24-sch14p",
+    "y7-azh14p",
+    "elw-azh14p",
+    "amw-sht14p",
+    "bor-sht14p",
+    "mas-ubr14p",
+    "mal-ubr14p",
+    "bor-elc14p",
+    "amw-elc14p"
    ]
   },
   {
@@ -1975,89 +1946,88 @@
     {
      "id": "w1",
      "cat": {
-      "ar": "تقنية",
-      "en": "Technology"
+      "ar": "سياسة",
+      "en": "Politics"
      },
      "h": {
-      "ar": "عودة تدريجية لواتساب وإنستغرام وفيسبوك بعد عطل عالمي",
-      "en": "WhatsApp, Instagram and Facebook gradually restored after global outage"
+      "ar": "الحكومة الإسرائيلية تقر لجنة تحقيق رسمية في إخفاقات 7 أكتوبر",
+      "en": "Israeli government approves state inquiry into 7 October failures"
      },
-     "ar": "عادت خدمات «واتساب» و«إنستغرام» و«فيسبوك» تدريجياً اليوم الاثنين بعد عطل عالمي بدأ نحو الرابعة صباحاً بتوقيت غرينتش، وفق بلاغات موقع «داون ديتكتور». وأبلغ مستخدمون في الإمارات وعُمان وقطر والكويت عن تعذر إرسال الصور والخروج المفاجئ من الحسابات، فيما لم تعلن «ميتا» سبب العطل.",
-     "en": "WhatsApp, Instagram and Facebook were gradually restored on Monday after a global outage that began around 4am GMT, according to reports on Downdetector. Users in the UAE, Oman, Qatar and Kuwait reported being unable to send images and being logged out unexpectedly, while Meta did not give a cause.",
+     "ar": "أقرت الحكومة الإسرائيلية بالإجماع اليوم الاثنين تشكيل لجنة تحقيق رسمية، أعلى مستويات التحقيق، في الإخفاقات التي سبقت هجوم 7 أكتوبر 2023. وقال رئيس الوزراء غادي آيزنكوت إن حكومته تتحمل مسؤولية الماضي، فيما أعلن الرئيس يتسحاق هرتسوغ ورئيس المحكمة العليا مشاورات لتعيين أعضاء اللجنة خلال الأيام المقبلة.",
+     "en": "Israel’s government on Monday unanimously approved a state commission of inquiry, the highest level of investigation, into the failures before the 7 October 2023 attack. Prime Minister Gadi Eisenkot said his cabinet was taking responsibility for the past, while President Isaac Herzog and the Supreme Court president announced consultations on appointing members in the coming days.",
      "src": [
-      "an-meta14m",
-      "nat-meta14m",
-      "sh-meta14m"
+      "aje-oct14p",
+      "sg-oct14p",
+      "gn-oct14p"
      ]
     },
     {
      "id": "w2",
      "cat": {
-      "ar": "تقنية",
-      "en": "Technology"
+      "ar": "أمن",
+      "en": "Security"
      },
      "h": {
-      "ar": "عطل «أزور» يدفع «إنديغو» الهندية إلى إلغاء نحو 300 رحلة",
-      "en": "Azure outage forces India’s IndiGo to cancel nearly 300 flights"
+      "ar": "بريطانيا تتهم روسيا بهجوم إلكتروني على قطاع الطاقة والكرملين ينفي",
+      "en": "UK accuses Russia of cyberattack on energy sector, Kremlin denies"
      },
-     "ar": "ألغت «إنديغو»، أكبر شركة طيران في الهند، 297 رحلة اليوم الاثنين بعد عطل في منصة «أزور» السحابية التابعة لـ«مايكروسوفت» أصاب أنظمة الحجز والتسجيل. وقالت وزارة الطيران المدني إن الإلغاء شمل نحو 12% من رحلات الشركة، فيما أعلنت «مايكروسوفت» استعادة الخدمة وأكدت أن العطل ليس هجوماً إلكترونياً.",
-     "en": "IndiGo, India’s largest airline, cancelled 297 flights on Monday after an outage on Microsoft’s Azure cloud platform hit its reservation and check-in systems. The civil aviation ministry said about 12% of the airline’s flights were cancelled, while Microsoft said service was restored and the outage was not a cyberattack.",
+     "ar": "اتهمت الحكومة البريطانية اليوم جهاز الأمن الفيدرالي الروسي بتنفيذ هجوم إلكتروني على هدف في قطاع الطاقة البريطاني في يونيو، وفرضت عقوبات على وحدته «المركز 16». ووصفته بأول هجوم معروف من نوعه للدولة الروسية على بريطانيا، فيما رفض الكرملين الاتهام وقال إنه يفتقر إلى أي دليل.",
+     "en": "The UK government on Monday accused Russia’s FSB of a cyberattack on a target in Britain’s energy sector in June and sanctioned its Centre 16 unit. It called it the first known attack of its kind by the Russian state against the UK, while the Kremlin rejected the accusation as lacking any evidence.",
      "src": [
-      "aaw-az14m",
-      "ht-az14m",
-      "elw-az14m"
+      "aje-cyb14p",
+      "sg-cyb14p"
      ]
     },
     {
      "id": "w3",
      "cat": {
-      "ar": "حوادث",
-      "en": "Disasters"
+      "ar": "تقنية",
+      "en": "Technology"
      },
      "h": {
-      "ar": "حصيلة زلزال شمال غربي الصين ترتفع إلى 61 قتيلاً",
-      "en": "Death toll from northwest China earthquake rises to 61"
+      "ar": "الاتحاد الأوروبي يعاقب وحدة إلكترونية للحرس الثوري بسبب اختراق برادات المتاجر",
+      "en": "EU sanctions IRGC cyber unit over supermarket fridge hacks"
      },
-     "ar": "ارتفعت حصيلة الزلزال الذي ضرب مقاطعة هوينينغ في قانسو فجر الاثنين إلى 61 قتيلاً و121 مصاباً، بينهم قتيلان في منطقة نينغشيا المجاورة، وفق وكالة شينخوا. وقدّرت الشبكة الصينية قوته بـ5.8 درجات على عمق 10 كيلومترات، وتضرر أو تهدم أكثر من 6,300 منزل، فيما أوشك البحث والإنقاذ على الانتهاء.",
-     "en": "The toll from the earthquake that struck Huining county in Gansu early Monday rose to 61 dead and 121 injured, including two killed in neighbouring Ningxia, Xinhua reported. China’s network put its magnitude at 5.8 at a depth of 10 kilometres; more than 6,300 homes were damaged or destroyed, and search and rescue was close to ending.",
+     "ar": "فرض وزراء خارجية الاتحاد الأوروبي اليوم عقوبات على وحدة «شهيد كاوه» الإلكترونية التابعة للحرس الثوري الإيراني وثلاثة من قادتها، بعد هجمات على أنظمة التبريد في متاجر أوروبية. وأوضح الاتحاد أن الهجمات عطلت برادات نحو 700 متجر في فرنسا وأتلفت مخزونها، وتسببت في 15 حريقاً على الأقل.",
+     "en": "EU foreign ministers on Monday sanctioned the Shahid Kaveh cyber unit of Iran’s Revolutionary Guards and three of its commanders over attacks on refrigeration systems in European supermarkets. The EU said the attacks disrupted fridges at some 700 stores in France, spoiling stock, and caused at least 15 fires.",
      "src": [
-      "kt-cnq14m",
-      "y7-cnq14m"
+      "gn-eu14p",
+      "yh-eu14p"
      ]
     },
     {
      "id": "w4",
      "cat": {
-      "ar": "دبلوماسية",
-      "en": "Diplomacy"
+      "ar": "أمن",
+      "en": "Security"
      },
      "h": {
-      "ar": "ترمب يطلب احترام بوتين في قمة العشرين وبيرنهام يتوعد بالتنديد",
-      "en": "Trump asks G20 to respect Putin as Burnham vows to condemn him"
+      "ar": "روسيا تعلن ثلاث هدنات في أوكرانيا خلال أعياد الميلاد ورأس السنة",
+      "en": "Russia announces three ceasefires in Ukraine over Christmas and New Year"
      },
-     "ar": "أعرب الرئيس الأميركي دونالد ترمب عن ثقته بأن قادة مجموعة العشرين سيبدون «احتراماً» للرئيس الروسي فلاديمير بوتين، الذي يشارك في قمة ميامي عبر الفيديو، وقال إن القمة ستركز على «السلام بدلاً من الحرب». في المقابل، تعهد رئيس الوزراء البريطاني آندي بيرنهام بالبقاء في القاعة والتنديد علناً بالغزو الروسي لأوكرانيا.",
-     "en": "US President Donald Trump said he was confident G20 leaders would show “respect” to Russian President Vladimir Putin, who joins the Miami summit by video, and said the summit would focus on “peace instead of war”. British Prime Minister Andy Burnham vowed to stay in the room and publicly condemn Russia’s invasion of Ukraine.",
+     "ar": "أعلنت وزارة الدفاع الروسية اليوم وقف إطلاق النار في أوكرانيا خلال ثلاث فترات بقرار من الرئيس فلاديمير بوتين: من 24 إلى 26 ديسمبر، ومن 31 ديسمبر إلى 2 يناير، ومن 6 إلى 8 يناير. وتشمل الهدنة وقف القصف المدفعي والضربات الصاروخية والجوية والمسيّرات، مع التهديد بالرد على أي خرق.",
+     "en": "Russia’s Defence Ministry on Monday announced ceasefires in Ukraine for three periods on President Vladimir Putin’s order: 24 to 26 December, 31 December to 2 January, and 6 to 8 January. The truce covers artillery fire, missile, air and drone strikes, with a warning of retaliation for any violation.",
      "src": [
-      "ajn-g2014m",
-      "aaw-g2014m"
+      "mas-tru14p",
+      "yh-tru14p",
+      "mt-tru14p"
      ]
     },
     {
      "id": "w5",
      "cat": {
-      "ar": "دبلوماسية",
-      "en": "Diplomacy"
+      "ar": "حوادث",
+      "en": "Disasters"
      },
      "h": {
-      "ar": "شي يحذر أوروبا من فك الارتباط وميرتس يطلب نفوذه لدى موسكو",
-      "en": "Xi warns Europe against decoupling as Merz seeks his sway on Moscow"
+      "ar": "حصيلة انفجارات مصنع المتفجرات في صربيا ترتفع إلى 14 قتيلاً",
+      "en": "Serbia explosives factory blast toll rises to 14"
      },
-     "ar": "دعا الرئيس الصيني شي جين بينغ الاتحاد الأوروبي، خلال لقائه أنطونيو كوستا وأورسولا فون دير لاين في ميامي، إلى ألا يعني تقليص المخاطر والتنويع إقصاء الصين، مقراً باختلال الميزان التجاري. وحث المستشار الألماني فريدريش ميرتس شي في لقاء منفصل على استخدام نفوذه لدى روسيا للمساعدة في إنهاء حرب أوكرانيا.",
-     "en": "Chinese President Xi Jinping, meeting Antonio Costa and Ursula von der Leyen in Miami, urged the EU not to let de-risking and diversification mean excluding China, while acknowledging the trade imbalance. German Chancellor Friedrich Merz, in a separate meeting, urged Xi to use his influence with Russia to help end the war in Ukraine.",
+     "ar": "ارتفعت حصيلة الانفجارات في مصنع «برفا إسكرا» للمتفجرات قرب بلغراد إلى 14 قتيلاً وأكثر من 1,700 مصاب، فيما تقيم صربيا حداداً وطنياً ثلاثة أيام. وأُجلي نحو 6,000 من السكان وتضرر نحو 2,000 منزل، وقالت الاستخبارات العسكرية إنه يتعذر حتى الآن تحديد ما إذا كان الحادث تخريباً أو خطأ فنياً.",
+     "en": "The toll from explosions at the Prva Iskra explosives factory near Belgrade has risen to 14 dead and more than 1,700 injured, as Serbia observes three days of national mourning. About 6,000 residents were evacuated and some 2,000 homes damaged, and military intelligence said it cannot yet determine whether it was sabotage or a technical fault.",
      "src": [
-      "ajn-xi14m",
-      "aaw-xi14m",
-      "aaw-mrz14m"
+      "kt-srb14p",
+      "y7-srb14p"
      ]
     },
     {
@@ -2067,110 +2037,90 @@
       "en": "Politics"
      },
      "h": {
-      "ar": "أنصار حزب الله يقطعون الطرق أمام مصرف لبنان لليوم الرابع عشر",
-      "en": "Hezbollah supporters block roads near Lebanon’s central bank for 14th day"
+      "ar": "ترمب يلوّح بالنقض ضد قانون الدفاع إذا قيّد العمليات ضد إيران",
+      "en": "Trump threatens to veto defence bill if it limits operations against Iran"
      },
-     "ar": "قطع مناصرون لحزب الله صباح الاثنين مداخل شارع الحمراء في بيروت أمام مصرف لبنان ووزارة الداخلية، ونصبوا أعلام الحزب في محيط المصرف، في اليوم الرابع عشر من احتجاجاتهم. ويرفض المحتجون إحالة الحكومة قضية شاحنة متفجرات ضهر البيدر إلى المجلس العدلي، فيما يقع المصرف في صلب خلاف بشأن تقييد التعامل مع مؤسسات الحزب المالية.",
-     "en": "Hezbollah supporters on Monday morning blocked entrances to Hamra Street in Beirut outside the central bank and the interior ministry, raising party flags around the bank on the 14th day of protests. They reject the government’s referral of the Dahr al-Baidar explosives truck case to the Judicial Council, while the bank is at the heart of a dispute over restricting dealings with the party’s financial institutions.",
+     "ar": "لوّح الرئيس الأميركي دونالد ترمب باستخدام حق النقض ضد قانون تفويض الدفاع الوطني لعام 2027، الذي يجيز إنفاقاً قياسياً قدره 1.15 تريليون دولار، إذا تضمن قيوداً على العمليات العسكرية ضد إيران. وقال خلال لقائه وزير الدفاع السعودي في ميامي إن الولايات المتحدة قد تنتقل إلى الهجوم.",
+     "en": "US President Donald Trump threatened to veto the 2027 National Defense Authorization Act, which authorises record spending of $1.15 trillion, if it restricts military operations against Iran. Speaking during his meeting with the Saudi defence minister in Miami, he said the United States may go on the offensive.",
      "src": [
-      "ajn-hzb14m",
-      "aaw-hzb14m"
+      "aaw-vet14p",
+      "dp-vet14p"
      ]
     },
     {
      "id": "w7",
      "cat": {
-      "ar": "أمن",
-      "en": "Security"
+      "ar": "صحة",
+      "en": "Health"
      },
      "h": {
-      "ar": "الجيش السوداني يتصدى لمسيّرات على الخرطوم ويتهم إثيوبيا بإيوائها",
-      "en": "Sudan army repels drones on Khartoum, says they came from Ethiopia"
+      "ar": "مسلحون يقتلون اثنين من عاملي التطعيم ضد شلل الأطفال في باكستان",
+      "en": "Gunmen kill two polio vaccination workers in Pakistan"
      },
-     "ar": "أعلن الجيش السوداني فجر الاثنين أن دفاعاته الجوية تصدت لمسيّرات انتحارية استهدفت الخرطوم، وأوقعت أضراراً وإصابات بين المدنيين. وقال إن مسيّرات قوات الدعم السريع أُطلقت من داخل الأراضي الإثيوبية، وهو ما تنفيه أديس أبابا، في حين أعلنت قوات حليفة للجيش تقدماً في ولاية النيل الأزرق.",
-     "en": "Sudan’s army said its air defences repelled suicide drones targeting Khartoum early Monday, causing damage and civilian injuries. It said the Rapid Support Forces drones were launched from Ethiopian territory, which Addis Ababa denies, while forces allied to the army reported advances in Blue Nile state.",
+     "ar": "قتل مسلحون مجهولون اثنين من عاملي حملة التطعيم ضد شلل الأطفال في منطقة جنات شاه بإقليم باجور شمال غربي باكستان، خلال حملة وطنية تشمل 167 منطقة. وكان مسلحون قد قتلوا شرطياً يحرس فريق تطعيم في الإقليم نفسه السبت، فيما عطلت احتجاجات للشرطة الحملة في منطقة لكي مروت.",
+     "en": "Unidentified gunmen killed two polio vaccination workers in the Jannat Shah area of Bajaur in northwest Pakistan during a national campaign covering 167 districts. Gunmen killed a police officer guarding a vaccination team in the same district on Saturday, while police protests disrupted the campaign in Lakki Marwat.",
      "src": [
-      "elw-sdn14m",
-      "ajn-sdn14m"
-     ]
-    },
-    {
-     "id": "w8",
-     "cat": {
-      "ar": "اقتصاد",
-      "en": "Economy"
-     },
-     "h": {
-      "ar": "بنك إنجلترا والمركزي الأوروبي يتجهان إلى رفع الفائدة الخميس",
-      "en": "Bank of England and ECB set to raise rates on Thursday"
-     },
-     "ar": "يتجه بنك إنجلترا إلى رفع الفائدة الخميس للمرة الثانية في نحو شهر، بعد زيادتها ربع نقطة إلى 4% في نوفمبر، مع توقع ارتفاع التضخم من 3.6% إلى أكثر من ضعف المستهدف. ويُرجح أن يرفع المركزي الأوروبي الفائدة 25 نقطة أساس إلى 2.75% في اليوم نفسه، في ثالث زيادة هذا العام بعد خطوة مماثلة للاحتياطي الفيدرالي.",
-     "en": "The Bank of England is set to raise rates on Thursday for the second time in about a month, after a quarter-point increase to 4% in November, with inflation expected to rise from 3.6% to more than double its target. The ECB is likely to raise rates by 25 basis points to 2.75% the same day, its third hike this year, after a similar move by the Federal Reserve.",
-     "src": [
-      "aaw-boe14m",
-      "kt-ecb14m"
+      "hd-pol14p",
+      "sm-pol14p"
      ]
     }
    ],
    "analysis": {
-    "ar": "تكشف أعطال «ميتا» و«أزور» هشاشة الاعتماد على البنية الرقمية المركزية، فيما تتحول قمة العشرين إلى ساحة للخلاف على روسيا والتجارة مع الصين. وتتجه البنوك المركزية الأوروبية إلى التشديد بضغط صدمة الطاقة.",
-    "en": "The Meta and Azure outages expose the fragility of reliance on centralised digital infrastructure, while the G20 becomes an arena for disputes over Russia and trade with China. European central banks lean toward tightening under the energy shock.",
+    "ar": "تتسع المواجهة مع روسيا وإيران إلى الفضاء الإلكتروني، من اتهام لندن لموسكو إلى عقوبات بروكسل على الحرس الثوري. وتتيح هدنات الأعياد الروسية نافذة محدودة للتهدئة، فيما يضع تهديد ترمب بالنقض صلاحيات الحرب على إيران في قلب الخلاف مع الكونغرس.",
+    "en": "Confrontation with Russia and Iran extends into cyberspace, from London’s accusation against Moscow to Brussels’ sanctions on the IRGC. Russia’s holiday truces offer a limited window for calm, while Trump’s veto threat puts war powers over Iran at the centre of the dispute with Congress.",
     "src": [
-     "an-meta14m",
-     "ht-az14m",
-     "ajn-g2014m",
-     "aaw-xi14m",
-     "aaw-boe14m"
+     "aje-cyb14p",
+     "gn-eu14p",
+     "mt-tru14p",
+     "aaw-vet14p"
     ]
    },
    "technical": {
-    "ar": "قفز مؤشر نيكاي 1.94% إلى 58,683.56 نقطة، وارتفعت عقود ستاندرد آند بورز 500 الآجلة 0.62% إلى 7,112.25 نقطة. وتراجع الذهب 0.82% إلى 3,712.90 دولاراً للأونصة، وصعد مؤشر الدولار إلى 105.62 نقطة قبل قرارات البنوك المركزية الخميس.",
-    "en": "The Nikkei jumped 1.94% to 58,683.56, and S&P 500 futures rose 0.62% to 7,112.25. Gold fell 0.82% to $3,712.90 an ounce, and the dollar index rose to 105.62 ahead of Thursday’s central bank decisions.",
+    "ar": "ارتفع مؤشر ستاندرد آند بورز 500 بنسبة 0.67% إلى 7,113.70 نقطة وناسداك 1.18% في مستهل جلسة الاثنين. وتراجع الذهب 0.73% إلى 3,716.30 دولاراً للأونصة مع صعود مؤشر الدولار إلى 105.76 نقطة، فيما هبطت بيتكوين 1.81%.",
+    "en": "The S&P 500 rose 0.67% to 7,113.70 and the Nasdaq 1.18% early in Monday’s session. Gold fell 0.73% to $3,716.30 an ounce as the dollar index rose to 105.76, while bitcoin dropped 1.81%.",
     "src": [
-     "yf-n22514m",
-     "yf-es14m",
-     "yf-gc14m",
-     "yf-dxy14m"
+     "yf-spx14p",
+     "yf-ixic14p",
+     "yf-gc14p",
+     "yf-dxy14p",
+     "yf-btc14p"
     ]
    },
    "outlook": [
     {
-     "ar": "يُتوقع أن يرفع بنك إنجلترا والمركزي الأوروبي الفائدة ربع نقطة الخميس.",
-     "en": "The Bank of England and the ECB are expected to raise rates by a quarter point on Thursday.",
+     "ar": "يُتوقع أن تبدأ مشاورات تعيين أعضاء لجنة التحقيق الإسرائيلية خلال الأيام المقبلة.",
+     "en": "Consultations on appointing the Israeli commission members are expected in the coming days.",
      "src": [
-      "aaw-boe14m",
-      "kt-ecb14m"
+      "sg-oct14p",
+      "aje-oct14p"
      ]
     },
     {
-     "ar": "يُرجح أن تشهد جلسات قمة العشرين مواجهة علنية بشأن أوكرانيا خلال مشاركة بوتين عبر الفيديو.",
-     "en": "G20 sessions are likely to see a public confrontation over Ukraine during Putin’s video appearance.",
+     "ar": "يُرجح أن تُختبر الهدنة الروسية الأولى بين 24 و26 ديسمبر وسط تبادل الاتهامات بالخرق.",
+     "en": "The first Russian truce is likely to be tested between 24 and 26 December amid mutual accusations of violations.",
      "src": [
-      "ajn-g2014m",
-      "aaw-g2014m"
+      "mt-tru14p",
+      "yh-tru14p"
      ]
     }
    ],
    "src": [
-    "an-meta14m",
-    "nat-meta14m",
-    "sh-meta14m",
-    "aaw-az14m",
-    "ht-az14m",
-    "elw-az14m",
-    "kt-cnq14m",
-    "y7-cnq14m",
-    "ajn-g2014m",
-    "aaw-g2014m",
-    "ajn-xi14m",
-    "aaw-xi14m",
-    "aaw-mrz14m",
-    "ajn-hzb14m",
-    "aaw-hzb14m",
-    "elw-sdn14m",
-    "ajn-sdn14m",
-    "aaw-boe14m",
-    "kt-ecb14m"
+    "aje-oct14p",
+    "sg-oct14p",
+    "gn-oct14p",
+    "aje-cyb14p",
+    "sg-cyb14p",
+    "gn-eu14p",
+    "yh-eu14p",
+    "mas-tru14p",
+    "yh-tru14p",
+    "mt-tru14p",
+    "kt-srb14p",
+    "y7-srb14p",
+    "aaw-vet14p",
+    "dp-vet14p",
+    "hd-pol14p",
+    "sm-pol14p"
    ]
   }
  ],
@@ -2784,6 +2734,21 @@
    }
   },
   {
+   "date": "2026-12-24",
+   "to": "2026-12-26",
+   "zone": "world",
+   "ar": "أولى هدنات الأعياد الروسية في أوكرانيا بمناسبة عيد الميلاد، تليها هدنة رأس السنة من 31 ديسمبر إلى 2 يناير وهدنة الميلاد الأرثوذكسي من 6 إلى 8 يناير.",
+   "en": "First of Russia’s holiday truces in Ukraine for Christmas, followed by a New Year truce from 31 December to 2 January and an Orthodox Christmas truce from 6 to 8 January.",
+   "src": [
+    "mas-tru14p",
+    "mt-tru14p"
+   ],
+   "scn": {
+    "ar": "يُرجح أن تتراجع الضربات بعيدة المدى مع استمرار الاتهامات المتبادلة بالخرق.",
+    "en": "Long-range strikes are likely to ease while mutual accusations of violations continue."
+   }
+  },
+  {
    "date": "2026-12-27",
    "from": "2026-11-08",
    "zone": "qatar",
@@ -2806,6 +2771,20 @@
    "scn": {
     "ar": "أفضلية لمرشح الحركة الطلابية بعد فوزها بـ140 مقعداً من 250.",
     "en": "An edge for the student movement's candidate after it won 140 of 250 seats."
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "zone": "gulf",
+   "ar": "لجنة الحوار المشترك في عُمان تنظر مقترحات الحد الأدنى للأجور قبل إعلانه للقطاعين العام والخاص.",
+   "en": "Oman’s Joint Dialogue Committee reviews minimum wage proposals before it is announced for the public and private sectors.",
+   "src": [
+    "too-wage14p",
+    "oo-wage14p"
+   ],
+   "scn": {
+    "ar": "يُتوقع إعلان حد أدنى أعلى من المستوى الحالي مع مهلة لتكيّف الشركات.",
+    "en": "A higher minimum than the current level is expected, with a grace period for firms to adjust."
    }
   },
   {
@@ -4257,47 +4236,23 @@
    "date": "2026-11-13",
    "url": "https://www.24newshd.tv/13-Nov-2026/unsc-unanimously-agrees-moves-halt-houthi-drone-missile-production"
   },
-  "aaw-az14m": {
-   "ar": "الشرق الأوسط",
-   "en": "Asharq Al-Awsat",
-   "date": "2026-12-14",
-   "url": "https://aawsat.com/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/5352434-%D8%A5%D9%86%D8%AF%D9%8A%D8%BA%D9%88-%D8%A7%D9%84%D9%87%D9%86%D8%AF%D9%8A%D8%A9-%D8%AA%D9%84%D8%BA%D9%8A-%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-280-%D8%B1%D8%AD%D9%84%D8%A9-%D8%A5%D8%AB%D8%B1-%D8%B9%D8%B7%D9%84-%D9%81%D9%8A-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D9%85%D8%A7%D9%8A%D9%83%D8%B1%D9%88%D8%B3%D9%88%D9%81%D8%AA"
-  },
   "aaw-boe14m": {
    "ar": "الشرق الأوسط",
    "en": "Asharq Al-Awsat",
    "date": "2026-12-14",
    "url": "https://aawsat.com/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/5352430-%D8%A8%D9%86%D9%83-%D8%A5%D9%86%D8%AC%D9%84%D8%AA%D8%B1%D8%A7-%D9%8A%D8%AA%D8%AC%D9%87-%D9%85%D8%AC%D8%AF%D8%AF%D8%A7%D9%8B-%D8%A5%D9%84%D9%89-%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9-%D9%84%D9%85%D9%88%D8%A7%D8%AC%D9%87%D8%A9-%D8%AA%D8%AF%D8%A7%D8%B9%D9%8A%D8%A7%D8%AA-%D8%AD%D8%B1%D8%A8-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%AA%D8%B6%D8%AE%D9%85"
   },
-  "aaw-g2014m": {
+  "aaw-irq14p": {
    "ar": "الشرق الأوسط",
    "en": "Asharq Al-Awsat",
    "date": "2026-12-14",
-   "url": "https://aawsat.com/%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85/%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9%E2%80%8B/5352367-%D8%AA%D8%B1%D9%85%D8%A8-%D9%8A%D8%A3%D9%85%D9%84-%D8%A3%D9%86-%D9%8A%D8%AD%D8%AA%D8%B1%D9%85-%D9%82%D8%A7%D8%AF%D8%A9-%D8%AF%D9%88%D9%84-%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9-%D8%A7%D9%84%D8%B9%D8%B4%D8%B1%D9%8A%D9%86-%D8%A8%D9%88%D8%AA%D9%8A%D9%86"
+   "url": "https://aawsat.com/%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A/%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC/5352514-%D8%A7%D9%84%D8%B2%D9%8A%D8%AF%D9%8A-%D9%81%D9%8A-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D9%84%D8%A8%D8%AD%D8%AB-%D8%AA%D8%B3%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%AE%D9%84%D8%A7%D9%81%D9%8A%D8%A9-%D9%88%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%AA%D9%86%D8%B3%D9%8A%D9%82-%D8%A7%D9%84%D8%A3%D9%85%D9%86%D9%8A"
   },
-  "aaw-hzb14m": {
+  "aaw-vet14p": {
    "ar": "الشرق الأوسط",
    "en": "Asharq Al-Awsat",
    "date": "2026-12-14",
-   "url": "https://aawsat.com/%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A/%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A/5352406-%D8%A3%D9%86%D8%B5%D8%A7%D8%B1-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87-%D9%8A%D9%82%D8%B7%D8%B9%D9%88%D9%86-%D8%A7%D9%84%D8%B7%D8%B1%D9%8A%D9%82-%D8%A3%D9%85%D8%A7%D9%85-%D9%85%D8%B5%D8%B1%D9%81-%D9%84%D8%A8%D9%86%D8%A7%D9%86-%D9%81%D9%8A-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA"
-  },
-  "aaw-kbs14m": {
-   "ar": "الشرق الأوسط",
-   "en": "Asharq Al-Awsat",
-   "date": "2026-12-14",
-   "url": "https://aawsat.com/%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85-%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A/%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC/5352421-%D8%AE%D8%A7%D9%84%D8%AF-%D8%A8%D9%86-%D8%B3%D9%84%D9%85%D8%A7%D9%86-%D9%8A%D8%A8%D8%AD%D8%AB-%D9%85%D8%B9-%D8%AA%D8%B1%D9%85%D8%A8-%D8%AE%D9%81%D8%B6-%D8%A7%D9%84%D8%AA%D8%B5%D8%B9%D9%8A%D8%AF-%D9%88%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82%D8%A9"
-  },
-  "aaw-mrz14m": {
-   "ar": "الشرق الأوسط",
-   "en": "Asharq Al-Awsat",
-   "date": "2026-12-14",
-   "url": "https://aawsat.com/%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85/%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7/5352414-%D9%85%D9%8A%D8%B1%D8%AA%D8%B3-%D9%8A%D8%AD%D8%AB-%D8%B4%D9%8A-%D8%B9%D9%84%D9%89-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%86%D9%81%D9%88%D8%B0%D9%87-%D9%84%D8%AF%D9%89-%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D9%84%D9%84%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A5%D9%86%D9%87%D8%A7%D8%A1-%D8%AD%D8%B1%D8%A8-%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A7"
-  },
-  "aaw-xi14m": {
-   "ar": "الشرق الأوسط",
-   "en": "Asharq Al-Awsat",
-   "date": "2026-12-14",
-   "url": "https://aawsat.com/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/5352385-%D8%B4%D9%8A-%D8%AC%D9%8A%D9%86%D8%A8%D9%8A%D9%86%D8%BA-%D9%8A%D8%AD%D8%B0%D8%B1-%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D8%A7-%D9%85%D9%86-%D9%81%D9%83-%D8%A7%D9%84%D8%A7%D8%B1%D8%AA%D8%A8%D8%A7%D8%B7-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A-%D9%85%D8%B9-%D8%A7%D9%84%D8%B5%D9%8A%D9%86"
+   "url": "https://aawsat.com/%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85/%D8%A7%D9%84%D9%88%D9%84%D8%A7%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9%E2%80%8B/5352587-%D8%AA%D8%B1%D9%85%D8%A8-%D9%8A%D9%84%D9%88%D9%91%D8%AD-%D8%A8%D9%80%D8%A7%D9%84%D9%81%D9%8A%D8%AA%D9%88-%D9%84%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%AE%D9%8A%D8%A7%D8%B1-%D8%A7%D9%84%D9%87%D8%AC%D9%88%D9%85-%D8%B9%D9%84%D9%89-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86"
   },
   "abc-tar26": {
    "ar": "إيه بي سي الأسترالية",
@@ -4365,6 +4320,12 @@
    "date": "2026-11-27",
    "url": "https://www.aljazeera.com/news/2026/11/27/serbias-student-led-movement-nominates-chemistry-professor-for-presidency"
   },
+  "aje-cyb14p": {
+   "ar": "الجزيرة الإنجليزية",
+   "en": "Al Jazeera English",
+   "date": "2026-12-14",
+   "url": "https://www.aljazeera.com/news/2026/12/14/uk-accuses-russia-of-cyberattack-on-energy-sector"
+  },
   "aje-eis13p": {
    "ar": "الجزيرة الإنجليزية",
    "en": "Al Jazeera English",
@@ -4383,17 +4344,17 @@
    "date": "2026-12-13",
    "url": "https://www.aljazeera.com/news/2026/12/13/frances-greens-vote-to-back-melenchon-for-president"
   },
-  "aje-kw14m": {
-   "ar": "الجزيرة الإنجليزية",
-   "en": "Al Jazeera English",
-   "date": "2026-12-14",
-   "url": "https://www.aljazeera.com/news/2026/12/14/iran-claims-drone-attack-on-kuwaiti-airbase"
-  },
   "aje-mff11a": {
    "ar": "الجزيرة الإنجليزية",
    "en": "Al Jazeera English",
    "date": "2026-12-10",
    "url": "https://www.aljazeera.com/news/2026/12/10/eu-delays-budget-talks-to-january-as-spain-unable-to-negotiate"
+  },
+  "aje-oct14p": {
+   "ar": "الجزيرة الإنجليزية",
+   "en": "Al Jazeera English",
+   "date": "2026-12-14",
+   "url": "https://www.aljazeera.com/news/2026/12/14/israeli-cabinet-approves-state-inquiry-into-october-7-attack-failures"
   },
   "aje-tun12p": {
    "ar": "الجزيرة الإنجليزية",
@@ -4419,18 +4380,6 @@
    "date": "2026-12-11",
    "url": "https://www.aljazeera.net/news/2026/12/11/%d8%b9%d8%a7%d8%ac%d9%84-%d8%aa%d8%b1%d9%85%d8%a8-%d8%a8%d9%88%d8%aa%d9%8a%d9%86-%d9%88%d8%a7%d9%81%d9%82-%d8%b9%d9%84%d9%89-%d9%88%d9%82%d9%81-%d8%a5%d8%b7%d9%84%d8%a7%d9%82"
   },
-  "ajn-g2014m": {
-   "ar": "الجزيرة نت",
-   "en": "Al Jazeera Net",
-   "date": "2026-12-14",
-   "url": "https://www.aljazeera.net/news/2026/12/14/%d8%a8%d9%88%d8%aa%d9%8a%d9%86-%d8%b9%d8%a8%d8%b1-%d8%a7%d9%84%d9%81%d9%8a%d8%af%d9%8a%d9%88-%d9%88%d8%b2%d9%8a%d9%84%d9%8a%d9%86%d8%b3%d9%83%d9%8a-%d8%ba%d8%a7%d8%a6%d8%a8-%d9%82%d9%85%d8%a9"
-  },
-  "ajn-hzb14m": {
-   "ar": "الجزيرة نت",
-   "en": "Al Jazeera Net",
-   "date": "2026-12-14",
-   "url": "https://www.aljazeera.net/news/2026/12/14/%d9%84%d9%84%d9%8a%d9%88%d9%85-%d8%a7%d9%84%d9%8014-%d8%a3%d9%86%d8%b5%d8%a7%d8%b1-%d8%ad%d8%b2%d8%a8-%d8%a7%d9%84%d9%84%d9%87-%d9%8a%d8%ad%d8%aa%d8%ac%d9%88%d9%86"
-  },
   "ajn-nbu11m": {
    "ar": "الجزيرة نت",
    "en": "Al Jazeera Net",
@@ -4455,12 +4404,6 @@
    "date": "2026-12-11",
    "url": "https://www.aljazeera.net/news/2026/12/11/%d8%b9%d8%a7%d8%ac%d9%84-%d9%85%d8%ac%d9%84%d8%b3-%d8%a7%d9%84%d8%a3%d9%85%d9%86-%d9%8a%d8%b9%d8%aa%d9%85%d8%af-%d8%a8%d8%a7%d9%84%d8%a5%d8%ac%d9%85%d8%a7%d8%b9-%d9%82%d8%b1%d8%a7%d8%b1%d8%a7"
   },
-  "ajn-sdn14m": {
-   "ar": "الجزيرة نت",
-   "en": "Al Jazeera Net",
-   "date": "2026-12-14",
-   "url": "https://www.aljazeera.net/news/2026/12/14/%d8%a7%d9%84%d8%ac%d9%8a%d8%b4-%d9%8a%d8%aa%d8%b5%d8%af%d9%89-%d9%84%d9%85%d8%b3%d9%8a%d8%b1%d8%a7%d8%aa-%d8%a7%d8%b3%d8%aa%d9%87%d8%af%d9%81%d8%aa-%d8%a7%d9%84%d8%ae%d8%b1%d8%b7%d9%88%d9%85"
-  },
   "ajn-tun12p": {
    "ar": "الجزيرة نت",
    "en": "Al Jazeera Net",
@@ -4472,12 +4415,6 @@
    "en": "Al Jazeera Net",
    "date": "2026-12-12",
    "url": "https://www.aljazeera.net/news/2026/12/12/%d8%b9%d8%b4%d8%a7%d8%a1-%d8%a8%d9%8a%d9%86-%d8%aa%d8%b1%d9%85%d8%a8-%d9%88%d8%b4%d9%8a-%d8%b9%d9%84%d9%89-%d9%87%d8%a7%d9%85%d8%b4-%d9%82%d9%85%d8%a9-%d8%a7%d9%84%d8%b9%d8%b4%d8%b1%d9%8a%d9%86"
-  },
-  "ajn-xi14m": {
-   "ar": "الجزيرة نت",
-   "en": "Al Jazeera Net",
-   "date": "2026-12-14",
-   "url": "https://www.aljazeera.net/ebusiness/2026/12/14/%d8%b4%d9%8a-%d9%84%d9%84%d8%a3%d9%88%d8%b1%d9%88%d8%a8%d9%8a%d9%8a%d9%86-%d8%aa%d9%86%d9%88%d9%8a%d8%b9-%d8%a7%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d8%a9-%d9%8a%d8%ac%d8%a8-%d8%a3%d9%84%d8%a7"
   },
   "akh-forum14": {
    "ar": "أخبار مصر العروبة (صدى البلد)",
@@ -4509,18 +4446,6 @@
    "date": "2026-12-11",
    "url": "https://www.albayan.ae/news/middle-east/other-countries/1571219"
   },
-  "alb-tax14m": {
-   "ar": "البيان",
-   "en": "Al Bayan",
-   "date": "2026-12-14",
-   "url": "https://www.albayan.ae/news/uae/1571681"
-  },
-  "alb-tnk14m": {
-   "ar": "البيان",
-   "en": "Al Bayan",
-   "date": "2026-12-14",
-   "url": "https://www.albayan.ae/news/middle-east/1571660"
-  },
   "amw-adx9p": {
    "ar": "أموال الغد",
    "en": "Amwal Al Ghad",
@@ -4539,11 +4464,17 @@
    "date": "2026-11-11",
    "url": "https://amwalalghad.com/2026/11/11/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D9%8A%D8%AA%D8%A7%D8%A8%D8%B9-%D8%AA%D9%86%D9%81%D9%8A%D8%B0-%D8%AA%D9%88%D8%B5%D9%8A%D8%A7%D8%AA-%D9%85%D9%86%D8%AA%D8%AF%D9%89/"
   },
-  "amw-egx13p": {
+  "amw-egx14p": {
    "ar": "أموال الغد",
    "en": "Amwal Al Ghad",
-   "date": "2026-12-13",
-   "url": "https://amwalalghad.com/2026/12/13/%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%aa%d9%86%d9%87%d9%8a-%d8%aa%d8%b9%d8%a7%d9%85%d9%84%d8%a7%d8%aa-%d8%a7%d9%84%d8%a3%d8%ad%d8%af-%d8%b9%d9%84/"
+   "date": "2026-12-14",
+   "url": "https://amwalalghad.com/2026/12/14/%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%aa%d8%ba%d9%84%d9%82-%d8%aa%d8%b9%d8%a7%d9%85%d9%84%d8%a7%d8%aa-%d8%a7%d9%84%d8%a7%d8%ab%d9%86%d9%8a%d9%86-%d8%b9%d9%84%d9%89-%d8%aa%d8%b1%d8%a7%d8%ac/"
+  },
+  "amw-elc14p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-14",
+   "url": "https://amwalalghad.com/2026/12/14/%d9%88%d8%b2%d9%8a%d8%b1-%d8%a7%d9%84%d9%83%d9%87%d8%b1%d8%a8%d8%a7%d8%a1-%d9%88%d9%81%d8%b1%d9%86%d8%a7-65-%d9%85%d9%84%d9%8a%d8%a7%d8%b1-%d9%85%d8%aa%d8%b1-%d9%85%d9%83%d8%b9%d8%a8-%d8%ba%d8%a7/"
   },
   "amw-ind7a": {
    "ar": "أموال الغد",
@@ -4563,11 +4494,11 @@
    "date": "2026-12-10",
    "url": "https://amwalalghad.com/2026/12/10/%d8%a7%d9%86%d8%b7%d9%84%d8%a7%d9%82%d9%87-%d8%b1%d8%b3%d9%85%d9%8a%d9%8b%d8%a7-%d8%a7%d9%84%d8%ae%d9%85%d9%8a%d8%b3-%d8%a7%d9%84%d9%85%d9%82%d8%a8%d9%84-10-%d8%b4%d8%b1%d9%83%d8%a7%d8%aa-%d8%b3/"
   },
-  "amw-shs14m": {
+  "amw-sht14p": {
    "ar": "أموال الغد",
    "en": "Amwal Al Ghad",
-   "date": "2026-12-13",
-   "url": "https://amwalalghad.com/2026/12/13/%d8%a7%d9%84%d8%b1%d9%82%d8%a7%d8%a8%d8%a9-%d8%a7%d9%84%d9%85%d8%a7%d9%84%d9%8a%d8%a9-%d8%aa%d8%b9%d8%aa%d9%85%d8%af-80-%d8%b3%d9%87%d9%85%d9%8b%d8%a7-%d9%84%d9%84%d8%aa%d8%b9%d8%a7%d9%85%d9%84-%d8%a8/"
+   "date": "2026-12-14",
+   "url": "https://amwalalghad.com/2026/12/14/%d8%b5%d8%ad%d8%aa%d9%86%d8%a7-%d8%a7%d9%84%d9%82%d8%b7%d8%b1%d9%8a%d8%a9-%d8%aa%d8%a8%d8%af%d8%a3-%d8%a5%d8%ac%d8%b1%d8%a7%d8%a1%d8%a7%d8%aa-%d8%a5%d9%86%d8%b4%d8%a7%d8%a1-%d9%85%d8%b5/"
   },
   "amw-ss8p": {
    "ar": "أموال الغد",
@@ -4593,29 +4524,17 @@
    "date": "2026-12-03",
    "url": "https://www.arabnews.com/middle-east/international-force-for-gaza-says-aims-to-deploy-up-to-500-troops-in-next-60-days-3015085"
   },
-  "an-kbs14m": {
-   "ar": "عرب نيوز",
-   "en": "Arab News",
-   "date": "2026-12-14",
-   "url": "https://www.arabnews.com/saudi-arabia/trump-voices-displeasure-over-houthi-attacks-on-saudi-arabia-during-meeting-with-defense-minister-3016383"
-  },
-  "an-meta14m": {
-   "ar": "عرب نيوز",
-   "en": "Arab News",
-   "date": "2026-12-14",
-   "url": "https://www.arabnews.com/world/meta-services-gradually-restored-following-global-outages-on-monday-3016397"
-  },
-  "an-oil14m": {
-   "ar": "عرب نيوز",
-   "en": "Arab News",
-   "date": "2026-12-14",
-   "url": "https://www.arabnews.com/energy/oil-rebounds-from-four-month-lows-on-fear-of-more-houthi-attacks-3016393"
-  },
   "an-opec12": {
    "ar": "عرب نيوز",
    "en": "Arab News",
    "date": "2026-11-12",
    "url": "https://www.arabnews.com/energy/saudi-arabia-leads-opec-production-recovery-toward-pre-war-levels-3011392"
+  },
+  "an-tasi14p": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-12-14",
+   "url": "https://www.arabnews.com/business/closing-bell-saudi-stocks-close-below-10k-points-as-nomu-gains-044-3016438"
   },
   "an-zel16": {
    "ar": "الأناضول عبر إيه نيوز",
@@ -4647,6 +4566,12 @@
    "date": "2026-12-10",
    "url": "https://www.argaam.com/en/article/articledetail/id/1960239"
   },
+  "arg-opec14p": {
+   "ar": "آرغوس ميديا",
+   "en": "Argus Media",
+   "date": "2026-12-14",
+   "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2916653-opec-cuts-2026-demand-forecast-sees-big-2027-rebound"
+  },
   "at-concealment": {
    "ar": "عرب تايمز",
    "en": "Arab Times",
@@ -4658,12 +4583,6 @@
    "en": "Arab Times",
    "date": "2026-12-12",
    "url": "https://www.arabtimesonline.com/news/german-ambassador-we-pledge-military-and-security-support/"
-  },
-  "at-kw14m": {
-   "ar": "عرب تايمز",
-   "en": "Arab Times",
-   "date": "2026-12-14",
-   "url": "https://www.arabtimesonline.com/news/what-triggered-irans-latest-drone-attack-on-kuwait/"
   },
   "at-kw8n": {
    "ar": "عرب تايمز",
@@ -4706,6 +4625,12 @@
    "en": "Sada El Balad",
    "date": "2026-11-25",
    "url": "https://www.elbalad.news/7194430"
+  },
+  "bal-sup14p": {
+   "ar": "صدى البلد",
+   "en": "Sada Elbalad",
+   "date": "2026-12-14",
+   "url": "https://www.elbalad.news/7217069"
   },
   "bay-ey27": {
    "ar": "جريدة البيان",
@@ -4767,11 +4692,11 @@
    "date": "2026-12-09",
    "url": "https://alborsaanews.com/2026/12/09/2012426"
   },
-  "bor-egx14m": {
+  "bor-elc14p": {
    "ar": "البورصة نيوز",
    "en": "Alborsa News",
-   "date": "2026-12-13",
-   "url": "https://alborsaanews.com/2026/12/13/2013209"
+   "date": "2026-12-14",
+   "url": "https://alborsaanews.com/2026/12/14/2013390"
   },
   "bor-fuel10a": {
    "ar": "البورصة نيوز",
@@ -4803,11 +4728,11 @@
    "date": "2026-12-10",
    "url": "https://alborsaanews.com/2026/12/10/2012731"
   },
-  "bor-shs14m": {
+  "bor-sht14p": {
    "ar": "البورصة نيوز",
    "en": "Alborsa News",
-   "date": "2026-12-13",
-   "url": "https://alborsaanews.com/2026/12/13/2013206"
+   "date": "2026-12-14",
+   "url": "https://alborsaanews.com/2026/12/14/2013379"
   },
   "bor-sup13p": {
    "ar": "البورصة نيوز",
@@ -4815,11 +4740,11 @@
    "date": "2026-12-13",
    "url": "https://alborsaanews.com/2026/12/13/2013139"
   },
-  "bor-usd14m": {
+  "bor-usd14p": {
    "ar": "البورصة نيوز",
    "en": "Alborsa News",
-   "date": "2026-12-13",
-   "url": "https://alborsaanews.com/2026/12/13/2013235"
+   "date": "2026-12-14",
+   "url": "https://alborsaanews.com/2026/12/14/2013461"
   },
   "brec-uae4n": {
    "ar": "بزنس ريكوردر (رويترز)",
@@ -4832,12 +4757,6 @@
    "en": "Business Upturn",
    "date": "2026-12-04",
    "url": "https://businessupturn.com/asia/middle-east-asia/united-arab-emirates/dubai-and-abu-dhabi-stocks-close-higher-on-friday-2/"
-  },
-  "c24-azh14m": {
-   "ar": "القاهرة 24",
-   "en": "Cairo 24",
-   "date": "2026-12-14",
-   "url": "https://www.cairo24.com/2546500"
   },
   "c24-cbe": {
    "ar": "القاهرة 24",
@@ -4869,12 +4788,6 @@
    "date": "2026-11-23",
    "url": "https://www.cairo24.com/2534532"
   },
-  "c24-kw14m": {
-   "ar": "القاهرة 24",
-   "en": "Cairo 24",
-   "date": "2026-12-14",
-   "url": "https://www.cairo24.com/2546518"
-  },
   "c24-par10n": {
    "ar": "القاهرة 24",
    "en": "Cairo 24",
@@ -4892,6 +4805,12 @@
    "en": "Cairo 24",
    "date": "2026-12-09",
    "url": "https://www.cairo24.com/2543670"
+  },
+  "c24-sch14p": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-14",
+   "url": "https://www.cairo24.com/2546721"
   },
   "c24-tb13a": {
    "ar": "القاهرة 24",
@@ -4977,6 +4896,12 @@
    "date": "2026-11-08",
    "url": "https://dailynewsegypt.com/2026/11/08/egypt-to-launch-egp-1-8bn-childhood-cancer-early-detection-programme-in-january/"
   },
+  "dp-vet14p": {
+   "ar": "ذا ديفنس بوست",
+   "en": "The Defense Post",
+   "date": "2026-12-14",
+   "url": "https://thedefensepost.com/2026/12/14/trump-signals-veto-defense-bill/"
+  },
   "dst-hun": {
    "ar": "الدستور",
    "en": "Al Dostor",
@@ -5037,11 +4962,11 @@
    "date": "2026-11-26",
    "url": "https://www.elbalad.news/7194477"
   },
-  "elw-az14m": {
+  "elw-azh14p": {
    "ar": "الوطن",
    "en": "El Watan News",
    "date": "2026-12-14",
-   "url": "https://www.elwatannews.com/news/details/8416454"
+   "url": "https://www.elwatannews.com/news/details/8416608"
   },
   "elw-exam8m": {
    "ar": "الوطن",
@@ -5049,35 +4974,23 @@
    "date": "2026-12-08",
    "url": "https://www.elwatannews.com/news/details/8412418"
   },
-  "elw-gld14a": {
+  "elw-gld14p": {
    "ar": "الوطن",
    "en": "El Watan News",
    "date": "2026-12-14",
-   "url": "https://www.elwatannews.com/news/details/8416367"
+   "url": "https://www.elwatannews.com/news/details/8416680"
   },
-  "elw-sdn14m": {
+  "elw-sch14p": {
    "ar": "الوطن",
    "en": "El Watan News",
    "date": "2026-12-14",
-   "url": "https://www.elwatannews.com/news/details/8416410"
+   "url": "https://www.elwatannews.com/news/details/8416789"
   },
-  "elw-sisi14m": {
+  "elw-usd14p": {
    "ar": "الوطن",
    "en": "El Watan News",
    "date": "2026-12-14",
-   "url": "https://www.elwatannews.com/news/details/8416403"
-  },
-  "elw-usd14m": {
-   "ar": "الوطن",
-   "en": "El Watan News",
-   "date": "2026-12-14",
-   "url": "https://www.elwatannews.com/news/details/8416479"
-  },
-  "elw-wx14m": {
-   "ar": "الوطن",
-   "en": "El Watan News",
-   "date": "2026-12-14",
-   "url": "https://www.elwatannews.com/news/details/8416418"
+   "url": "https://www.elwatannews.com/news/details/8416710"
   },
   "en-arg27": {
    "ar": "يورونيوز",
@@ -5102,12 +5015,6 @@
    "en": "Egypt Telegraph",
    "date": "2026-11-18",
    "url": "https://www.egypttelegraph.com/article/297091/"
-  },
-  "et-iq14m": {
-   "ar": "إيكونوميك تايمز",
-   "en": "The Economic Times",
-   "date": "2026-12-14",
-   "url": "https://telecom.economictimes.indiatimes.com/news/industry/uaes-etisalat-to-buy-25-of-iraqi-telecoms-firm-iq-to-boost-regional-connectivity/136720761"
   },
   "et-unemp18": {
    "ar": "تليجراف مصر",
@@ -5150,6 +5057,12 @@
    "en": "Gulf News",
    "date": "2026-12-12",
    "url": "https://gulfnews.com/world/americas/us-congress-passes-funding-bill-to-avert-christmas-shutdown-1.500779812"
+  },
+  "gn-eu14p": {
+   "ar": "غلف نيوز",
+   "en": "Gulf News",
+   "date": "2026-12-14",
+   "url": "https://gulfnews.com/world/europe/eu-targets-irans-guards-over-supermarket-fridge-hacks-1.500783211"
   },
   "gn-ev6p": {
    "ar": "غلف نيوز",
@@ -5217,6 +5130,12 @@
    "date": "2026-12-13",
    "url": "https://gulfnews.com/uae/uae-new-year-holiday-2027-public-private-sectors-1.500782147"
   },
+  "gn-oct14p": {
+   "ar": "غلف نيوز",
+   "en": "Gulf News",
+   "date": "2026-12-14",
+   "url": "https://gulfnews.com/world/mena/israel-cabinet-unanimously-approves-commission-to-investigate-october-7-massacre-1.500783109"
+  },
   "gn-oil18": {
    "ar": "غلف نيوز",
    "en": "Gulf News",
@@ -5235,23 +5154,11 @@
    "date": "2026-11-27",
    "url": "https://gulfnews.com/uae/transport/sheikh-hamdan-bin-zayed-al-nahyan-opens-two-new-etihad-rail-stations-1.500763582"
   },
-  "gn-tax14m": {
-   "ar": "غلف نيوز",
-   "en": "Gulf News",
-   "date": "2026-12-14",
-   "url": "https://gulfnews.com/uae/transport/sheikh-hamdan-shares-video-of-dubais-first-air-taxi-trial-flight-from-airport-to-marina-1.500782916"
-  },
   "gn-tax21": {
    "ar": "غلف نيوز",
    "en": "Gulf News",
    "date": "2026-11-21",
    "url": "https://gulfnews.com/business/tax-news/saudi-arabia-to-introduce-15-minimum-tax-on-multinational-companies-from-2027-1.500755589"
-  },
-  "gn-tnk14m": {
-   "ar": "غلف نيوز",
-   "en": "Gulf News",
-   "date": "2026-12-14",
-   "url": "https://gulfnews.com/world/mena/unknown-projectile-strikes-tanker-near-oman-as-hormuz-tensions-persist-1.500782692"
   },
   "gn-uae29": {
    "ar": "غلف نيوز",
@@ -5295,6 +5202,12 @@
    "date": "2026-11-01",
    "url": "https://www.gulf-times.com/article/737243/qatar/justice-hackathon-to-harness-legal-talent"
   },
+  "gt-kw14p": {
+   "ar": "جلف تايمز",
+   "en": "Gulf Times",
+   "date": "2026-12-14",
+   "url": "https://www.gulf-times.com/article/740222/qatar/qatar-strongly-condemns-repeated-iranian-attacks-on-kuwait"
+  },
   "gt-maml25": {
    "ar": "جلف تايمز",
    "en": "Gulf Times",
@@ -5337,29 +5250,23 @@
    "date": "2026-12-13",
    "url": "https://hapijournal.com/2026/12/13/%d8%b1%d8%b4%d8%a7-%d8%b9%d8%a8%d8%af-%d8%a7%d9%84%d8%b9%d8%a7%d9%84-31-%d8%af%d9%8a%d8%b3%d9%85%d8%a8%d8%b1-2026-%d8%a2%d8%ae%d8%b1-%d9%85%d9%88%d8%b9%d8%af-%d9%84%d8%b7%d9%84%d8%a8%d8%a7%d8%aa/"
   },
+  "hd-pol14p": {
+   "ar": "حرييت ديلي نيوز",
+   "en": "Hürriyet Daily News",
+   "date": "2026-12-14",
+   "url": "https://www.hurriyetdailynews.com/gunmen-kill-two-polio-workers-in-pakistan-230559"
+  },
   "hsd-aswaq18": {
    "ar": "شركة حصاد الغذائية",
    "en": "Hassad Food",
    "date": "2026-11-18",
    "url": "https://www.hassad.com/ar/2026/11/18/%D8%A5%D8%B7%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9-%D9%85%D9%86-%D9%85%D9%87%D8%B1%D8%AC%D8%A7%D9%86-%D8%A3%D8%B3%D9%88%D8%A7%D9%82-%D8%A7/"
   },
-  "ht-az14m": {
-   "ar": "هندوستان تايمز",
-   "en": "Hindustan Times",
-   "date": "2026-12-14",
-   "url": "https://www.hindustantimes.com/india-news/indigo-cancels-flights-revises-schedule-as-microsoft-azure-outage-disrupts-services-airline-aviation-ministry-101797210271051.html"
-  },
   "i24-isf3p": {
    "ar": "آي 24 نيوز",
    "en": "i24NEWS",
    "date": "2026-12-03",
    "url": "https://www.i24news.tv/en/news/middle-east/palestinian-territories/artc-gaza-stabilization-force-could-deploy-up-to-500-troops-within-60-days-commander-says"
-  },
-  "ia-kbs14m": {
-   "ar": "إندبندنت عربية",
-   "en": "Independent Arabia",
-   "date": "2026-12-14",
-   "url": "https://www.independentarabia.com/node/665131/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9/%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1/%D8%AE%D8%A7%D9%84%D8%AF-%D8%A8%D9%86-%D8%B3%D9%84%D9%85%D8%A7%D9%86-%D9%84%D8%AA%D8%B1%D9%85%D8%A8-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D8%AA%D8%B1%D9%83%D8%B2-%D8%B9%D9%84%D9%89-%D8%AE%D9%81%D8%B6-%D8%A7%D9%84%D8%AA%D8%B5%D8%B9%D9%8A%D8%AF"
   },
   "ibt-asi11m": {
    "ar": "إنترناشونال بزنس تايمز",
@@ -5409,12 +5316,6 @@
    "date": "2026-12-12",
    "url": "https://www.khaleejtimes.com/world/mena/uae-saudi-flights-some-airlines-resume-services-as-cancellations-continue"
   },
-  "kht-iq14m": {
-   "ar": "خليج تايمز",
-   "en": "Khaleej Times",
-   "date": "2026-12-14",
-   "url": "https://www.khaleejtimes.com/business/uae-telecom-firm-etisalat-to-acquire-25-stake-in-iraqs-iq-group"
-  },
   "kht-jvt12p": {
    "ar": "خليج تايمز",
    "en": "Khaleej Times",
@@ -5433,18 +5334,6 @@
    "date": "2026-11-23",
    "url": "https://kuwaittimes.com/article/54183/kuwait/cma-to-launch-fourth-strategic-plan-in-april-2027/"
   },
-  "kt-cnq14m": {
-   "ar": "كويت تايمز",
-   "en": "Kuwait Times",
-   "date": "2026-12-14",
-   "url": "https://kuwaittimes.com/article/55503/world/earthquake-kills-61-in-northwest-china-as-rescue-effort-winds-down/"
-  },
-  "kt-ecb14m": {
-   "ar": "كويت تايمز",
-   "en": "Kuwait Times",
-   "date": "2026-12-13",
-   "url": "https://kuwaittimes.com/article/55469/business/ecb-set-to-close-tumultuous-year-with-3rd-rate-hike/"
-  },
   "kt-fr13n": {
    "ar": "كويت تايمز (فرانس برس)",
    "en": "Kuwait Times (AFP)",
@@ -5456,6 +5345,12 @@
    "en": "Kitco",
    "date": "2026-11-13",
    "url": "https://www.kitco.com/news/article/2026-11-13/gold-rebounds-13-month-low-ppi-complicates-fed-outlook-kitco-am-report"
+  },
+  "kt-irq14p": {
+   "ar": "كويت تايمز",
+   "en": "Kuwait Times",
+   "date": "2026-12-14",
+   "url": "https://kuwaittimes.com/article/55524/kuwait/iraqi-prime-minister-al-zaidi-arrives-in-kuwait-on-official-visit/"
   },
   "kt-kw8n": {
    "ar": "كويت تايمز",
@@ -5487,6 +5382,12 @@
    "date": "2026-12-04",
    "url": "https://kuwaittimes.com/article/54950/business/reserve-bank-of-india-raises-key-rate-by-a-bigger-than-expected-50-points-to-6/"
   },
+  "kt-srb14p": {
+   "ar": "كويت تايمز",
+   "en": "Kuwait Times",
+   "date": "2026-12-14",
+   "url": "https://kuwaittimes.com/article/55515/world/serbia-factory-blast-toll-rises-to-14-as-nation-mourns/"
+  },
   "kut-dem23": {
    "ar": "كويت تايمز (فرانس برس)",
    "en": "Kuwait Times (AFP)",
@@ -5510,6 +5411,12 @@
    "en": "Masr24 News",
    "date": "2026-11-15",
    "url": "https://www.masr24.news/node/45945"
+  },
+  "mal-ubr14p": {
+   "ar": "المال",
+   "en": "Al Mal News",
+   "date": "2026-12-14",
+   "url": "https://almalnews.com/2153816/%D8%A7%D8%B9%D8%AA%D8%A8%D8%A7%D8%B1%D9%8B%D8%A7-%D9%85%D9%86-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%C2%AB%D8%A3%D9%88%D8%A8%D8%B1%C2%BB-%D8%AA%D9%82%D8%B1-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9/"
   },
   "mas-debt3": {
    "ar": "مصراوي",
@@ -5553,11 +5460,17 @@
    "date": "2026-12-12",
    "url": "https://www.masrawy.com/news/news-banking/details/2026/12/12/3092846/%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D9%8A%D8%B7%D8%B1%D8%AD-%D8%A3%D8%B0%D9%88%D9%86-%D8%AE%D8%B2%D8%A7%D9%86%D8%A9-%D8%A8%D9%82%D9%8A%D9%85%D8%A9-150-%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AC%D9%86%D9%8A%D9%87-%D8%AE%D9%84%D8%A7%D9%84-%D8%A7%D9%84%D8%A3%D8%B3%D8%A8%D9%88%D8%B9"
   },
-  "mas-usd14m": {
+  "mas-tru14p": {
    "ar": "مصراوي",
    "en": "Masrawy",
    "date": "2026-12-14",
-   "url": "https://www.masrawy.com/news/news-banking/details/2026/12/14/3093677/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%8A%D9%86%D8%AE%D9%81%D8%B6-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D8%AC%D9%86%D9%8A%D9%87-%D9%81%D9%8A-4-%D8%A8%D9%86%D9%88%D9%83-%D9%85%D8%B9-%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86"
+   "url": "https://www.masrawy.com/news/news_publicaffairs/details/2026/12/14/3093947/%D8%B1%D9%88%D8%B3%D9%8A%D8%A7-%D8%AA%D8%B9%D9%84%D9%86-%D9%88%D9%82%D9%81-%D8%A5%D8%B7%D9%84%D8%A7%D9%82-%D8%A7%D9%84%D9%86%D8%A7%D8%B1-%D9%81%D9%8A-%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A7-%D8%AE%D9%84%D8%A7%D9%84-%D8%A3%D8%B9%D9%8A%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF-%D9%88%D8%B1%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%86%D8%A9"
+  },
+  "mas-ubr14p": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-14",
+   "url": "https://www.masrawy.com/autos/autos_news/details/2026/12/14/3093786/%D8%A3%D9%88%D8%A8%D8%B1-%D9%85%D8%B5%D8%B1-%D8%AA%D8%AE%D8%B7%D8%B1-%D8%A7%D9%84%D8%B3%D8%A7%D8%A6%D9%82%D9%8A%D9%86-%D8%A8%D8%B1%D9%81%D8%B9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%87%D8%A7-%D8%A8%D8%B9%D8%AF-%D8%B2%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A7%D9%84%D8%A8%D9%86%D8%B2%D9%8A%D9%86"
   },
   "mas-visa3": {
    "ar": "مصراوي",
@@ -5600,6 +5513,12 @@
    "en": "Masrawy",
    "date": "2026-11-25",
    "url": "https://www.masrawy.com/news/news_economy/details/2026/11/25/3084422/%D8%A7%D9%86%D8%AE%D9%81%D8%B6-145-%D8%AC%D9%86%D9%8A%D9%87%D8%A7-%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%8A%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D9%87%D8%A8%D9%88%D8%B7-%D8%A8%D8%AD%D9%84%D9%88%D9%84-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A6%D9%8A%D8%A9"
+  },
+  "mt-tru14p": {
+   "ar": "موسكو تايمز",
+   "en": "The Moscow Times",
+   "date": "2026-12-14",
+   "url": "https://www.themoscowtimes.com/2026/12/14/russia-expands-holiday-ceasefire-in-ukraine-to-cover-dec-25-christmas-a812521"
   },
   "mw-boe5": {
    "ar": "موني ويك",
@@ -5649,12 +5568,6 @@
    "date": "2026-12-05",
    "url": "https://www.thenationalnews.com/business/energy/2026/12/05/qatarenergys-damaged-facilities-to-be-back-online-ahead-of-schedule-energy-minister-says/"
   },
-  "nat-meta14m": {
-   "ar": "ذا ناشونال",
-   "en": "The National",
-   "date": "2026-12-14",
-   "url": "https://www.thenationalnews.com/future/technology/2026/12/14/meta-platforms-whatsapp-and-instagram-hit-by-service-disruption/"
-  },
   "nat-rail27": {
    "ar": "ذا ناشيونال",
    "en": "The National",
@@ -5672,12 +5585,6 @@
    "en": "The National",
    "date": "2026-11-20",
    "url": "https://www.thenationalnews.com/business/markets/2026/11/20/tech-sell-off/"
-  },
-  "nat-sll14m": {
-   "ar": "ذا ناشونال",
-   "en": "The National",
-   "date": "2026-12-14",
-   "url": "https://www.thenationalnews.com/future/technology/2026/12/14/omantel-and-brookfields-radiant-team-up-to-build-15bn-data-centre-in-salalah/"
   },
   "nat-traffic": {
    "ar": "ذا ناشيونال",
@@ -5751,6 +5658,12 @@
    "date": "2026-11-12",
    "url": "https://www.omanobserver.om/article/1199571/business/economy/port-of-salalah-container-volumes-rise-18-in-nine-months"
   },
+  "oo-wage14p": {
+   "ar": "عُمان أوبزرفر",
+   "en": "Oman Observer",
+   "date": "2026-12-14",
+   "url": "https://www.omanobserver.om/article/1201120/oman/labour/decision-on-minimum-wage-hike-expected-soon-in-oman"
+  },
   "pen-aswaq18": {
    "ar": "بنينسولا",
    "en": "The Peninsula",
@@ -5787,6 +5700,12 @@
    "date": "2026-10-24",
    "url": "https://thepeninsulaqatar.com/article/24/10/2026/qatars-years-of-culture-initiative-announces-partner-countries-through-2030"
   },
+  "pen-cup14p": {
+   "ar": "ذا بنينسولا",
+   "en": "The Peninsula",
+   "date": "2026-12-14",
+   "url": "https://thepeninsulaqatar.com/article/14/12/2026/al-sadd-al-rayyan-set-for-blockbuster-qatar-cup-final"
+  },
   "pen-design": {
    "ar": "ذا بنينسولا",
    "en": "The Peninsula",
@@ -5822,12 +5741,6 @@
    "en": "The Peninsula",
    "date": "2026-11-16",
    "url": "https://thepeninsulaqatar.com/article/16/11/2026/continued-gradual-improvement-in-qatars-real-gdp-for-q3-2026"
-  },
-  "pen-glf14m": {
-   "ar": "ذا بنينسولا",
-   "en": "The Peninsula",
-   "date": "2026-12-14",
-   "url": "https://thepeninsulaqatar.com/article/14/12/2026/qatar-claim-individual-gold-and-team-silver-at-gcc-golf-championship"
   },
   "pen-gold4a": {
    "ar": "ذا بننسولا",
@@ -5919,12 +5832,6 @@
    "date": "2026-11-16",
    "url": "https://thepeninsulaqatar.com/article/16/11/2026/qnl-opens-mulhamoon-exhibition-2026-to-blend-student-storytelling-and-ai"
   },
-  "pen-qrc14m": {
-   "ar": "ذا بنينسولا",
-   "en": "The Peninsula",
-   "date": "2026-12-14",
-   "url": "https://thepeninsulaqatar.com/article/14/12/2026/qrcs-inaugurates-emergency-department-at-hamad-bin-khalifa-hospital-in-mauritania"
-  },
   "pen-sports": {
    "ar": "ذا بنينسولا (افتتاحية)",
    "en": "The Peninsula (editorial)",
@@ -5942,12 +5849,6 @@
    "en": "The Peninsula",
    "date": "2026-11-19",
    "url": "https://thepeninsulaqatar.com/article/19/11/2026/details-of-the-second-doha-international-music-and-marching-festival-announced"
-  },
-  "pen-tax14m": {
-   "ar": "ذا بنينسولا",
-   "en": "The Peninsula",
-   "date": "2026-12-14",
-   "url": "https://thepeninsulaqatar.com/article/14/12/2026/qatar-central-bank-issues-national-taxonomy-for-sustainable-finance"
   },
   "pen-traffic19": {
    "ar": "بنينسولا",
@@ -6015,6 +5916,12 @@
    "date": "2026-10-01",
    "url": "https://qna.org.qa/ar-QA/News-Area/News/2026-10/1/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A8%D9%8A%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%BA%D9%8A%D8%B1-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%AE%D9%8A-%D8%AA%D8%B9%D9%84%D9%86-%D8%A7%D9%86%D8%B7%D9%84%D8%A7%D9%82-%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%AA%D8%AE%D9%8A%D9%8A%D9%85-%D8%A7%D9%84%D8%B4%D8%AA%D9%88%D9%8A-%D8%A7%D8%B9%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7-%D9%85%D9%86-25-%D8%A7%D9%83%D8%AA%D9%88%D8%A8%D8%B1-%D8%A7%D9%84%D8%AC%D8%A7%D8%B1%D9%8A"
   },
+  "qna-gcc14p": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-14",
+   "url": "https://qna.org.qa/en/news/news-details?id=gcc-secretary-general-condemns-repeated-iranian-attacks-on-kuwait&date=14/12/2026"
+  },
   "qna-hm9": {
    "ar": "وكالة الأنباء القطرية (قنا)",
    "en": "Qatar News Agency (QNA)",
@@ -6026,6 +5933,12 @@
    "en": "Qatar News Agency",
    "date": "2026-11-12",
    "url": "https://qna.org.qa/en/News-Area/News/2026-11/12/japans-producer-prices-rises-71-in-october-exceeding-expectations"
+  },
+  "qna-kw14p": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-14",
+   "url": "https://qna.org.qa/ar-QA/news/news-details?id=%D9%82%D8%B7%D8%B1-%D8%AA%D8%AF%D9%8A%D9%86-%D8%A8%D8%B4%D8%AF%D8%A9-%D8%A7%D9%84%D8%A7%D8%B9%D8%AA%D8%AF%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D9%8A%D8%B1%D8%A7%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%AA%D9%83%D8%B1%D8%B1%D8%A9-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA&date=14/12/2026"
   },
   "qna-kw9n": {
    "ar": "وكالة الأنباء القطرية (قنا)",
@@ -6050,6 +5963,12 @@
    "en": "Qatar News Agency",
    "date": "2026-12-03",
    "url": "https://qna.org.qa/en/News-Area/News/2026-12/3/muscat-stock-exchange-closes-higher"
+  },
+  "qna-nrg14p": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-14",
+   "url": "https://qna.org.qa/en/news/news-details?id=minister-of-state-for-energy-affairs-meets-japanese-pms-special-envoy-opec-secretary-general&date=14/12/2026"
   },
   "qna-om3": {
    "ar": "وكالة الأنباء القطرية",
@@ -6081,11 +6000,23 @@
    "date": "2026-11-23",
    "url": "https://qna.org.qa/en/News-Area/News/2026-11/23/qatar-airways-strengthens-european-network-with-resumption-of-services-to-malta"
   },
-  "qna-qse14m": {
+  "qna-qse14p": {
    "ar": "وكالة الأنباء القطرية",
    "en": "Qatar News Agency",
    "date": "2026-12-14",
-   "url": "https://qna.org.qa/ar-QA/news/news-details?id=%D9%85%D9%88%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%AD%D9%82%D9%82-%D9%85%D9%83%D8%A7%D8%B3%D8%A8-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D9%87%D9%84-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-701-%D9%86%D9%82%D8%B7%D8%A9&date=14/12/2026"
+   "url": "https://qna.org.qa/en/news/news-details?id=qse-index-closes-higher&date=14/12/2026"
+  },
+  "qna-suk14p": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-14",
+   "url": "https://qna.org.qa/en/news/news-details?id=qatar-central-bank-issues-government-ijara-sukuk-worth-qar-2-billion&date=14/12/2026"
+  },
+  "qna-tasi14p": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-14",
+   "url": "https://qna.org.qa/ar-QA/news/news-details?id=%D9%85%D9%88%D8%B4%D8%B1-%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%A7%D8%B3%D9%87%D9%85-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%8A%D8%BA%D9%84%D9%82-%D8%B9%D9%84%D9%89-%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6&date=14/12/2026"
   },
   "qna-wcf9p": {
    "ar": "وكالة الأنباء القطرية (قنا)",
@@ -6111,6 +6042,12 @@
    "date": "2026-12-10",
    "url": "https://www.qatar-tribune.com/article/268960/front/amir-approves-state-budget-for-2027"
   },
+  "qt-cup14p": {
+   "ar": "قطر تريبيون",
+   "en": "Qatar Tribune",
+   "date": "2026-12-14",
+   "url": "https://www.qatar-tribune.com/article/269566/sports/al-sadd-and-al-rayyan-to-battle-for-qatar-cup-tonight"
+  },
   "qt-dec13n": {
    "ar": "قطر تريبيون",
    "en": "Qatar Tribune",
@@ -6122,12 +6059,6 @@
    "en": "Qatar Tribune",
    "date": "2026-12-11",
    "url": "https://www.qatar-tribune.com/article/269120/latest-news/culture-minister-opens-national-day-festivities-at-darb-al-saai"
-  },
-  "qt-eu14m": {
-   "ar": "قطر تريبيون",
-   "en": "Qatar Tribune",
-   "date": "2026-12-13",
-   "url": "https://www.qatar-tribune.com/article/269500/latest-news/qatar-participates-in-30th-gcc-eu-joint-ministerial-meeting"
   },
   "qt-fin12a": {
    "ar": "قطر تريبيون",
@@ -6146,12 +6077,6 @@
    "en": "Qatar Tribune",
    "date": "2026-11-30",
    "url": "https://www.qatar-tribune.com/article/267197/latest-news/qatarenergy-announces-fuel-prices-for-december"
-  },
-  "qt-glf14m": {
-   "ar": "قطر تريبيون",
-   "en": "Qatar Tribune",
-   "date": "2026-12-14",
-   "url": "https://www.qatar-tribune.com/article/269532/sports/qatar-golfers-shine-at-gcc-meet-with-individual-gold-and-team-silver"
   },
   "qt-hia9": {
    "ar": "قطر تريبيون",
@@ -6183,12 +6108,6 @@
    "date": "2026-12-10",
    "url": "https://www.qatar-tribune.com/article/269116/latest-news/katara-announces-packed-programme-of-events-to-celebrate-qatar-national-day"
   },
-  "qt-oil14m": {
-   "ar": "قطر تريبيون",
-   "en": "Qatar Tribune",
-   "date": "2026-12-14",
-   "url": "https://www.qatar-tribune.com/article/269669/latest-news/oil-prices-rise-after-hitting-four-month-low"
-  },
   "qt-oly14": {
    "ar": "قطر تريبيون",
    "en": "Qatar Tribune",
@@ -6200,12 +6119,6 @@
    "en": "Qatar Tribune",
    "date": "2026-11-23",
    "url": "https://www.qatar-tribune.com/article/266003/latest-news/qatar-airways-strengthens-european-network-with-resumption-of-services-to-malta"
-  },
-  "qt-tax14m": {
-   "ar": "قطر تريبيون",
-   "en": "Qatar Tribune",
-   "date": "2026-12-14",
-   "url": "https://www.qatar-tribune.com/article/269670/latest-news/qcb-issues-national-taxonomy-for-sustainable-finance"
   },
   "qt-traffic18": {
    "ar": "قطر تربيون",
@@ -6225,11 +6138,23 @@
    "date": "2026-11-23",
    "url": "https://www.qatar-tribune.com/article/265992/latest-news/doha-zoo-set-to-reopen-in-third-quarter-of-2027-following-rehabilitation"
   },
+  "rai-cos14p": {
+   "ar": "الراي",
+   "en": "Al Rai",
+   "date": "2026-12-14",
+   "url": "https://www.alraimedia.com/article/10885839/%D9%85%D8%AD%D9%84%D9%8A%D8%A7%D8%AA/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%85%D8%AD%D9%84%D9%8A%D8%A9/%D8%A7%D9%84%D9%84%D8%AC%D9%86%D8%A9-%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D8%A7-%D9%84%D8%B1%D8%A4%D8%B3%D8%A7%D8%A1-%D8%A3%D8%B1%D9%83%D8%A7%D9%86-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D8%AA%D8%A8%D8%AD%D8%AB-%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%AA%D9%86%D8%B3%D9%8A%D9%82-%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A-%D9%88%D9%85%D9%86%D8%B8%D9%88%D9%85%D8%A9-%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9-%D8%A7%D9%84%D9%85%D8%B4%D8%AA%D8%B1%D9%83"
+  },
   "rai-de13a": {
    "ar": "الراي",
    "en": "Al Rai",
    "date": "2026-12-12",
    "url": "https://www.alraimedia.com/article/10885671/%D9%85%D8%AD%D9%84%D9%8A%D8%A7%D8%AA/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%85%D8%AD%D9%84%D9%8A%D8%A9/%D8%B3%D9%81%D9%8A%D8%B1-%D8%A3%D9%84%D9%85%D8%A7%D9%86%D9%8A%D8%A7-%D9%85%D8%B3%D8%AA%D8%B9%D8%AF%D9%88%D9%86-%D9%84%D8%AF%D8%B9%D9%85-%D8%A7%D9%84%D9%83%D9%88%D9%8A%D8%AA-%D9%81%D9%8A-%D9%85%D8%AE%D8%AA%D9%84%D9%81-%D9%82%D8%B7%D8%A7%D8%B9%D8%A7%D8%AA%D9%87%D8%A7-%D8%A7%D9%84%D8%A3%D9%85%D9%86%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9"
+  },
+  "rai-irq14p": {
+   "ar": "الراي",
+   "en": "Al Rai",
+   "date": "2026-12-14",
+   "url": "https://www.alraimedia.com/article/10885833/%D9%85%D8%AD%D9%84%D9%8A%D8%A7%D8%AA/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D9%85%D8%AD%D9%84%D9%8A%D8%A9/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1%D9%88%D9%86%D8%B8%D9%8A%D8%B1%D9%87-%D8%A7%D9%84%D8%B9%D8%B1%D8%A7%D9%82%D9%8A-%D9%8A%D8%B9%D9%82%D8%AF%D8%A7%D9%86-%D8%AC%D9%84%D8%B3%D8%A9-%D9%85%D8%A8%D8%A7%D8%AD%D8%AB%D8%A7%D8%AA-%D8%B1%D8%B3%D9%85%D9%8A%D8%A9-%D8%AA%D8%B9%D8%B2%D9%8A%D8%B2-%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84-%D9%88%D8%A7%D9%84%D8%AA%D8%B4%D8%A7%D9%88%D8%B1-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%85%D8%B1"
   },
   "rai-kw9n": {
    "ar": "الراي",
@@ -6249,12 +6174,6 @@
    "date": "2026-12-13",
    "url": "https://www.raya.com/2026/12/13/%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9-%D8%AA%D8%AD%D8%AF%D8%AF-%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D8%AA%D8%B2%D9%8A%D9%8A%D9%86-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%A8%D8%A7%D8%AA-%D8%AE%D9%84%D8%A7%D9%84-%D8%A7%D8%AD%D8%AA%D9%81%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A"
   },
-  "raya-eu14m": {
-   "ar": "الراية",
-   "en": "Al Raya",
-   "date": "2026-12-13",
-   "url": "https://www.raya.com/2026/12/13/%D9%82%D8%B7%D8%B1-%D8%AA%D8%B4%D8%A7%D8%B1%D9%83-%D9%81%D9%8A-%D9%88%D8%B2%D8%A7%D8%B1%D9%8A-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D9%88%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF-%D8%A7%D9%84%D8%A3%D9%88%D8%B1%D9%88%D8%A8%D9%8A"
-  },
   "raya-exam6": {
    "ar": "الراية",
    "en": "Al Raya",
@@ -6267,23 +6186,23 @@
    "date": "2026-12-05",
    "url": "https://www.raya.com/2026/12/05/%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D9%85%D9%8A%D9%86%D8%A7-%D9%8A%D9%81%D8%AA%D8%AD-%D8%A3%D8%A8%D9%88%D8%A7%D8%A8%D9%87-%D9%81%D9%8A-%D9%85%D9%8A%D9%86%D8%A7%D8%A1-%D8%A7%D9%84%D8%AF%D9%88%D8%AD%D8%A9-%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85-%D9%84%D9%85%D9%88%D8%B3%D9%85-%D8%A7%D9%84%D8%B4%D8%AA%D8%A7%D8%A1"
   },
+  "raya-nrg14p": {
+   "ar": "الراية",
+   "en": "Al Raya",
+   "date": "2026-12-14",
+   "url": "https://www.raya.com/2026/12/14/%D9%88%D8%B2%D9%8A%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9-%D9%84%D8%B4%D8%A4%D9%88%D9%86-%D8%A7%D9%84%D8%B7%D8%A7%D9%82%D8%A9-%D9%8A%D8%AC%D8%AA%D9%85%D8%B9-%D9%85%D8%B9-%D8%A7%D9%84%D9%85%D8%A8%D8%B9%D9%88%D8%AB-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5-%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D8%A9-%D9%88%D8%B2%D8%B1%D8%A7%D8%A1-%D8%A7%D9%84%D9%8A%D8%A7%D8%A8%D8%A7%D9%86-%D9%88%D8%A3%D9%85%D9%8A%D9%86-%D8%B9%D8%A7%D9%85-%D8%A3%D9%88%D8%A8%D9%83"
+  },
   "raya-plt14a": {
    "ar": "الراية",
    "en": "Al Raya",
    "date": "2026-12-14",
    "url": "https://www.raya.com/2026/12/14/%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1-%D8%AA%D8%B7%D8%B1%D8%AD-%D8%A3%D8%B1%D9%82%D8%A7%D9%85%D8%A7-%D9%85%D9%85%D9%8A%D8%B2%D8%A9-%D8%B9%D8%A8%D8%B1-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%B3%D9%88%D9%85-%D8%BA%D8%AF%D8%A7"
   },
-  "raya-qrc14m": {
+  "raya-suk14p": {
    "ar": "الراية",
    "en": "Al Raya",
    "date": "2026-12-14",
-   "url": "https://www.raya.com/2026/12/14/%D8%A7%D9%84%D9%87%D9%84%D8%A7%D9%84-%D8%A7%D9%84%D8%A3%D8%AD%D9%85%D8%B1-%D9%8A%D9%81%D8%AA%D8%AA%D8%AD-%D9%82%D8%B3%D9%85-%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%B9%D8%AC%D9%84%D8%A9-%D8%A8%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89-%D8%AD%D9%85%D8%AF-%D8%A8%D9%86-%D8%AE%D9%84%D9%8A%D9%81%D8%A9-%D9%81%D9%8A-%D8%A8%D9%88%D8%AA%D9%84%D9%85%D9%8A%D8%AA"
-  },
-  "raya-sch14m": {
-   "ar": "الراية",
-   "en": "Al Raya",
-   "date": "2026-12-14",
-   "url": "https://www.raya.com/2026/12/14/%D8%AF-%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85-%D8%A7%D9%84%D9%86%D8%B9%D9%8A%D9%85%D9%8A-%D9%88%D9%83%D9%8A%D9%84-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D8%B3%D8%AA%D9%82%D8%B7%D8%A7%D8%A8-%D9%A5%D9%A0%D9%A0-%D9%85%D8%B9%D9%84%D9%85-%D9%82%D8%B7%D8%B1%D9%8A-%D8%AC%D8%AF%D9%8A%D8%AF-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%AF%D8%A7%D8%B1%D8%B3"
+   "url": "https://www.raya.com/2026/12/14/%D9%85%D8%B5%D8%B1%D9%81-%D9%82%D8%B7%D8%B1-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D9%8A%D8%B5%D8%AF%D8%B1-%D8%B5%D9%83%D9%88%D9%83-%D8%A5%D8%AC%D8%A7%D8%B1%D8%A9-%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9-%D8%A8%D9%82%D9%8A%D9%85%D8%A9-%D9%85%D9%84%D9%8A%D8%A7%D8%B1%D9%8A-%D8%B1%D9%8A%D8%A7%D9%84"
   },
   "raya-usd4m": {
    "ar": "الراية (قنا)",
@@ -6321,11 +6240,29 @@
    "date": "2026-11-30",
    "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008870309"
   },
+  "sg-cyb14p": {
+   "ar": "سعودي جازيت",
+   "en": "Saudi Gazette",
+   "date": "2026-12-14",
+   "url": "https://saudigazette.com.sa/article/666950/world/kremlin-dismisses-uk-accusations-over-cyberattack-on-its-energy-infrastructure"
+  },
   "sg-ipi10n": {
    "ar": "سعودي غازيت",
    "en": "Saudi Gazette",
    "date": "2026-12-10",
    "url": "https://saudigazette.com.sa/article/666877/saudi-arabia/gastat-industrial-production-index-rises-21-in-october"
+  },
+  "sg-oct14p": {
+   "ar": "سعودي جازيت",
+   "en": "Saudi Gazette",
+   "date": "2026-12-14",
+   "url": "https://saudigazette.com.sa/article/666948/world/israels-new-government-approves-inquiry-into-october-7-attack"
+  },
+  "sg-opec14p": {
+   "ar": "سعودي جازيت",
+   "en": "Saudi Gazette",
+   "date": "2026-12-14",
+   "url": "https://saudigazette.com.sa/article/666951/saudi-arabia/saudi-oil-supplies-rise-to-9534-million-barrels-per-day-in-november-opec"
   },
   "sg-tax19": {
    "ar": "سعودي جازيت",
@@ -6363,6 +6300,12 @@
    "date": "2026-12-09",
    "url": "https://al-sharq.com/article/09/12/2026/%D8%B3%D9%85%D9%88-%D8%A7%D9%84%D8%A3%D9%85%D9%8A%D8%B1-%D9%8A%D8%B9%D8%AA%D9%85%D8%AF-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B2%D9%86%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-%D9%84%D9%84%D8%AF%D9%88%D9%84%D8%A9-%D9%84%D9%84%D8%B3%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-2027"
   },
+  "sh-cos14p": {
+   "ar": "الشرق",
+   "en": "Al Sharq",
+   "date": "2026-12-14",
+   "url": "https://al-sharq.com/article/14/12/2026/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D8%A3%D8%B1%D9%83%D8%A7%D9%86-%D9%8A%D8%B4%D8%A7%D8%B1%D9%83-%D9%81%D9%8A-%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AB%D9%86%D8%A7%D8%A6%D9%8A-%D9%84%D9%84%D8%AC%D9%86%D8%A9-%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D9%84%D9%8A%D8%A7-%D9%84%D8%B1%D8%A4%D8%B3%D8%A7%D8%A1-%D8%A3%D8%B1%D9%83%D8%A7%D9%86-%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B3%D9%84%D8%AD%D8%A9-%D8%A8%D8%AF%D9%88%D9%84-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86"
+  },
   "sh-exam6": {
    "ar": "الشرق",
    "en": "Al Sharq",
@@ -6374,18 +6317,6 @@
    "en": "Al Sharq",
    "date": "2026-12-03",
    "url": "https://www.al-sharq.com/article/03/12/2026/%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%B0%D8%B1-%D9%85%D9%86-%D8%A7%D9%84%D8%AA%D9%84%D8%A7%D8%B9%D8%A8-%D8%A8%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D9%85%D8%B5%D9%86%D8%B9%D9%8A%D8%A9-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%88%D8%BA%D8%B1%D8%A7%D9%85%D8%A9-%D9%85%D9%84%D9%8A%D9%88%D9%86-%D8%B1%D9%8A%D8%A7%D9%84-%D9%84%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D9%8A%D9%86"
-  },
-  "sh-meta14m": {
-   "ar": "الشرق",
-   "en": "Al Sharq",
-   "date": "2026-12-14",
-   "url": "https://al-sharq.com/article/14/12/2026/%D8%B9%D9%88%D8%AF%D8%A9-%D8%AA%D8%AF%D8%B1%D9%8A%D8%AC%D9%8A%D8%A9-%D9%84%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA-%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8-%D9%88%D8%A7%D9%86%D8%B3%D8%AA%D8%BA%D8%B1%D8%A7%D9%85-%D9%88%D9%81%D9%8A%D8%B3%D8%A8%D9%88%D9%83-%D8%A8%D8%B9%D8%AF-%D8%B9%D8%B7%D9%84-%D8%AA%D9%82%D9%86%D9%8A-%D8%B9%D8%A7%D9%84%D9%85%D9%8A"
-  },
-  "sh-oil14m": {
-   "ar": "الشرق",
-   "en": "Al Sharq",
-   "date": "2026-12-14",
-   "url": "https://al-sharq.com/article/14/12/2026/%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D9%8A%D8%B1%D8%AA%D9%81%D8%B9-%D8%A8%D8%B9%D8%AF-%D9%87%D8%A8%D9%88%D8%B7%D9%87-%D8%A5%D9%84%D9%89-%D8%A3%D8%AF%D9%86%D9%89-%D9%85%D8%B3%D8%AA%D9%88%D9%8A%D8%A7%D8%AA%D9%87-%D9%81%D9%8A-%D8%A3%D8%B1%D8%A8%D8%B9%D8%A9-%D8%A3%D8%B4%D9%87%D8%B1"
   },
   "sh-out3n": {
    "ar": "الشرق",
@@ -6405,23 +6336,11 @@
    "date": "2026-12-09",
    "url": "https://al-sharq.com/article/09/12/2026/%D9%85%D8%B5%D8%B1%D9%81-%D9%82%D8%B7%D8%B1-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D9%8A%D8%B1%D9%81%D8%B9-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%81%D8%A7%D8%A6%D8%AF%D8%A9-%D8%A8%D9%85%D9%82%D8%AF%D8%A7%D8%B1-25-%D9%86%D9%82%D8%B7%D8%A9-%D8%A3%D8%B3%D8%A7%D8%B3"
   },
-  "sh-qse14m": {
+  "sh-sup14p": {
    "ar": "الشرق",
    "en": "Al Sharq",
    "date": "2026-12-14",
-   "url": "https://al-sharq.com/article/14/12/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%AD%D9%82%D9%82-%D9%85%D9%83%D8%A7%D8%B3%D8%A8-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D9%87%D9%84-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-701-%D9%86%D9%82%D8%B7%D8%A9"
-  },
-  "sh-sch14m": {
-   "ar": "الشرق",
-   "en": "Al Sharq",
-   "date": "2026-12-14",
-   "url": "https://al-sharq.com/article/14/12/2026/%D8%AF-%D8%A5%D8%A8%D8%B1%D8%A7%D9%87%D9%8A%D9%85-%D8%A7%D9%84%D9%86%D8%B9%D9%8A%D9%85%D9%8A-7-%D9%85%D9%84%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA-%D8%B1%D9%8A%D8%A7%D9%84-%D9%84%D8%A5%D9%86%D8%B4%D8%A7%D8%A1-22-%D9%85%D8%AF%D8%B1%D8%B3%D8%A9-%D8%AD%D8%AA%D9%89-%D8%B9%D8%A7%D9%85-2030"
-  },
-  "sh-tax14m": {
-   "ar": "الشرق",
-   "en": "Al Sharq",
-   "date": "2026-12-14",
-   "url": "https://al-sharq.com/article/14/12/2026/%D9%85%D8%B5%D8%B1%D9%81-%D9%82%D8%B7%D8%B1-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D9%8A%D8%B5%D8%AF%D8%B1-%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D9%81-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D9%84%D8%AA%D9%85%D9%88%D9%8A%D9%84-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AF%D8%A7%D9%85"
+   "url": "https://al-sharq.com/article/14/12/2026/%D9%82%D8%B7%D8%B1-%D8%AA%D8%B3%D8%AA%D8%B6%D9%8A%D9%81-%D9%83%D8%A3%D8%B3-%D8%A7%D9%84%D8%B3%D9%88%D8%A8%D8%B1-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A-%D9%84%D9%85%D8%AF%D8%A9-4-%D9%85%D9%88%D8%A7%D8%B3%D9%85"
   },
   "sh-unrwa8a": {
    "ar": "الشرق",
@@ -6441,18 +6360,6 @@
    "date": "2026-12-03",
    "url": "https://www.shorouknews.com/news/view.aspx?cdate=03122026&id=58389398-482f-4620-9dc1-d2386125eaec"
   },
-  "shr-ea14m": {
-   "ar": "الشروق",
-   "en": "Shorouk News",
-   "date": "2026-12-13",
-   "url": "https://www.shorouknews.com/news/view.aspx?cdate=14122026&id=46aa9f43-26e9-4ff3-8f33-b203895c7f38"
-  },
-  "shr-egx13p": {
-   "ar": "الشروق",
-   "en": "Shorouk News",
-   "date": "2026-12-13",
-   "url": "https://www.shorouknews.com/news/view.aspx?cdate=13122026&id=27c68a8a-ea5e-4f42-9130-1ea2fba8b8ab"
-  },
   "shr-eth4": {
    "ar": "الشروق",
    "en": "Shorouk News",
@@ -6465,17 +6372,17 @@
    "date": "2026-12-11",
    "url": "https://www.shorouknews.com/news/view.aspx?cdate=11122026&id=328af6cd-a6d1-4e20-8f97-f6c014d92a5d"
   },
+  "shr-opec14p": {
+   "ar": "الشروق",
+   "en": "Shorouk News",
+   "date": "2026-12-14",
+   "url": "https://www.shorouknews.com/news/view.aspx?cdate=14122026&id=77d634aa-f08a-42d9-b2fe-998b35b7d261"
+  },
   "shr-par10n": {
    "ar": "الشروق",
    "en": "Shorouk News",
    "date": "2026-12-10",
    "url": "https://www.shorouknews.com/news/view.aspx?cdate=10122026&id=f93bf84c-93f6-43c7-8981-a15140407bd8"
-  },
-  "shr-sisi14m": {
-   "ar": "الشروق",
-   "en": "Shorouk News",
-   "date": "2026-12-14",
-   "url": "https://www.shorouknews.com/news/view.aspx?cdate=14122026&id=923cbd3f-3ec2-4be5-973d-0209ec565a44"
   },
   "shr-ung11m": {
    "ar": "الشروق",
@@ -6494,6 +6401,12 @@
    "en": "Sky News Arabia",
    "date": "2026-12-12",
    "url": "https://www.skynewsarabia.com/world/1910818-%D8%B9%D8%B4%D8%A7%D8%A1-%D8%AA%D8%B1%D8%A7%D9%85%D8%A8-%D9%88%D8%B4%D9%8A-%D9%85%D9%8A%D8%A7%D9%85%D9%8A-%D9%8A%D8%B4%D9%87%D8%AF-%D8%AA%D9%85%D8%AF%D9%8A%D8%AF-%D8%A7%D9%84%D9%87%D8%AF%D9%86%D8%A9-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9"
+  },
+  "sm-pol14p": {
+   "ar": "سماء",
+   "en": "Samaa TV",
+   "date": "2026-12-14",
+   "url": "https://www.samaa.tv/2087362133-two-polio-workers-killed-in-attack-on-vaccination-team-in-bajaur"
   },
   "smw-ws1d": {
    "ar": "ستوك ماركت ووتش",
@@ -6542,6 +6455,12 @@
    "en": "Times of Oman",
    "date": "2026-11-18",
    "url": "https://timesofoman.com/article/179319-seven-national-projects-valued-at-more-than-omr16bn-completed"
+  },
+  "too-wage14p": {
+   "ar": "تايمز أوف عُمان",
+   "en": "Times of Oman",
+   "date": "2026-12-14",
+   "url": "https://timesofoman.com/article/180365-oman-to-extend-minimum-wage-to-public-and-private-sectors"
   },
   "tp-opec29": {
    "ar": "توكن بوست",
@@ -6603,11 +6522,11 @@
    "date": "2026-12-12",
    "url": "https://www.vetogate.com/5789446"
   },
-  "vet-ea14m": {
+  "vet-egx14p": {
    "ar": "فيتو",
    "en": "Vetogate",
    "date": "2026-12-14",
-   "url": "https://www.vetogate.com/5790898"
+   "url": "https://www.vetogate.com/5791161"
   },
   "vet-eu10n": {
    "ar": "فيتو",
@@ -6626,12 +6545,6 @@
    "en": "Vetogate",
    "date": "2026-12-09",
    "url": "https://www.vetogate.com/5787493"
-  },
-  "vet-sisi14m": {
-   "ar": "فيتو",
-   "en": "Vetogate",
-   "date": "2026-12-14",
-   "url": "https://www.vetogate.com/5790859"
   },
   "vt-sisi17": {
    "ar": "فيتو",
@@ -6675,17 +6588,11 @@
    "date": "2026-11-16",
    "url": "https://english.news.cn/20261116/3fd985793e7941dda99b129e265dd98c/c.html"
   },
-  "y7-azh14m": {
-   "ar": "اليوم السابع",
-   "en": "Youm7",
-   "date": "2026-12-12",
-   "url": "https://www.youm7.com/story/2026/12/12/%D8%A7%D9%84%D9%86%D9%88%D8%A7%D8%A8-%D9%8A%D9%86%D8%A7%D9%82%D8%B4-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1-%D9%88%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A7%D8%AA-%D9%85%D8%B9-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D9%89-%D9%88%D8%A7%D9%84%D8%B5%D9%8A%D9%86/7652392"
-  },
-  "y7-cnq14m": {
+  "y7-azh14p": {
    "ar": "اليوم السابع",
    "en": "Youm7",
    "date": "2026-12-14",
-   "url": "https://www.youm7.com/story/2026/12/14/%D8%B2%D9%84%D8%B2%D8%A7%D9%84-%D8%A7%D9%84%D8%B5%D9%8A%D9%86-61-%D9%82%D8%AA%D9%8A%D9%84%D8%A7-%D9%88%D8%A2%D9%84%D8%A7%D9%81-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D8%A7%D9%84%D9%85%D8%AF%D9%85%D8%B1%D8%A9-%D9%88%D9%81%D8%B1%D9%82-%D8%A7%D9%84%D8%A5%D9%86%D9%82%D8%A7%D8%B0-%D8%AA%D8%B3%D8%A7%D8%A8%D9%82/7654456"
+   "url": "https://www.youm7.com/story/2026/12/14/%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%86%D9%88%D8%A7%D8%A8-%D9%8A%D8%AD%D8%B3%D9%85-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84%D8%A7%D8%AA-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A7%D9%84%D8%A3%D8%B2%D9%87%D8%B1-%D9%88%D9%8A%D9%82%D8%B1-%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9-%D9%84%D8%AA%D8%B1%D9%82%D9%8A%D8%A9/7655077"
   },
   "y7-fid11m": {
    "ar": "اليوم السابع",
@@ -6723,6 +6630,12 @@
    "date": "2026-12-13",
    "url": "https://www.youm7.com/story/2026/12/13/%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%AA%D8%B9%D9%82%D8%AF-%D8%BA%D8%AF%D8%A7-%D8%A7%D9%85%D8%AA%D8%AD%D8%A7%D9%86-%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9-%D9%84%D9%84%D8%B5%D9%81-%D8%A7%D9%84%D8%A3%D9%88%D9%84-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%89-%D9%81%D9%89-9/7653256"
   },
+  "y7-srb14p": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-14",
+   "url": "https://www.youm7.com/story/2026/12/14/%D8%B5%D8%B1%D8%A8%D9%8A%D8%A7-%D8%AA%D9%88%D8%A7%D8%AC%D9%87-%D9%83%D8%A7%D8%B1%D8%AB%D8%A9-%D8%A5%D9%86%D8%B3%D8%A7%D9%86%D9%8A%D8%A9-%D9%88%D8%A8%D9%8A%D8%A6%D9%8A%D8%A9-%D8%A8%D8%B9%D8%AF-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1-%D9%85%D8%B5%D9%86%D8%B9-%D8%A7%D9%84%D9%85%D8%AA%D9%81%D8%AC%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AA%D8%AD%D8%A7%D8%AF/7654684"
+  },
   "y7-sup13p": {
    "ar": "اليوم السابع",
    "en": "Youm7",
@@ -6735,61 +6648,49 @@
    "date": "2026-12-01",
    "url": "https://www.youm7.com/story/2026/12/1/%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%AA%D8%B9%D9%84%D9%86-%D8%A8%D8%AF%D8%A1-%D8%AA%D8%B3%D8%AC%D9%8A%D9%84-%D8%A7%D8%B3%D8%AA%D9%85%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-%D9%88%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1-%D8%B1%D8%A4%D8%B3%D8%A7%D8%A1/7639783"
   },
-  "y7-wx14m": {
-   "ar": "اليوم السابع",
-   "en": "Youm7",
-   "date": "2026-12-14",
-   "url": "https://www.youm7.com/story/2026/12/14/%D8%A3%D9%85%D9%88%D8%A7%D8%AC-%D8%AA%D8%B5%D9%84-%D8%A5%D9%84%D9%89-4-%D8%A3%D9%85%D8%AA%D8%A7%D8%B1-%D9%88%D8%B1%D9%8A%D8%A7%D8%AD-%D8%A8%D8%B3%D8%B1%D8%B9%D8%A9-70-%D9%83%D9%85-%D8%AA%D8%AD%D8%B0%D9%8A%D8%B1/7653291"
-  },
   "yf-ant20": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
    "date": "2026-11-20",
    "url": "https://finance.yahoo.com/quote/ANT/"
   },
-  "yf-btc12a": {
+  "yf-btc14p": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
-   "date": "2026-12-12",
+   "date": "2026-12-14",
    "url": "https://finance.yahoo.com/quote/BTC-USD/"
   },
-  "yf-bz14m": {
+  "yf-bz14p": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
    "date": "2026-12-14",
    "url": "https://finance.yahoo.com/quote/BZG27.NYM/"
   },
-  "yf-cl14m": {
+  "yf-cl14p": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
    "date": "2026-12-14",
    "url": "https://finance.yahoo.com/quote/CL%3DF/"
   },
-  "yf-dax11n": {
+  "yf-dax14p": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "url": "https://finance.yahoo.com/quote/%5EGDAXI/"
   },
-  "yf-dji11n": {
+  "yf-dji14p": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "url": "https://finance.yahoo.com/quote/%5EDJI/"
   },
-  "yf-dxy14m": {
+  "yf-dxy14p": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
    "date": "2026-12-14",
    "url": "https://finance.yahoo.com/quote/DX-Y.NYB/"
   },
-  "yf-es14m": {
-   "ar": "ياهو فاينانس",
-   "en": "Yahoo Finance",
-   "date": "2026-12-14",
-   "url": "https://finance.yahoo.com/quote/ES%3DF/"
-  },
-  "yf-gc14m": {
+  "yf-gc14p": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
    "date": "2026-12-14",
@@ -6801,16 +6702,10 @@
    "date": "2026-12-14",
    "url": "https://finance.yahoo.com/quote/%5EHSI/"
   },
-  "yf-iq14m": {
+  "yf-ixic14p": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
    "date": "2026-12-14",
-   "url": "https://finance.yahoo.com/technology/articles/emirates-telecommunications-group-acquires-25-080615328.html"
-  },
-  "yf-ixic11n": {
-   "ar": "ياهو فاينانس",
-   "en": "Yahoo Finance",
-   "date": "2026-12-11",
    "url": "https://finance.yahoo.com/quote/%5EIXIC/"
   },
   "yf-ks11-11m": {
@@ -6831,41 +6726,53 @@
    "date": "2026-12-04",
    "url": "https://finance.yahoo.com/quote/NVDA/"
   },
-  "yf-qse14m": {
+  "yf-qse14p": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
    "date": "2026-12-14",
    "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
   },
-  "yf-spx11n": {
+  "yf-spx14p": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
-  "yf-stx11n": {
+  "yf-stx14p": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
-   "date": "2026-12-11",
+   "date": "2026-12-14",
    "url": "https://finance.yahoo.com/quote/%5ESTOXX50E/"
   },
-  "yf-tasi14m": {
+  "yf-tasi14p": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
    "date": "2026-12-14",
    "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
   },
-  "yf-tnx10n": {
+  "yf-tnx14p": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
-   "date": "2026-12-10",
+   "date": "2026-12-14",
    "url": "https://finance.yahoo.com/quote/%5ETNX/"
+  },
+  "yh-eu14p": {
+   "ar": "ياهو نيوز",
+   "en": "Yahoo News",
+   "date": "2026-12-14",
+   "url": "https://www.yahoo.com/news/world/articles/eu-slaps-sanctions-iran-over-131833264.html"
   },
   "yh-sisi17": {
    "ar": "ياهو فاينانس (يورونيوز)",
    "en": "Yahoo Finance (Euronews)",
    "date": "2026-11-17",
    "url": "https://finance.yahoo.com/economy/policy/articles/egypt-pitches-reforms-energy-plans-144536389.html"
+  },
+  "yh-tru14p": {
+   "ar": "ياهو نيوز",
+   "en": "Yahoo News",
+   "date": "2026-12-14",
+   "url": "https://www.yahoo.com/news/world/articles/russia-confirms-ceasefire-christmas-holidays-135455412.html"
   },
   "yn-mff11a": {
    "ar": "ياهو نيوز",
@@ -6878,12 +6785,6 @@
    "en": "Youm7",
    "date": "2026-10-22",
    "url": "https://www.youm7.com/story/2026/10/22/%D8%B1%D8%B3%D9%85%D9%8A%D8%A7-%D9%82%D8%B7%D8%B1-%D8%AA%D8%B3%D8%AA%D8%B6%D9%8A%D9%81-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D9%83%D8%A3%D8%B3-%D8%A5%D9%86%D8%AA%D8%B1%D9%83%D9%88%D9%86%D8%AA%D9%86%D9%86%D8%AA%D8%A7%D9%84/7589948"
-  },
-  "zw-sll14m": {
-   "ar": "زاوية",
-   "en": "Zawya",
-   "date": "2026-12-14",
-   "url": "https://www.zawya.com/en/special-coverage/swf/omantel-led-consortium-to-build-1.5bln-ai-data-center-designed-for-nvidia-chips-2941293"
   }
  }
 }
