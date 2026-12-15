@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:49:41+03:00",
+ "updated": "2026-12-16T00:03:35+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -1437,59 +1437,55 @@
     "en": "Session close"
    },
    "now": {
+    "d": "2026-12-15",
+    "v": 6893.44,
+    "src": [
+     "br-2026-12-15-nt-yf-spx15n"
+    ]
+   },
+   "prev": {
     "d": "2026-12-14",
     "v": 7113.7,
     "src": [
      "br-2026-12-14-pm-yf-spx14p"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-11",
-    "v": 7066.09,
-    "src": [
-     "br-2026-12-11-nt-yf-spx11n"
     ],
-    "chg": 47.61,
-    "pct": 0.67
+    "chg": -220.26,
+    "pct": -3.1
    },
    "week": {
-    "d": "2026-12-07",
-    "v": 7222.56,
+    "d": "2026-12-08",
+    "v": 7252.46,
     "src": [
-     "br-2026-12-07-nt-yf-gspc7n"
+     "br-2026-12-08-pm-yf-spx8p"
     ],
-    "chg": -108.86,
-    "pct": -1.51
+    "chg": -359.02,
+    "pct": -4.95
    },
    "month": {
-    "d": "2026-11-13",
-    "v": 7561.67,
+    "d": "2026-11-16",
+    "v": 7416.59,
     "src": [
-     "br-2026-11-16-pm-krmg-ws13"
+     "br-2026-11-17-pm-bnn-ws16"
     ],
-    "chg": -447.97,
-    "pct": -5.92
+    "chg": -523.15,
+    "pct": -7.05
    },
    "est": {
     "tier": "b",
-    "lo": 6919.67,
-    "hi": 7307.73,
-    "until": "2026-12-21",
+    "lo": 6696.34,
+    "hi": 7090.54,
+    "until": "2026-12-22",
     "sessions": 20,
-    "avg_move": 1.22,
+    "avg_move": 1.28,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.22%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 1.22%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.28%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 1.28%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 39,
+   "sessions": 40,
    "spark": [
-    [
-     "2026-11-04",
-     7688.62
-    ],
     [
      "2026-11-05",
      7353.73
@@ -1597,13 +1593,17 @@
     [
      "2026-12-14",
      7113.7
+    ],
+    [
+     "2026-12-15",
+     6893.44
     ]
    ]
   }
  ],
  "record": {
-  "total": 48,
-  "scored": 20,
+  "total": 49,
+  "scored": 21,
   "hits": 15,
   "items": [
    {
@@ -1613,6 +1613,15 @@
     "tier": "b",
     "lo": 9812.5,
     "hi": 10046.26,
+    "until": "2026-12-22"
+   },
+   {
+    "id": "spx",
+    "made": "2026-12-15",
+    "base": 6893.44,
+    "tier": "b",
+    "lo": 6696.34,
+    "hi": 7090.54,
     "until": "2026-12-22"
    },
    {
@@ -1846,7 +1855,15 @@
     "tier": "b",
     "lo": 7066.73,
     "hi": 7438.19,
-    "until": "2026-12-15"
+    "until": "2026-12-15",
+    "result": {
+     "d": "2026-12-15",
+     "v": 6893.44,
+     "src": [
+      "br-2026-12-15-nt-yf-spx15n"
+     ],
+     "hit": false
+    }
    },
    {
     "id": "qse",
@@ -2066,23 +2083,6 @@
     "lo": 3638.7,
     "hi": 3981.5,
     "until": "2026-12-11"
-   },
-   {
-    "id": "spx",
-    "made": "2026-12-04",
-    "base": 7296.86,
-    "tier": "b",
-    "lo": 7058.5,
-    "hi": 7535.22,
-    "until": "2026-12-11",
-    "result": {
-     "d": "2026-12-11",
-     "v": 7066.09,
-     "src": [
-      "br-2026-12-11-nt-yf-spx11n"
-     ],
-     "hit": true
-    }
    }
   ]
  },
@@ -2243,11 +2243,11 @@
    "date": "2026-11-02",
    "url": "https://cappnotes.substack.com/p/closing-look-monday-november-2-2026"
   },
-  "br-2026-11-16-pm-krmg-ws13": {
-   "ar": "أسوشيتد برس عبر KRMG",
-   "en": "AP via 96.5 KRMG",
-   "date": "2026-11-13",
-   "url": "https://krmg.com/2026/11/13/how-major-us-stock-indexes-fared-friday-11-13-2026/"
+  "br-2026-11-17-pm-bnn-ws16": {
+   "ar": "بي إن إن بلومبرغ (أسوشيتد برس)",
+   "en": "BNN Bloomberg (AP)",
+   "date": "2026-11-16",
+   "url": "https://www.bnnbloomberg.ca/markets/nasdaq/2026/11/16/stocks-decline-on-tech-sell-off-as-concerns-over-the-nvidia-fallout-persist/"
   },
   "br-2026-11-16-md-an-tasi15": {
    "ar": "عرب نيوز",
@@ -2266,12 +2266,6 @@
    "en": "Masrawy",
    "date": "2026-12-07",
    "url": "https://www.masrawy.com/news/news_economy/details/2026/12/7/3090291/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%8A%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86"
-  },
-  "br-2026-12-07-nt-yf-gspc7n": {
-   "ar": "ياهو فاينانس",
-   "en": "Yahoo Finance",
-   "date": "2026-12-07",
-   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "br-2026-12-08-md-yf-egx8m": {
    "ar": "ياهو فاينانس",
@@ -2302,6 +2296,12 @@
    "en": "Yahoo Finance",
    "date": "2026-12-08",
    "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-08-pm-yf-spx8p": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-08",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "br-2026-12-10-pm-amw-egx10p": {
    "ar": "أموال الغد",
@@ -2464,6 +2464,12 @@
    "en": "Cairo 24",
    "date": "2026-12-15",
    "url": "https://www.cairo24.com/2548330"
+  },
+  "br-2026-12-15-nt-yf-spx15n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-15",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   }
  }
 }
