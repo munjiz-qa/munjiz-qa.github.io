@@ -74,7 +74,7 @@
     document.documentElement.style.setProperty('--pwi-c', color || '#1f3a5f');
     bar = document.createElement('div'); bar.className = 'pwi-bar'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', T.app);
     bar.innerHTML = `<div class="pwi-in">${icon ? `<img src="${esc(icon)}" alt="">` : ''}<span class="pwi-t"><b>${esc(T.on(name))}</b><small>${esc(T.sub)}</small></span><button type="button" class="pwi-go">${esc(T.install)}</button><button type="button" class="pwi-x" aria-label="${esc(T.hide)}">×</button></div>`;
-    document.body.insertBefore(bar, document.body.firstChild);
+    document.body.insertBefore(bar, (document.querySelector("body>.skip-link")||{}).nextSibling||document.body.firstChild);
     bar.querySelector('.pwi-go').onclick = install;
     bar.querySelector('.pwi-x').onclick = () => { ls('snooze', String(Date.now() + 3 * 864e5)); bar.hidden = true; };
     pill = document.createElement('button'); pill.type = 'button'; pill.className = 'pwi-pill'; pill.innerHTML = ico + esc(T.app); pill.title = T.head(name); pill.onclick = install;
