@@ -130,7 +130,7 @@ register({id:'brief',label:{ar:'الخلاصة والأرشيف: الدول وا
         const srcs=[...new Map(b.markets.flatMap(m=>res(m.src)).map(x=>[x.url,x])).values()];
         sections.push({title:L('أرقام اليوم','Today\'s numbers')+tag,items:[],tables:[{caption:L('أرقام اليوم','Today\'s numbers')+tag,head:[L('المؤشر','Indicator'),L('القيمة','Value'),L('الوحدة','Unit'),L('التغير','Change'),L('ملاحظة','Note'),L('المصدر','Source')],rows,sources:srcs,numeric:[1]}]})}
     }
-    if(as.includes('roadmap')){const b=list[list.length-1],today=dohaDay(new Date());const r=(b.roadmap||[]).filter(x=>zs.includes(x.zone)&&(!x.date||x.date>=today)&&x[lg]);
+    if(as.includes('roadmap')){const b=list[list.length-1],today=dohaDay(new Date());const r=(b.roadmap||[]).filter(x=>zs.includes(x.zone)&&(!x.date||(x.to||x.date)>=today)&&x[lg]);
       if(r.length)sections.push({title:L('خريطة الطريق: المواعيد القادمة','Roadmap: upcoming dates'),items:r.map(x=>{const sr=res(x.src);return {kind:'date',cat:(x.date?fmtDate(x.date):(x.month?fmtDate(x.month):L('موعد لم يُحدَّد','Date to be set')))+' · '+((ZONES.find(z=>z[0]===x.zone)||[])[lg==='en'?2:1]||''),text:x[lg],sources:sr,outlets:outlets(sr)}}),tables:[]})}
     const zl=zs.map(z=>(ZONES.find(x=>x[0]===z)||[])[lg==='en'?2:1]).join(L('، ',', '));
     const first=list[0],last=list[list.length-1];

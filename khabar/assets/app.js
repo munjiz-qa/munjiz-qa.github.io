@@ -515,17 +515,19 @@ function viewRoadmap(){
   const dp=dohaParts(new Date()),today=`${dp.year}-${dp.month}-${dp.day}`;
   // المواعيد بشهر دون يوم تختفي أيضاً بعد انقضاء شهرها
   const month=today.slice(0,7),key=r=>r.date||(r.month?r.month+'-99':'9999');
-  const all=[...BRIEF.roadmap].filter(r=>r.date?r.date>=today:(!r.month||r.month>=month)).sort((a,b)=>key(a).localeCompare(key(b)));
+  // الفترة تُكتب بصيغتين في البيانات: from حتى date، أو date حتى to؛ نوحّدهما فيبقى الحدث الجاري ظاهراً حتى نهايته
+  const rs=r=>r.from||(r.to&&r.to!==r.date?r.date:null),re=r=>r.to||r.date;
+  const all=[...BRIEF.roadmap].filter(r=>r.date?re(r)>=today:(!r.month||r.month>=month)).sort((a,b)=>key(a).localeCompare(key(b)));
   if(!all.length){main.append(el('p','empty',L('لا مواعيد قادمة مسجّلة الآن، وتُحدَّث مع الخلاصة التالية.','No upcoming dates are listed right now; they are refreshed with the next brief.')));return}
   // تصفية حسب الدائرة، مع عدد المواعيد في كل دائرة
   const zf=FILTER.road||null,ch=el('div','chips road-filter');ch.setAttribute('role','group');ch.setAttribute('aria-label',L('تصفية حسب الدائرة','Filter by circle'));
   [null,...ZONES].forEach(z=>{const n=z?all.filter(r=>r.zone===z).length:all.length;if(z&&!n)return;const b=el('button','chip',`${z?t(z):t('all')} (${n})`);b.type='button';b.setAttribute('aria-pressed',String(zf===z));b.onclick=()=>{FILTER.road=z;render()};ch.append(b)});
   main.append(ch);
   const items=zf?all.filter(r=>r.zone===zf):all;
-  const card=r=>{const li=el('li'),w=el('div','when');if(r.date===today||(r.from&&r.from<=today&&r.date>=today))li.classList.add('is-today');
-    if(r.date){w.append(r.from?fmtRange(r.from,r.date):fmtDate(r.date));const d=new Date(r.date+'T00:00:00Z');w.append(el('small',null,r.from?'':DAYS[LANG][d.getUTCDay()]))}
+  const card=r=>{const li=el('li'),w=el('div','when'),a=r.date?rs(r):null,z=r.date?re(r):null;if(r.date===today||(a&&a<=today&&z>=today))li.classList.add('is-today');
+    if(r.date){w.append(a?fmtRange(a,z):fmtDate(z));const d=new Date(z+'T00:00:00Z');w.append(el('small',null,a?'':DAYS[LANG][d.getUTCDay()]))}
     else{w.append(r.month?fmtDate(r.month):'—');w.append(el('small',null,t('tbd')))}
-    if(li.classList.contains('is-today'))w.append(el('span','today-chip',r.from&&r.date!==today?L('جارٍ الآن','Ongoing'):L('اليوم','Today')));
+    if(li.classList.contains('is-today'))w.append(el('span','today-chip',a&&a<today?L('جارٍ الآن','Ongoing'):L('اليوم','Today')));
     const what=el('div','what'),zc=el('span','zchip',t(r.zone));zc.style.background=ZC[r.zone];zc.dataset.zone=r.zone;if(r.zone==='world')zc.style.color='var(--bg)';
     what.append(zc,el('p',null,r[LANG]),srcLine(r.src));
     if(r.scn){const s=el('p','scn');s.append(el('b',null,t('scenario')+' ('+t('outlook_tag')+'): '),r.scn[LANG]);what.append(s)}
