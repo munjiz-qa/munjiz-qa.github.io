@@ -517,7 +517,9 @@ function viewRoadmap(){
   const month=today.slice(0,7),key=r=>r.date||(r.month?r.month+'-99':'9999');
   // الفترة تُكتب بصيغتين في البيانات: from حتى date، أو date حتى to؛ نوحّدهما فيبقى الحدث الجاري ظاهراً حتى نهايته
   const rs=r=>r.from||(r.to&&r.to!==r.date?r.date:null),re=r=>r.to||r.date;
-  const all=[...BRIEF.roadmap].filter(r=>r.date?re(r)>=today:(!r.month||r.month>=month)).sort((a,b)=>key(a).localeCompare(key(b)));
+  // الترتيب بتاريخ البدء الفعلي: ما بدأ ولم ينتهِ يُعرض اليوم وفي أول القائمة، ثم بقية المواعيد بتاريخ بدئها
+  const ek=r=>{if(!r.date)return key(r);const a=rs(r);return a?(a<today?today:a):r.date},og=r=>{const a=r.date&&rs(r);return a&&a<=today?0:1};
+  const all=[...BRIEF.roadmap].filter(r=>r.date?re(r)>=today:(!r.month||r.month>=month)).sort((a,b)=>ek(a).localeCompare(ek(b))||og(a)-og(b)||re(a)?.localeCompare(re(b)||'')||0);
   if(!all.length){main.append(el('p','empty',L('لا مواعيد قادمة مسجّلة الآن، وتُحدَّث مع الخلاصة التالية.','No upcoming dates are listed right now; they are refreshed with the next brief.')));return}
   // تصفية حسب الدائرة، مع عدد المواعيد في كل دائرة
   const zf=FILTER.road||null,ch=el('div','chips road-filter');ch.setAttribute('role','group');ch.setAttribute('aria-label',L('تصفية حسب الدائرة','Filter by circle'));
@@ -533,7 +535,7 @@ function viewRoadmap(){
     if(r.scn){const s=el('p','scn');s.append(el('b',null,t('scenario')+' ('+t('outlook_tag')+'): '),r.scn[LANG]);what.append(s)}
     li.append(w,what);return li};
   // المواعيد مجمّعة حسب الشهر، وما لم يُعلن موعده في آخر القائمة
-  const groups=[];items.forEach(r=>{const g=(r.date||r.month||'').slice(0,7)||'tbd';let last=groups[groups.length-1];if(!last||last.g!==g)groups.push(last={g,list:[]});last.list.push(r)});
+  const groups=[];items.forEach(r=>{const g=(r.date?ek(r):r.month||'').slice(0,7)||'tbd';let last=groups[groups.length-1];if(!last||last.g!==g)groups.push(last={g,list:[]});last.list.push(r)});
   groups.forEach(({g,list})=>{const hd=el('h2','road-month');hd.append(g==='tbd'?t('tbd'):fmtDate(g),el('span','count',nDates(list.length)));
     const ol=el('ol','road');list.forEach(r=>ol.append(card(r)));main.append(hd,ol)});
 }
