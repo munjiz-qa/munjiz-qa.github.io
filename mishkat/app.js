@@ -6326,3 +6326,5 @@ if (IS_PWA && 'serviceWorker' in navigator && !FILE_MODE) {
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadSW || swReloaded) return; swReloaded = true; location.reload(); });
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => { const up = () => reg.update().catch(() => {}); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') up(); }); setInterval(up, 30 * 60 * 1000); }).catch(() => {});
 }
+// skip link: move focus to the main view without changing the route hash
+(function(){const s=document.querySelector('.skip-link'),v=document.getElementById('view');if(s&&v)s.addEventListener('click',e=>{e.preventDefault();v.focus();v.scrollIntoView({block:'start'})})})();
