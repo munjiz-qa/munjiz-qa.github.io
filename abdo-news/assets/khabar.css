@@ -474,6 +474,3 @@ main.wrap>*{min-width:0}
 .zone-head button.more{background:none;border-width:0 0 1px;border-style:dotted;border-color:currentColor;border-radius:0;font:inherit;font-size:.85rem;cursor:pointer;padding-inline:0}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .item .cat,:root:not([data-theme="light"]) .foryou .items .item>a:first-child{color:color-mix(in srgb,var(--zc,var(--sea)) 55%,#fff)}}
 :root[data-theme="dark"] .item .cat,:root[data-theme="dark"] .foryou .items .item>a:first-child{color:color-mix(in srgb,var(--zc,var(--sea)) 55%,#fff)}
-/* skip link (WCAG 2.4.1) */
-.skip-link{position:fixed;inset-inline-start:12px;top:-80px;z-index:2147483647;background:var(--deep);color:var(--deep-ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.skip-link:focus{top:12px;outline:3px solid var(--dawn);outline-offset:2px}
-#main:focus{outline:none}
