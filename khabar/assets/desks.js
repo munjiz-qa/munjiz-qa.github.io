@@ -8,7 +8,7 @@ const {el}=K;
 const L=(a,e)=>K.LANG==='en'?e:a;
 const ar=()=>K.LANG!=='en';
 let D=null,ED=null,LIVE=null;
-const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}).then(j=>window.KH_SRC?window.KH_SRC.walk(j):j);
 // الرئيسية تكفيها نسخة مختصرة من الأقسام (data/desks-home.json، تُشتق من desks.json عند كل مزامنة)،
 // وصفحات الأقسام والأدوات تحمّل الملف الكامل. إن تعذّرت المختصرة يُحمَّل الملف الكامل تلقائياً.
 async function load(){

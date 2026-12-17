@@ -28,7 +28,7 @@ function fmtDate(iso){if(!iso)return '';const [y,m,d]=String(iso).slice(0,10).sp
 function fmtStamp(d){const p=doha(d),h=+p.hour;return L(`${fmtDate(dohaDay(d))}، ${h%12||12}:${p.minute} ${h<12?'صباحاً':'مساءً'} بتوقيت الدوحة`,`${fmtDate(dohaDay(d))}, ${p.hour}:${p.minute} Doha time`)}
 const brand=()=>{const lg=RL||(isEN()?'en':'ar'),B=CFG.BRAND;if(B&&B[lg])return B[lg]; // يمكن ضبط الاسم في config.js: BRAND:{ar:'…',en:'…'}
   const b=document.querySelector('.brand-word'),t=clean(b&&b.textContent);if(lg==='en'&&/[\u0600-\u06FF]/.test(t))return ({'خبر':'Khabar','عبدو نيوز':'Abdo News'})[t]||t;return t||L('خبر','Khabar')};
-const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}).then(j=>window.KH_SRC?window.KH_SRC.walk(j):j);
 const countAr=(n,[one,two,few,many,hundred])=>n===1?one:n===2?two:(n%100>=3&&n%100<=10)?`${n} ${few}`:(n%100>=11)?`${n} ${many}`:`${n} ${hundred}`;
 const nN=(n,ar,en)=>L(countAr(n,ar),`${n} ${n===1?en[0]:en[1]}`);
 const nStories=n=>nN(n,['خبر واحد','خبران','أخبار','خبراً','خبر'],['story','stories']);

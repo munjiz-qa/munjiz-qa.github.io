@@ -28,7 +28,7 @@ const nItems=n=>R(countAr(n,['بند واحد','بندان','بنود','بندا
 const nOut=n=>R(countAr(n,['جهة واحدة','جهتان مستقلتان','جهات مستقلة','جهة مستقلة','جهة مستقلة']),`${n} independent ${n===1?'outlet':'outlets'}`);
 const nSrc=n=>R(countAr(n,['مصدر واحد','مصدران','مصادر','مصدراً','مصدر']),`${n} ${n===1?'source':'sources'}`);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}).then(j=>window.KH_SRC?window.KH_SRC.walk(j):j);
 
 /* ---------- نصوص الواجهة ---------- */
 const T={

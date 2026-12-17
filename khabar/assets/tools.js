@@ -4,7 +4,7 @@
 'use strict';
 const K=window.KH,KD=window.KD;if(!K||!KD)return;
 const {el}=K;const L=(a,e)=>K.LANG==='en'?e:a;const ar=()=>K.LANG!=='en';
-const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u);return r.json()}).then(j=>window.KH_SRC?window.KH_SRC.walk(j):j);
 const a_=(t,h,b)=>{const a=el('a',null,t);a.href=h;if(b){a.target='_blank';a.rel='noopener'}return a};
 const head=(e,t,i)=>{const h=el('div','ed-head');h.append(el('span','eyebrow',e),el('h1',null,t));if(i)h.append(el('p','mute',i));return h};
 const back=()=>{const a=a_(L('→ كل الأقسام','← All desks'),'#desks');a.className='back';return a};

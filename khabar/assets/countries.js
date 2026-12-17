@@ -11,7 +11,7 @@ const L=(a,e)=>K.LANG==='en'?e:a;
 const ar=()=>K.LANG!=='en';
 let D=null,ED=null,FC=null,MAP=null,LAYER='status';
 try{LAYER=localStorage.getItem('khabar-cmap-layer')||'status'}catch(e){}
-const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}).then(j=>window.KH_SRC?window.KH_SRC.walk(j):j);
 // الصفحة الرئيسية تحمّل ملخص الدول (data/countries-home.json، نحو عُشر الحجم)، وصفحات الدول تحمّل الملف الكامل.
 // الملخص منسوخ من الملف الكامل بعد بوابة التحقق، وإن تعذّر يُحمَّل الكامل كما كان.
 // وطبقة التوقعات (data/forecast.json) والملف التحريري (data/countries-editorial.json) لا تعرضهما الرئيسية،

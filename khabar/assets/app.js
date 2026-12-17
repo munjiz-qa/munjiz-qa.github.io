@@ -71,7 +71,7 @@ let VIEW='today',QUERY='',FILTER={};
 const saved=()=>store.get('khabar-saved',{});
 
 /* ---------- data ---------- */
-const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}).then(j=>window.KH_SRC?window.KH_SRC.walk(j):j);
 // الرئيسية تكفيها نسخة الخلاصة بلا خريطة الطريق (data/brief-home.json، تُشتق من brief.json عند كل مزامنة)،
 // وبقية الصفحات والأدوات تحمّل الملف الكامل (fullBrief). إن تعذّرت المختصرة يُحمَّل الملف الكامل تلقائياً.
 // دمج المواعيد المكررة في خريطة الطريق: الدائرة نفسها والتاريخان نفساهما وتطابق ثلاثة أرباع كلمات النص الأقصر؛ يبقى الأطول نصاً وتُجمع مصادر الاثنين
@@ -303,7 +303,7 @@ function viewMarsad(){
   const h=el('div','ed-head');h.append(el('span','eyebrow',L('مقارنات اليوم','Today\'s comparisons')),el('h1',null,t('marsad_t')),el('p','mute',t('marsad_intro')));
   if(MARSAD)h.append(el('p','basis',`${t('updated')}: ${fmtDate(MARSAD.updated.slice(0,10))}، ${fmtTime(MARSAD.updated)}`.replace('، ',LANG==='en'?', ':'، ')));main.append(h);
   const it=mItems();if(!it.length){main.append(el('p','empty',L('لم يُنشر المرصد بعد.','The Marsad has not been published yet.')));return}
-  {const st=it.filter(i=>i.stale).length;if(st)main.append(el('p','auto-note',st===it.length?L('لم تتجدد قراءات المرصد بعد آخر توثيق؛ تظهر كل قراءة بتاريخها وعلامة «قراءة قديمة» حتى تُضاف قراءات موثّقة جديدة.','The Marsad readings have not been refreshed since they were last documented; each shows its date and a “Stale reading” mark until new documented readings are added.'):L(`${countAr(st,['مؤشر واحد','مؤشران','مؤشرات','مؤشراً','مؤشر'])} لم تتجدد قراءته بعد آخر توثيق، ويظهر بتاريخه وعلامة «قراءة قديمة».`,`${st} indicator${st===1?' has':'s have'} not been refreshed and show${st===1?'s':''} the date with a “Stale reading” mark.`)))}
+  {const st=it.filter(i=>i.stale).length;if(st)main.append(el('p','auto-note',st===it.length?L('لم تتجدد قراءات المرصد بعد آخر توثيق؛ تظهر كل قراءة بتاريخها وعلامة «قراءة قديمة» حتى تُضاف قراءات موثّقة جديدة.','The Marsad readings have not been refreshed since they were last documented; each shows its date and a “Stale reading” mark until new documented readings are added.'):L(`${countAr(st,['مؤشر واحد','مؤشران','مؤشرات','مؤشراً','مؤشر'])} ${st===1?'لم تتجدد قراءته بعد آخر توثيق، ويظهر بتاريخه':st===2?'لم تتجدد قراءتهما بعد آخر توثيق، ويظهران بتاريخيهما':'لم تتجدد قراءاتها بعد آخر توثيق، وتظهر بتواريخها'} وعلامة «قراءة قديمة».`,`${st} indicator${st===1?' has':'s have'} not been refreshed and show${st===1?'s':''} the date with a “Stale reading” mark.`)))}
   ZONES.forEach(z=>{const zi=it.filter(i=>i.zone===z);if(!zi.length)return;const sec=el('section','zone');const hd=el('div','zone-head'),dot=el('span','dot');dot.style.background=ZC[z];
     hd.append(dot,el('h2',null,t(z)));sec.append(hd);const g=el('div','m-grid full');zi.forEach(i=>g.append(mCard(i,true)));sec.append(g);main.append(sec)});
   const m=el('section','zone');const mh=el('div','zone-head');mh.append(el('h2',null,L('كيف نحسب','How we calculate')));m.append(mh);

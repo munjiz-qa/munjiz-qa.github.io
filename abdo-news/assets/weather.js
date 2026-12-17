@@ -143,7 +143,7 @@ const dir=d=>d==null?'':DIRS[LANG][Math.round(((d%360)+360)%360/45)%8];
 async function getJSON(u,ms=15000){
   for(let k=0;;k++){
     const r=await fetch(u,{signal:AbortSignal.timeout?AbortSignal.timeout(ms):undefined});
-    if(r.ok)return r.json();
+    if(r.ok){const j=await r.json();return window.KH_SRC?window.KH_SRC.walk(j):j}
     if(k<2&&(r.status===429||r.status>=500)){await new Promise(z=>setTimeout(z,1200*(k+1)));continue}
     throw new Error(r.status+' '+u);
   }
