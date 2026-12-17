@@ -349,6 +349,7 @@ if rec:
 # 6) English interface
 sh(f"cmd locale set-app-locales {PKG} --locales en")
 sh(f"am force-stop {PKG}")
+sh(f"am force-stop {PKG}")
 sh(f"am start -n {PKG}/.MainActivity")
 time.sleep(5)
 shot("mobile-19-home-english")

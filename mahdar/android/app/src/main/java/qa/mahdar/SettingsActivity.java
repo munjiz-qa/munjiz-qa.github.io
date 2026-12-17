@@ -30,6 +30,7 @@ public class SettingsActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        T.init(this);
         ScrollView sv = new ScrollView(this);
         root = UI.col(this);
         int p = UI.dp(this, 16);
@@ -49,6 +50,15 @@ public class SettingsActivity extends Activity {
         t.setPadding(UI.dp(this, 12), 0, 0, 0);
         head.addView(t, UI.weight(1));
         root.addView(head, UI.margins(this, 0, 0, 0, 12));
+
+        // ---- interface language
+        LinearLayout lg = UI.card(this);
+        lg.addView(UI.title(this, "🌐 " + T.s("لغة الواجهة", "Interface language")));
+        Map<String, String> ui = new LinkedHashMap<>();
+        ui.put("ar", "العربية");
+        ui.put("en", "English");
+        lg.addView(radios(ui, T.ar() ? "ar" : "en", v -> { Store.put(this, "ui_lang", v); T.init(this); build(); }));
+        root.addView(lg);
 
         // ---- transcription
         LinearLayout stt = UI.card(this);

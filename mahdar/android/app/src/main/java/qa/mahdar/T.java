@@ -8,8 +8,25 @@ import java.util.Locale;
 public final class T {
     private T() {}
 
+    private static volatile String lang;
+
+    /** Call from every activity/service: follows the per-app language chosen in system settings. */
+    public static void init(android.content.Context c) {
+        String pref = c.getSharedPreferences("mahdar", android.content.Context.MODE_PRIVATE).getString("ui_lang", "");
+        if (!pref.isEmpty()) { lang = pref; return; }
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                android.app.LocaleManager lm = c.getSystemService(android.app.LocaleManager.class);
+                android.os.LocaleList l = lm.getApplicationLocales();
+                if (!l.isEmpty()) { lang = l.get(0).getLanguage(); return; }
+            }
+        } catch (Exception ignored) { }
+        lang = "ar"; // Arabic first
+    }
+
     public static boolean ar() {
-        return !"en".equals(Locale.getDefault().getLanguage());
+        String l = lang != null ? lang : Locale.getDefault().getLanguage();
+        return !"en".equals(l);
     }
 
     public static String s(String arabic, String english) {

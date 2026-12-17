@@ -41,6 +41,7 @@ public class ProcessService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        T.init(this);
         RecorderService.createChannel(this);
         startForeground(NOTE_ID, progressNote(T.s("جارٍ إعداد المحضر…", "Preparing the minutes…"), 0),
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);

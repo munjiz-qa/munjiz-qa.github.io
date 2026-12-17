@@ -53,6 +53,7 @@ public class SessionActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        T.init(this);
         id = getIntent().getStringExtra("id");
         if (b != null) tab = b.getInt("tab", 0);
         if (getIntent().hasExtra("tab")) tab = getIntent().getIntExtra("tab", 0);

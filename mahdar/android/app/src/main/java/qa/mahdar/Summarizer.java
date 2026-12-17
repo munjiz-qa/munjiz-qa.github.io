@@ -161,14 +161,13 @@ public final class Summarizer {
 
     static final Pattern DECISION = Pattern.compile(
             "(قرر|قررنا|تقرر|اتفق|اتفقنا|تم الاتفاق|تمت الموافقة|وافق|اعتمد|نعتمد|تم اعتماد|حسم|decided|agreed|approved|resolved|we will go with)",
-            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CHARACTER_CLASS);
+            Pattern.CASE_INSENSITIVE);
     static final Pattern ACTION = Pattern.compile(
             "(?:^|[\\s،,.])[وف]?(سوف|سيقوم|ستقوم|سيتم|سأ\\p{L}{2,}|سن\\p{L}{3,}|يجب|لازم|مطلوب|المطلوب|نحتاج|يرجى|الرجاء|أرسل|ارسل|تجهيز|إعداد|بحلول|موعد التسليم)"
                     + "|\\b(will|shall|should|need to|needs to|must|action item|follow up on|deadline|by (monday|tuesday|wednesday|thursday|friday|saturday|sunday|next|tomorrow|end))\\b",
-            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CHARACTER_CLASS);
+            Pattern.CASE_INSENSITIVE);
     static final Pattern OWNER = Pattern.compile(
-            "(?:سيقوم|ستقوم|يجب على|تتولى|يتولى|المسؤول|مسؤولية)\\s+(\\p{L}{3,})|\\b([A-Z][a-z]+) (?:will|should|must|needs to)\\b",
-            Pattern.UNICODE_CHARACTER_CLASS);
+            "(?:سيقوم|ستقوم|يجب على|تتولى|يتولى|المسؤول|مسؤولية)\\s+(\\p{L}{3,})|\\b([A-Z][a-z]+) (?:will|should|must|needs to)\\b");
     static final Pattern DUE = Pattern.compile(
             "(غدًا|غدا|بعد غد|الأسبوع القادم|الشهر القادم|نهاية الأسبوع|يوم (الأحد|الاثنين|الإثنين|الثلاثاء|الأربعاء|الخميس|الجمعة|السبت)|tomorrow|next week|end of (the )?(week|month)|(on|by) (monday|tuesday|wednesday|thursday|friday|saturday|sunday))",
             Pattern.CASE_INSENSITIVE);

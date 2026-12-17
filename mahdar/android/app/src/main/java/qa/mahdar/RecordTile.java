@@ -10,6 +10,7 @@ import android.service.quicksettings.TileService;
 public class RecordTile extends TileService {
     @Override
     public void onStartListening() {
+        T.init(this);
         Tile t = getQsTile();
         if (t == null) return;
         t.setState(RecorderService.running ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);

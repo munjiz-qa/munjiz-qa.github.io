@@ -44,6 +44,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
+        T.init(this);
         RecorderService.createChannel(this);
         ScrollView sv = new ScrollView(this);
         sv.setFillViewport(true);
@@ -88,6 +89,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        T.init(this);
         lastSignature = "";
         refresh();
     }

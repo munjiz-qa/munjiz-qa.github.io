@@ -79,6 +79,7 @@ public class RecorderService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        T.init(this);
         String action = intent == null ? null : intent.getAction();
         if (ACTION_STOP.equals(action)) {
             finish();
