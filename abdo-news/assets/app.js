@@ -74,7 +74,16 @@ const saved=()=>store.get('khabar-saved',{});
 const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
 // الرئيسية تكفيها نسخة الخلاصة بلا خريطة الطريق (data/brief-home.json، تُشتق من brief.json عند كل مزامنة)،
 // وبقية الصفحات والأدوات تحمّل الملف الكامل (fullBrief). إن تعذّرت المختصرة يُحمَّل الملف الكامل تلقائياً.
-const prepBrief=b=>{b.zones.forEach(z=>{z.all=z.all||z.items;z.items=z.all.filter(i=>i[LANG])});return b};
+// دمج المواعيد المكررة في خريطة الطريق: الدائرة نفسها والتاريخان نفساهما وتطابق ثلاثة أرباع كلمات النص الأقصر؛ يبقى الأطول نصاً وتُجمع مصادر الاثنين
+const RD_STOP=new Set('the and for with from into its will new after that this of to in on at by a an'.split(' '));
+const rdTok=r=>new Set(String(r.en||r.ar||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>2&&!RD_STOP.has(w)));
+function dedupRoad(list){if(!Array.isArray(list))return list;const out=[];
+  list.forEach(r=>{const tr=rdTok(r);const d=tr.size&&out.find(o=>o.zone===r.zone&&(o.date||'')===(r.date||'')&&(o.to||'')===(r.to||'')&&(o.from||'')===(r.from||'')&&(o.month||'')===(r.month||'')&&(()=>{const to=o._t;let n=0;tr.forEach(w=>{if(to.has(w))n++});return to.size&&n/Math.min(to.size,tr.size)>=.75})());
+    if(!d){out.push(Object.assign({},r,{_t:tr,src:[...(r.src||[])]}));return}
+    const keep=String(r.ar||'').length>String(d.ar||'').length;if(keep){['ar','en'].forEach(k=>{if(r[k])d[k]=r[k]});d._t=tr}
+    if(!d.scn&&r.scn)d.scn=r.scn;(r.src||[]).forEach(s=>{if(!d.src.includes(s))d.src.push(s)})});
+  out.forEach(o=>delete o._t);return out}
+const prepBrief=b=>{b.zones.forEach(z=>{z.all=z.all||z.items;z.items=z.all.filter(i=>i[LANG])});if(b.roadmap)b.roadmap=dedupRoad(b.roadmap);return b};
 async function fullBrief(){if(!BRIEF||!BRIEF.lite)return;try{BRIEF=prepBrief(await getJSON('data/brief.json'))}catch(e){}}
 async function load(briefId){
   const bu=briefId?`data/archive/${briefId}.json`:'data/brief.json',lite=!briefId&&VIEW==='today';
