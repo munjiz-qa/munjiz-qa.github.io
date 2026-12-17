@@ -53,6 +53,8 @@ public class MainActivity extends Activity {
     private final Handler h = new Handler(Looper.getMainLooper());
     private String pendingMode;
     private String lastSignature = "";
+    /** The once-a-second refresh; only this is cancelled on pause, so import results are never lost. */
+    private final Runnable tick = this::refresh;
 
     private FrameLayout content;
     private LinearLayout nav;
@@ -110,15 +112,15 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
-        h.removeCallbacksAndMessages(null);
+        h.removeCallbacks(tick);
     }
 
     private void refresh() {
         if (banner != null) renderBanner();
         if (recordBox != null) renderRecord();
         renderData();
-        h.removeCallbacksAndMessages(null);
-        h.postDelayed(this::refresh, 1000);
+        h.removeCallbacks(tick);
+        h.postDelayed(tick, 1000);
     }
 
     // ---------------- header + navigation ----------------
