@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T17:49:56+03:00",
+ "updated": "2026-12-18T00:03:47+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -1455,59 +1455,57 @@
     "en": "Session close"
    },
    "now": {
+    "d": "2026-12-17",
+    "v": 7196.81,
+    "src": [
+     "br-2026-12-17-nt-yf-spx17n"
+    ]
+   },
+   "prev": {
     "d": "2026-12-16",
     "v": 6973.4,
     "src": [
      "br-2026-12-16-nt-yf-spx16n"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-15",
-    "v": 6893.44,
-    "src": [
-     "br-2026-12-15-nt-yf-spx15n"
     ],
-    "chg": 79.96,
-    "pct": 1.16
+    "chg": 223.41,
+    "pct": 3.2
    },
    "week": {
-    "d": "2026-12-09",
-    "v": 7258.05,
+    "d": "2026-12-10",
+    "v": 7046.53,
     "src": [
-     "br-2026-12-09-nt-yf-spx9n"
+     "br-2026-12-10-nt-yf-spx10n",
+     "br-2026-12-10-nt-bor-ws10n"
     ],
-    "chg": -284.65,
-    "pct": -3.92
+    "chg": 150.28,
+    "pct": 2.13
    },
    "month": {
-    "d": "2026-11-16",
-    "v": 7416.59,
+    "d": "2026-11-17",
+    "v": 7340.53,
     "src": [
-     "br-2026-11-17-pm-bnn-ws16"
+     "br-2026-11-18-pm-ms-ws17",
+     "br-2026-11-18-pm-yh-ws17"
     ],
-    "chg": -443.19,
-    "pct": -5.98
+    "chg": -143.72,
+    "pct": -1.96
    },
    "est": {
     "tier": "b",
-    "lo": 6772.97,
-    "hi": 7173.83,
-    "until": "2026-12-23",
+    "lo": 6966.03,
+    "hi": 7427.59,
+    "until": "2026-12-24",
     "sessions": 20,
-    "avg_move": 1.29,
+    "avg_move": 1.43,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.29%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 1.29%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.43%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 1.43%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 41,
+   "sessions": 42,
    "spark": [
-    [
-     "2026-11-06",
-     7376.86
-    ],
     [
      "2026-11-09",
      7549.94
@@ -1615,14 +1613,18 @@
     [
      "2026-12-16",
      6973.4
+    ],
+    [
+     "2026-12-17",
+     7196.81
     ]
    ]
   }
  ],
  "record": {
-  "total": 59,
-  "scored": 30,
-  "hits": 20,
+  "total": 60,
+  "scored": 31,
+  "hits": 21,
   "items": [
    {
     "id": "tasi",
@@ -1631,6 +1633,15 @@
     "tier": "b",
     "lo": 9720.75,
     "hi": 9978.53,
+    "until": "2026-12-24"
+   },
+   {
+    "id": "spx",
+    "made": "2026-12-17",
+    "base": 7196.81,
+    "tier": "b",
+    "lo": 6966.03,
+    "hi": 7427.59,
     "until": "2026-12-24"
    },
    {
@@ -1873,7 +1884,15 @@
     "tier": "b",
     "lo": 6855.85,
     "hi": 7237.21,
-    "until": "2026-12-17"
+    "until": "2026-12-17",
+    "result": {
+     "d": "2026-12-17",
+     "v": 7196.81,
+     "src": [
+      "br-2026-12-17-nt-yf-spx17n"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "qse",
@@ -2084,23 +2103,6 @@
      ],
      "hit": false
     }
-   },
-   {
-    "id": "tasi",
-    "made": "2026-12-07",
-    "base": 10202.78,
-    "tier": "b",
-    "lo": 10067.35,
-    "hi": 10338.21,
-    "until": "2026-12-14",
-    "result": {
-     "d": "2026-12-14",
-     "v": 10022.86,
-     "src": [
-      "br-2026-12-14-md-yf-tasi14m"
-     ],
-     "hit": false
-    }
    }
   ]
  },
@@ -2255,17 +2257,17 @@
    "date": "2026-11-02",
    "url": "https://cappnotes.substack.com/p/closing-look-monday-november-2-2026"
   },
-  "br-2026-11-17-pm-bnn-ws16": {
-   "ar": "بي إن إن بلومبرغ (أسوشيتد برس)",
-   "en": "BNN Bloomberg (AP)",
-   "date": "2026-11-16",
-   "url": "https://www.bnnbloomberg.ca/markets/nasdaq/2026/11/16/stocks-decline-on-tech-sell-off-as-concerns-over-the-nvidia-fallout-persist/"
+  "br-2026-11-18-pm-ms-ws17": {
+   "ar": "ماركت سكرينر (رويترز)",
+   "en": "MarketScreener (Reuters)",
+   "date": "2026-11-17",
+   "url": "https://www.marketscreener.com/news/wall-street-ends-lower-ahead-of-nvidia-results-focus-turns-to-anthropic-debut-ce785edcdc81fe2d"
   },
-  "br-2026-12-09-nt-yf-spx9n": {
-   "ar": "ياهو فاينانس",
-   "en": "Yahoo Finance",
-   "date": "2026-12-09",
-   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  "br-2026-11-18-pm-yh-ws17": {
+   "ar": "ياهو فاينانس (موتلي فول)",
+   "en": "Yahoo Finance (Motley Fool)",
+   "date": "2026-11-17",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nov-17-222310679.html"
   },
   "br-2026-12-10-am-y7-gld10a": {
    "ar": "اليوم السابع",
@@ -2308,6 +2310,18 @@
    "en": "Yahoo Finance",
    "date": "2026-12-10",
    "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-10-nt-yf-spx10n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-10",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-10-nt-bor-ws10n": {
+   "ar": "البورصة نيوز",
+   "en": "Alborsa News",
+   "date": "2026-12-10",
+   "url": "https://alborsaanews.com/2026/12/10/2012819"
   },
   "br-2026-12-11-nt-yf-spx11n": {
    "ar": "ياهو فاينانس",
@@ -2524,6 +2538,12 @@
    "en": "Yahoo Finance",
    "date": "2026-12-17",
    "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-17-nt-yf-spx17n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-17",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   }
  }
 }
