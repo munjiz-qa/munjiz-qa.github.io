@@ -29,6 +29,7 @@ import android.os.SystemClock;
 import android.util.DisplayMetrics;
 import android.view.WindowManager;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.File;
@@ -42,6 +43,7 @@ public class RecorderService extends Service {
     public static final String ACTION_START = "qa.mahdar.START";
     public static final String ACTION_STOP = "qa.mahdar.STOP";
     public static final String ACTION_PAUSE = "qa.mahdar.PAUSE";
+    public static final String ACTION_MARK = "qa.mahdar.MARK";
     public static final String EXTRA_MODE = "mode";
     public static final String EXTRA_CODE = "code";
     public static final String EXTRA_DATA = "data";
@@ -89,10 +91,32 @@ public class RecorderService extends Service {
             togglePause();
             return START_NOT_STICKY;
         }
+        if (ACTION_MARK.equals(action)) {
+            mark(this);
+            return START_NOT_STICKY;
+        }
         if (ACTION_START.equals(action) && !running) {
             start(intent);
         }
         return START_NOT_STICKY;
+    }
+
+    /** Bookmarks the current moment of the running recording. */
+    static synchronized boolean mark(android.content.Context c) {
+        String sid = sessionId;
+        if (!running || sid == null) return false;
+        try {
+            JSONObject m = Store.meta(c, sid);
+            if (m == null) return false;
+            JSONArray marks = m.optJSONArray("marks");
+            if (marks == null) marks = new JSONArray();
+            marks.put(new JSONObject().put("t", Math.round(seconds * 10) / 10.0));
+            Store.update(c, sid, "marks", marks);
+            android.widget.Toast.makeText(c, T.s("أُضيفت علامة عند ", "Marked at ") + T.time(seconds), android.widget.Toast.LENGTH_SHORT).show();
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private boolean hasMicPermission() {
@@ -427,6 +451,8 @@ public class RecorderService extends Service {
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         PendingIntent stop = PendingIntent.getService(this, 1, new Intent(this, RecorderService.class).setAction(ACTION_STOP),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent markPi = PendingIntent.getService(this, 4, new Intent(this, RecorderService.class).setAction(ACTION_MARK),
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         PendingIntent pause = PendingIntent.getService(this, 2, new Intent(this, RecorderService.class).setAction(ACTION_PAUSE),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         String title = paused ? T.s("التسجيل متوقف مؤقتًا", "Recording paused")
@@ -444,6 +470,7 @@ public class RecorderService extends Service {
                 .setContentIntent(open)
                 .setColor(0xFF0B6E69)
                 .addAction(new Notification.Action.Builder(null, paused ? T.s("استئناف", "Resume") : T.s("إيقاف مؤقت", "Pause"), pause).build())
+                .addAction(new Notification.Action.Builder(null, T.s("علامة", "Mark"), markPi).build())
                 .addAction(new Notification.Action.Builder(null, T.s("إنهاء وتلخيص", "Finish & summarize"), stop).build());
         if (!paused && running) b.setUsesChronometer(true).setWhen(System.currentTimeMillis() - (long) (seconds * 1000));
         if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);

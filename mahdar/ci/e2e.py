@@ -274,7 +274,10 @@ if demo:
     time.sleep(3)
     shot("mobile-22-library-search")
     check("library search finds minutes by transcript text", any(n["text"] == "1 محضر" for n in ui_nodes()), [n["text"] for n in ui_nodes() if "محضر" in n["text"]])
-    tap_text("إضافة إلى المفضلة", contains=False)
+    for n in ui_nodes():
+        if n["desc"] == "إضافة إلى المفضلة":
+            sh(f"input tap {n['x']} {n['y']}")
+            break
     time.sleep(2)
     check("minutes starred from the list", "fav_" in user_prefs(), user_prefs())
 
@@ -375,7 +378,10 @@ sh(f"am start -n {PKG}/.MainActivity")
 time.sleep(4)
 shot("mobile-16-recording-live")
 tap_text("علامة")
-time.sleep(1)
+time.sleep(2)
+# the same bookmark from the recording notification's action
+sh(f"am startservice -n {PKG}/.RecorderService -a qa.mahdar.MARK")
+time.sleep(2)
 if demo:
     sh(f"am start -n {PKG}/.SessionActivity --es id {demo['id']} --ei tab 1")
 time.sleep(10)

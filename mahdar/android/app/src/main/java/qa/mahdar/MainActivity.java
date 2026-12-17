@@ -176,6 +176,8 @@ public class MainActivity extends Activity {
 
     private void show(String t) {
         tab = t;
+        View focus = getCurrentFocus();
+        if (focus != null) ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(focus.getWindowToken(), 0);
         buildNav();
         content.removeAllViews();
         banner = recordBox = statsBox = listBox = null;
@@ -409,16 +411,7 @@ public class MainActivity extends Activity {
     }
 
     private void addMark() {
-        String sid = RecorderService.sessionId;
-        if (sid == null) return;
-        try {
-            JSONObject m = Store.meta(this, sid);
-            JSONArray marks = m.optJSONArray("marks");
-            if (marks == null) marks = new JSONArray();
-            marks.put(new JSONObject().put("t", RecorderService.seconds));
-            Store.update(this, sid, "marks", marks);
-            toast(T.s("أُضيفت علامة عند ", "Marked at ") + T.time(RecorderService.seconds));
-        } catch (Exception ignored) { }
+        if (!RecorderService.mark(this)) toast(T.s("لا يوجد تسجيل جارٍ.", "No recording in progress."));
     }
 
     private void updateLive() {
@@ -431,13 +424,24 @@ public class MainActivity extends Activity {
         liveWarn.setText(RecorderService.warning);
         liveWarn.setVisibility(RecorderService.warning.isEmpty() ? View.GONE : View.VISIBLE);
         pauseBtn.setText(RecorderService.paused ? T.s("استئناف", "Resume") : T.s("إيقاف مؤقت", "Pause"));
-        liveBars.removeAllViews();
-        if ("screen".equals(RecorderService.mode)) {
-            liveBars.addView(UI.text(this, T.s("صوت الجهاز", "Device sound"), 11, 0xFFCFE3E1, false));
-            liveBars.addView(UI.bar(this, RecorderService.levelSystem, 0xFF6FD3C7));
+        if (liveBars.getChildCount() == 0) {
+            if ("screen".equals(RecorderService.mode)) {
+                liveBars.addView(UI.text(this, T.s("صوت الجهاز", "Device sound"), 11, 0xFFCFE3E1, false));
+                liveBars.addView(UI.bar(this, 0, 0xFF6FD3C7));
+            }
+            liveBars.addView(UI.text(this, T.s("الميكروفون", "Microphone"), 11, 0xFFCFE3E1, false));
+            liveBars.addView(UI.bar(this, 0, 0xFFFFB8A3));
         }
-        liveBars.addView(UI.text(this, T.s("الميكروفون", "Microphone"), 11, 0xFFCFE3E1, false));
-        liveBars.addView(UI.bar(this, RecorderService.levelMic, 0xFFFFB8A3));
+        int k = 1;
+        if ("screen".equals(RecorderService.mode)) { setLevel((LinearLayout) liveBars.getChildAt(1), RecorderService.levelSystem); k = 3; }
+        setLevel((LinearLayout) liveBars.getChildAt(k), RecorderService.levelMic);
+    }
+
+    private static void setLevel(LinearLayout track, float level) {
+        if (track == null || track.getChildCount() < 2) return;
+        ((LinearLayout.LayoutParams) track.getChildAt(0).getLayoutParams()).weight = Math.max(0.001f, level);
+        ((LinearLayout.LayoutParams) track.getChildAt(1).getLayoutParams()).weight = Math.max(0.001f, 1 - level);
+        track.requestLayout();
     }
 
     // ---------------- library ----------------
