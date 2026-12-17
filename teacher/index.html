@@ -27,7 +27,7 @@
 :root{
   --bg:#EDF2F0; --surface:#FFFFFF; --sunk:#E3EBE8; --ink:#0F2620; --muted:#566B65; --line:#D2DDD9;
   --accent:#0A715B; --accent-soft:#D6EEE7; --on-accent:#FFFFFF;
-  --gold:#B57A06; --gold-ink:#8A5A00; --gold-soft:#FAEFD5; --ok:#1E844A; --ok-soft:#DDF1E4; --bad:#AE3F2B; --bad-soft:#F8E1DB;
+  --gold:#B57A06; --gold-ink:#8A5A00; --gold-soft:#FAEFD5; --ok:#18733F; --ok-soft:#DDF1E4; --bad:#AE3F2B; --bad-soft:#F8E1DB;
   --f-display:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;
   --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
   --r:14px;
@@ -87,7 +87,7 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:0;bord
 /* Home */
 .hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
 .today{position:relative;overflow:hidden;background:var(--accent);color:var(--on-accent);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:260px}
-.today .eyebrow{color:inherit;opacity:.85}
+.today .eyebrow{color:inherit}
 .today h1{max-width:20ch}
 .today .day{position:absolute;inset-inline-start:auto;left:18px;bottom:-30px;font-family:var(--f-display);font-size:11rem;font-weight:700;line-height:1;opacity:.14;pointer-events:none}
 .today .btn{background:var(--on-accent);color:var(--accent);align-self:flex-start}
@@ -682,7 +682,7 @@ function ring(p, size=86){
 
 /* ---------- views ---------- */
 function viewContact(){
-  return `<div class="stack"><div class="card stack"><h2>تواصل مع منجز</h2><p class="muted">معلم منهج مجاني تقدّمه منجز لخدمات الأعمال. يسعدنا استقبال استفساراتكم واقتراحاتكم، وطلبات التدريب المخصّص لفرق العمل.</p></div>
+  return `<div class="stack"><div class="card stack"><h1>تواصل مع منجز</h1><p class="muted">معلم منهج مجاني تقدّمه منجز لخدمات الأعمال. يسعدنا استقبال استفساراتكم واقتراحاتكم، وطلبات التدريب المخصّص لفرق العمل.</p></div>
   <div class="contact">
     <a class="card" href="mailto:munijizqa@gmail.com" style="text-decoration:none;color:inherit"><span class="muted">البريد الإلكتروني</span><span class="v ltr">munijizqa@gmail.com</span></a>
     <a class="card" href="tel:+97451600498" style="text-decoration:none;color:inherit"><span class="muted">الهاتف</span><span class="v ltr">+974 5160 0498</span></a>
@@ -765,7 +765,7 @@ function viewPath(){
 
 function viewLesson(n){
   const L = LESSONS[n-1], W = WEEKS[L.w-1];
-  if(!unlocked(n)) return `<div class="card stack"><h2>هذا الدرس مقفل بعد</h2><p class="muted">أتمم الدرس ${n-1} أولاً، فكل درجة تُبنى على التي قبلها.</p><a class="btn" href="#l${n-1}">اذهب إلى الدرس ${n-1}</a></div>`;
+  if(!unlocked(n)) return `<div class="card stack"><h1>هذا الدرس مقفل بعد</h1><p class="muted">أتمم الدرس ${n-1} أولاً، فكل درجة تُبنى على التي قبلها.</p><a class="btn" href="#l${n-1}">اذهب إلى الدرس ${n-1}</a></div>`;
   const ans = S.quiz[n];
   const quiz = L.q.map((q,i)=>`<fieldset class="q" style="border:0;margin:0;padding:0"><legend style="font-weight:600;padding:0;margin-bottom:6px">${i+1}. ${esc(q[0])}</legend>
     ${q[1].map((o,j)=>{ let c=""; if(ans){ if(j===q[2]) c="right"; else if(ans[i]===j) c="wrong"; }
@@ -913,7 +913,7 @@ function viewNotes(){
     ${rows.length? rows.map(l=>`<article class="card stack" style="gap:8px"><a href="#l${l.n}" class="eyebrow" style="text-decoration:none">الدرس ${l.n} · ${esc(l.t)}</a>
       ${(S.notes[l.n]||"").trim()?`<div><b>ملاحظتي</b><p style="white-space:pre-wrap">${esc(S.notes[l.n])}</p></div>`:""}
       ${(S.ex[l.n]||"").trim()?`<div><b>تمريني</b><p style="white-space:pre-wrap" class="muted">${esc(S.ex[l.n])}</p></div>`:""}</article>`).join("")
-    : `<div class="card stack"><h3>دفترك فارغ حتى الآن</h3><p class="muted">اكتب ملاحظة في خانة "ملاحظاتي على الدرس" أو حلّ تمرين اليوم، وستظهر هنا تلقائياً.</p><a class="btn" href="#l${nextLesson()}">افتح درس اليوم</a></div>`}
+    : `<div class="card stack"><h2>دفترك فارغ حتى الآن</h2><p class="muted">اكتب ملاحظة في خانة "ملاحظاتي على الدرس" أو حلّ تمرين اليوم، وستظهر هنا تلقائياً.</p><a class="btn" href="#l${nextLesson()}">افتح درس اليوم</a></div>`}
   </div>`;
 }
 function bindNotes(){
@@ -1067,7 +1067,7 @@ function viewAccount(){
     <div class="card stack"><h1>حسابي</h1>
       <div class="kv"><span class="muted">الاسم</span><b>${esc(me.name)}</b><span class="muted">اسم المستخدم</span><b class="ltr">${esc(me.username)}</b><span class="muted">الصلاحية</span><b>${me.role==="admin"?"مدير المنصة (كل الصلاحيات)":"متعلّم"}</b><span class="muted">التقدّم</span><b class="num">${doneCount()} / ${TOTAL} درساً</b></div>
       <div class="row">${me.role==="admin"?`<a class="btn" href="#admin">لوحة الإدارة</a>`:""}<button class="btn ghost" id="out" type="button">تسجيل الخروج</button></div></div>
-    <form class="card stack" id="nameF"><h2>تعديل الاسم</h2><input name="name" required maxlength="60" value="${esc(me.name)}"><button class="btn" type="submit">حفظ</button></form>
+    <form class="card stack" id="nameF"><h2 id="nameFh">تعديل الاسم</h2><input name="name" required maxlength="60" autocomplete="name" aria-labelledby="nameFh" value="${esc(me.name)}"><button class="btn" type="submit">حفظ</button></form>
     <form class="card stack" id="pwF"><h2>تغيير كلمة المرور</h2>
       <label>كلمة المرور الحالية<input name="current" type="password" required dir="ltr" autocomplete="current-password"></label>
       <label>كلمة المرور الجديدة<input name="password" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label>
@@ -1102,7 +1102,7 @@ function bindAccount(){
 }
 
 /* ---------- helpers ---------- */
-function toast(m){ const t = document.createElement("div"); t.className="toast"; t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),2600); }
+function toast(m){ let box = document.getElementById("toasts"); if(!box){ box = document.createElement("aside"); box.id="toasts"; box.setAttribute("aria-label","الإشعارات"); box.setAttribute("aria-live","polite"); document.body.appendChild(box); } const t = document.createElement("div"); t.className="toast"; t.textContent=m; box.appendChild(t); setTimeout(()=>t.remove(),2600); }
 async function copy(text){
   try{ await navigator.clipboard.writeText(text); toast("نُسخ"); }
   catch(e){ const ta = document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); toast("نُسخ"); }catch(_){ toast("حدّد النص وانسخه يدوياً"); } ta.remove(); }
