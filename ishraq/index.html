@@ -149,9 +149,11 @@ details p{font-family:var(--f-text);color:var(--muted);font-size:calc(var(--fs)*
 @media (max-width:480px){.two{grid-template-columns:1fr}.ctr{min-width:86px}.brand span{display:none}.tbtn.add .lbl{display:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{.rail,.foot,.acts,.hbtn{display:none!important}.hero{background:none;color:#000}.card{break-inside:avoid}}
+.skip-link{position:fixed;inset-inline-start:12px;top:-80px;z-index:2147483647;background:#14555a;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.skip-link:focus{top:12px;outline:3px solid #e2a54f;outline-offset:2px}main:focus{outline:none}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى الرئيسي</a><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.skip-link');if(!a)return;var m=document.getElementById(a.getAttribute('href').slice(1));if(!m)return;e.preventDefault();m.focus();m.scrollIntoView({block:'start'})});</script>
 <header class="hero gut"><div class="col">
   <div class="brand">
     <div class="id"><img src="icon.svg" alt="" width="40" height="40"><div><b>إشراق</b><span>ورد الصباح في جيبك</span></div></div>
@@ -174,7 +176,7 @@ details p{font-family:var(--f-text);color:var(--muted);font-size:calc(var(--fs)*
   </div>
 </div></nav>
 
-<main class="gut"><div class="col" id="list"></div></main>
+<main class="gut" id="main" tabindex="-1"><div class="col" id="list"></div></main>
 <div class="foot gut"><div class="col">
   <button id="resetBtn">بدء ورد جديد</button>
   <button id="adminBtn">الإدارة</button>
