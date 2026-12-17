@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="تطبيق سند من منجز: جرّب الموظف الرقمي الذي يرد على عملائك ويحجز المواعيد ويسجّل كل عميل محتمل.">
-<meta name="theme-color" content="#0B7A63">
+<meta name="theme-color" content="#0D4F5C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -23,24 +23,24 @@
 <style>
 /* Layout: app shell — side rail on desktop, bottom tab bar on phones; content column capped near 70ch for chat, wider for lists */
 :root{
-  --bg:#F1F5F3; --surface:#FFFFFF; --sunk:#E6EDEA; --ink:#0F2F2C; --muted:#56706B; --line:#D2DDD9;
-  --accent:#0B7A63; --accent-ink:#FFFFFF; --accent-soft:#D5EEE6; --amber:#B4741A; --amber-soft:#F6E7CC;
+  --bg:#F2F6F7; --surface:#FFFFFF; --sunk:#E4EDEF; --ink:#0E2A30; --muted:#55707A; --line:#D0DDE0;
+  --accent:#0D4F5C; --accent-ink:#FFFFFF; --accent-soft:#D6E8EC; --amber:#B4741A; --amber-soft:#F6E7CC;
   --ok:#1D7C4D; --ok-soft:#DCF1E5; --warn:#9E620C; --warn-soft:#F8EBD3; --bad:#B23B3B; --bad-soft:#F6DEDE;
-  --shadow:0 1px 2px rgba(15,47,44,.06),0 6px 24px rgba(15,47,44,.06);
+  --shadow:0 1px 2px rgba(14,42,48,.06),0 6px 24px rgba(14,42,48,.06);
   --f-display:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;
   --f-body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --r:12px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0B1514; --surface:#12201E; --sunk:#0E1A19; --ink:#E1ECE8; --muted:#92A8A3; --line:#233532;
-  --accent:#3CC4A0; --accent-ink:#06231C; --accent-soft:#15352D; --amber:#E3AA48; --amber-soft:#3A2D16;
-  --ok:#4FC98A; --ok-soft:#143322; --warn:#E3AA48; --warn-soft:#3A2D16; --bad:#EE7B7B; --bad-soft:#3A1C1C;
+  --bg:#0A1619; --surface:#11232A; --sunk:#0D1D22; --ink:#E0ECEE; --muted:#90A9B0; --line:#21373E;
+  --accent:#5BBFD0; --accent-ink:#04232A; --accent-soft:#143A44; --amber:#F2A93B; --amber-soft:#3A2D16;
+  --ok:#4FC98A; --ok-soft:#143322; --warn:#F2A93B; --warn-soft:#3A2D16; --bad:#EE7B7B; --bad-soft:#3A1C1C;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.25); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0B1514; --surface:#12201E; --sunk:#0E1A19; --ink:#E1ECE8; --muted:#92A8A3; --line:#233532;
-  --accent:#3CC4A0; --accent-ink:#06231C; --accent-soft:#15352D; --amber:#E3AA48; --amber-soft:#3A2D16;
-  --ok:#4FC98A; --ok-soft:#143322; --warn:#E3AA48; --warn-soft:#3A2D16; --bad:#EE7B7B; --bad-soft:#3A1C1C;
+  --bg:#0A1619; --surface:#11232A; --sunk:#0D1D22; --ink:#E0ECEE; --muted:#90A9B0; --line:#21373E;
+  --accent:#5BBFD0; --accent-ink:#04232A; --accent-soft:#143A44; --amber:#F2A93B; --amber-soft:#3A2D16;
+  --ok:#4FC98A; --ok-soft:#143322; --warn:#F2A93B; --warn-soft:#3A2D16; --bad:#EE7B7B; --bad-soft:#3A1C1C;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 24px rgba(0,0,0,.25); color-scheme:dark}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;direction:rtl}
@@ -205,6 +205,15 @@ input.i:focus,select.i:focus,textarea.i:focus{border-color:var(--accent);outline
 details.card summary{cursor:pointer;font-weight:600}
 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
 .kv dt{color:var(--muted)}.kv dd{margin:0;min-width:0;overflow-wrap:anywhere}
+/* v1.3: reports, notifications, print */
+.bars{display:grid;gap:8px}.bars .b{display:grid;grid-template-columns:minmax(90px,30%) 1fr auto;gap:10px;align-items:center;font-size:14px}
+.bars .t{height:10px;border-radius:6px;background:var(--sunk);overflow:hidden}.bars .t i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.bars .b .v{font-variant-numeric:tabular-nums;color:var(--muted);min-width:3ch;text-align:end}
+.stat small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+a.btn{text-decoration:none;color:var(--ink)}a.btn.pri{color:var(--accent-ink)}
+body:has(.pwi-bar){display:flex;flex-direction:column}body:has(.pwi-bar) #root{flex:1;min-height:0}
+.pill.new{background:#F2A93B;color:#2B1B00;font-weight:600}
+@media print{.rail,.tabbar,.topbar,.toast,.noprint,.sheet{display:none!important}.app{display:block;height:auto}.main{overflow:visible}body{background:#fff}.card{box-shadow:none;break-inside:avoid}}
 </style>
 
 <div id="root" class="skel" style="height:100%">
@@ -245,10 +254,14 @@ const P = {
   bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
   user:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/>',
   spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
-  new:'<path d="M12 20h8M4 20l1-4L16 5l3 3L8 19z"/>'
+  new:'<path d="M12 20h8M4 20l1-4L16 5l3 3L8 19z"/>',
+  chart:'<path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  down:'<path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/>',
+  print:'<path d="M7 9V4h10v5"/><rect x="4" y="9" width="16" height="7" rx="2"/><path d="M7 14h10v6H7z"/>'
 };
 const ic = (n, cls='') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]||''}</svg>`;
-const MARK = `<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="var(--accent)"/><path d="M12 33h24" stroke="var(--accent-ink)" stroke-width="3.2" stroke-linecap="round"/><path d="M15.5 33V25M22 33V18M28.5 33V22M35 33v-4" stroke="var(--accent-ink)" stroke-width="3.2" stroke-linecap="round"/><circle cx="22" cy="12.5" r="2.4" fill="var(--amber)"/></svg>`;
+const MARK = `<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="44" height="44" rx="13" fill="var(--accent)"/><path d="M12 33h24" stroke="var(--accent-ink)" stroke-width="3.2" stroke-linecap="round"/><path d="M15.5 33V25M22 33V18M28.5 33V22M35 33v-4" stroke="var(--accent-ink)" stroke-width="3.2" stroke-linecap="round"/><circle cx="22" cy="12.5" r="2.4" fill="#F2A93B"/></svg>`;
 
 /* ---------- formatting (one format everywhere) ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -468,10 +481,22 @@ async function confirmRequest(uid, bookingId){
   if(p.profile?.email){ try { await addClient({ name:p.profile.name, phone:p.profile.phone, email:p.profile.email, need:b.service, source:'بوابة العملاء' }); } catch {} }
   await setPortalBooking(uid, bookingId, { status:'confirmed', apptId:a.id });
   logOp('تأكيد طلب حجز', `${p.profile?.name} · ${b.date} ${b.time}`, 'المدير');
+  return await clientMessageDraft(p, b, 'confirmed');
 }
 async function declineRequest(uid, bookingId, reason){
+  const p = S.portal.find(x => x.id===uid); const b = (p?.bookings||[]).find(x => x.id===bookingId);
   await setPortalBooking(uid, bookingId, { status:'declined', reason:String(reason||'') });
   logOp('اعتذار عن طلب حجز', reason||'', 'المدير');
+  return p && b ? await clientMessageDraft(p, b, 'declined') : null;
+}
+/* رسالة واتساب جاهزة للعميل بعد كل قرار، تنتظر اعتماد المدير ثم تُرسل بضغطة */
+async function clientMessageDraft(p, b, kind){
+  const ph = p.profile?.phone; if(!ph) return null;
+  const st = site(); const first = normName(p.profile?.name||'').split(' ')[0] || '';
+  const body = kind==='confirmed'
+    ? `مرحباً ${first}،\nيسعدنا تأكيد موعدك لدى ${st.name||'فريقنا'}:\n• الخدمة: ${b.service}\n• التاريخ: ${fmtDate(b.date)}\n• الوقت: ${b.time}${st.city?`\n• المدينة: ${st.city}`:''}\nنتطلع إلى لقائك، ولأي تعديل يسعدنا تواصلك على هذا الرقم.`
+    : `مرحباً ${first}،\nنعتذر عن عدم توفر موعد «${b.service}» يوم ${fmtDate(b.date)} الساعة ${b.time}.\nيسعدنا اختيارك وقتاً آخر من بوابة العملاء، أو الرد على هذه الرسالة لنقترح عليك أقرب موعد متاح.`;
+  try { return await createDraft({ channel:'whatsapp', to:ph, body, client_name:p.profile?.name }); } catch { return null; }
 }
 /* client side */
 function myDoc(){ return S.myPortal || { profile:{ name:'', phone:'', email:'' }, bookings:[] }; }
@@ -506,7 +531,38 @@ async function cancelMyBooking(id){
   const cur = myDoc(); const b = cur.bookings.find(x => x.id===id); if(!b) throw new Error('الطلب غير موجود');
   if(b.status!=='pending') throw new Error('يمكن إلغاء الطلبات التي لم تُؤكَّد فقط. للمؤكدة تواصل مع النشاط.');
   await saveMyPortal({ ...cur, bookings:cur.bookings.map(x => x.id===id ? { ...x, status:'cancelled' } : x) });
+  const seen = store.get(seenKey(), {}); seen[id] = 'cancelled'; store.set(seenKey(), seen);
 }
+/* تنبيهات العميل: كل قرار من الفريق يظهر شارةً على «حجوزاتي» وإشعاراً فورياً */
+function seenKey(){ return 'seen:' + (S.uid || 'guest'); }
+function unseenUpdates(){ const seen = store.get(seenKey(), {}); return myDoc().bookings.filter(b => b.status!=='pending' && seen[b.id]!==b.status); }
+function markSeen(){ const seen = store.get(seenKey(), {}); myDoc().bookings.forEach(b => { if(b.status!=='pending') seen[b.id] = b.status; }); store.set(seenKey(), seen); }
+function statusNote(b){
+  if(b.status==='confirmed') return `أُكّد حجزك: ${b.service}، ${fmtDateShort(b.date)} الساعة ${b.time}`;
+  if(b.status==='declined') return `اعتذر الفريق عن موعد ${b.service}. اختر وقتاً آخر من «احجز».`;
+  if(b.status==='cancelled') return `أُلغي موعد ${b.service} (${fmtDateShort(b.date)})`;
+  if(b.status==='done') return `اكتمل موعد ${b.service}. شكراً لك.`;
+  return '';
+}
+function notifyChanges(prev, next){
+  if(!prev || !next || S.realRole!=='client') return;
+  const seen = store.get(seenKey(), {}); const old = new Map((prev.bookings||[]).map(b => [b.id, b.status]));
+  for(const b of (next.bookings||[])){
+    const o = old.get(b.id); if(!o || o===b.status || b.status==='pending' || seen[b.id]===b.status) continue;
+    const msg = statusNote(b); if(!msg) continue; toast(msg);
+    try{ if('Notification' in window && Notification.permission==='granted' && document.visibilityState!=='visible') new Notification(site().name || 'سند', { body:msg, icon:'icons/icon-192.png', tag:'sanad-'+b.id }); }catch{}
+  }
+}
+function icsFor(b){
+  const st = site(); const [y,m,d] = b.date.split('-').map(Number); const [h,mi] = b.time.split(':').map(Number);
+  const start = new Date(Date.UTC(y, m-1, d, h-3, mi)); const end = new Date(start.getTime() + (+b.duration||30)*60000);
+  const f = x => x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''); const e = v => String(v||'').replace(/[\\;,]/g, c => '\\'+c).replace(/\n/g,'\\n');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sanad//Booking//AR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',`UID:${b.id}@sanad`,`DTSTAMP:${f(new Date())}`,`DTSTART:${f(start)}`,`DTEND:${f(end)}`,
+    `SUMMARY:${e(b.service+' · '+(st.name||'سند'))}`,`LOCATION:${e(st.city||'')}`,`DESCRIPTION:${e('موعد مؤكد لدى '+(st.name||'')+(st.phone?'. للتواصل: '+st.phone:''))}`,
+    'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY',`DESCRIPTION:${e('تذكير: '+b.service)}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+}
+function download(name, text, type){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+function toCsv(rows){ const cell = v => { let x = String(v ?? ''); if(/^[=+\-@]/.test(x)) x = '\u200E' + x; return /[",\n\r]/.test(x) ? '"' + x.replace(/"/g,'""') + '"' : x; }; return '\ufeff' + rows.map(r => r.map(cell).join(',')).join('\r\n'); }
 
 /* ---------- agent ---------- */
 const TOOL_LABEL = { calculator:'حساب', plan:'وضع خطة', remember:'حفظ في الذاكرة', forget:'حذف من الذاكرة', add_client:'تسجيل عميل', find_clients:'بحث في العملاء',
@@ -717,13 +773,14 @@ function pendingRequests(){
   return out.sort((x,y) => (x.b.date+x.b.time).localeCompare(y.b.date+y.b.time));
 }
 const TABS = {
-  admin:[['today','اليوم','today'],['chat','سند','chat'],['approvals','الموافقات','approvals'],['clients','العملاء','people'],['appts','المواعيد','cal'],['memory','الذاكرة','brain'],['routines','الروتينات','loop'],['log','السجل','log'],['settings','الإعدادات','gear']],
+  admin:[['today','اليوم','today'],['chat','سند','chat'],['approvals','الموافقات','approvals'],['clients','العملاء','people'],['appts','المواعيد','cal'],['reports','التقارير','chart'],['memory','الذاكرة','brain'],['routines','الروتينات','loop'],['log','السجل','log'],['settings','الإعدادات','gear']],
   client:[['chat','سند','chat'],['book','احجز','cal'],['mine','حجوزاتي','bag'],['profile','بياناتي','user']],
   visitor:[['home','الرئيسية','home'],['chat','اسأل سند','chat']]
 };
 const MOBILE_MAIN = { admin:['today','chat','approvals','clients'], client:['chat','book','mine','profile'], visitor:['home','chat'] };
 const ROLE_NAME = { admin:'المدير', client:'عميل', visitor:'زائر' };
 function badge(tab){
+  if(S.role==='client') return tab==='mine' ? unseenUpdates().length : 0;
   if(S.role!=='admin') return 0;
   if(tab==='approvals') return S.approvals.filter(a => a.status==='pending').length + pendingRequests().length;
   if(tab==='routines') return dueRoutines().length;
@@ -737,6 +794,7 @@ function render(){
   const kept = {}; dirty.forEach(id => { const el = document.getElementById(id); if(el) kept[id] = el.value; });
   const tabs = TABS[S.role];
   if(!tabs.some(t => t[0]===S.tab)) S.tab = tabs[0][0];
+  if(S.role==='client' && S.tab==='mine'){ const u = unseenUpdates(); if(u.length){ S.fresh = new Set([...(S.fresh||[]), ...u.map(b => b.id)]); markSeen(); } } else if(S.tab!=='mine') S.fresh = null;
   const st = site();
   const nav = tabs.map(([k,l,i]) => { const n = badge(k); return `<button data-tab="${k}" ${S.tab===k?'aria-current="page"':''}>${ic(i)}<span>${l}</span>${n?`<span class="count">${n}</span>`:''}</button>`; }).join('');
   const mainTabs = MOBILE_MAIN[S.role];
@@ -767,7 +825,7 @@ function render(){
 function view(){
   switch(S.tab){
     case 'today': return vToday(); case 'approvals': return vApprovals(); case 'clients': return vClients(); case 'appts': return vAppts();
-    case 'memory': return vMemory(); case 'routines': return vRoutines(); case 'log': return vLog(); case 'settings': return vSettings();
+    case 'reports': return vReports(); case 'memory': return vMemory(); case 'routines': return vRoutines(); case 'log': return vLog(); case 'settings': return vSettings();
     case 'book': return vBook(); case 'mine': return vMine(); case 'profile': return vProfile(); case 'home': return vHome();
   }
   return '';
@@ -867,6 +925,52 @@ function vAppts(){
      <div class="toolbar"><button class="btn pri" type="submit">حجز</button><span class="small muted">يُفحص التعارض تلقائياً.</span></div></form></details>`
   + `<div class="list" style="margin-top:14px">${Object.keys(groups).length ? Object.entries(groups).map(([d, arr]) => `<div class="daylabel">${fmtDate(d)}</div>${arr.map(a => apptRow(a)).join('')}`).join('') : `<div class="empty">${S.apptView==='upcoming'?'لا مواعيد قادمة.':'لا مواعيد سابقة.'}</div>`}</div>`;
 }
+function priceOf(name){ const sv = site().services.find(x => x.name===name); const n = sv ? parseFloat(toLatin(String(sv.price||'')).replace(/[^\d.]/g,'')) : 0; return isFinite(n) ? n : 0; }
+function currencyLabel(){ const p = site().services.map(x => String(x.price||'')).find(x => /[^\d\s.,٠-٩]/.test(x)); return p ? p.replace(/[\d\s٠-٩]/g,'').replace(/^[.,]+|[.,]+$/g,'').trim() : ''; }
+function repRange(){ const t = riyadhNow().date; if(S.repView==='all') return ['0000-00-00', '9999-12-31']; if(S.repView==='30') return [addDays(t,-29), t]; return [t.slice(0,8)+'01', t.slice(0,8)+'31']; }
+function bars(rows){ const max = Math.max(1, ...rows.map(r => r[1])); return rows.length ? `<div class="bars">${rows.map(([k,v,extra]) => `<div class="b"><span>${esc(k)}</span><span class="t"><i style="width:${Math.round(v/max*100)}%"></i></span><span class="v">${v}${extra?` · ${esc(extra)}`:''}</span></div>`).join('')}</div>` : '<div class="empty">لا بيانات في هذه الفترة.</div>'; }
+function vReports(){
+  if(!S.repView) S.repView = 'month';
+  const [from, to] = repRange(); const inR = d => d && d >= from && d <= to; const day = iso => String(iso||'').slice(0,10);
+  const appts = S.appts.filter(a => inR(a.date)); const live = appts.filter(a => a.status!=='cancelled'); const cancelled = appts.length - live.length;
+  const reqs = []; for(const p of S.portal) for(const b of (p.bookings||[])) if(inR(day(b.createdAt))) reqs.push(b);
+  const rc = st => reqs.filter(b => b.status===st).length; const decided = rc('confirmed') + rc('declined');
+  const rate = decided ? Math.round(rc('confirmed') / decided * 100) : null;
+  const newClients = S.clients.filter(c => inR(day(c.createdAt))).length;
+  const cur = currencyLabel(); const revenue = live.reduce((n,a) => n + priceOf(a.title), 0);
+  const bySvc = {}; live.forEach(a => { const k = a.title || 'موعد'; bySvc[k] = (bySvc[k]||0) + 1; });
+  const byDay = DAYS.map((d,i) => [d, live.filter(a => weekday(a.date)===i).length]).filter((r,i) => r[1] || site().days.includes(i));
+  const bySrc = {}; S.clients.filter(c => inR(day(c.createdAt))).forEach(c => { const k = c.source || 'يدوي'; bySrc[k] = (bySrc[k]||0) + 1; });
+  const stages = ['جديد','تواصلنا','عرض سعر','عميل فعلي','مؤجل'].map(k => [k, S.clients.filter(c => (c.stage||'جديد')===k).length]);
+  const fmtN = n => Number(n).toLocaleString('ar-QA-u-nu-latn');
+  const label = S.repView==='all' ? 'كل الفترات' : S.repView==='30' ? `آخر 30 يوماً (${fmtDateShort(from)} – ${fmtDateShort(to)})` : `هذا الشهر (${fmtDateShort(from)} – ${fmtDateShort(to)})`;
+  return vHead('التقارير', `أداء النشاط بالأرقام: ${label}.`,
+    `<div class="seg noprint" role="group" aria-label="فترة التقرير">${[['month','هذا الشهر'],['30','30 يوماً'],['all','الكل']].map(([k,l]) => `<button data-act="repview" data-v="${k}" aria-pressed="${S.repView===k}">${l}</button>`).join('')}</div><button class="btn sm noprint" data-act="print">${ic('print')} طباعة</button>`)
+  + `<div class="grid g4">
+      <div class="card stat"><b class="num" style="direction:rtl">${live.length}</b><span>مواعيد مؤكدة</span><small>${cancelled} ملغاة</small></div>
+      <div class="card stat"><b class="num" style="direction:rtl">${reqs.length}</b><span>طلبات حجز من البوابة</span><small>${rc('pending')} بانتظار القرار</small></div>
+      <div class="card stat"><b class="num" style="direction:rtl">${rate==null?'—':rate+'%'}</b><span>نسبة التأكيد</span><small>${rc('confirmed')} مؤكد · ${rc('declined')} معتذر عنه</small></div>
+      <div class="card stat"><b class="num" style="direction:rtl">${fmtN(revenue)}${cur?` <span class="small">${esc(cur)}</span>`:''}</b><span>الإيراد المتوقع</span><small>${newClients} عميل جديد</small></div>
+    </div>`
+  + `<div class="grid g2" style="margin-top:14px">
+      <div class="card"><h2 style="margin-top:0">المواعيد حسب الخدمة</h2>${bars(Object.entries(bySvc).sort((a,b) => b[1]-a[1]).map(([k,v]) => [k, v, priceOf(k) ? fmtN(priceOf(k)*v) + (cur?' '+cur:'') : '']))}</div>
+      <div class="card"><h2 style="margin-top:0">المواعيد حسب اليوم</h2>${bars(byDay)}</div>
+      <div class="card"><h2 style="margin-top:0">مراحل العملاء (الكل)</h2>${bars(stages)}</div>
+      <div class="card"><h2 style="margin-top:0">مصادر العملاء الجدد</h2>${bars(Object.entries(bySrc).sort((a,b) => b[1]-a[1]))}</div>
+    </div>`
+  + `<div class="sec noprint"><h2>تصدير البيانات</h2><div class="card grid" style="gap:10px"><div class="small muted">ملفات CSV تفتح مباشرة في Excel وGoogle Sheets بالعربية، لكل البيانات دون تقييد بالفترة.</div>
+      <div class="toolbar"><button class="btn" data-act="export" data-k="clients">${ic('down')} العملاء (${S.clients.length})</button><button class="btn" data-act="export" data-k="appts">${ic('down')} المواعيد (${S.appts.length})</button><button class="btn" data-act="export" data-k="requests">${ic('down')} طلبات الحجز</button></div></div></div>`;
+}
+function exportCsv(k){
+  const t = riyadhNow().date; let rows;
+  if(k==='clients') rows = [['الاسم','الجوال','البريد','الجهة','الاحتياج','المصدر','المرحلة','تاريخ التسجيل'], ...S.clients.slice().sort(byNew).map(c => [c.name, c.phone, c.email, c.company, c.need, c.source, c.stage||'جديد', day10(c.createdAt)])];
+  else if(k==='appts') rows = [['التاريخ','الوقت','الخدمة','العميل','الجوال','المدة (دقيقة)','الحالة','المصدر','السعر','ملاحظة'], ...S.appts.slice().sort(byWhen).map(a => [a.date, a.time, a.title, a.clientName, a.phone, a.duration, (STATUS[a.status]||[a.status])[0], a.source, priceOf(a.title)||'', a.note])];
+  else { rows = [['تاريخ الطلب','العميل','الجوال','البريد','الخدمة','الموعد المطلوب','الوقت','الحالة','ملاحظة']]; for(const p of S.portal) for(const b of (p.bookings||[])) rows.push([day10(b.createdAt), p.profile?.name, p.profile?.phone, p.profile?.email, b.service, b.date, b.time, (STATUS[b.status]||[b.status])[0], b.note]); }
+  download(`sanad-${k}-${t}.csv`, toCsv(rows), 'text/csv;charset=utf-8');
+  logOp('تصدير بيانات', `${k} · ${rows.length-1} سجل`, 'المدير');
+  toast(`نُزّل الملف: ${rows.length-1} سجل`);
+}
+const day10 = iso => String(iso||'').slice(0,10);
 function vMemory(){
   return vHead('الذاكرة الدائمة', 'ما يتذكره سند عنك وعن نشاطك في كل محادثة. يضيف إليها تلقائياً حين تذكر تفضيلاً أو قراراً، ويمكنك التعديل.')
   + `<form class="toolbar" id="memform"><input class="i" id="mem-in" name="fact" placeholder="مثال: لا مواعيد قبل 10:00 يوم الأحد" style="flex:1;min-width:220px" required aria-label="حقيقة جديدة"><button class="btn pri" type="submit">${ic('plus')} أضف</button></form>`
@@ -956,8 +1060,11 @@ function vBook(){
 function nextWorkday(d){ const st = site(); for(let i=0;i<14;i++){ const x = addDays(d,i); if(st.days.includes(weekday(x)) && freeSlots(x, st.slot).length) return x; } return d; }
 function vMine(){
   const list = myDoc().bookings.slice().sort((a,b) => (b.date+b.time).localeCompare(a.date+a.time));
-  return vHead('حجوزاتي', 'حالة كل طلب تتحدث مباشرة عند قرار الفريق.')
-  + `<div class="list">${list.length ? list.map(b => `<div class="row"><div class="body"><h3>${esc(b.service)}</h3><div class="meta"><span>${fmtDate(b.date)}</span><span class="time">${esc(b.time)}</span><span>${b.duration} دقيقة</span></div>${b.reason?`<div class="small muted">${esc(b.reason)}</div>`:''}</div><div class="acts">${pill(b.status)}${b.status==='pending'?`<button class="btn sm danger" data-act="cancelmine" data-id="${b.id}">إلغاء الطلب</button>`:''}</div></div>`).join('') : `<div class="empty">لا طلبات بعد. <button class="btn sm" data-tab="book">احجز موعدك الأول</button></div>`}</div>`;
+  const st = site(); const today = riyadhNow().date; const fresh = S.fresh || new Set();
+  const canAlert = 'Notification' in window && Notification.permission==='default';
+  const wa = b => st.phone ? `https://wa.me/${phoneDigits(st.phone)}?text=${encodeURIComponent(`مرحباً، بخصوص موعدي «${b.service}» يوم ${fmtDate(b.date)} الساعة ${b.time}: `)}` : '';
+  return vHead('حجوزاتي', 'حالة كل طلب تتحدث مباشرة عند قرار الفريق، ويصلك تنبيه فوري بكل تحديث.', canAlert ? `<button class="btn sm" data-act="alerts">${ic('bell')} فعّل التنبيهات</button>` : '')
+  + `<div class="list">${list.length ? list.map(b => `<div class="row" data-bid="${b.id}"><div class="body"><h3>${esc(b.service)} ${fresh.has(b.id)?'<span class="pill new">تحديث جديد</span>':''}</h3><div class="meta"><span>${fmtDate(b.date)}</span><span class="time">${esc(b.time)}</span><span>${b.duration} دقيقة</span></div>${b.reason?`<div class="small muted">${esc(b.reason)}</div>`:''}${fresh.has(b.id)&&statusNote(b)?`<div class="small">${esc(statusNote(b))}</div>`:''}</div><div class="acts">${pill(b.status)}${b.status==='pending'?`<button class="btn sm danger" data-act="cancelmine" data-id="${b.id}">إلغاء الطلب</button>`:''}${b.status==='confirmed'&&b.date>=today?`<button class="btn sm" data-act="ics" data-id="${b.id}">${ic('cal')} أضف إلى التقويم</button>${wa(b)?`<a class="btn sm" href="${esc(wa(b))}" target="_blank" rel="noopener">${ic('send')} تواصل بخصوصه</a>`:''}`:''}${b.status==='declined'?`<button class="btn sm pri" data-act="gobook" data-svc="${esc(b.service)}">اختر موعداً آخر</button>`:''}</div></div>`).join('') : `<div class="empty">لا طلبات بعد. <button class="btn sm" data-tab="book">احجز موعدك الأول</button></div>`}</div>`;
 }
 function vProfile(){
   const me = myDoc().profile;
@@ -991,7 +1098,7 @@ const clearDirty = f => { if(f) f.querySelectorAll('[id]').forEach(el => dirty.d
 async function guarded(fn, ok, form){ try{ await fn(); clearDirty(form); if(ok) toast(ok); }catch(e){ toast(errText(e),'bad'); } finally { render(); } }
 document.addEventListener('click', async e => {
   const t = e.target.closest('[data-tab],[data-act]'); if(!t) return;
-  if(t.dataset.tab){ S.tab = t.dataset.tab; S.sheet = false; if(t.dataset.tab!=='clients') S.clientPrefill = null; render(); const m = document.querySelector('.main'); if(m && S.tab!=='chat') m.scrollTop = 0; return; }
+  if(t.dataset.tab){ if(t.dataset.tab!=='mine') S.fresh = null; S.tab = t.dataset.tab; S.sheet = false; if(t.dataset.tab!=='clients') S.clientPrefill = null; render(); const m = document.querySelector('.main'); if(m && S.tab!=='chat') m.scrollTop = 0; return; }
   const a = t.dataset.act, id = t.dataset.id;
   if(a==='closesheet'){ if(e.target===t){ S.sheet = false; render(); } return; }
   if(a==='more'){ S.sheet = true; render(); return; }
@@ -1015,8 +1122,8 @@ document.addEventListener('click', async e => {
   if(a==='delroutine'){ guarded(() => col('routines').doc(id).delete(), 'حُذف الروتين'); return; }
   if(a==='delmem'){ const m = S.memory.find(x => x.id===id); guarded(async () => { await col('memory').doc(id).delete(); logOp('حذف من الذاكرة', m?.fact, 'المدير'); }, 'حُذفت من الذاكرة'); return; }
   if(a==='cancelappt'){ if(t.dataset.sure){ guarded(() => cancelAppt(id), 'أُلغي الموعد'); } else { t.dataset.sure = '1'; t.textContent = 'تأكيد الإلغاء'; } return; }
-  if(a==='confirmreq'){ t.disabled = true; guarded(() => confirmRequest(t.dataset.uid, t.dataset.bid), 'أُكّد الحجز وأُضيف للمواعيد'); return; }
-  if(a==='declinereq'){ guarded(() => declineRequest(t.dataset.uid, t.dataset.bid, 'نعتذر، الموعد غير متاح. نرجو اختيار وقت آخر.'), 'أُبلغ العميل بالاعتذار'); return; }
+  if(a==='confirmreq'){ t.disabled = true; guarded(async () => { const d = await confirmRequest(t.dataset.uid, t.dataset.bid); toast(d ? 'أُكّد الحجز، ورسالة التأكيد للعميل جاهزة في الموافقات' : 'أُكّد الحجز وأُضيف للمواعيد'); }); return; }
+  if(a==='declinereq'){ guarded(async () => { const d = await declineRequest(t.dataset.uid, t.dataset.bid, 'نعتذر، الموعد غير متاح. نرجو اختيار وقت آخر.'); toast(d ? 'أُبلغ العميل، ورسالة الاعتذار جاهزة في الموافقات' : 'أُبلغ العميل بالاعتذار'); }); return; }
   if(a==='approve'){ const body = S.drafts[id]; guarded(async () => { await col('approvals').doc(id).update({ status:'approved', body: body ?? S.approvals.find(x=>x.id===id).body, decidedAt:nowISO() }); delete S.drafts[id]; logOp('اعتماد رسالة', S.approvals.find(x=>x.id===id)?.to, 'المدير'); }, 'اعتُمدت الرسالة. أرسلها بضغطة من البطاقة'); return; }
   if(a==='reject'){ guarded(async () => { await col('approvals').doc(id).update({ status:'rejected', decidedAt:nowISO() }); logOp('رفض رسالة', S.approvals.find(x=>x.id===id)?.to, 'المدير'); }, 'رُفضت الرسالة'); return; }
   if(a==='marksent'){ guarded(async () => { await col('approvals').doc(id).update({ status:'sent', sentAt:nowISO() }); logOp('إرسال رسالة معتمدة', S.approvals.find(x=>x.id===id)?.to, 'المدير'); }, 'سُجّلت كمرسلة'); return; }
@@ -1033,6 +1140,11 @@ document.addEventListener('click', async e => {
   }
   if(a==='askclient'){ const c = S.clients.find(x => x.id===id); S.tab = 'chat'; render(); runAgent(`اكتب رسالة متابعة مهنية قصيرة للعميل ${c.name} (${c.phone||c.email}) بخصوص: ${c.need||'اهتمامه بخدماتنا'}. استخدم ${c.phone?'واتساب':'البريد'} وضعها للموافقة.`); return; }
   if(a==='apptview'){ S.apptView = t.dataset.v; render(); return; }
+  if(a==='repview'){ S.repView = t.dataset.v; render(); return; }
+  if(a==='print'){ window.print(); return; }
+  if(a==='export'){ exportCsv(t.dataset.k); return; }
+  if(a==='ics'){ const b = myDoc().bookings.find(x => x.id===id); if(b){ download(`sanad-${b.date}-${b.time.replace(':','')}.ics`, icsFor(b), 'text/calendar;charset=utf-8'); toast('نُزّل ملف الموعد. افتحه لإضافته إلى تقويمك'); } return; }
+  if(a==='alerts'){ try{ Notification.requestPermission().then(p => { toast(p==='granted' ? 'فُعّلت التنبيهات على هذا الجهاز' : 'لم تُفعّل التنبيهات. يمكنك تفعيلها من إعدادات المتصفح'); render(); }); }catch{ toast('المتصفح لا يدعم التنبيهات'); } return; }
   if(a==='pickslot'){ S.booking.time = t.dataset.t; render(); return; }
   if(a==='cancelmine'){ guarded(() => cancelMyBooking(id), 'أُلغي الطلب'); return; }
   if(a==='preview'){ S.preview = t.dataset.r; S.role = t.dataset.r; S.tab = null; S.booking = {}; loadChat(); render(); toast(`تعرض التطبيق الآن كـ${ROLE_NAME[S.role]}`); return; }
@@ -1107,7 +1219,7 @@ async function boot(){
       watchCol(db.collection('portal'), 'portal');
       watchDoc(db.doc(`${OPS}/log/${riyadhNow().date}`), d => { S.logToday = d ? { day:d.day, entries:d.entries||[] } : { day:riyadhNow().date, entries:[] }; });
     }
-    if(S.uid && role!=='visitor') watchDoc(db.doc(`portal/${S.uid}`), d => { S.myPortal = d; });
+    if(S.uid && role!=='visitor') watchDoc(db.doc(`portal/${S.uid}`), d => { notifyChanges(S.myPortal, d); S.myPortal = d; });
   }
   render();
 }
