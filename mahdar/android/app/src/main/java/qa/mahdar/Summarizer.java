@@ -208,7 +208,7 @@ public final class Summarizer {
             JSONObject s = tr.optJSONObject(i);
             String t = s.optString("t");
             if (DECISION.matcher(t).find() && decisions.length() < 10) decisions.put(line(s));
-            else if (ACTION.matcher(t).find() && actions.length() < 12) {
+            else if (ACTION.matcher(t).find() && !t.contains("?") && !t.contains("؟") && !t.startsWith("نعم") && actions.length() < 12) {
                 java.util.regex.Matcher m = DUE.matcher(t);
                 java.util.regex.Matcher ow = OWNER.matcher(t);
                 String owner = ow.find() ? (ow.group(1) != null ? ow.group(1) : ow.group(2)) : "";
