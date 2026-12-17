@@ -112,3 +112,21 @@ body.no-scroll{overflow:hidden}
   .menu-btn{padding:5px 8px;font-size:.78rem}
   #bqCurBtn{font-size:.78rem!important}
 }
+/* 17/12/2026 · شريحة «أنت في» (جوال) + أهداف لمس أكبر داخل الأقسام */
+#bqChip{position:fixed;inset-inline:0;margin-inline:auto;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:19;width:max-content;max-width:calc(100% - 150px);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:inherit;font-size:.86rem;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:999px;box-shadow:0 6px 20px rgba(20,32,42,.18);overflow:hidden;cursor:pointer}
+#bqChip[hidden]{display:none}
+#bqChip .cp-bar{position:absolute;inset:auto 0 0 0;height:3px;background:var(--copper-soft)}
+#bqChip .cp-bar i{display:block;height:100%;width:0;background:var(--copper)}
+#bqChip .cp-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bqChip .cp-p{color:var(--muted);font-variant-numeric:tabular-nums;direction:ltr}
+#bqChip .cp-ic{color:var(--copper)}
+@media (min-width:761px){#bqChip{display:none!important}}
+@media print{#bqChip{display:none!important}}
+@media (pointer:coarse){
+ main a:not(.btn):not(.nav-cta),section a:not(.btn):not(.nav-cta),footer a{display:inline-block;padding-block:8px;min-height:40px;box-sizing:border-box}
+ summary{min-height:44px;display:flex;align-items:center}
+ input[type=checkbox],input[type=radio]{width:22px;height:22px}
+ .brand{min-height:40px;display:inline-flex;align-items:center}
+ .acct-pill,.menu-btn{min-height:40px}
+ #madad button{min-height:40px}
+}
