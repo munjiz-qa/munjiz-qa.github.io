@@ -185,4 +185,39 @@ public final class Store {
                 && get(c, "llm_base").equals(get(c, "stt_base"))) k = sttKey(c);
         return k;
     }
+
+    // ---- user state kept apart from meta.json, so background processing never overwrites it
+    private static SharedPreferences user(Context c) { return c.getSharedPreferences("mahdar_user", Context.MODE_PRIVATE); }
+
+    public static boolean fav(Context c, String id) { return user(c).getBoolean("fav_" + id, false); }
+
+    public static void setFav(Context c, String id, boolean v) { user(c).edit().putBoolean("fav_" + id, v).apply(); }
+
+    public static java.util.Set<Integer> done(Context c, String id) {
+        java.util.Set<Integer> out = new java.util.HashSet<>();
+        for (String x : user(c).getString("done_" + id, "").split(","))
+            if (!x.isEmpty()) try { out.add(Integer.parseInt(x)); } catch (NumberFormatException ignored) { }
+        return out;
+    }
+
+    public static void setDone(Context c, String id, int index, boolean v) {
+        java.util.Set<Integer> s = done(c, id);
+        if (v) s.add(index); else s.remove(index);
+        StringBuilder b = new StringBuilder();
+        for (Integer x : s) b.append(b.length() == 0 ? "" : ",").append(x);
+        user(c).edit().putString("done_" + id, b.toString()).apply();
+    }
+
+    /** Changes whenever favourites or task states change, for cheap UI refresh checks. */
+    public static int userVersion(Context c) { return user(c).getAll().hashCode(); }
+
+    public static long usedBytes(Context c) { return size(root(c)); }
+
+    private static long size(File f) {
+        if (f.isFile()) return f.length();
+        long t = 0;
+        File[] k = f.listFiles();
+        if (k != null) for (File x : k) t += size(x);
+        return t;
+    }
 }

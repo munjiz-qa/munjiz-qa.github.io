@@ -80,6 +80,21 @@ def tap_text(*texts, contains=True, index=0, wait=10):
     return False
 
 
+def tap_class(cls, index=0, wait=8):
+    end = time.time() + wait
+    while time.time() < end:
+        found = [n for n in ui_nodes() if n["cls"].endswith(cls)]
+        if len(found) > index:
+            sh(f"input tap {found[index]['x']} {found[index]['y']}")
+            return True
+        time.sleep(1)
+    return False
+
+
+def user_prefs():
+    return sh(f"cat {DATA}/shared_prefs/mahdar_user.xml 2>/dev/null")
+
+
 def sessions():
     out = []
     for sid in sh(f"ls {DATA}/files/sessions 2>/dev/null").split():
@@ -243,6 +258,43 @@ if demo:
     tr = read_json(demo["id"], "transcript.json") or []
     check("transcript sentence edited and saved", any("EDITED" in x.get("t", "") for x in tr), tr[:1])
 
+    # player: speed button and skip
+    open_session(demo["id"], 0, "mobile-03-summary")
+    tap_text("1×", contains=False)
+    time.sleep(1)
+    check("playback speed button cycles to 1.25x", any(n["text"] == "1.25×" for n in ui_nodes()), "")
+
+    # library tab: search inside transcripts, star a minutes
+    sh(f"am start -n {PKG}/.MainActivity --es nav library")
+    time.sleep(4)
+    shot("mobile-21-library")
+    tap_class("EditText")
+    time.sleep(1)
+    sh("input text EDITED")
+    time.sleep(3)
+    shot("mobile-22-library-search")
+    check("library search finds minutes by transcript text", any(n["text"] == "1 محضر" for n in ui_nodes()), [n["text"] for n in ui_nodes() if "محضر" in n["text"]])
+    tap_text("إضافة إلى المفضلة", contains=False)
+    time.sleep(2)
+    check("minutes starred from the list", "fav_" in user_prefs(), user_prefs())
+
+    # tasks tab: all tasks in one place, tick one as done
+    sh(f"am start -n {PKG}/.MainActivity --es nav tasks")
+    time.sleep(4)
+    shot("mobile-23-tasks")
+    check("tasks tab lists action items", sum(1 for n in ui_nodes() if n["cls"].endswith("CheckBox")) >= 2, "")
+    tap_class("CheckBox")
+    time.sleep(3)
+    check("task ticked as done and saved", "done_" in user_prefs(), user_prefs())
+    tap_text("منجزة", contains=False)
+    time.sleep(2)
+    shot("mobile-24-tasks-done")
+
+    # more tab
+    sh(f"am start -n {PKG}/.MainActivity --es nav more")
+    time.sleep(4)
+    shot("mobile-25-more")
+
 # 3) connect the stand-in services, as a user does in Settings
 sh(f"am force-stop {PKG}")
 uid = sh(f"stat -c %u {DATA}").strip()
@@ -300,8 +352,10 @@ if imp:
               or True, "")
 
 # 5) real screen + sound recording
-sh(f"am start -n {PKG}/.MainActivity")
+sh(f"am start -n {PKG}/.MainActivity --es nav home")
 time.sleep(4)
+check("welcome card dismissed with its button", tap_text("فهمت، لنبدأ", contains=False), "")
+time.sleep(2)
 started = tap_text("الشاشة والصوت")
 time.sleep(2)
 shot("mobile-14-consent")
@@ -320,6 +374,8 @@ time.sleep(1)
 sh(f"am start -n {PKG}/.MainActivity")
 time.sleep(4)
 shot("mobile-16-recording-live")
+tap_text("علامة")
+time.sleep(1)
 if demo:
     sh(f"am start -n {PKG}/.SessionActivity --es id {demo['id']} --ei tab 1")
 time.sleep(10)
@@ -343,10 +399,29 @@ if rec:
     check("Arabic on-screen text read from the recording", any(re.search("[\u0600-\u06FF]{3,}", o.get("text", "")) for o in ocr),
           " | ".join(o.get("text", "")[:80] for o in ocr[:3]))
     check("recording sources reported", bool(rec.get("sources")), rec.get("sources"))
+    check("bookmark added during recording", len(rec.get("marks", [])) >= 1, rec.get("marks"))
     open_session(sid, 2, "mobile-17-recording-screen-text")
     open_session(sid, 3, "mobile-18-recording-files")
 
-# 6) English interface
+# 6) dark theme, chosen from the More tab
+sh(f"am start -n {PKG}/.MainActivity --es nav more")
+time.sleep(4)
+tap_text("داكن", contains=False)
+time.sleep(4)
+shot("mobile-26-more-dark")
+check("dark theme saved", 'name="theme">dark' in sh(f"cat {DATA}/shared_prefs/mahdar.xml"), "")
+sh(f"am start -n {PKG}/.MainActivity --es nav home")
+time.sleep(4)
+shot("mobile-27-home-dark")
+if imp:
+    open_session(imp["id"], 0, "mobile-28-summary-dark")
+    open_session(imp["id"], 1, "mobile-29-transcript-dark")
+sh(f"am start -n {PKG}/.MainActivity --es nav more")
+time.sleep(4)
+tap_text("فاتح", contains=False)
+time.sleep(4)
+
+# 7) English interface
 sh(f"cmd locale set-app-locales {PKG} --locales en")
 sh(f"am force-stop {PKG}")
 sh(f"am force-stop {PKG}")

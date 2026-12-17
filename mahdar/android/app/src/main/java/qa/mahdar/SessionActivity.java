@@ -52,40 +52,92 @@ public class SessionActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle b) {
-        super.onCreate(b);
         T.init(this);
+        UI.setup(this);
+        super.onCreate(b);
         id = getIntent().getStringExtra("id");
         if (b != null) tab = b.getInt("tab", 0);
         if (getIntent().hasExtra("tab")) tab = getIntent().getIntExtra("tab", 0);
         dir = Store.dir(this, id);
+        try { trSize = Float.parseFloat(Store.get(this, "tr_size")); } catch (Exception ignored) { }
         LinearLayout root = UI.col(this);
         setContentView(root);
 
         LinearLayout top = UI.row(this);
-        top.setBackgroundColor(UI.INK);
-        top.setPadding(UI.dp(this, 8), UI.dp(this, 10), UI.dp(this, 12), UI.dp(this, 10));
-        Button back = UI.button(this, T.ar() ? "→" : "←", UI.INK, 0xFFFFFFFF);
-        back.setContentDescription(T.s("رجوع", "Back"));
+        top.setBackground(UI.gradient(this, UI.HERO, UI.HERO2, 0));
+        top.setPadding(UI.dp(this, 8), UI.dp(this, 10), UI.dp(this, 8), UI.dp(this, 10));
+        TextView back = UI.icon(this, T.ar() ? "→" : "←", T.s("رجوع", "Back"), 0x22FFFFFF, 0xFFFFFFFF);
         back.setOnClickListener(v -> finish());
-        top.addView(back, new LinearLayout.LayoutParams(UI.dp(this, 52), UI.dp(this, 48)));
-        titleView = UI.text(this, "", 17, 0xFFFFFFFF, true);
+        top.addView(back);
+        titleView = UI.text(this, "", 16.5f, 0xFFFFFFFF, true);
         titleView.setMaxLines(2);
+        titleView.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        titleView.setPadding(UI.dp(this, 10), 0, UI.dp(this, 6), 0);
         titleView.setOnClickListener(v -> rename());
         top.addView(titleView, UI.weight(1));
+        starView = UI.icon(this, "☆", T.s("المفضلة", "Star"), 0x22FFFFFF, 0xFFFFFFFF);
+        starView.setOnClickListener(v -> { Store.setFav(this, id, !Store.fav(this, id)); paintStar(); });
+        top.addView(starView);
+        top.addView(UI.gap(this, 6));
+        TextView shareTop = UI.icon(this, "⇪", T.s("مشاركة الملخص", "Share summary"), 0x22FFFFFF, 0xFFFFFFFF);
+        shareTop.setOnClickListener(v -> Act.shareText(this, meta.optString("title"), Act.summaryText(this, id)));
+        top.addView(shareTop);
+        top.addView(UI.gap(this, 6));
+        TextView more = UI.icon(this, "⋮", T.s("خيارات", "Options"), 0x22FFFFFF, 0xFFFFFFFF);
+        more.setOnClickListener(this::menu);
+        top.addView(more);
         root.addView(top);
 
         root.addView(playerBar());
         tabs = UI.row(this);
-        tabs.setPadding(UI.dp(this, 8), UI.dp(this, 8), UI.dp(this, 8), 0);
-        root.addView(tabs);
+        root.addView(tabs, UI.margins(this, 12, 10, 12, 2));
         statusBox = UI.col(this);
         statusBox.setPadding(UI.dp(this, 12), 0, UI.dp(this, 12), 0);
         root.addView(statusBox);
         body = UI.col(this);
         root.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         load();
+        paintStar();
         render();
         poll();
+    }
+
+    private TextView starView;
+
+    private void paintStar() {
+        boolean f = Store.fav(this, id);
+        starView.setText(f ? "★" : "☆");
+        starView.setTextColor(f ? 0xFFF2B01E : 0xFFFFFFFF);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (UI.changed(this)) recreate();
+    }
+
+    private void menu(View anchor) {
+        android.widget.PopupMenu pm = new android.widget.PopupMenu(this, anchor);
+        pm.getMenu().add(0, 1, 0, T.s("مشاركة الملخص نصًا", "Share summary as text"));
+        pm.getMenu().add(0, 2, 1, T.s("مشاركة PDF", "Share PDF"));
+        pm.getMenu().add(0, 3, 2, T.s("نسخ الملخص", "Copy summary"));
+        pm.getMenu().add(0, 4, 3, T.s("نسخ النص كاملًا", "Copy full transcript"));
+        pm.getMenu().add(0, 5, 4, T.s("إعادة التسمية", "Rename"));
+        pm.getMenu().add(0, 6, 5, T.s("إعادة التلخيص", "Re-summarize"));
+        pm.getMenu().add(0, 7, 6, T.s("حذف", "Delete"));
+        pm.setOnMenuItemClickListener(it -> {
+            switch (it.getItemId()) {
+                case 1: Act.shareText(this, meta.optString("title"), Act.summaryText(this, id)); break;
+                case 2: export("pdf", true); break;
+                case 3: Act.copy(this, "minutes", Act.summaryText(this, id)); break;
+                case 4: Act.copy(this, "transcript", Act.transcriptText(this, id)); break;
+                case 5: rename(); break;
+                case 6: ProcessService.enqueue(this, id, "summary"); toast(T.s("يُعاد إعداد الملخص…", "Re-summarizing…")); break;
+                default: releasePlayer(); Act.delete(this, id, this::finish);
+            }
+            return true;
+        });
+        pm.show();
     }
 
     @Override
@@ -155,15 +207,16 @@ public class SessionActivity extends Activity {
         renderStatus();
         tabs.removeAllViews();
         String[] names = {T.s("الملخص", "Summary"), T.s("النص", "Transcript"), T.s("الشاشة", "Screen"), T.s("الملفات", "Files")};
+        tabs.setBackground(UI.round(UI.TEAL_SOFT, UI.dp(this, 22)));
+        tabs.setPadding(UI.dp(this, 4), UI.dp(this, 4), UI.dp(this, 4), UI.dp(this, 4));
         for (int i = 0; i < names.length; i++) {
             final int k = i;
-            Button t = UI.button(this, names[i], i == tab ? UI.TEAL : UI.TEAL_SOFT, i == tab ? 0xFFFFFFFF : UI.TEAL);
-            t.setTextSize(14);
+            TextView t = UI.text(this, names[i], 13.5f, i == tab ? 0xFFFFFFFF : UI.TEAL, true);
+            t.setGravity(Gravity.CENTER);
+            t.setPadding(0, UI.dp(this, 9), 0, UI.dp(this, 9));
+            UI.tappable(t, i == tab ? UI.TEAL : UI.TEAL_SOFT, UI.dp(this, 18));
             t.setOnClickListener(v -> { tab = k; render(); });
-            LinearLayout.LayoutParams lp = UI.weight(1);
-            lp.setMarginStart(UI.dp(this, 3));
-            lp.setMarginEnd(UI.dp(this, 3));
-            tabs.addView(t, lp);
+            tabs.addView(t, UI.weight(1));
         }
         body.removeAllViews();
         switch (tab) {
@@ -198,7 +251,7 @@ public class SessionActivity extends Activity {
         r.addView(UI.text(this, T.date(meta.optLong("created")) + "  ·  " + T.time(meta.optDouble("duration"))
                 + "  ·  " + meta.optInt("sentences", transcript.length()) + T.s(" جملة", " sentences"), 12.5f, UI.TEAL, true), UI.weight(1));
         r.addView(UI.chip(this, "ai".equals(summary.optString("engine")) ? T.s("ملخص ذكي", "Smart summary") : T.s("ملخص على الجهاز", "On-device"),
-                0xFFFFFFFF, UI.TEAL));
+                UI.CARD, UI.TEAL));
         head.addView(r);
         String ov = summary.optString("overview");
         if (!ov.isEmpty()) head.addView(UI.text(this, ov, 15, UI.INK, false), UI.margins(this, 0, 8, 0, 0));
@@ -212,13 +265,19 @@ public class SessionActivity extends Activity {
             LinearLayout c = UI.card(this);
             c.addView(UI.title(this, "📝 " + T.s("المهام المطلوبة", "Action items")));
             boolean ar = T.ar();
+            java.util.Set<Integer> done = Store.done(this, id);
             for (int i = 0; i < acts.length(); i++) {
                 Object o = acts.opt(i);
+                final int idx = i;
                 LinearLayout row = UI.row(this);
                 row.setGravity(Gravity.TOP);
-                row.addView(UI.text(this, "☐", 18, UI.CORAL, true));
+                android.widget.CheckBox cb = new android.widget.CheckBox(this);
+                cb.setChecked(done.contains(i));
+                cb.setContentDescription(T.s("تم الإنجاز", "Done"));
+                cb.setOnCheckedChangeListener((x, on) -> Store.setDone(this, id, idx, on));
+                row.addView(cb);
                 LinearLayout txt = UI.col(this);
-                txt.setPadding(UI.dp(this, 8), 0, 0, 0);
+                txt.setPadding(UI.dp(this, 4), UI.dp(this, 6), 0, 0);
                 if (o instanceof JSONObject) {
                     JSONObject a = (JSONObject) o;
                     txt.addView(withTime(a.optString("task") + (a.optString("t").isEmpty() ? "" : " [" + a.optString("t") + "]"), 14.5f, UI.INK, false));
@@ -235,14 +294,32 @@ public class SessionActivity extends Activity {
         section(l, "❓ " + T.s("أسئلة مفتوحة", "Open questions"), summary.optJSONArray("questions"), false);
         section(l, "➡️ " + T.s("الخطوات التالية", "Next steps"), summary.optJSONArray("next_steps"), false);
         section(l, "🖥 " + T.s("من محتوى الشاشة", "From the screen"), summary.optJSONArray("screen"), false);
+        JSONArray marks = meta.optJSONArray("marks");
+        if (marks != null && marks.length() > 0) {
+            LinearLayout c = UI.card(this);
+            c.addView(UI.title(this, "📍 " + T.s("علاماتك أثناء التسجيل", "Your marks")));
+            LinearLayout r2 = UI.row(this);
+            for (int i = 0; i < marks.length(); i++) {
+                double t = marks.optJSONObject(i).optDouble("t");
+                TextView chip = UI.pill(this, "▶ " + T.time(t), false);
+                chip.setTextDirection(View.TEXT_DIRECTION_LTR);
+                chip.setOnClickListener(v -> playAt(Math.max(0, t - 5)));
+                r2.addView(chip);
+                r2.addView(UI.gap(this, 6));
+            }
+            android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
+            hs.addView(r2);
+            c.addView(hs);
+            l.addView(c);
+        }
         if (!meta.optString("summary_error").isEmpty())
             l.addView(UI.text(this, T.s("تعذّر التلخيص الذكي فعُرض ملخص الجهاز: ", "Smart summary failed, showing on-device: ") + meta.optString("summary_error"), 12, UI.CORAL, false));
 
         LinearLayout btns = UI.row(this);
-        Button copy = UI.soft(this, T.s("نسخ الملخص", "Copy"));
+        Button copy = UI.soft(this, T.s("نسخ", "Copy"));
         copy.setOnClickListener(v -> copySummary());
-        Button redo = UI.soft(this, T.s("إعادة التلخيص", "Re-summarize"));
-        redo.setOnClickListener(v -> { ProcessService.enqueue(this, id, "summary"); toast(T.s("يُعاد إعداد الملخص…", "Re-summarizing…")); });
+        Button redo = UI.soft(this, T.s("مشاركة نص", "Share text"));
+        redo.setOnClickListener(v -> Act.shareText(this, meta.optString("title"), Act.summaryText(this, id)));
         Button share = UI.primary(this, T.s("مشاركة PDF", "Share PDF"));
         share.setOnClickListener(v -> export("pdf", true));
         btns.addView(copy, UI.weight(1));
@@ -289,18 +366,14 @@ public class SessionActivity extends Activity {
     }
 
     private void copySummary() {
-        StringBuilder sb = new StringBuilder(meta.optString("title")).append("\n\n");
-        for (Exporter.Block b : Exporter.blocks(this, meta, summary, transcript, ocr, false)) {
-            if ("h1".equals(b.kind)) continue;
-            sb.append("li".equals(b.kind) ? "• " : "h2".equals(b.kind) ? "\n" : "").append(b.text).append('\n');
-        }
-        ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("minutes", sb.toString()));
-        toast(T.s("نُسخ الملخص", "Copied"));
+        Act.copy(this, "minutes", Act.summaryText(this, id));
     }
 
     // ---------------- transcript ----------------
 
     private final List<Integer> visible = new ArrayList<>();
+    private ListView transcriptList;
+    private float trSize = 15;
 
     private void renderTranscript() {
         LinearLayout l = UI.col(this);
@@ -316,9 +389,24 @@ public class SessionActivity extends Activity {
         EditText search = UI.input(this, T.s("ابحث في النص…", "Search the transcript…"), "", false);
         search.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
         l.addView(search);
-        l.addView(UI.text(this, T.s("اضغط التوقيت للاستماع، واضغط الجملة لتعديلها.", "Tap a time to listen, tap a sentence to edit it."), 12, UI.MUTED, false),
-                UI.margins(this, 2, 6, 2, 4));
+        LinearLayout tools = UI.row(this);
+        tools.addView(UI.text(this, transcript.length() + T.s(" جملة · اضغط التوقيت للاستماع والجملة لتعديلها", " sentences · tap a time to listen, a sentence to edit"), 12, UI.MUTED, false), UI.weight(1));
+        TextView smaller = UI.icon(this, "A-", T.s("تصغير الخط", "Smaller text"), UI.TEAL_SOFT, UI.TEAL);
+        smaller.setTextSize(13);
+        smaller.setOnClickListener(v -> { trSize = Math.max(12, trSize - 1); Store.put(this, "tr_size", String.valueOf(trSize)); adapter.notifyDataSetChanged(); });
+        TextView bigger = UI.icon(this, "A+", T.s("تكبير الخط", "Larger text"), UI.TEAL_SOFT, UI.TEAL);
+        bigger.setTextSize(13);
+        bigger.setOnClickListener(v -> { trSize = Math.min(24, trSize + 1); Store.put(this, "tr_size", String.valueOf(trSize)); adapter.notifyDataSetChanged(); });
+        TextView copyAll = UI.icon(this, "⧉", T.s("نسخ النص كاملًا", "Copy full transcript"), UI.TEAL_SOFT, UI.TEAL);
+        copyAll.setOnClickListener(v -> Act.copy(this, "transcript", Act.transcriptText(this, id)));
+        tools.addView(smaller);
+        tools.addView(UI.gap(this, 4));
+        tools.addView(bigger);
+        tools.addView(UI.gap(this, 4));
+        tools.addView(copyAll);
+        l.addView(tools, UI.margins(this, 2, 6, 2, 4));
         ListView lv = new ListView(this);
+        transcriptList = lv;
         lv.setDivider(null);
         adapter = new TranscriptAdapter();
         lv.setAdapter(adapter);
@@ -367,7 +455,7 @@ public class SessionActivity extends Activity {
             time.setOnClickListener(v -> playAt(s.optDouble("s")));
             time.setContentDescription(T.s("استمع من ", "Listen from ") + T.time(s.optDouble("s")));
             row.addView(time);
-            TextView t = UI.text(SessionActivity.this, s.optString("t"), 15, UI.INK, false);
+            TextView t = UI.text(SessionActivity.this, s.optString("t"), trSize, UI.INK, false);
             t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
             t.setPadding(UI.dp(SessionActivity.this, 10), 0, 0, 0);
             t.setOnClickListener(v -> editSentence(idx));
@@ -544,12 +632,27 @@ public class SessionActivity extends Activity {
 
     private View playerBar() {
         LinearLayout bar = UI.row(this);
-        bar.setBackgroundColor(0xFF143B3C);
-        bar.setPadding(UI.dp(this, 10), UI.dp(this, 4), UI.dp(this, 10), UI.dp(this, 6));
-        playBtn = UI.button(this, "▶", 0xFF143B3C, 0xFFFFFFFF);
+        bar.setBackgroundColor(UI.dark ? 0xFF0F1D1D : 0xFF143B3C);
+        bar.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        bar.setPadding(UI.dp(this, 8), UI.dp(this, 6), UI.dp(this, 8), UI.dp(this, 6));
+        TextView back10 = UI.icon(this, "↺10", T.s("رجوع 10 ثوانٍ", "Back 10 seconds"), 0x22FFFFFF, 0xFFFFFFFF);
+        back10.setTextSize(11);
+        back10.setOnClickListener(v -> skip(-10));
+        bar.addView(back10);
+        bar.addView(UI.gap(this, 4));
+        playBtn = UI.button(this, "▶", UI.CORAL, 0xFFFFFFFF);
         playBtn.setContentDescription(T.s("تشغيل", "Play"));
         playBtn.setOnClickListener(v -> togglePlay());
-        bar.addView(playBtn, new LinearLayout.LayoutParams(UI.dp(this, 52), UI.dp(this, 44)));
+        playBtn.setBackground(UI.round(UI.CORAL, UI.dp(this, 22)));
+        playBtn.setMinHeight(0);
+        playBtn.setMinimumHeight(0);
+        playBtn.setPadding(0, 0, 0, 0);
+        bar.addView(playBtn, new LinearLayout.LayoutParams(UI.dp(this, 44), UI.dp(this, 44)));
+        bar.addView(UI.gap(this, 4));
+        TextView fwd10 = UI.icon(this, "10↻", T.s("تقديم 10 ثوانٍ", "Forward 10 seconds"), 0x22FFFFFF, 0xFFFFFFFF);
+        fwd10.setTextSize(11);
+        fwd10.setOnClickListener(v -> skip(10));
+        bar.addView(fwd10);
         seek = new SeekBar(this);
         seek.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -558,9 +661,17 @@ public class SessionActivity extends Activity {
             public void onStopTrackingTouch(SeekBar s) { }
         });
         bar.addView(seek, UI.weight(1));
-        playTime = UI.text(this, "00:00", 13, 0xFFFFFFFF, false);
+        playTime = UI.text(this, "00:00", 12, 0xFFFFFFFF, false);
         playTime.setTextDirection(View.TEXT_DIRECTION_LTR);
         bar.addView(playTime);
+        bar.addView(UI.gap(this, 6));
+        speedBtn = UI.pill(this, "1×", false);
+        speedBtn.setTextColor(0xFFFFFFFF);
+        speedBtn.setBackground(UI.round(0x33FFFFFF, UI.dp(this, 14)));
+        speedBtn.setPadding(UI.dp(this, 10), UI.dp(this, 6), UI.dp(this, 10), UI.dp(this, 6));
+        speedBtn.setContentDescription(T.s("سرعة التشغيل", "Playback speed"));
+        speedBtn.setOnClickListener(v -> cycleSpeed());
+        bar.addView(speedBtn);
         return bar;
     }
 
@@ -592,18 +703,46 @@ public class SessionActivity extends Activity {
         }
     }
 
+    private TextView speedBtn;
+    private float speed = 1f;
+    private static final float[] SPEEDS = {1f, 1.25f, 1.5f, 2f, 0.75f};
+
+    private void cycleSpeed() {
+        int i = 0;
+        for (int k = 0; k < SPEEDS.length; k++) if (SPEEDS[k] == speed) i = k;
+        speed = SPEEDS[(i + 1) % SPEEDS.length];
+        speedBtn.setText((speed == (int) speed ? String.valueOf((int) speed) : String.valueOf(speed)) + "×");
+        if (player != null && player.isPlaying()) applySpeed();
+    }
+
+    private void applySpeed() {
+        try { player.setPlaybackParams(player.getPlaybackParams().setSpeed(speed)); } catch (Exception ignored) { }
+    }
+
+    private void startPlayback() {
+        player.start();
+        if (speed != 1f) applySpeed();
+        playBtn.setText("⏸");
+    }
+
+    private void skip(int sec) {
+        if (!ensurePlayer()) return;
+        int to = Math.max(0, Math.min(player.getDuration(), player.getCurrentPosition() + sec * 1000));
+        player.seekTo(to, MediaPlayer.SEEK_CLOSEST);
+        updatePlayer();
+    }
+
     private void togglePlay() {
         if (!ensurePlayer()) return;
         if (player.isPlaying()) { player.pause(); playBtn.setText("▶"); }
-        else { player.start(); playBtn.setText("⏸"); }
+        else startPlayback();
         updatePlayer();
     }
 
     private void playAt(double sec) {
         if (!ensurePlayer()) return;
         player.seekTo((int) (sec * 1000), MediaPlayer.SEEK_CLOSEST);
-        player.start();
-        playBtn.setText("⏸");
+        startPlayback();
         updatePlayer();
     }
 
@@ -618,7 +757,12 @@ public class SessionActivity extends Activity {
             JSONObject s = transcript.optJSONObject(i);
             if (s.optDouble("s") <= t + 0.05) row = i; else break;
         }
-        if (row != playingRow) { playingRow = row; if (adapter != null) adapter.notifyDataSetChanged(); }
+        if (row != playingRow) {
+            playingRow = row;
+            if (adapter != null) adapter.notifyDataSetChanged();
+            int vis = visible.indexOf(row);
+            if (transcriptList != null && vis >= 0 && player.isPlaying()) transcriptList.smoothScrollToPositionFromTop(vis, UI.dp(this, 60));
+        }
     }
 
     private void releasePlayer() {
@@ -635,22 +779,7 @@ public class SessionActivity extends Activity {
     // ---------------- misc ----------------
 
     private void rename() {
-        EditText e = UI.input(this, "", meta.optString("title"), false);
-        e.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
-        LinearLayout box = UI.col(this);
-        box.setPadding(UI.dp(this, 18), UI.dp(this, 6), UI.dp(this, 18), 0);
-        box.addView(e);
-        new AlertDialog.Builder(this).setTitle(T.s("عنوان المحضر", "Title")).setView(box)
-                .setPositiveButton(T.s("حفظ", "Save"), (d, w) -> {
-                    try {
-                        JSONObject m = Store.meta(this, id);
-                        m.put("title", e.getText().toString().trim());
-                        m.put("title_edited", true);
-                        Store.saveMeta(this, m);
-                        load();
-                    } catch (Exception ignored) { }
-                })
-                .setNegativeButton(T.s("إلغاء", "Cancel"), null).show();
+        Act.rename(this, id, this::load);
     }
 
     private void toast(String s) {

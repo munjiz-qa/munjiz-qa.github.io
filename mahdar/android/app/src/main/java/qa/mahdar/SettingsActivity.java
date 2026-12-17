@@ -29,27 +29,32 @@ public class SettingsActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle b) {
-        super.onCreate(b);
         T.init(this);
+        UI.setup(this);
+        super.onCreate(b);
+        LinearLayout outer = UI.col(this);
+        LinearLayout top = UI.row(this);
+        top.setBackground(UI.gradient(this, UI.HERO, UI.HERO2, 0));
+        top.setPadding(UI.dp(this, 8), UI.dp(this, 10), UI.dp(this, 12), UI.dp(this, 10));
+        TextView back = UI.icon(this, T.ar() ? "→" : "←", T.s("رجوع", "Back"), 0x22FFFFFF, 0xFFFFFFFF);
+        back.setOnClickListener(v -> finish());
+        top.addView(back);
+        TextView tt = UI.text(this, T.s("الإعدادات", "Settings"), 19, 0xFFFFFFFF, true);
+        tt.setPadding(UI.dp(this, 12), 0, 0, 0);
+        top.addView(tt, UI.weight(1));
+        outer.addView(top);
         ScrollView sv = new ScrollView(this);
         root = UI.col(this);
         int p = UI.dp(this, 16);
         root.setPadding(p, p, p, UI.dp(this, 40));
         sv.addView(root);
-        setContentView(sv);
+        outer.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1));
+        setContentView(outer);
         build();
     }
 
     private void build() {
         root.removeAllViews();
-        LinearLayout head = UI.row(this);
-        Button back = UI.soft(this, T.ar() ? "→" : "←");
-        back.setOnClickListener(v -> finish());
-        head.addView(back);
-        TextView t = UI.text(this, T.s("الإعدادات", "Settings"), 22, UI.INK, true);
-        t.setPadding(UI.dp(this, 12), 0, 0, 0);
-        head.addView(t, UI.weight(1));
-        root.addView(head, UI.margins(this, 0, 0, 0, 12));
 
         // ---- interface language
         LinearLayout lg = UI.card(this);
@@ -57,7 +62,7 @@ public class SettingsActivity extends Activity {
         Map<String, String> ui = new LinkedHashMap<>();
         ui.put("ar", "العربية");
         ui.put("en", "English");
-        lg.addView(radios(ui, T.ar() ? "ar" : "en", v -> { Store.put(this, "ui_lang", v); T.init(this); build(); }));
+        lg.addView(radios(ui, T.ar() ? "ar" : "en", v -> { Store.put(this, "ui_lang", v); T.init(this); recreate(); }));
         root.addView(lg);
 
         // ---- transcription
