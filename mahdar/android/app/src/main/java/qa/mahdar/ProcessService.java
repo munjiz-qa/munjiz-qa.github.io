@@ -196,7 +196,7 @@ public class ProcessService extends Service {
     private Notification progressNote(String text, int pct) {
         return new Notification.Builder(this, RecorderService.CHANNEL)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle(T.s("مَحضَر", "Mahdar"))
+                .setContentTitle(T.s("مسجل الهاتف", "Phone Recorder"))
                 .setContentText(text)
                 .setProgress(100, pct, pct == 0)
                 .setOngoing(true)

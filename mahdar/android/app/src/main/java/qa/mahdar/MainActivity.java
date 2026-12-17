@@ -60,7 +60,7 @@ public class MainActivity extends Activity {
         head.addView(logo, new LinearLayout.LayoutParams(UI.dp(this, 52), UI.dp(this, 52)));
         LinearLayout names = UI.col(this);
         names.setPadding(UI.dp(this, 12), 0, UI.dp(this, 12), 0);
-        names.addView(UI.text(this, T.s("مَحضَر", "Mahdar"), 26, UI.INK, true));
+        names.addView(UI.text(this, T.s("مسجل الهاتف", "Phone Recorder"), 26, UI.INK, true));
         names.addView(UI.text(this, T.s("كل اجتماع… محضرٌ جاهز", "Every meeting, minutes ready"), 13, UI.MUTED, false));
         head.addView(names, UI.weight(1));
         Button gear = UI.soft(this, T.s("الإعدادات", "Settings"));
@@ -173,8 +173,8 @@ public class MainActivity extends Activity {
         c.addView(modeTile("audio", T.s("صوت فقط", "Audio only"),
                 T.s("للاجتماع الحضوري أو مكالمة على مكبر الصوت أو مذكرة صوتية.", "For in-person meetings, speakerphone calls or voice notes."), false));
         c.addView(modeTile("import", T.s("استيراد تسجيل", "Import a recording"),
-                T.s("ملف صوت أو فيديو محفوظ: تسجيل مكالمة، اجتماع Zoom، رسالة صوتية… أو شاركه مباشرة إلى مَحضَر.",
-                        "A saved audio/video file: call recording, Zoom recording, voice message… or share it to Mahdar."), false));
+                T.s("ملف صوت أو فيديو محفوظ: تسجيل مكالمة، اجتماع Zoom، رسالة صوتية… أو شاركه مباشرة إلى مسجل الهاتف.",
+                        "A saved audio/video file: call recording, Zoom recording, voice message… or share it to Phone Recorder."), false));
         TextView legal = UI.text(this, T.s("⚖️ تذكير: أبلغ جميع الأطراف قبل تسجيل أي اجتماع أو مكالمة، فذلك واجب قانوني في كثير من الدول ومنها قطر.",
                 "⚖️ Reminder: tell everyone before recording any meeting or call; it is a legal duty in many countries, including Qatar."), 12, UI.MUTED, false);
         c.addView(legal, UI.margins(this, 0, 10, 0, 0));

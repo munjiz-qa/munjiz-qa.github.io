@@ -184,7 +184,7 @@ threading.Thread(target=srv.serve_forever, daemon=True).start()
 adb("root")
 time.sleep(4)
 adb("wait-for-device")
-print(adb("install", "-r", "-g", os.environ.get("APK", "Mahdar.apk"), timeout=300))
+print(adb("install", "-r", "-g", os.environ.get("APK", "PhoneRecorder.apk"), timeout=300))
 sh(f"pm grant {PKG} android.permission.RECORD_AUDIO")
 sh(f"pm grant {PKG} android.permission.POST_NOTIFICATIONS")
 sh(f"appops set {PKG} PROJECT_MEDIA allow")
@@ -216,19 +216,19 @@ if demo:
     open_session(demo["id"], 2, "mobile-05-screen")
     open_session(demo["id"], 3, "mobile-06-files")
     # save PDF and Word to the phone
-    sh("rm -rf /sdcard/Download/Mahdar")
+    sh("rm -rf /sdcard/Download/PhoneRecorder")
     tap_text("حفظ", contains=False, index=0)
     time.sleep(4)
     open_session(demo["id"], 3, "mobile-06-files")
     tap_text("حفظ", contains=False, index=1)
     time.sleep(4)
-    saved = sh("ls /sdcard/Download/Mahdar/")
+    saved = sh("ls /sdcard/Download/PhoneRecorder/")
     check("PDF exported and saved", ".pdf" in saved, saved)
     check("Word exported and saved", ".docx" in saved, saved)
     for f in saved.split("\n"):
         f = f.strip()
         if f:
-            adb("pull", f"/sdcard/Download/Mahdar/{f}", f"{OUT}/sample-{'minutes.pdf' if f.endswith('.pdf') else 'minutes.docx'}")
+            adb("pull", f"/sdcard/Download/PhoneRecorder/{f}", f"{OUT}/sample-{'minutes.pdf' if f.endswith('.pdf') else 'minutes.docx'}")
     # edit a sentence in the transcript
     open_session(demo["id"], 1, "mobile-04-transcript")
     nodes = [n for n in ui_nodes() if "صباح الخير" in n["text"]]

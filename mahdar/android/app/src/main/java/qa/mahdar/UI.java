@@ -15,7 +15,7 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/** Small view toolkit with the Mahdar identity. */
+/** Small view toolkit with the Phone Recorder identity. */
 public final class UI {
     private UI() {}
 

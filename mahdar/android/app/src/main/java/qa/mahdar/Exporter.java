@@ -200,7 +200,7 @@ public final class Exporter {
         p.setTextSize(8);
         p.setColor(Color.GRAY);
         p.setTextAlign(Paint.Align.CENTER);
-        cv.drawText("Mahdar · مَحضَر  —  " + n, W / 2f, H - 22, p);
+        cv.drawText("Phone Recorder · مسجل الهاتف  —  " + n, W / 2f, H - 22, p);
     }
 
     // ---------------- DOCX ----------------

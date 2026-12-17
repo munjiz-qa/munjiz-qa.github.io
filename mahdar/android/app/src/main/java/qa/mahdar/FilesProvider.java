@@ -58,7 +58,7 @@ public class FilesProvider extends ContentProvider {
         if (mime.startsWith("video/")) { collection = MediaStore.Video.Media.EXTERNAL_CONTENT_URI; folder = Environment.DIRECTORY_MOVIES; }
         else if (mime.startsWith("audio/")) { collection = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI; folder = Environment.DIRECTORY_MUSIC; }
         else { collection = MediaStore.Downloads.EXTERNAL_CONTENT_URI; folder = Environment.DIRECTORY_DOWNLOADS; }
-        v.put(MediaStore.MediaColumns.RELATIVE_PATH, folder + "/Mahdar");
+        v.put(MediaStore.MediaColumns.RELATIVE_PATH, folder + "/PhoneRecorder");
         v.put(MediaStore.MediaColumns.IS_PENDING, 1);
         Uri out = c.getContentResolver().insert(collection, v);
         if (out == null) throw new Exception("insert failed");
@@ -70,7 +70,7 @@ public class FilesProvider extends ContentProvider {
         v.clear();
         v.put(MediaStore.MediaColumns.IS_PENDING, 0);
         c.getContentResolver().update(out, v, null, null);
-        return folder + "/Mahdar/" + f.getName();
+        return folder + "/PhoneRecorder/" + f.getName();
     }
 
     static String mime(String name) {

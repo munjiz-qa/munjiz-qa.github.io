@@ -116,8 +116,8 @@ public class SettingsActivity extends Activity {
         src.put("system", T.s("صوت الجهاز فقط", "Device sound only"));
         src.put("mic", T.s("الميكروفون فقط", "Microphone only"));
         rec.addView(radios(src, Store.get(this, "audio_source"), v -> Store.put(this, "audio_source", v)));
-        rec.addView(UI.text(this, T.s("ملاحظة: تطبيقات المكالمات (Meet وTeams وZoom وواتساب والاتصال العادي) يحمي أندرويد صوتها من الالتقاط، فيلتقطه مَحضَر من الميكروفون تلقائيًا؛ استخدم مكبر الصوت لأفضل نتيجة.",
-                "Note: Android protects the sound of call apps (Meet, Teams, Zoom, WhatsApp, phone calls) from capture, so Mahdar records it from the mic automatically; use the speaker for best results."), 12, UI.MUTED, false));
+        rec.addView(UI.text(this, T.s("ملاحظة: تطبيقات المكالمات (Meet وTeams وZoom وواتساب والاتصال العادي) يحمي أندرويد صوتها من الالتقاط، فيلتقطه مسجل الهاتف من الميكروفون تلقائيًا؛ استخدم مكبر الصوت لأفضل نتيجة.",
+                "Note: Android protects the sound of call apps (Meet, Teams, Zoom, WhatsApp, phone calls) from capture, so Phone Recorder records it from the mic automatically; use the speaker for best results."), 12, UI.MUTED, false));
         rec.addView(label(T.s("جودة فيديو الشاشة", "Screen video quality")));
         Map<String, String> q = new LinkedHashMap<>();
         q.put("480", "480p");
@@ -159,7 +159,7 @@ public class SettingsActivity extends Activity {
 
         String ver = "";
         try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
-        TextView about = UI.text(this, T.s("مَحضَر ", "Mahdar ") + ver + T.s(" · لتغيير لغة التطبيق: إعدادات الهاتف ← التطبيقات ← مَحضَر ← اللغة.", " · App language: phone Settings → Apps → Mahdar → Language."), 12, UI.MUTED, false);
+        TextView about = UI.text(this, T.s("مسجل الهاتف ", "Phone Recorder ") + ver + T.s(" · لتغيير لغة التطبيق: إعدادات الهاتف ← التطبيقات ← مسجل الهاتف ← اللغة.", " · App language: phone Settings → Apps → Phone Recorder → Language."), 12, UI.MUTED, false);
         root.addView(about, UI.margins(this, 4, 8, 4, 0));
     }
 

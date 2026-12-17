@@ -1,4 +1,4 @@
-# تطبيق «مَحضَر» لأندرويد: يُبنى ثم يُختبر على محاكي هاتف (استيراد فيديو اجتماع، تسجيل شاشة حقيقي، قراءة الشاشة، التصدير)،
+# تطبيق «مسجل الهاتف» لأندرويد: يُبنى ثم يُختبر على محاكي هاتف (استيراد فيديو اجتماع، تسجيل شاشة حقيقي، قراءة الشاشة، التصدير)،
 # ثم يُنشر في https://github.com/munjiz-qa/munjiz-qa.github.io/releases/tag/mahdar
 name: Mahdar Android
 on:
@@ -39,11 +39,24 @@ jobs:
         run: gradle --no-daemon -Pvc=${{ github.run_number }} assembleRelease bundleRelease
       - run: |
           mkdir -p out
-          cp app/build/outputs/apk/release/app-release.apk out/Mahdar.apk
-          cp app/build/outputs/bundle/release/app-release.aab out/Mahdar.aab
+          cp app/build/outputs/apk/release/app-release.apk out/PhoneRecorder.apk
+          cp app/build/outputs/bundle/release/app-release.aab out/PhoneRecorder.aab
           ls -la out
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with: { name: android, path: mahdar/android/out }
+
+  publish-apk:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: android, path: dl }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view mahdar >/dev/null 2>&1 || gh release create mahdar --title "مسجل الهاتف | Phone Recorder" --notes "تطبيق مسجل الهاتف لأندرويد." --latest=false
+          gh release upload mahdar dl/PhoneRecorder.apk dl/PhoneRecorder.aab --clobber
 
   emulator-test:
     needs: build
@@ -62,7 +75,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: End-to-end on an Android 13 phone emulator
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
-        env: { APK: apk/Mahdar.apk }
+        env: { APK: apk/PhoneRecorder.apk }
         with:
           api-level: 33
           target: google_apis
@@ -87,11 +100,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           find dl -type f | sort
-          gh release view mahdar >/dev/null 2>&1 || gh release create mahdar --title "مَحضَر | Mahdar" --notes "تطبيق مَحضَر لأندرويد." --latest=false
-          gh release upload mahdar $(find dl -type f -size +0 \( -name 'Mahdar*' -o -name 'mobile-*.png' -o -name 'e2e-report.json' \)) --clobber
-          gh release edit mahdar --notes "مَحضَر: يسجّل اجتماعاتك ومكالماتك صوتًا وصورة، ويحوّلها إلى نص بتوقيت كل جملة، ثم يكتب المحضر: أهم النقاط والقرارات والمهام، مع قراءة ما يظهر على الشاشة.
+          gh release view mahdar >/dev/null 2>&1 || gh release create mahdar --title "مسجل الهاتف | Phone Recorder" --notes "تطبيق مسجل الهاتف لأندرويد." --latest=false
+          gh release upload mahdar $(find dl -type f -size +0 \( -name 'PhoneRecorder*' -o -name 'mobile-*.png' -o -name 'e2e-report.json' \)) --clobber
+          gh release edit mahdar --notes "مسجل الهاتف: يسجّل اجتماعاتك ومكالماتك صوتًا وصورة، ويحوّلها إلى نص بتوقيت كل جملة، ثم يكتب المحضر: أهم النقاط والقرارات والمهام، مع قراءة ما يظهر على الشاشة.
 
-          - Mahdar.apk: للتثبيت المباشر على أندرويد 10 فأحدث
-          - Mahdar.aab: لرفعه إلى متجر Google Play
+          - PhoneRecorder.apk: للتثبيت المباشر على أندرويد 10 فأحدث
+          - PhoneRecorder.aab: لرفعه إلى متجر Google Play
 
           آخر تحديث: $(date -u +'%Y-%m-%d %H:%M') UTC · الإصدار 1.0.${{ github.run_number }} · الاختبار الشامل على المحاكي: ${{ needs.emulator-test.result }}"

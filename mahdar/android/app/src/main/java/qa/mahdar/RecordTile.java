@@ -13,7 +13,7 @@ public class RecordTile extends TileService {
         Tile t = getQsTile();
         if (t == null) return;
         t.setState(RecorderService.running ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
-        t.setLabel(RecorderService.running ? T.s("إنهاء التسجيل", "Finish recording") : T.s("تسجيل مَحضَر", "Mahdar record"));
+        t.setLabel(RecorderService.running ? T.s("إنهاء التسجيل", "Finish recording") : T.s("بدء التسجيل", "Start recording"));
         t.updateTile();
     }
 

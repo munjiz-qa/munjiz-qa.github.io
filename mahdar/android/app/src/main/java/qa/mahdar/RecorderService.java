@@ -429,8 +429,8 @@ public class RecorderService extends Service {
         PendingIntent pause = PendingIntent.getService(this, 2, new Intent(this, RecorderService.class).setAction(ACTION_PAUSE),
                 PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         String title = paused ? T.s("التسجيل متوقف مؤقتًا", "Recording paused")
-                : ("screen".equals(mode) ? T.s("مَحضَر يسجّل الشاشة والصوت", "Mahdar is recording screen & sound")
-                : T.s("مَحضَر يسجّل الصوت", "Mahdar is recording sound"));
+                : ("screen".equals(mode) ? T.s("مسجل الهاتف يسجّل الشاشة والصوت", "Phone Recorder is recording screen & sound")
+                : T.s("مسجل الهاتف يسجّل الصوت", "Phone Recorder is recording sound"));
         String text = warning != null && !warning.isEmpty() ? warning
                 : T.s("المدة ", "Duration ") + T.time(seconds) + (sources.isEmpty() ? "" : " · " + sources);
         Notification.Builder b = new Notification.Builder(this, CHANNEL)
