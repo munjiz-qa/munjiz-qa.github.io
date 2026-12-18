@@ -24,7 +24,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2314474D'/%3E%3Cg transform='translate(20 20) scale(0.8) translate(-20 -20)'%3E%3Cpath d='M20 37V11' stroke='%23F4F1E6' stroke-width='2.2' stroke-linecap='round'/%3E%3Cg fill='%23E2AE52'%3E%3Cellipse cx='14.6' cy='29' rx='5.4' ry='2.5' transform='rotate(-38 14.6 29)'/%3E%3Cellipse cx='25.4' cy='25.5' rx='5.8' ry='2.6' transform='rotate(38 25.4 25.5)'/%3E%3Cellipse cx='14.2' cy='20.6' rx='6.2' ry='2.8' transform='rotate(-42 14.2 20.6)'/%3E%3Cellipse cx='25.8' cy='16.6' rx='6.6' ry='2.9' transform='rotate(42 25.8 16.6)'/%3E%3Cpath d='M20 3c3 3.2 3.6 7 0 11-3.6-4-3-7.8 0-11z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.skip-link{position:fixed;inset-inline-start:12px;top:-80px;z-index:2147483647;background:#14474D;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.skip-link:focus{top:12px;outline:3px solid #E2AE52;outline-offset:2px}main:focus,.hero:focus{outline:none}</style>
 <script>try{var t=localStorage.getItem('sunbula_theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -405,6 +405,7 @@ svg.chart path.l{fill:none;stroke:var(--petrol-2);stroke-width:2.4;stroke-linejo
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى الرئيسي</a><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.skip-link');if(!a)return;var m=document.getElementById(a.getAttribute('href').slice(1))||document.querySelector('main')||document.querySelector('#root .hero');if(!m)return;e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView({block:'start'})});</script>
 <div id="root"></div>
 <div id="modal"></div>
 <div id="sheet"></div>
@@ -821,7 +822,7 @@ function renderApp(){
      <nav>${items}</nav>
      <div class="me"><span class="av">${esc(initials(u.name))}</span><div><b>${esc(u.name)}</b><small>${admin?'مدير النظام':kycPill(u.kyc,true)}</small></div><button class="iconbtn" data-act="logout" title="تسجيل الخروج" aria-label="تسجيل الخروج">${I.out}</button></div>
    </aside>
-   <main class="main">
+   <main class="main" id="main" tabindex="-1">
      <header class="topbar"><span class="mbrand">${LOGO}</span><h1>${TITLES[S.view]}</h1>
        <div class="sp">${(()=>{const bm=!admin&&brOn()?brMktOpen():null;const on=bm===null?open:(open&&bm);const t=bm===null?(open?'السوق مفتوح':'التداول متوقف'):(!open?'التداول متوقف':bm?'السوق الأمريكي مفتوح':'السوق الأمريكي مغلق');return `<span class="pill ${on?'ok live':'bad'}" title="${t}"><span class="dot"></span><span class="pt">${t}</span></span>`})()}${admin?'':`<button class="iconbtn bell" data-act="notifs" data-bell aria-label="الإشعارات">${I.bell}</button>`}<button class="iconbtn" data-act="theme" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">${I.moon}</button>
        <button class="iconbtn" data-act="logout" title="تسجيل الخروج" aria-label="تسجيل الخروج">${I.out}</button></div></header>
