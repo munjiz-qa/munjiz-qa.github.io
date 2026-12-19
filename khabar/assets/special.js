@@ -277,7 +277,7 @@ async function generate(spec,user){
   renderGenerated(spec,Q,RF,{from,to},items,weak,uniq.length,match);
 }
 function srcBox(sources){const box=el('div','src');box.append(el('span','lbl',(sources.length>1?R('المصادر','Sources'):R('المصدر','Source'))+':'));
-  sources.forEach(s=>{const a=el('a',null,`${s.name} · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';if(s.title)a.title=s.title;box.append(a)});return box}
+  sources.forEach(s=>{const a=el('a',null,`\u2068${s.name}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';if(s.title)a.title=s.title;box.append(a)});return box}
 function verifTag(n){const v=el('span','verif sr-grade');v.dataset.n=n;v.append(el('i'),gradeLabel(n));return v}
 function itemLi(x,i,showSec){
   const li=el('li','item sr-item');li.id='g-'+(i+1);
@@ -372,7 +372,7 @@ function method(spec,Q,weak,total,items,axesUsed){
 }
 function sourcesIndex(list){const m=new Map();list.forEach(s=>{if(s&&s.url&&!m.has(s.url))m.set(s.url,s)});
   const s=el('section','sources-all sr-index');s.append(el('h3',null,R(`فهرس المصادر (${nSrc(m.size)})`,`Source index (${nSrc(m.size)})`)));const ol=el('ol');
-  [...m.values()].sort((a,b)=>String(b.date).localeCompare(String(a.date))).forEach(x=>{const li=el('li');const a=el('a',null,`${x.name} · ${fmtDate(x.date)}`);a.href=x.url;a.target='_blank';a.rel='noopener';li.append(a);if(x.title)li.append(el('span','mute',' — '+x.title));ol.append(li)});s.append(ol);return s}
+  [...m.values()].sort((a,b)=>String(b.date).localeCompare(String(a.date))).forEach(x=>{const li=el('li');const a=el('a',null,`\u2068${x.name}\u2069 · ${fmtDate(x.date)}`);a.href=x.url;a.target='_blank';a.rel='noopener';li.append(a);if(x.title)li.append(el('span','mute',' — '+x.title));ol.append(li)});s.append(ol);return s}
 
 /* ---------- طلب تقرير محرَّر من فريق التحرير ---------- */
 function requestBox(spec,small){

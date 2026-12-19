@@ -197,7 +197,7 @@ async function opinion(main){
   main.append(back(),head(L('رأي','Opinion'),L('رأي وتحليل','Opinion and analysis'),L('مقالات يكتبها كتّاب بأسمائهم، وتعبّر عن آراء كاتبيها لا عن «عبدو نيوز». كل معلومة فيها منسوبة إلى مصدرها.','Signed articles that reflect their authors\' views, not Abdo News\'. Every fact in them is attributed to its source.')));
   const O=await getJSON('data/opinion.json').catch(()=>({authors:[],articles:[]}));const list=(O.articles||[]).filter(a=>a.lang===K.LANG||!ar()||a.lang==='ar');
   if(!list.length){main.append(el('p','empty',L('لا مقالات رأي منشورة بعد. تُنشر المقالات من لوحة الإدارة بأسماء كتّابها وبموافقتهم.','No opinion pieces yet. They are published from the admin panel under their authors\' names, with consent.')));return}
-  list.forEach(a=>{const au=(O.authors||[]).find(x=>x.id===a.author)||{name:a.author};const d=el('details','explain');const s=el('summary');s.append(el('b',null,a.title),el('small',null,`${au.name} · ${K.fmtDate(a.date)}`));d.append(s);
+  list.forEach(a=>{const au=(O.authors||[]).find(x=>x.id===a.author)||{name:a.author};const d=el('details','explain');const s=el('summary');s.append(el('b',null,a.title),el('small',null,`\u2068${au.name}\u2069 · ${K.fmtDate(a.date)}`));d.append(s);
     d.append(el('span','verdict',L('رأي','Opinion')));if(au.bio)d.append(el('p','mute',au.bio));String(a.body).split(/\n\s*\n/).forEach(p=>d.append(el('p',null,p)));if((a.sources||[]).length)d.append(srcBox(a.sources.map(u=>[(()=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return u}})(),u])));main.append(d)});
   main.querySelectorAll('.verdict').forEach(v=>v.style.setProperty('--vc','#566270'));
 }

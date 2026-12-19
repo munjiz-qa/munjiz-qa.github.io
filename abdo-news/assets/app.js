@@ -134,7 +134,7 @@ function header(){
 /* ---------- pieces ---------- */
 function srcLine(ids,label){
   const S=BRIEF.sources,box=el('div','src');box.append(el('span','lbl',(label||(ids.length>1?t('sources'):t('source')))+':'));
-  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`${s[LANG]||s.ar} · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});
+  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`\u2068${s[LANG]||s.ar}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});
   return box;
 }
 function hl(node,text){
@@ -193,7 +193,7 @@ function latest(zone){
   const list=HEAD&&HEAD[zone]&&HEAD[zone][LANG];if(!list||!list.length)return null;
   const w=el('div','latest');w.append(el('h3',null,t('latest')));
   const ul=el('ul');list.slice(0,8).forEach(h=>{const li=el('li'),a=el('a',null,h.title);a.href=h.link;a.target='_blank';a.rel='noopener';li.append(a);
-    const s=el('div','src');s.append(el('span','lbl',t('source')+':'),el('span',null,`${h.source} · ${fmtDate(h.date)}`));li.append(s);ul.append(li)});
+    const s=el('div','src');s.append(el('span','lbl',t('source')+':'),el('span',null,`\u2068${h.source}\u2069 · ${fmtDate(h.date)}`));li.append(s);ul.append(li)});
   w.append(ul);if(HEAD.updated)w.append(el('p','basis',`${t('updated')}: ${fmtDate(HEAD.updated.slice(0,10))}، ${fmtTime(HEAD.updated)}`.replace('، ',LANG==='en'?', ':'، ')));return w;
 }
 function zoneSection(z,full){
@@ -245,7 +245,7 @@ function markets(){
 const numFmt=(v,dec)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
 const mItems=()=>MARSAD?MARSAD.indicators.filter(i=>!(ADMIN.marsad_hidden||[]).includes(i.id)):[];
 function mSrc(ids,label){const S=MARSAD.sources,box=el('div','src');box.append(el('span','lbl',(label||(ids.length>1?t('sources'):t('source')))+':'));
-  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`${s[LANG]||s.ar} · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});return box}
+  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`\u2068${s[LANG]||s.ar}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});return box}
 function mLabel(i,k){if(k==='prev'){if(!i.prev)return t('m_prev');const d=(Date.parse(i.now.d)-Date.parse(i.prev.d))/864e5;return d===1?t('m_yday'):t('m_prev')}
   if(k==='month')return i.cadence==='monthly'?t('m_lastmonth'):t('m_month');return t('m_week')}
 function ruler(i){
@@ -358,7 +358,7 @@ const lvl=l=>{const x=LVL[l]||LVL.calm;return {t:LANG==='en'?x[1]:x[0],c:x[2]}};
 function lvlPill(w){const x=lvl(w.level),s=el('span','lvl');s.style.setProperty('--lc',x.c);s.append(el('i'),x.t);s.title=L(`${w.incidents_3d||0} حادثة موثّقة في آخر 3 أيام`,`${w.incidents_3d||0} documented incidents in the last 3 days`);return s}
 function msrc(S,ids,label){
   const box=el('div','src');box.append(el('span','lbl',(label||(ids.length>1?t('sources'):t('source')))+':'));
-  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`${s[LANG]||s.ar} · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});return box}
+  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`\u2068${s[LANG]||s.ar}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});return box}
 const nOutlets=n=>nCount(n,['جهة مستقلة واحدة','جهتين مستقلتين','جهات مستقلة','جهة مستقلة','جهة مستقلة'],['independent outlet','independent outlets']);
 function verified(n){const b=el('span','verif'+(n>=3?' strong':''));b.append(el('i'),L(`مؤكد من ${nOutlets(n)}`,`Confirmed by ${nOutlets(n)}`));return b}
 function milCard(it,S,color){
@@ -495,7 +495,7 @@ function climateBlock(){
   if(!list.length){w.append(el('p','empty',L('لا يوجد الآن خبر مناخي مؤكد من جهتين مستقلتين.','No climate story is confirmed by two independent outlets right now.')));return w}
   const ul=el('ul','items');list.forEach(x=>{const li=el('li','item');li.style.setProperty('--zc','var(--sea)');
     li.append(el('span','cat',x.outlets===2?L('مؤكد من جهتين مستقلتين','Confirmed by two independent outlets'):L(`مؤكد من ${x.outlets} جهات مستقلة`,`Confirmed by ${x.outlets} independent outlets`)),el('p',null,x.title));
-    const box=el('div','src');box.append(el('span','lbl',t('sources')+':'));x.sources.forEach(s=>{const a=el('a',null,`${s.name} · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});
+    const box=el('div','src');box.append(el('span','lbl',t('sources')+':'));x.sources.forEach(s=>{const a=el('a',null,`\u2068${s.name}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});
     if(x.data){const a=el('a',null,`GDACS · ${x.data.date?fmtDate(x.data.date):''}`);a.href=x.data.url;a.target='_blank';a.rel='noopener';box.append(a)}
     li.append(box);ul.append(li)});
   w.append(ul);return w;

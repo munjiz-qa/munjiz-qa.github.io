@@ -61,7 +61,7 @@ function card(it,m){
   if(it.lang!==K.LANG)top.append(el('span','dk-lang',it.lang==='ar'?L('بالعربية','In Arabic'):L('بالإنجليزية','In English')));
   li.append(top,el('p',null,it.title));
   const box=el('div','src');box.append(el('span','lbl',L('المصادر:','Sources:')));
-  it.sources.forEach(s=>box.append(a_(`${s.name} · ${K.fmtDate(s.date)}`,s.url,true)));li.append(box);
+  it.sources.forEach(s=>box.append(a_(`\u2068${s.name}\u2069 · ${K.fmtDate(s.date)}`,s.url,true)));li.append(box);
   if(it.sources.some(s=>s.title&&s.title!==it.title)){const d=el('details','cover');d.append(el('summary',null,L('كيف نقلته كل جهة','How each outlet framed it')));const ul=el('ul');
     it.sources.forEach(s=>{const x=el('li');x.append(el('b',null,s.name),el('span',null,s.title||''));ul.append(x)});d.append(ul);li.append(d)}
   const f=el('div','item-foot');f.append(el('span','basis',L('درجة التحقق: ','Verification: ')+(it.outlets>=3?L('قوية (ثلاث جهات فأكثر)','strong (three or more outlets)'):L('مؤكد (جهتان مستقلتان)','confirmed (two independent outlets)'))+L('، والرابط الأصلي لكل جهة',', original link for each')));
@@ -73,7 +73,7 @@ function card(it,m){
 // سطر مصادر المدخل التحريري
 function esrc(ids,label){
   const box=el('div','src');box.append(el('span','lbl',(label||L('المصادر','Sources'))+':'));const SS=S();
-  (ids||[]).forEach(id=>{const s=SS[id];if(!s)return;box.append(a_(`${s[K.LANG]||s.ar||s.en} · ${K.fmtDate(s.date)}`,s.url,true))});return box}
+  (ids||[]).forEach(id=>{const s=SS[id];if(!s)return;box.append(a_(`\u2068${s[K.LANG]||s.ar||s.en}\u2069 · ${K.fmtDate(s.date)}`,s.url,true))});return box}
 function eblock(x,label){const d=el('div','cn-ed');d.append(el('p',null,x[K.LANG]||x.ar||x.en));const v=el('div','vline');v.append(badge(new Set((x.src||[]).map(id=>{try{return new URL(S()[id].url).hostname.replace(/^www\./,'')}catch(e){return id}})).size),esrc(x.src,label));d.append(v);return d}
 
 /* ---------- الخريطة التفاعلية ---------- */
@@ -198,7 +198,7 @@ function protestsBlock(m){
     const fmt=v=>v>=1000?(v/1000).toLocaleString(ar()?'ar-EG':'en',{numberingSystem:'latn',maximumFractionDigits:1})+L(' ألف',' thousand'):String(v);
     top.append(el('span','cn-size',p.size?(p.size.min===p.size.max?L('نحو ','About ')+fmt(p.size.min):L('بين ','Between ')+fmt(p.size.min)+L(' و',' and ')+fmt(p.size.max)):L('العدد: لم تتفق عليه جهتان','Turnout: not agreed by two outlets')));
     top.append(el('small','mute',K.fmtDate(p.date)));li.append(top,el('p',null,p.title));
-    const v=el('div','vline');v.append(badge(p.outlets));const box=el('div','src');p.sources.forEach(s=>box.append(a_(`${s.name} · ${K.fmtDate(s.date)}`,s.url,true)));v.append(box);li.append(v);ul.append(li)});s.append(ul);return s}
+    const v=el('div','vline');v.append(badge(p.outlets));const box=el('div','src');p.sources.forEach(s=>box.append(a_(`\u2068${s.name}\u2069 · ${K.fmtDate(s.date)}`,s.url,true)));v.append(box);li.append(v);ul.append(li)});s.append(ul);return s}
 function relationsBlock(m){
   const ed=E(m.id),rel=(ed&&ed.relations)||[];const ax=m.axes.find(a=>a.id==='nato'||a.id==='intl');const its=ax?items(m.id,ax.id):[];
   const s=el('section','zone');s.id='cn-rel';const h=el('div','zone-head');h.append(el('h2',null,L('العلاقات الخارجية: الناتو والاتحاد الأوروبي والأمم المتحدة والاتفاقات','Foreign relations: NATO, the EU, the UN and agreements')));s.append(h);
@@ -217,7 +217,7 @@ function timelineBlock(m){
   const ol=el('ol','wtl');list.forEach(e=>{const li=el('li');const wh=el('div','when');wh.append(K.fmtDate(e.date));const ax=m.axes.find(a=>a.id===e.axis);if(ax)wh.append(el('small',null,ar()?ax.ar:ax.en));
     const wt=el('div','what');wt.append(el('p',null,e.text));const v=el('div','vline');
     if(e.ed){v.append(badge(new Set((e.src||[]).map(id=>{try{return new URL(S()[id].url).hostname}catch(x){return id}})).size),esrc(e.src))}
-    else{v.append(badge(e.outlets||e.sources.length));const box=el('div','src');e.sources.forEach(x=>box.append(a_(`${x.name} · ${K.fmtDate(x.date)}`,x.url,true)));v.append(box)}
+    else{v.append(badge(e.outlets||e.sources.length));const box=el('div','src');e.sources.forEach(x=>box.append(a_(`\u2068${x.name}\u2069 · ${K.fmtDate(x.date)}`,x.url,true)));v.append(box)}
     wt.append(v);li.append(wh,wt);ol.append(li)});s.append(ol);return s}
 function viewCountry(main,id){
   const m=meta(id);if(!m||!D){main.append(el('p','empty',L('هذه الصفحة غير متاحة الآن.','This page is not available.')));return}
