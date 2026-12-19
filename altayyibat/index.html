@@ -591,6 +591,50 @@ html[dir=rtl] .trk-nav .flip{transform:scaleX(-1)}
  #mkcPrint .mkc-fig figcaption{position:static;background:none;color:#444}#mkcPrint .mkc-fig figcaption a{color:#444}
  #mkcPrint .mkc-warn,#mkcPrint .mkc-tip{background:none;border:1px solid #444}#mkcPrint h3{color:#000;break-after:avoid}#mkcPrint table{font-size:10pt}}
 </style>
+<style id="mid-css">
+/* بطاقتي الطبية (medid) */
+.mid-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.mid-grid{grid-template-columns:minmax(0,1fr)}}
+.mid-form{display:grid;gap:4px}
+.mid-form h3{margin:14px 0 2px;font-size:1rem}
+.mid-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mid-form input,.mid-form select,.mid-form textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font:inherit;color:inherit;min-height:42px}
+.mid-form textarea{min-height:64px;resize:vertical}
+.mid-form label{font-weight:500;font-size:.9rem}
+.mid-list{display:grid;gap:8px}
+.mid-item{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:center}
+.mid-item.c{grid-template-columns:1fr 1fr 1fr auto}
+@media(max-width:520px){.mid-item,.mid-item.c{grid-template-columns:1fr 1fr}.mid-item .x{grid-column:span 2}}
+.mid-item .x{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-height:42px;padding:0 12px;cursor:pointer;color:var(--bad)}
+.mid-times{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.mid-times label{display:inline-flex;gap:4px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.85rem;cursor:pointer}
+.mid-times input{width:auto;min-height:0}
+.mid-card{border:2px solid var(--bad);border-radius:16px;background:var(--surface);overflow:hidden;box-shadow:var(--shadow);position:sticky;top:120px}
+.mid-card .top{background:var(--bad);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mid-card .top b{font-family:var(--f-display);font-size:1.05rem}
+.mid-card .blood{background:#fff;color:var(--bad);border-radius:10px;padding:2px 12px;font-family:var(--f-display);font-weight:700;font-size:1.3rem;min-width:3.2ch;text-align:center;direction:ltr;unicode-bidi:isolate}
+.mid-card .bd{padding:14px 16px;display:grid;gap:10px}
+.mid-card h4{margin:0;font-size:1.25rem;font-family:var(--f-display)}
+.mid-card dl{margin:0;display:grid;gap:8px}
+.mid-card dt{font-size:.78rem;color:var(--muted);font-weight:600}
+.mid-card dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+.mid-card dd.al{color:var(--bad);font-weight:700}
+.mid-card .ph{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.mid-card .ft{border-top:1px dashed var(--line);padding:8px 16px;font-size:.78rem;color:var(--muted)}
+.mid-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mid-today{display:grid;gap:8px}
+.mid-today label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:var(--surface)}
+.mid-today input{width:20px;height:20px;accent-color:var(--pine)}
+.mid-today label.on{background:var(--ok-soft);border-color:var(--ok)}
+.mid-saved{color:var(--ok);font-size:.85rem;min-height:1.2em}
+.mid-home{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-inline-start:4px solid var(--bad);background:var(--surface);border-radius:10px;padding:12px 14px;margin-bottom:14px;text-decoration:none;color:inherit}
+.mid-home b{display:block}.mid-home small{color:var(--muted)}
+@media print{
+  body.mid-printing *{visibility:hidden!important}
+  body.mid-printing .mid-card,body.mid-printing .mid-card *{visibility:visible!important}
+  body.mid-printing .mid-card{position:fixed;inset:20mm auto auto 20mm;width:90mm;box-shadow:none;color:#000;background:#fff}
+}
+</style>
 <style id="cms-css">
 .cms-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
 .cms-tabs button{flex:0 0 auto}
@@ -2165,7 +2209,7 @@ const CRS = [
  {c:"psych",k:"course",t:"The Science of Well-Being",p:"Yale University · Coursera",l:"EN",f:"تسجيل مجاني، والشهادة اختيارية مدفوعة",d:"علم السعادة والعادات التي تحسّن الصحة النفسية، مبنية على الأدلة.",u:"https://www.coursera.org/learn/the-science-of-well-being"},
  {c:"ph",k:"course",t:"Epidemiology: The Basic Science of Public Health",p:"UNC Chapel Hill · Coursera",l:"EN",f:"تسجيل مجاني، والشهادة اختيارية مدفوعة",d:"مبادئ علم الوبائيات وقياس المرض وتصميم الدراسات.",u:"https://www.coursera.org/learn/epidemiology"},
  {c:"ph",k:"course",t:"Essentials of Global Health",p:"Yale University · Coursera",l:"EN",f:"تسجيل مجاني، والشهادة اختيارية مدفوعة",d:"أهم قضايا الصحة العالمية ومحدداتها وسبل تحسينها.",u:"https://www.coursera.org/learn/essentials-global-health"},
- {c:"ph",k:"course",t:"Fighting COVID-19 with Epidemiology",p:"Johns Hopkins · Coursera",l:"EN",f:"مجاني بالكامل",d:"تطبيق أدوات الوبائيات على جائحة حقيقية.",u:"https://www.coursera.org/learn/covid19-epidemiology"},
+ {c:"ph",k:"course",t:"Fighting COVID-19 with Epidemiology",p:"Johns Hopkins · Coursera",l:"EN",f:"مجاني بالكامل",d:"تطبيق أدوات الوبائيات على جائحة حقيقية.",u:"https://www.coursera.org/search?query=Fighting%20COVID-19%20with%20Epidemiology"},
  {c:"ph",k:"ref",t:"Open Courseware",p:"Johns Hopkins Bloomberg School of Public Health",l:"EN",f:"مجاني بالكامل",d:"مواد أكثر من 100 مقرر في الصحة العامة متاحة للجميع.",u:"https://ocw.jhsph.edu/"},
  {c:"ph",k:"ref",t:"OpenWHO",p:"منظمة الصحة العالمية",l:"AR/EN",f:"مجاني",d:"دورات منظمة الصحة العالمية في الطوارئ الصحية والأوبئة، وكثير منها بالعربية.",u:"https://openwho.org/courses"},
  {c:"nutr",k:"course",t:"Stanford Introduction to Food and Health",p:"Stanford · Coursera",l:"EN",f:"تسجيل مجاني، والشهادة اختيارية مدفوعة",d:"أساسيات التغذية الصحية وعلاقتها بالأمراض المزمنة.",u:"https://www.coursera.org/learn/food-and-health"},
@@ -3418,7 +3462,7 @@ const HOTLINES = [
   [["السعودية","Saudi Arabia"],"920033360",["مركز الاستشارات النفسية بوزارة الصحة","Ministry of Health psychological consultation line"],"https://www.moh.gov.sa/ministry/information-and-services/pages/psychiatry.aspx"],
   [["الإمارات","UAE"],"800 4673",["الخط الوطني للدعم النفسي (800HOPE)، بالعربية والإنجليزية","National mental health support line (800HOPE), Arabic and English"],"https://www.emirates247.com/uae-guide/uae-mental-health-helplines-2026-numbers-to-call-in-dubai-abu-dhabi-and-across-the-emirates/6178"],
   [["قطر","Qatar"],"16000",["خط الصحة النفسية الوطني، مؤسسة حمد الطبية (اختر 4)، من 8 صباحاً إلى 6 مساءً، السبت إلى الخميس","National Mental Health Helpline, Hamad Medical Corporation (option 4), 8 am to 6 pm, Saturday to Thursday"],"https://www.gulf-times.com/article/724300/community/health/hmcs-national-mental-health-helpline-handles-over-19000-calls-in-2025"],
-  [["لبنان","Lebanon"],"1564",["خط الحياة للدعم العاطفي والوقاية من الانتحار (Embrace)","Embrace Lifeline: emotional support and suicide prevention"],"https://embracelebanon.org/Aboutus/WhoWeAre"],
+  [["لبنان","Lebanon"],"1564",["خط الحياة للدعم العاطفي والوقاية من الانتحار (Embrace)","Embrace Lifeline: emotional support and suicide prevention"],"https://embracelebanon.org/"],
 ];
 const hotHTML = () => `<div class="hot-grid">${HOTLINES.map(([c,n,d,u])=>`<div class="hot"><b>${esc(B(c))}</b><a class="num" href="tel:${n.replace(/\s/g,"")}">${n}</a><span class="small muted">${esc(B(d))} · <a href="${u}" target="_blank" rel="noopener">${A("المصدر","Source")}</a></span></div>`).join("")}</div>
 <p class="small muted">${A("في الدول الأخرى، أو عند الخطر المباشر على الحياة، اتصل برقم الطوارئ في بلدك أو اذهب إلى أقرب قسم طوارئ.","In other countries, or if a life is in immediate danger, call your local emergency number or go to the nearest emergency department.")} <button type="button" class="linkbtn" data-psy-sos>${A("أرقام الطوارئ","Emergency numbers")}</button></p>`;
@@ -4944,7 +4988,7 @@ document.addEventListener("click", e=>{ const a=e.target.closest('a[data-healtab
 
 // ---------- التنقل المجمّع والصفحة الرئيسية ----------
 const NAV_GROUPS = window.TY_NAV_GROUPS = [
- ["check",["الفحص والمتابعة","Check and track"],["track","check","assess","tools"]],
+ ["check",["الفحص والمتابعة","Check and track"],["track","medid","check","assess","tools"]],
  ["know",["المعرفة الطبية","Medical knowledge"],["atlas","diseases","drugs","care","learn","library","news"]],
  ["spec",["التخصصات الطبية","Medical specialties"],["specs","dental"]],
  ["heal",["الاستشفاء والطب التكميلي","Healing and complementary medicine"],["heal","pt","herbs","prophetic","tcm"]],
@@ -7672,6 +7716,187 @@ window.TY_NAV_META = Object.assign(window.TY_NAV_META||{}, {mkcat:{g:"beauty",d:
 window.TY_MKC = {REC,ING,IMGS,GRP};
 if(typeof renderRail==="function") renderRail();
 if((location.hash==="#mkcat"||location.hash==="#mknatural") && typeof go==="function") go();
+})();
+</script>
+<script id="mid-js">
+// ===== بطاقتي الطبية: بطاقة طوارئ شخصية وجدول أدوية اليوم (الإصدار 2.3) =====
+(()=>{
+if(typeof VIEWS==="undefined"||typeof R==="undefined") return;
+const EN = window.TY_LANG==="en";
+const T = (a,e) => EN ? e : a;
+const q = (s,r=document)=>r.querySelector(s), qa=(s,r=document)=>[...r.querySelectorAll(s)];
+const h = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say = m => (typeof toast==="function"?toast(m):alert(m));
+const p2 = n => String(n).padStart(2,"0");
+const today = () => { const d=new Date(); return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`; };
+const MON = EN ? ["January","February","March","April","May","June","July","August","September","October","November","December"] : ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const fdate = d => `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
+
+const ses = () => { try{ return JSON.parse(localStorage.getItem("ty_session")) }catch{ return null } };
+const KEY = () => "ty_medid_" + ((ses()||{}).uid || "guest");
+const blank = () => ({v:1, name:"", by:"", sex:"", blood:"", allergy:"", cond:"", impl:"", notes:"", doc:"", docp:"", meds:[], ec:[{n:"",r:"",p:""}], taken:{}, upd:0});
+const load = () => { try{ const d=JSON.parse(localStorage.getItem(KEY())); if(d&&d.v) return {...blank(), ...d}; }catch{} return blank(); };
+let D = load();
+let st=null;
+const save = () => { D.upd=Date.now(); try{ localStorage.setItem(KEY(), JSON.stringify(D)); const s=q("#midSaved"); if(s){ s.textContent=T("تم الحفظ تلقائياً على جهازك ✓","Saved automatically on your device ✓"); clearTimeout(st); st=setTimeout(()=>{ s.textContent=""; },2000); } }catch{ say(T("تعذّر الحفظ: مساحة التخزين ممتلئة","Could not save: browser storage is full")); } };
+
+const BLOOD = ["A+","A-","B+","B-","AB+","AB-","O+","O-"];
+const SLOTS = [["m",T("صباحاً","Morning")],["n",T("ظهراً","Noon")],["e",T("مساءً","Evening")],["b",T("قبل النوم","Bedtime")]];
+const age = () => { const y=+D.by; return y>1900&&y<=new Date().getFullYear() ? new Date().getFullYear()-y : null; };
+
+const cardHTML = () => {
+  const a=age(), esc=h, ec=D.ec.filter(c=>c.n||c.p);
+  const row=(l,v,cls="")=>v?`<div><dt>${l}</dt><dd class="${cls}">${v}</dd></div>`:"";
+  const meds=D.meds.filter(m=>m.n).map(m=>`${esc(m.n)}${m.d?` — ${esc(m.d)}`:""}`).join("<br>");
+  const empty=!D.name&&!D.blood&&!D.allergy&&!D.cond&&!meds&&!ec.length;
+  return `<aside class="mid-card" id="midCard" aria-label="${T("بطاقتي الطبية","My medical card")}">
+  <div class="top"><b>${T("بطاقة طبية للطوارئ","Emergency medical card")}</b>${D.blood?`<span class="blood" title="${T("فصيلة الدم","Blood group")}">${esc(D.blood)}</span>`:""}</div>
+  <div class="bd">${empty?`<p class="muted">${T("املأ الحقول لتظهر بطاقتك هنا. تُحفظ على جهازك فقط.","Fill in the fields and your card appears here. It stays on your device only.")}</p>`:`
+    <h4>${esc(D.name)||T("الاسم غير مسجّل","Name not set")}${a!=null?` <small class="muted">· ${a} ${T("سنة","y")}</small>`:""}${D.sex?` <small class="muted">· ${D.sex==="m"?T("ذكر","Male"):T("أنثى","Female")}</small>`:""}</h4>
+    <dl>
+    ${row(T("الحساسية","Allergies"),esc(D.allergy).replace(/\n/g,"<br>"),"al")}
+    ${row(T("الأمراض المزمنة","Chronic conditions"),esc(D.cond).replace(/\n/g,"<br>"))}
+    ${row(T("الأدوية الحالية","Current medicines"),meds)}
+    ${row(T("أجهزة أو عمليات","Implants or surgeries"),esc(D.impl).replace(/\n/g,"<br>"))}
+    ${row(T("الطبيب المعالج","Doctor"),esc(D.doc)+(D.docp?` <span class="ph">${esc(D.docp)}</span>`:""))}
+    ${row(T("ملاحظات","Notes"),esc(D.notes).replace(/\n/g,"<br>"))}
+    ${ec.length?`<div><dt>${T("جهات الاتصال في الطوارئ","Emergency contacts")}</dt>${ec.map(c=>`<dd>${esc(c.n)}${c.r?` (${esc(c.r)})`:""} <span class="ph">${esc(c.p)}</span></dd>`).join("")}</div>`:""}
+    </dl>`}</div>
+  <div class="ft">${T("الطيبات · محدّثة في","Al-Tayyibat · updated")} ${fdate(D.upd?new Date(D.upd):new Date())}</div></aside>`;
+};
+
+const formHTML = () => {
+  const f=(k,l,ph="",t="text")=>`<div class="field"><label for="mid_${k}">${l}</label><input id="mid_${k}" data-k="${k}" type="${t}" value="${h(D[k])}" placeholder="${h(ph)}" autocomplete="off"></div>`;
+  const ta=(k,l,ph)=>`<div class="field"><label for="mid_${k}">${l}</label><textarea id="mid_${k}" data-k="${k}" placeholder="${h(ph)}">${h(D[k])}</textarea></div>`;
+  return `<div class="panel mid-form">
+  ${f("name",T("الاسم","Full name"))}
+  <div class="row2">${f("by",T("سنة الميلاد","Birth year"),"1990","number")}
+  <div class="field"><label for="mid_sex">${T("الجنس","Sex")}</label><select id="mid_sex" data-k="sex"><option value="">—</option><option value="m"${D.sex==="m"?" selected":""}>${T("ذكر","Male")}</option><option value="f"${D.sex==="f"?" selected":""}>${T("أنثى","Female")}</option></select></div></div>
+  <div class="field"><label for="mid_blood">${T("فصيلة الدم","Blood group")}</label><select id="mid_blood" data-k="blood"><option value="">—</option>${BLOOD.map(b=>`<option${D.blood===b?" selected":""}>${b}</option>`).join("")}</select></div>
+  ${ta("allergy",T("الحساسية (أدوية، أطعمة، مواد)","Allergies (drugs, foods, materials)"),T("مثال: بنسلين، فول سوداني","e.g. penicillin, peanuts"))}
+  ${ta("cond",T("الأمراض المزمنة","Chronic conditions"),T("مثال: سكري النوع الثاني، ضغط","e.g. type 2 diabetes, hypertension"))}
+  <h3>${T("الأدوية الحالية","Current medicines")}</h3>
+  <div class="mid-list" id="midMeds">${D.meds.map((m,i)=>`<div class="mid-item" data-i="${i}">
+    <input aria-label="${T("اسم الدواء","Medicine name")}" data-m="n" value="${h(m.n)}" placeholder="${T("اسم الدواء","Medicine")}">
+    <input aria-label="${T("الجرعة","Dose")}" data-m="d" value="${h(m.d)}" placeholder="${T("الجرعة","Dose")}">
+    <button type="button" class="x" data-del-med="${i}" aria-label="${T("حذف","Delete")}">✕</button>
+    <div class="mid-times">${SLOTS.map(([k,l])=>`<label><input type="checkbox" data-t="${k}"${(m.t||[]).includes(k)?" checked":""}> ${l}</label>`).join("")}</div></div>`).join("")}</div>
+  <button type="button" class="btn ghost" id="midAddMed">＋ ${T("إضافة دواء","Add medicine")}</button>
+  ${ta("impl",T("أجهزة مزروعة أو عمليات سابقة","Implants or past surgeries"),T("مثال: دعامة قلبية 2024","e.g. heart stent 2024"))}
+  <h3>${T("جهات الاتصال في الطوارئ","Emergency contacts")}</h3>
+  <div class="mid-list" id="midEc">${D.ec.map((c,i)=>`<div class="mid-item c" data-i="${i}">
+    <input aria-label="${T("الاسم","Name")}" data-c="n" value="${h(c.n)}" placeholder="${T("الاسم","Name")}">
+    <input aria-label="${T("الصلة","Relation")}" data-c="r" value="${h(c.r)}" placeholder="${T("الصلة","Relation")}">
+    <input aria-label="${T("الهاتف","Phone")}" data-c="p" type="tel" inputmode="tel" dir="ltr" value="${h(c.p)}" placeholder="+20 100 000 0000">
+    <button type="button" class="x" data-del-ec="${i}" aria-label="${T("حذف","Delete")}">✕</button></div>`).join("")}</div>
+  <button type="button" class="btn ghost" id="midAddEc">＋ ${T("إضافة جهة اتصال","Add contact")}</button>
+  <div class="row2">${f("doc",T("الطبيب المعالج","Doctor"))}${f("docp",T("هاتف الطبيب","Doctor phone"),"","tel")}</div>
+  ${ta("notes",T("ملاحظات مهمة للمسعف","Notes for responders"),T("مثال: لا أتلقى نقل دم","e.g. no blood transfusion"))}
+  <div class="mid-saved" id="midSaved" role="status"></div></div>`;
+};
+
+const todayHTML = () => {
+  const t=today(), tk=D.taken[t]||{}, items=[];
+  D.meds.forEach((m,i)=>{ if(!m.n) return; (m.t||[]).forEach(s=>items.push([i,s,m])); });
+  if(!items.length) return `<p class="muted">${T("أضف أدويتك مع أوقات تناولها لتظهر هنا قائمة اليوم.","Add your medicines with times and today's checklist appears here.")}</p>`;
+  const sl=Object.fromEntries(SLOTS);
+  const order=["m","n","e","b"]; items.sort((a,b)=>order.indexOf(a[1])-order.indexOf(b[1]));
+  const done=items.filter(([i,s])=>tk[i+s]).length;
+  return `<p><b>${done}/${items.length}</b> ${T("جرعة مأخوذة اليوم","doses taken today")}</p><div class="mid-today">${items.map(([i,s,m])=>`<label class="${tk[i+s]?"on":""}"><input type="checkbox" data-tk="${i}${s}"${tk[i+s]?" checked":""}> <span><b>${h(m.n)}</b>${m.d?` · ${h(m.d)}`:""} <small class="muted">· ${sl[s]}</small></span></label>`).join("")}</div>`;
+};
+
+const text = () => {
+  const L=[`${T("بطاقة طبية للطوارئ — الطيبات","Emergency medical card — Al-Tayyibat")}`];
+  const a=age(); if(D.name) L.push(`${T("الاسم","Name")}: ${D.name}${a!=null?` (${a})`:""}`);
+  if(D.blood) L.push(`${T("فصيلة الدم","Blood group")}: ${D.blood}`);
+  if(D.allergy) L.push(`${T("الحساسية","Allergies")}: ${D.allergy}`);
+  if(D.cond) L.push(`${T("الأمراض المزمنة","Chronic conditions")}: ${D.cond}`);
+  const ms=D.meds.filter(m=>m.n); if(ms.length) L.push(`${T("الأدوية","Medicines")}: ${ms.map(m=>m.n+(m.d?` (${m.d})`:"")).join("، ")}`);
+  if(D.impl) L.push(`${T("أجهزة/عمليات","Implants/surgeries")}: ${D.impl}`);
+  if(D.doc||D.docp) L.push(`${T("الطبيب","Doctor")}: ${D.doc} ${D.docp}`.trim());
+  D.ec.filter(c=>c.n||c.p).forEach(c=>L.push(`${T("اتصال طوارئ","Emergency contact")}: ${c.n}${c.r?` (${c.r})`:""} ${c.p}`));
+  if(D.notes) L.push(`${T("ملاحظات","Notes")}: ${D.notes}`);
+  return L.join("\n");
+};
+
+// صورة PNG تصلح خلفية لشاشة القفل
+function png(){
+  const W=1080,H=1920,c=document.createElement("canvas"); c.width=W; c.height=H; const x=c.getContext("2d");
+  const rtl=!EN, F=EN?"'IBM Plex Sans Arabic',sans-serif":"'IBM Plex Sans Arabic','Readex Pro',sans-serif";
+  x.fillStyle="#fff"; x.fillRect(0,0,W,H); x.fillStyle="#B42F25"; x.fillRect(0,0,W,300);
+  x.direction=rtl?"rtl":"ltr"; x.textAlign=rtl?"right":"left"; const X=rtl?W-70:70;
+  x.fillStyle="#fff"; x.font=`700 64px ${F}`; x.fillText(T("بطاقة طبية للطوارئ","Emergency medical card"),X,170);
+  x.font=`500 34px ${F}`; x.fillText(T("الطيبات","Al-Tayyibat"),X,235);
+  if(D.blood){ x.fillStyle="#fff"; x.beginPath(); x.roundRect(rtl?70:W-290,90,220,130,28); x.fill(); x.fillStyle="#B42F25"; x.direction="ltr"; x.textAlign="center"; x.font=`700 84px ${F}`; x.fillText(D.blood,rtl?180:W-180,185); x.direction=rtl?"rtl":"ltr"; x.textAlign=rtl?"right":"left"; }
+  let y=400;
+  const wrap=(s,max)=>{ const out=[]; String(s).split("\n").forEach(par=>{ let cur=""; par.split(" ").forEach(w=>{ const t=cur?cur+" "+w:w; if(x.measureText(t).width>max&&cur){ out.push(cur); cur=w; } else cur=t; }); out.push(cur); }); return out; };
+  const blk=(label,val,col="#15302C")=>{ if(!val) return; x.fillStyle="#506A64"; x.font=`600 32px ${F}`; x.fillText(label,X,y); y+=50; x.fillStyle=col; x.font=`600 44px ${F}`; wrap(val,W-140).forEach(l=>{ x.fillText(l,X,y); y+=62; }); y+=34; };
+  const a=age(); if(D.name){ x.fillStyle="#15302C"; x.font=`700 70px ${F}`; x.fillText(D.name+(a!=null?` · ${a}`:""),X,y); y+=100; }
+  blk(T("الحساسية","Allergies"),D.allergy,"#B42F25");
+  blk(T("الأمراض المزمنة","Chronic conditions"),D.cond);
+  blk(T("الأدوية","Medicines"),D.meds.filter(m=>m.n).map(m=>m.n+(m.d?` — ${m.d}`:"")).join("\n"));
+  blk(T("أجهزة أو عمليات","Implants or surgeries"),D.impl);
+  blk(T("الطبيب","Doctor"),[D.doc,D.docp?"\u2066"+D.docp+"\u2069":""].filter(Boolean).join("  "));
+  blk(T("اتصال الطوارئ","Emergency contacts"),D.ec.filter(c=>c.n||c.p).map(c=>`${c.n}${c.r?` (${c.r})`:""}  \u2066${c.p}\u2069`).join("\n"));
+  blk(T("ملاحظات","Notes"),D.notes);
+  x.fillStyle="#506A64"; x.font=`500 28px ${F}`; x.textAlign="center"; x.direction="ltr"; x.fillText(T("أداة مساعدة ولا تغني عن الطبيب · ","Helper tool, not a doctor · ")+fdate(new Date()),W/2,H-60);
+  c.toBlob(b=>{ const u=URL.createObjectURL(b), a=document.createElement("a"); a.href=u; a.download=`medical-card-${EN?"en":"ar"}.png`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000); });
+}
+function dl(name,mime,data){ const u=URL.createObjectURL(new Blob([data],{type:mime})), a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),2000); }
+
+const redrawCard = () => { const c=q("#midCard"); if(c) c.outerHTML=cardHTML(); };
+const redrawToday = () => { const t=q("#midToday"); if(t) t.innerHTML=todayHTML(); };
+
+R.medid = () => `<div class="view-head"><h1>${T("بطاقتي الطبية","My medical card")}</h1><p>${T("بطاقة طوارئ تضم فصيلة دمك وحساسيتك وأدويتك وأرقام ذويك، تُطبع أو تُحفظ صورةً لشاشة القفل. وفيها قائمة أدوية اليوم. كل شيء يبقى على جهازك ولا يراه أحد.","An emergency card with your blood group, allergies, medicines and contacts, to print or save as a lock-screen picture, plus today's medicine checklist. Everything stays on your device and nobody else sees it.")}</p></div>
+<div class="disclaimer" style="margin-bottom:14px">${T("خصوصيتك: لا تُرسل هذه البيانات إلى أي خادم، وتُحفظ في متصفحك فقط. عند الطباعة أو حفظ الصورة تكون المعلومات ظاهرة لمن يرى الورقة أو الشاشة، فاحتفظ بها بحكمتك.","Privacy: this data is never sent to a server and is kept in your browser only. Printed or saved copies are visible to anyone who sees them, so keep them wisely.")}</div>
+<div class="mid-grid"><div>${formHTML()}</div><div>${cardHTML()}
+<div class="mid-tools"><button class="btn" id="midPrint">🖨 ${T("طباعة / حفظ PDF","Print / save PDF")}</button><button class="btn ghost" id="midPng">🖼 ${T("صورة لشاشة القفل","Lock-screen image")}</button><button class="btn ghost" id="midCopy">${T("نسخ النص","Copy text")}</button><button class="btn ghost" id="midJson">${T("نسخة احتياطية","Backup")}</button><label class="btn ghost" style="cursor:pointer">${T("استعادة","Restore")}<input type="file" id="midImp" accept="application/json" hidden></label><button class="btn warn" id="midClear">${T("مسح كل شيء","Erase all")}</button></div>
+<div class="panel" style="margin-top:16px"><h2 style="margin:0">${T("أدوية اليوم","Today's medicines")}</h2><div id="midToday">${todayHTML()}</div></div></div></div>`;
+
+AFTER.medid = () => {
+  D = load();
+  const sec=q('#main section[data-view="medid"]'); if(!sec) return;
+  const sync = () => { save(); redrawCard(); };
+  sec.addEventListener("input",e=>{ const t=e.target;
+    if(t.dataset.k){ D[t.dataset.k]=t.value; return sync(); }
+    const it=t.closest(".mid-item"); if(!it) return; const i=+it.dataset.i;
+    if(t.dataset.m){ D.meds[i][t.dataset.m]=t.value; sync(); redrawToday(); }
+    if(t.dataset.c){ D.ec[i][t.dataset.c]=t.value; sync(); }
+  });
+  sec.addEventListener("change",e=>{ const t=e.target;
+    if(t.dataset.k){ D[t.dataset.k]=t.value; return sync(); }
+    if(t.dataset.t){ const i=+t.closest(".mid-item").dataset.i, m=D.meds[i]; m.t=m.t||[]; const k=t.dataset.t; m.t=t.checked?[...new Set([...m.t,k])]:m.t.filter(x=>x!==k); sync(); redrawToday(); }
+    if(t.dataset.tk){ const d=today(); D.taken[d]=D.taken[d]||{}; D.taken[d][t.dataset.tk]=t.checked; const ks=Object.keys(D.taken).sort(); while(ks.length>60) delete D.taken[ks.shift()]; save(); redrawToday(); }
+    if(t.id==="midImp"){ const f=t.files[0]; if(!f) return; f.text().then(s=>{ try{ const o=JSON.parse(s); if(!o||!o.v||!Array.isArray(o.meds)) throw 0; D={...blank(),...o}; save(); go(); say(T("تمت استعادة بطاقتك","Your card was restored")); }catch{ say(T("ملف غير صالح","Invalid file")); } }); }
+  });
+  sec.addEventListener("click",e=>{ const b=e.target.closest("button,label.btn"); if(!b) return;
+    const re=()=>{ const sc=window.scrollY; go(); window.scrollTo(0,sc); };
+    if(b.id==="midAddMed"){ D.meds.push({n:"",d:"",t:["m"]}); save(); re(); }
+    else if(b.id==="midAddEc"){ if(D.ec.length<4){ D.ec.push({n:"",r:"",p:""}); save(); re(); } }
+    else if(b.dataset.delMed!=null){ D.meds.splice(+b.dataset.delMed,1); D.taken={}; save(); re(); }
+    else if(b.dataset.delEc!=null){ D.ec.splice(+b.dataset.delEc,1); if(!D.ec.length) D.ec.push({n:"",r:"",p:""}); save(); re(); }
+    else if(b.id==="midPrint"){ document.body.classList.add("mid-printing"); const off=()=>{ document.body.classList.remove("mid-printing"); removeEventListener("afterprint",off); }; addEventListener("afterprint",off); window.print(); }
+    else if(b.id==="midPng") png();
+    else if(b.id==="midCopy"){ (navigator.clipboard?navigator.clipboard.writeText(text()):Promise.reject()).then(()=>say(T("تم نسخ البطاقة","Card copied")),()=>say(T("تعذّر النسخ","Could not copy"))); }
+    else if(b.id==="midJson") dl("medical-card-backup.json","application/json",JSON.stringify(D,null,1));
+    else if(b.id==="midClear"){ if(confirm(T("سيُمسح كل ما في بطاقتك من هذا الجهاز. متابعة؟","Everything in your card will be erased from this device. Continue?"))){ D=blank(); try{ localStorage.removeItem(KEY()); }catch{} re(); } }
+  });
+};
+
+// ---------- بطاقة في الرئيسية ----------
+const homeAfter = AFTER.home;
+AFTER.home = () => { if(homeAfter) homeAfter();
+  const main=q('#main section[data-view="home"]'); if(!main||q("#midHome")) return; D=load();
+  const set=!!(D.name||D.blood||D.allergy);
+  const html=`<a class="mid-home" id="midHome" href="#medid"><span style="font-size:1.8rem" aria-hidden="true">🆘</span><span><b>${T("بطاقتي الطبية","My medical card")}</b><small>${set?T("بطاقتك جاهزة. راجعها أو اطبعها.","Your card is ready. Review or print it."):T("جهّز بطاقة طوارئ بفصيلة دمك وحساسيتك وأدويتك في دقيقتين.","Prepare an emergency card with your blood group, allergies and medicines in two minutes.")}</small></span></a>`;
+  const t=q("#trkHome"); if(t) t.insertAdjacentHTML("afterend",html); else main.insertAdjacentHTML("afterbegin",html);
+};
+
+// ---------- التنقل ----------
+if(!VIEWS.some(v=>v[0]==="medid")){ const i=VIEWS.findIndex(v=>v[0]==="track"); VIEWS.splice(i>=0?i+1:2,0,["medid",T("بطاقتي الطبية","My medical card")]); }
+window.TY_NAV_META = Object.assign(window.TY_NAV_META||{}, {medid:{g:"check", d:["بطاقة طوارئ بفصيلة الدم والحساسية والأدوية وأرقام ذويك، وقائمة أدوية اليوم","Emergency card with blood group, allergies, medicines and contacts, plus today's medicine checklist"]}});
+if(EN && typeof I18N_EN!=="undefined") I18N_EN["بطاقتي الطبية"]="My medical card";
+if(location.hash==="#medid"&&typeof go==="function") go(); else if(typeof renderRail==="function") try{ renderRail(); }catch{}
 })();
 </script>
 <script id="cms-js">
