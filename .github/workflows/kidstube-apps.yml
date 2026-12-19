@@ -50,10 +50,18 @@ jobs:
       - run: python3 android-res/patch.py ${{ github.run_number }} 1.0.${{ github.run_number }}
       - run: npx cap sync android
       - name: Signing key
+        env:
+          DIRECT_KEYSTORE: ${{ secrets.KIDSTUBE_DIRECT_KEYSTORE }}
+          DIRECT_PASS: ${{ secrets.KIDSTUBE_DIRECT_PASS }}
         run: |
-          cp android-res/direct-install.p12 "$RUNNER_TEMP/key.p12"
+          if [ -z "$DIRECT_KEYSTORE" ] || [ -z "$DIRECT_PASS" ]; then
+            echo "::error::مفتاح التوقيع غير متاح. أضف سرّي المستودع KIDSTUBE_DIRECT_KEYSTORE و KIDSTUBE_DIRECT_PASS."
+            exit 1
+          fi
+          echo "::add-mask::$DIRECT_PASS"
+          printf '%s' "$DIRECT_KEYSTORE" | base64 -d > "$RUNNER_TEMP/key.p12"
           echo "KIDSTUBE_KEYSTORE=$RUNNER_TEMP/key.p12" >> $GITHUB_ENV
-          echo "KIDSTUBE_KEY_ALIAS=kidstube" >> $GITHUB_ENV; echo "KIDSTUBE_KEY_PASS=kidstube-direct" >> $GITHUB_ENV
+          echo "KIDSTUBE_KEY_ALIAS=kidstube" >> $GITHUB_ENV; echo "KIDSTUBE_KEY_PASS=$DIRECT_PASS" >> $GITHUB_ENV
       - name: Build APK and AAB
         working-directory: kidstube/native/android
         run: ./gradlew --no-daemon assembleRelease bundleRelease

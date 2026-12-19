@@ -12,10 +12,10 @@ android {
     }
     signingConfigs {
         release {
-            storeFile file(System.getenv('BC_KEYSTORE') ?: '../direct-install.p12')
-            storePassword System.getenv('BC_KEY_PASS') ?: 'basira-direct'
-            keyAlias System.getenv('BC_KEY_ALIAS') ?: 'basira'
-            keyPassword System.getenv('BC_KEY_PASS') ?: 'basira-direct'
+            storeFile file(System.getenv('BC_KEYSTORE'))
+            storePassword System.getenv('BC_KEY_PASS')
+            keyAlias System.getenv('BC_KEY_ALIAS') ?: 'basira-caller'
+            keyPassword System.getenv('BC_KEY_PASS')
             storeType 'pkcs12'
         }
     }

@@ -31,13 +31,19 @@ jobs:
         env:
           UPLOAD_KEYSTORE: ${{ secrets.BAYTAK_UPLOAD_KEYSTORE }}
           UPLOAD_PASS: ${{ secrets.BAYTAK_UPLOAD_PASS }}
+          DIRECT_KEYSTORE: ${{ secrets.BAYTAK_DIRECT_KEYSTORE }}
+          DIRECT_PASS: ${{ secrets.BAYTAK_DIRECT_PASS }}
         run: |
           if [ -n "$UPLOAD_KEYSTORE" ]; then
             echo "$UPLOAD_KEYSTORE" | base64 -d > "$RUNNER_TEMP/key.p12"
             echo "BAYTAK_KEY_ALIAS=baytak-upload" >> $GITHUB_ENV; echo "BAYTAK_KEY_PASS=$UPLOAD_PASS" >> $GITHUB_ENV; echo "STORE_SIGNED=1" >> $GITHUB_ENV
+          elif [ -n "$DIRECT_KEYSTORE" ] && [ -n "$DIRECT_PASS" ]; then
+            echo "::add-mask::$DIRECT_PASS"
+            printf '%s' "$DIRECT_KEYSTORE" | base64 -d > "$RUNNER_TEMP/key.p12"
+            echo "BAYTAK_KEY_ALIAS=baytak" >> $GITHUB_ENV; echo "BAYTAK_KEY_PASS=$DIRECT_PASS" >> $GITHUB_ENV; echo "STORE_SIGNED=0" >> $GITHUB_ENV
           else
-            cp android-res/direct-install.p12 "$RUNNER_TEMP/key.p12"
-            echo "BAYTAK_KEY_ALIAS=baytak" >> $GITHUB_ENV; echo "BAYTAK_KEY_PASS=baytak-direct" >> $GITHUB_ENV; echo "STORE_SIGNED=0" >> $GITHUB_ENV
+            echo "::error::مفتاح التوقيع غير متاح. أضف سرّي المستودع BAYTAK_DIRECT_KEYSTORE و BAYTAK_DIRECT_PASS."
+            exit 1
           fi
           echo "BAYTAK_KEYSTORE=$RUNNER_TEMP/key.p12" >> $GITHUB_ENV
       - name: Build APK and AAB
