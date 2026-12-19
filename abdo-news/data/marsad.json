@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T23:50:50+03:00",
+ "updated": "2026-12-19T05:52:02+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -1112,74 +1112,50 @@
     "en": "Futures settlement"
    },
    "now": {
+    "d": "2026-12-18",
+    "v": 90.48,
+    "src": [
+     "br-2026-12-19-am-yf-bz19a"
+    ]
+   },
+   "prev": {
     "d": "2026-12-04",
     "v": 91.63,
     "src": [
      "br-2026-12-05-nt-rig-oil4",
      "br-2026-12-05-nt-up-oil3"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-02",
-    "v": 95.43,
-    "src": [
-     "br-2026-12-03-am-qna-oil3"
     ],
-    "chg": -3.8,
-    "pct": -3.98
+    "chg": -1.15,
+    "pct": -1.26
    },
-   "week": {
-    "d": "2026-11-27",
-    "v": 95.44,
-    "src": [
-     "br-2026-11-29-nt-ral-oil27",
-     "br-2026-11-29-nt-ib-oil27"
-    ],
-    "chg": -3.81,
-    "pct": -3.99
-   },
+   "week": null,
    "month": {
-    "d": "2026-11-03",
-    "v": 103.6,
+    "d": "2026-11-18",
+    "v": 91.95,
     "src": [
-     "br-2026-11-04-am-cap-close3",
-     "br-2026-11-04-am-tv-asia"
+     "br-2026-11-19-am-enx-oil18s",
+     "br-2026-11-19-am-bbm-oil18",
+     "br-2026-11-19-am-enx-asia19"
     ],
-    "chg": -11.97,
-    "pct": -11.55
+    "chg": -1.47,
+    "pct": -1.6
    },
    "est": {
     "tier": "b",
-    "lo": 85.28,
-    "hi": 97.98,
-    "until": "2026-12-11",
-    "sessions": 17,
-    "avg_move": 3.1,
+    "lo": 85.16,
+    "hi": 95.8,
+    "until": "2026-12-25",
+    "sessions": 15,
+    "avg_move": 2.63,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 17 جلسة 3.1%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 17 sessions is 3.1%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 15 جلسة 2.63%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 15 sessions is 2.63%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
-   "stale": true,
-   "sessions": 20,
+   "stale": false,
+   "sessions": 21,
    "spark": [
-    [
-     "2026-10-29",
-     114.88
-    ],
-    [
-     "2026-11-03",
-     103.6
-    ],
-    [
-     "2026-11-05",
-     98.29
-    ],
-    [
-     "2026-11-06",
-     98.32
-    ],
     [
      "2026-11-10",
      91.49
@@ -1227,6 +1203,10 @@
     [
      "2026-12-04",
      91.63
+    ],
+    [
+     "2026-12-18",
+     90.48
     ]
    ]
   },
@@ -1630,9 +1610,9 @@
   }
  ],
  "record": {
-  "total": 63,
-  "scored": 32,
-  "hits": 21,
+  "total": 64,
+  "scored": 33,
+  "hits": 22,
   "items": [
    {
     "id": "spx",
@@ -1659,6 +1639,15 @@
     "tier": "b",
     "lo": 6651.58,
     "hi": 7066.14,
+    "until": "2026-12-25"
+   },
+   {
+    "id": "brent",
+    "made": "2026-12-18",
+    "base": 90.48,
+    "tier": "b",
+    "lo": 85.16,
+    "hi": 95.8,
     "until": "2026-12-25"
    },
    {
@@ -2076,23 +2065,6 @@
      ],
      "hit": false
     }
-   },
-   {
-    "id": "tasi",
-    "made": "2026-12-08",
-    "base": 10201.0,
-    "tier": "b",
-    "lo": 10071.75,
-    "hi": 10330.25,
-    "until": "2026-12-15",
-    "result": {
-     "d": "2026-12-15",
-     "v": 9929.38,
-     "src": [
-      "br-2026-12-15-md-yf-tasi15m"
-     ],
-     "hit": false
-    }
    }
   ]
  },
@@ -2139,35 +2111,23 @@
    "date": "2026-09-30",
    "url": "https://mygoldcalc.com/gold-price/2026/09"
   },
-  "br-2026-11-04-am-cap-close3": {
-   "ar": "كاب نوتس «Closing Look»",
-   "en": "Capp Notes \"Closing Look\"",
-   "date": "2026-11-03",
-   "url": "https://cappnotes.substack.com/p/closing-look-tuesday-november-3-2026"
+  "br-2026-11-19-am-enx-oil18s": {
+   "ar": "يورونكست (رويترز)",
+   "en": "Euronext Live (Reuters)",
+   "date": "2026-11-18",
+   "url": "https://live.euronext.com/en/financial-news/oil-prices-settle-lower-traders-weigh-surplus-supply-outlook"
   },
-  "br-2026-11-04-am-tv-asia": {
-   "ar": "سي إن بي سي تي في 18 (تريدنغ فيو)",
-   "en": "CNBC TV18 (TradingView)",
-   "date": "2026-11-04",
-   "url": "https://www.tradingview.com/news/cnbctv:f2e7d71b9094b:0/"
+  "br-2026-11-19-am-bbm-oil18": {
+   "ar": "بي بي سي برمودا (رويترز)",
+   "en": "Bermuda Broadcasting (Reuters)",
+   "date": "2026-11-18",
+   "url": "https://bbc.bm/oil-prices-settle-lower-as-traders-weigh-surplus-supply-outlook"
   },
-  "br-2026-11-29-nt-ral-oil27": {
-   "ar": "رالِيز (رويترز)",
-   "en": "Rallies.ai (Reuters)",
-   "date": "2026-11-27",
-   "url": "https://rallies.ai/news/oil-notches-first-weekly-gain-in-november-on-supply-fears-24b1b0295756c425"
-  },
-  "br-2026-11-29-nt-ib-oil27": {
-   "ar": "إنفوباي",
-   "en": "Infobae",
-   "date": "2026-11-27",
-   "url": "https://www.infobae.com/america/mundo/2026/11/27/el-brent-registra-una-subida-semanal-por-los-riesgos-sobre-el-suministro-mundial/"
-  },
-  "br-2026-12-03-am-qna-oil3": {
-   "ar": "وكالة الأنباء القطرية (رويترز)",
-   "en": "Qatar News Agency (Reuters)",
-   "date": "2026-12-03",
-   "url": "https://qna.org.qa/ar-QA/News-Area/News/2026-12/3/%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF-%D8%A7%D9%84%D8%A7%D8%AC%D9%84%D8%A9-%D9%84%D8%AE%D8%A7%D9%85-%D8%A8%D8%B1%D9%86%D8%AA-%D8%AA%D8%AA%D8%AE%D8%B7%D9%89-95-%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%A7-%D9%84%D9%84%D8%A8%D8%B1%D9%85%D9%8A%D9%84"
+  "br-2026-11-19-am-enx-asia19": {
+   "ar": "يورونكست (رويترز)",
+   "en": "Euronext Live (Reuters)",
+   "date": "2026-11-19",
+   "url": "https://live.euronext.com/en/financial-news/stocks-rise-after-anthropic-ipo-pricing-sets-stage-blockbuster-debut"
   },
   "br-2026-12-05-nt-rig-oil4": {
    "ar": "ريغزون (بلومبرغ)",
@@ -2546,6 +2506,12 @@
    "en": "Yahoo Finance",
    "date": "2026-12-18",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-19-am-yf-bz19a": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-19",
+   "url": "https://finance.yahoo.com/quote/BZG27.NYM/"
   }
  }
 }
