@@ -971,7 +971,7 @@ ${r.note ? `<p style="margin:8px 0 0">${E(r.note)}</p>` : ''}
         bar.style.width = '100%'; setTimeout(() => $('#load').hidden = true, 200);
         const sv = LS.get('start', null); setFrom(sv && sv.label !== 'موقعي الحالي' ? sv : DEFAULT_START, false);
         autoLocate();
-        wire(); updStreet(); home(); syncReports(); loadFeed(); deepLink(); listVoices();
+        wire(); updStreet(); home(); creditFollow(); syncReports(); loadFeed(); deepLink(); listVoices();
         voice = OPT.voiceMode !== 'mute' && voice; applyMapType(); if (!OPT.view3d) map.jumpTo({ pitch: 0 }); applyView(false);
         setInterval(syncReports, 60000); setInterval(loadFeed, 10 * 60000); setInterval(() => { if (!R && !nav) home(); }, 60000);
         setTimeout(() => profile(mode), 300);
@@ -984,5 +984,9 @@ ${r.note ? `<p style="margin:8px 0 0">${E(r.note)}</p>` : ''}
     }
   }
   window.MISHWAR = { state: () => ({ R, ST, nav, mode, start, dest, reports, official, feed, me, vector: VECTOR }), setDest: p => setDest(p), plan: () => plan(), addReport: (t, at) => addReport(t, at), get map() { return map; } };
+  // on phones the bottom panel covers the map credit (© OpenStreetMap), so the credit follows the panel's top edge
+  function creditFollow() { const d = $('#dock'); if (!d || !window.ResizeObserver) return;
+    const set = () => { const r = d.getBoundingClientRect(); document.documentElement.style.setProperty('--dockH', (r.height && r.top < innerHeight ? Math.max(0, Math.round(innerHeight - r.top)) : 0) + 'px'); };
+    new ResizeObserver(set).observe(d); addEventListener('resize', set); set(); }
   boot();
 })();
