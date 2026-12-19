@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#0E2A2B</color>
+    <color name="teal">#0B6E69</color>
+    <color name="coral">#F2643D</color>
+    <color name="paper">#F6F3EC</color>
+    <color name="paper_dark">#0C1515</color>
+    <style name="MahdarTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#0B6E69</item>
+        <item name="android:colorPrimaryDark">#0E2A2B</item>
+        <item name="android:colorAccent">#F2643D</item>
+        <item name="android:statusBarColor">#0E2A2B</item>
+        <item name="android:navigationBarColor">#F6F3EC</item>
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+    <style name="MahdarTheme.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">#3FC1B4</item>
+        <item name="android:colorPrimaryDark">#081010</item>
+        <item name="android:colorAccent">#FF7A55</item>
+        <item name="android:statusBarColor">#081010</item>
+        <item name="android:navigationBarColor">#142222</item>
+        <item name="android:windowBackground">@color/paper_dark</item>
+    </style>
+</resources>

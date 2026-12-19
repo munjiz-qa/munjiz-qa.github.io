@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="screen" android:enabled="true" android:icon="@drawable/ic_shortcut"
+        android:shortcutShortLabel="@string/sc_screen" android:shortcutLongLabel="@string/sc_screen">
+        <intent android:action="android.intent.action.MAIN" android:targetPackage="qa.mahdar" android:targetClass="qa.mahdar.MainActivity">
+            <extra android:name="quick" android:value="screen" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="audio" android:enabled="true" android:icon="@drawable/ic_shortcut"
+        android:shortcutShortLabel="@string/sc_audio" android:shortcutLongLabel="@string/sc_audio">
+        <intent android:action="android.intent.action.MAIN" android:targetPackage="qa.mahdar" android:targetClass="qa.mahdar.MainActivity">
+            <extra android:name="quick" android:value="audio" />
+        </intent>
+    </shortcut>
+    <shortcut android:shortcutId="tasks" android:enabled="true" android:icon="@drawable/ic_shortcut"
+        android:shortcutShortLabel="@string/sc_tasks" android:shortcutLongLabel="@string/sc_tasks">
+        <intent android:action="android.intent.action.MAIN" android:targetPackage="qa.mahdar" android:targetClass="qa.mahdar.MainActivity">
+            <extra android:name="nav" android:value="tasks" />
+        </intent>
+    </shortcut>
+</shortcuts>
