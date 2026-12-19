@@ -110,8 +110,8 @@
   const homeOf = (u) => !u ? '#/' : u.role === 'admin' ? '#/admin' : u.role === 'technician' ? '#/tech' : '#/';
 
   function tabsFor(u) {
-    if (u && u.role === 'admin') return [['#/admin', 'gauge', 'لوحة التحكم'], ['#/admin/orders', 'orders', 'الطلبات'], ['#/admin/schedule', 'calendar', 'الجدول'], ['#/admin/users', 'team', 'المستخدمون'], ['#/account', 'user', 'حسابي']];
-    if (u && u.role === 'technician') return [['#/tech', 'orders', 'مهامي'], ['#/notifications', 'bell', 'الإشعارات'], ['#/support', 'support', 'الدعم الفني'], ['#/account', 'user', 'حسابي']];
+    if (u && u.role === 'admin') return [['#/admin', 'gauge', 'لوحة التحكم'], ['#/admin/orders', 'orders', 'الطلبات'], ['#/admin/fin', 'chart', 'المالية'], ['#/admin/hrf', 'team', 'الموظفون'], ['#/account', 'user', 'حسابي']];
+    if (u && u.role === 'technician') return [['#/tech', 'orders', 'مهامي'], ['#/mine', 'calendar', 'دوامي وراتبي'], ['#/notifications', 'bell', 'الإشعارات'], ['#/support', 'support', 'الدعم الفني'], ['#/account', 'user', 'حسابي']];
     return [['#/', 'house', 'الرئيسية'], ['#/account', 'user', 'حسابي'], ['#/appointments', 'calendar', 'مواعيد الصيانة'], ['#/orders', 'orders', 'سجل الطلبات'], ['#/support', 'support', 'الدعم الفني']];
   }
 
@@ -173,6 +173,15 @@
     S.meta = await api('meta', {}, { quiet: true });
     if (S.token && !S.meta.me) setSession(null, null);
     S.user = S.meta.me || null;
+    applyTheme(S.meta.theme);
+  }
+  function applyTheme(t) {
+    const R = document.documentElement.style;
+    if (!t || !t.primary) { ['--navy', '--navy-2', '--navy-3', '--gold', '--gold-2'].forEach(k => R.removeProperty(k)); return; }
+    const mix = (hex, w, to) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * (1 - w) + to * w).toString(16).padStart(2, '0')).join('');
+    R.setProperty('--navy', t.primary); R.setProperty('--navy-2', mix(t.primary, .3, 0)); R.setProperty('--navy-3', mix(t.primary, .18, 255));
+    R.setProperty('--gold', t.accent); R.setProperty('--gold-2', mix(t.accent, .3, 255));
+    const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t.primary;
   }
 
   // =============== الواجهات ===============
@@ -230,9 +239,12 @@
         <div class="kpi"><span>تقييم العملاء</span><b>${st.rating ? st.rating + ' / 5' : 'جديد'}</b></div>
         <div class="kpi gold"><span>تغطية</span><b>8 بلديات</b></div>
       </div>
+      <div id="home-reviews"></div>
       ${installTip()}
     `);
     bindInstall();
+    if (S.meta.office) api('reviews_public', {}, { quiet: true }).then(rv => { const el = $('#home-reviews'); if (!el || !rv.length) return;
+      el.innerHTML = `<div class="section-h"><h2>آراء عملائنا</h2></div><div class="reviews">${rv.slice(0, 6).map(x => `<figure class="card review">${stars(x.rating)}<blockquote>«${esc(x.review)}»</blockquote><figcaption><b>${esc(x.name)}</b> · ${esc(x.cat)} · ${esc(x.muni)}</figcaption></figure>`).join('')}</div>`; }).catch(() => {});
     const hs = $('#hs'), hr = $('#hsr');
     if (hs) hs.oninput = () => {
       const q = hs.value.trim(); if (q.length < 2) { hr.innerHTML = ''; return; }
@@ -508,9 +520,9 @@
       if (b.hasAttribute('data-cancel')) sheet('إلغاء الطلب', `<form id="cx"><div class="field"><label for="cx-r">سبب الإلغاء</label><select id="cx-r" name="reason"><option>لم أعد بحاجة إلى الخدمة</option><option>حُلّت المشكلة</option><option>الموعد غير مناسب</option><option>طلبت بالخطأ</option><option>سبب آخر</option></select></div><button class="btn danger block">تأكيد الإلغاء</button></form>`,
         (bg, close) => { $('#cx', bg).onsubmit = (ev) => { ev.preventDefault(); submitting(ev.submitter || $('#cx button', bg), async () => { await api('order_cancel', { id: o.id, reason: $('#cx-r', bg).value }); close(); toast('أُلغي الطلب'); reload(); }); }; });
       if (b.hasAttribute('data-rate')) sheet('قيّم الخدمة', `<form id="rt"><p class="center">كيف كانت تجربتك مع ${esc(o.technician?.name || 'الفني')}؟</p><div class="stars" id="stars">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-n="${n}" aria-label="${n} من 5">${ICON('star')}</button>`).join('')}</div><input type="hidden" name="rating">
-          <div class="field" style="margin-top:12px"><label for="rt-c">تعليقك (اختياري)</label><textarea id="rt-c" name="review" maxlength="500" style="min-height:80px"></textarea></div><button class="btn gold block">إرسال التقييم</button></form>`,
+          <div class="field" style="margin-top:12px"><label for="rt-c">تعليقك (اختياري)</label><textarea id="rt-c" name="review" maxlength="500" style="min-height:80px"></textarea></div><label class="check" style="margin-bottom:12px"><input type="checkbox" name="consent" checked> أوافق على نشر تعليقي في التطبيق باسمي المختصر</label><button class="btn gold block">إرسال التقييم</button></form>`,
         (bg, close) => { const f = $('#rt', bg); $('#stars', bg).onclick = (ev) => { const s = ev.target.closest('[data-n]'); if (!s) return; f.rating.value = s.dataset.n; $$('#stars button', bg).forEach(x => x.classList.toggle('on', +x.dataset.n <= +s.dataset.n)); };
-          f.onsubmit = (ev) => { ev.preventDefault(); if (!f.rating.value) return toast('اختر عدد النجوم', true); submitting(f.querySelector('.btn.gold'), async () => { await api('order_rate', { id: o.id, rating: +f.rating.value, review: f.review.value }); close(); toast('شكراً لتقييمك'); reload(); }); }; });
+          f.onsubmit = (ev) => { ev.preventDefault(); if (!f.rating.value) return toast('اختر عدد النجوم', true); submitting(f.querySelector('.btn.gold'), async () => { await api('order_rate', { id: o.id, rating: +f.rating.value, review: f.review.value, consent: f.consent.checked }); close(); toast('شكراً لتقييمك'); reload(); }); }; });
       if (b.hasAttribute('data-quote')) sheet('عرض سعر إضافي', `<form id="qf"><div class="field"><label for="q-a">المبلغ (ر.ق)</label><input id="q-a" name="amount" type="number" inputmode="decimal" min="1" step="1" required></div>
           <div class="field"><label for="q-n">ما يشمله العرض</label><textarea id="q-n" name="note" maxlength="500" placeholder="مثال: تغيير كمبروسر المكيف مع الضمان سنة" required></textarea></div><button class="btn block">إرسال للعميل</button></form>`,
         (bg, close) => { const f = $('#qf', bg); f.onsubmit = (ev) => { ev.preventDefault(); submitting(f.querySelector('.btn'), async () => { await api('job_quote', { id: o.id, ...formData(f) }); close(); toast('أُرسل العرض للعميل'); reload(); }); }; });
@@ -709,7 +721,9 @@
       <div class="card tech-card"><div class="avatar">${esc(F.initials(u.name))}</div><div style="flex:1"><b>${esc(u.name)}</b><div class="small">${F.phoneHtml(u.phone)}</div><span class="pill">${ROLE[u.role]}</span></div></div>
       <div class="list">
         ${u.role === 'customer' ? `<a class="item" href="#/properties">${ICON('building', 'big')}<div class="body"><div class="t">مدير عقاراتي</div><div class="s">منازلك وعزبك وتكاليف صيانتها</div></div></a>
+          <a class="item" href="#/invoices">${ICON('orders', 'big')}<div class="body"><div class="t">فواتيري</div><div class="s">فواتير الطلبات المكتملة وسندات القبض</div></div></a>
           <a class="item" href="#/packages">${ICON('gift', 'big')}<div class="body"><div class="t">باقات الصيانة الدورية</div></div></a>` : ''}
+        ${u.role !== 'customer' && S.meta.office ? `<a class="item" href="#/mine">${ICON('calendar', 'big')}<div class="body"><div class="t">دوامي وإجازاتي وراتبي</div><div class="s">الحضور والانصراف، طلب إجازة، قسائم الراتب</div></div></a>` : ''}
         ${u.role === 'admin' ? `<a class="item" href="#/admin">${ICON('gauge', 'big')}<div class="body"><div class="t">لوحة التحكم</div></div></a>` : ''}
         <a class="item" href="#/notifications">${ICON('bell', 'big')}<div class="body"><div class="t">الإشعارات</div></div>${S.unread ? `<span class="pill urgent">${S.unread}</span>` : ''}</a>
         <button class="item" data-profile style="width:100%;text-align:start">${ICON('user', 'big')}<div class="body"><div class="t">تعديل بياناتي</div></div></button>
@@ -771,8 +785,22 @@
   };
 
   // =============== لوحة الإدارة ===============
-  const admNav = (cur) => `<nav class="adm-nav no-print">${[['#/admin', 'gauge', 'نظرة عامة'], ['#/admin/orders', 'orders', 'الطلبات'], ['#/admin/schedule', 'calendar', 'جدول الزيارات'], ['#/admin/users', 'team', 'المستخدمون'], ['#/admin/pricing', 'tag', 'الخدمات والأسعار'], ['#/admin/tickets', 'support', 'رسائل الدعم'], ['#/admin/settings', 'gear', 'الإعدادات']]
-    .map(([h, i, t]) => `<a href="${h}" class="${cur === h ? 'on' : ''}">${ICON(i)}${t}</a>`).join('')}</nav>`;
+  const ADM = [
+    ['اليوم', 'gauge', [['#/admin', 'نظرة عامة'], ['#/admin/orders', 'الطلبات'], ['#/admin/schedule', 'جدول الزيارات'], ['#/admin/tickets', 'رسائل الدعم'], ['#/admin/reviews', 'تقييمات العملاء']]],
+    ['المالية', 'chart', [['#/admin/fin', 'المستحقات والتحصيل'], ['#/admin/pays', 'سندات القبض'], ['#/admin/exps', 'المصروفات'], ['#/admin/frep', 'التقارير المالية']]],
+    ['الحسابات', 'orders', [['#/admin/coa', 'دليل الحسابات'], ['#/admin/jrnl', 'القيود اليومية'], ['#/admin/pl', 'قائمة الدخل'], ['#/admin/tb', 'ميزان المراجعة'], ['#/admin/bs', 'المركز المالي'], ['#/admin/cf', 'التدفقات النقدية'], ['#/admin/aging', 'أعمار الديون'], ['#/admin/bud', 'الموازنة'], ['#/admin/close', 'إقفال الفترات']]],
+    ['الموارد البشرية', 'team', [['#/admin/hrf', 'ملفات الموظفين'], ['#/admin/att', 'الحضور والانصراف'], ['#/admin/leave', 'الإجازات'], ['#/admin/sal', 'الرواتب'], ['#/admin/eval', 'تقييم الأداء'], ['#/admin/work', 'توزيع العمل']]],
+    ['المخزون', 'building', [['#/admin/inv', 'قطع الغيار والمواد']]],
+    ['العملاء والحسابات', 'user', [['#/admin/users', 'المستخدمون']]],
+    ['الإعدادات', 'gear', [['#/admin/company', 'بيانات المنشأة'], ['#/admin/pricing', 'الخدمات والأسعار'], ['#/admin/settings', 'إعدادات التشغيل'], ['#/admin/theme', 'ألوان التطبيق'], ['#/admin/roles', 'الأدوار والصلاحيات'], ['#/admin/backup', 'النسخ الاحتياطي']]]
+  ];
+  const admNav = (cur) => {
+    const office = !!(S.meta && S.meta.office);
+    const groups = office ? ADM : ADM.filter(g => ['اليوم', 'العملاء والحسابات', 'الإعدادات'].includes(g[0])).map(g => [g[0], g[1], g[2].filter(t => !/reviews|company|theme|roles|backup/.test(t[0]))]);
+    const gi = Math.max(0, groups.findIndex(g => g[2].some(t => t[0] === cur)));
+    return `<nav class="adm-groups no-print" aria-label="أقسام الإدارة">${groups.map((g, i) => `<a href="${g[2][0][0]}" class="${i === gi ? 'on' : ''}">${ICON(g[1])}${g[0]}</a>`).join('')}</nav>
+      <nav class="adm-nav no-print" aria-label="${groups[gi][0]}">${groups[gi][2].map(([h, t]) => `<a href="${h}" class="${cur === h ? 'on' : ''}">${t}</a>`).join('')}</nav>`;
+  };
   const needAdmin = () => { if (!S.user || S.user.role !== 'admin') { go(S.user ? homeOf(S.user) : '#/login?next=%23%2Fadmin'); return false; } return true; };
   const bars = (rows, key, label, gold) => { const max = Math.max(1, ...rows.map(r => +r[key])); return `<div class="bars">${rows.map(r => `<div class="bar"><span>${esc(r.name || r.month)}</span><span class="tr"><i class="${gold ? 'g' : ''}" style="width:${(+r[key] / max * 100).toFixed(1)}%"></i></span><b>${label(r[key])}</b></div>`).join('')}</div>`; };
 
@@ -976,6 +1004,9 @@
   window.addEventListener('hashchange', render);
   window.addEventListener('scroll', () => { const t = $('.topbar'); t && t.classList.toggle('scrolled', scrollY > 4); }, { passive: true });
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); S.installEvt = e; $$('[data-install]').forEach(b => b.classList.remove('hidden')); });
+
+  // واجهة داخلية تستخدمها وحدات الإدارة المكتبية (office.js)
+  window.BTK = { V, S, CFG, api, layout, sheet, toast, F, esc, go, render, admNav, needAdmin, csvDownload, formData, submitting, phoneField, loadMeta, applyTheme, errBox, todayQA, addDays, catName, stars, pill, ROLE, STATUS, ABORT, bars, $, $$, homeOf, setSession };
 
   (async function boot() {
     try { await loadMeta(); }
