@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T23:48:36+03:00",
+ "updated": "2026-12-20T05:49:52+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -704,65 +704,58 @@
     "en": "Posted price, excluding workmanship"
    },
    "now": {
+    "d": "2026-12-20",
+    "v": 5790.0,
+    "src": [
+     "br-2026-12-20-am-y7-gld20a"
+    ]
+   },
+   "prev": {
     "d": "2026-12-18",
     "v": 5835.0,
     "src": [
      "br-2026-12-18-md-c24-gld18m",
      "br-2026-12-18-md-mas-gld18m"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-17",
-    "v": 5810.0,
-    "src": [
-     "br-2026-12-17-md-c24-gld17m"
     ],
-    "chg": 25.0,
-    "pct": 0.43
+    "chg": -45.0,
+    "pct": -0.77
    },
    "week": {
-    "d": "2026-12-10",
-    "v": 5940.0,
+    "d": "2026-12-13",
+    "v": 5900.0,
     "src": [
-     "br-2026-12-10-am-y7-gld10a"
+     "br-2026-12-13-nt-c24-gld13n"
     ],
-    "chg": -105.0,
-    "pct": -1.77
+    "chg": -110.0,
+    "pct": -1.86
    },
    "month": {
-    "d": "2026-11-18",
-    "v": 5795.0,
+    "d": "2026-11-20",
+    "v": 5475.0,
     "src": [
-     "br-2026-11-18-nt-cm-gold18n",
-     "br-2026-11-18-nt-m30-gold18n"
+     "br-2026-11-20-nt-eb-gold20",
+     "br-2026-11-20-nt-bk-gold20n",
+     "br-2026-11-20-nt-ma-gold20"
     ],
-    "chg": 40.0,
-    "pct": 0.69
+    "chg": 315.0,
+    "pct": 5.75
    },
    "est": {
     "tier": "b",
-    "lo": 5723.0,
-    "hi": 5947.0,
-    "until": "2026-12-25",
+    "lo": 5690.0,
+    "hi": 5890.0,
+    "until": "2026-12-27",
     "sessions": 20,
-    "avg_move": 0.86,
+    "avg_move": 0.77,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.86%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 0.86%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.77%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 0.77%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 55,
+   "sessions": 56,
    "spark": [
-    [
-     "2026-11-08",
-     6225.0
-    ],
-    [
-     "2026-11-09",
-     6245.0
-    ],
     [
      "2026-11-10",
      6210.0
@@ -902,6 +895,10 @@
     [
      "2026-12-18",
      5835.0
+    ],
+    [
+     "2026-12-20",
+     5790.0
     ]
    ]
   },
@@ -1610,10 +1607,19 @@
   }
  ],
  "record": {
-  "total": 64,
-  "scored": 33,
-  "hits": 22,
+  "total": 65,
+  "scored": 34,
+  "hits": 23,
   "items": [
+   {
+    "id": "goldeg",
+    "made": "2026-12-20",
+    "base": 5790.0,
+    "tier": "b",
+    "lo": 5690.0,
+    "hi": 5890.0,
+    "until": "2026-12-27"
+   },
    {
     "id": "spx",
     "made": "2026-12-18",
@@ -1864,7 +1870,15 @@
     "tier": "b",
     "lo": 5727.0,
     "hi": 6073.0,
-    "until": "2026-12-20"
+    "until": "2026-12-20",
+    "result": {
+     "d": "2026-12-20",
+     "v": 5790.0,
+     "src": [
+      "br-2026-12-20-am-y7-gld20a"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "egx30",
@@ -2047,24 +2061,6 @@
      ],
      "hit": true
     }
-   },
-   {
-    "id": "egx30",
-    "made": "2026-12-09",
-    "base": 50947.0,
-    "tier": "b",
-    "lo": 50149.48,
-    "hi": 51744.52,
-    "until": "2026-12-16",
-    "result": {
-     "d": "2026-12-16",
-     "v": 49005.0,
-     "src": [
-      "br-2026-12-16-pm-amw-egx16p",
-      "br-2026-12-16-pm-vet-egx16p"
-     ],
-     "hit": false
-    }
    }
   ]
  },
@@ -2177,17 +2173,23 @@
    "date": "2026-11-30",
    "url": "https://www.qatar-tribune.com/article/267197/latest-news/qatarenergy-announces-fuel-prices-for-december"
   },
-  "br-2026-11-18-nt-cm-gold18n": {
-   "ar": "القاهرة مباشر",
-   "en": "Cairo Mubasher",
-   "date": "2026-11-18",
-   "url": "https://www.cairomubasher.com/254071"
+  "br-2026-11-20-nt-eb-gold20": {
+   "ar": "صدى البلد",
+   "en": "Elbalad",
+   "date": "2026-11-20",
+   "url": "https://www.elbalad.news/7188233"
   },
-  "br-2026-11-18-nt-m30-gold18n": {
-   "ar": "مصر 2030",
-   "en": "Misr 2030",
-   "date": "2026-11-18",
-   "url": "https://www.msr2030.com/596130"
+  "br-2026-11-20-nt-bk-gold20n": {
+   "ar": "بانكير",
+   "en": "Banker",
+   "date": "2026-11-20",
+   "url": "https://www.banker.news/161922"
+  },
+  "br-2026-11-20-nt-ma-gold20": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-20",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/20/3081593/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%8A%D9%87%D8%A8%D8%B7-%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%8A%D9%81%D9%82%D8%AF-170-%D8%AC%D9%86%D9%8A%D9%87%D8%A7"
   },
   "br-2026-11-08-am-bn-goldqa": {
    "ar": "بانكير نيوز",
@@ -2224,12 +2226,6 @@
    "en": "Yahoo Finance (Motley Fool)",
    "date": "2026-11-18",
    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nov-18-221135469.html"
-  },
-  "br-2026-12-10-am-y7-gld10a": {
-   "ar": "اليوم السابع",
-   "en": "Youm7",
-   "date": "2026-12-10",
-   "url": "https://www.youm7.com/story/2026/12/10/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-10-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB/7649538"
   },
   "br-2026-12-10-pm-amw-egx10p": {
    "ar": "أموال الغد",
@@ -2512,6 +2508,12 @@
    "en": "Yahoo Finance",
    "date": "2026-12-19",
    "url": "https://finance.yahoo.com/quote/BZG27.NYM/"
+  },
+  "br-2026-12-20-am-y7-gld20a": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-20",
+   "url": "https://www.youm7.com/story/2026/12/20/%D8%B3%D8%B9%D8%B1-%D8%AC%D8%B1%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-20-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026/7661206"
   }
  }
 }
