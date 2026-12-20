@@ -437,6 +437,8 @@ body::before{content:"";position:absolute;top:66px;right:10px;width:104px;height
 .mbar{display:none}
 @media (max-width:620px){
   .mbar{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;position:fixed;z-index:8;inset-inline:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(10,20,40,.08)}
+  /* keyboard focus never lands behind the fixed bottom bar (WCAG 2.4.11) */
+  html:has(.mbar){scroll-padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   .mbar .btn{justify-content:center;text-align:center;min-height:46px}
   .mbar .wa-btn{background:#1f9d55;border-color:#1f9d55;color:#fff}
   .wa-fab{display:none}

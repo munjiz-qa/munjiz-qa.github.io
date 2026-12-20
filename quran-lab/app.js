@@ -2960,3 +2960,5 @@ const i18nReady = i18nInit().catch(() => {});
   } catch (err) { V(`<p class="loading">تعذّر تحميل البيانات. يتطلب التطبيق متصفحاً حديثاً (كروم أو سفاري أو فايرفوكس أو إيدج). ${esc(err.message)}</p>`); }
 })();
 if (IS_PWA && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+// skip link: move focus to the main view without changing the route hash
+(function(){const s=document.querySelector('.skip-link'),v=document.getElementById('view');if(s&&v)s.addEventListener('click',e=>{e.preventDefault();v.focus();v.scrollIntoView({block:'start'})})})();

@@ -385,7 +385,7 @@ window.addEventListener('hashchange', () => { readHash(); render(); });
 
 (async function init() {
   header();
-  const get = u => fetch(u, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const get = u => fetch(u, {cache: 'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j=>window.KH_SRC?window.KH_SRC.walk(j):j);
   const [f, ev, w, ad] = await Promise.allSettled([get('../data/forecast.json'), get('../data/forecast/events.json'), get('../data/wars.json'), get('../data/admin.json')]);
   if (f.status !== 'fulfilled') { $('#result').append(el('p', 'fc-warn', L('تعذّر تحميل بيانات التوقعات الآن. أعد المحاولة بعد قليل.', 'Forecast data could not be loaded. Please try again shortly.'))); return; }
   F = f.value; for (const id of Object.keys(F.countries)) F.countries[id].id = id;

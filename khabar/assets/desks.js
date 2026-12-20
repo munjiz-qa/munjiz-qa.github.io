@@ -8,7 +8,7 @@ const {el}=K;
 const L=(a,e)=>K.LANG==='en'?e:a;
 const ar=()=>K.LANG!=='en';
 let D=null,ED=null,LIVE=null;
-const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}).then(j=>window.KH_SRC?window.KH_SRC.walk(j):j);
 // الرئيسية تكفيها نسخة مختصرة من الأقسام (data/desks-home.json، تُشتق من desks.json عند كل مزامنة)،
 // وصفحات الأقسام والأدوات تحمّل الملف الكامل. إن تعذّرت المختصرة يُحمَّل الملف الكامل تلقائياً.
 async function load(){
@@ -45,7 +45,7 @@ function card(it,m){
   if(it.lang!==K.LANG)top.append(el('span','dk-lang',it.lang==='ar'?L('بالعربية','In Arabic'):L('بالإنجليزية','In English')));
   li.append(top,el('p',null,it.title));
   const box=el('div','src');box.append(el('span','lbl',L('المصادر:','Sources:')));
-  it.sources.forEach(s=>box.append(a_(`${s.name} · ${K.fmtDate(s.date)}`,s.url,true)));li.append(box);
+  it.sources.forEach(s=>box.append(a_(`\u2068${s.name}\u2069 · ${K.fmtDate(s.date)}`,s.url,true)));li.append(box);
   // مقارنة التغطيات: عنوان كل جهة كما نشرته
   if(it.sources.length>=2&&it.sources.some(s=>s.title&&s.title!==it.title)){
     const d=el('details','cover');d.append(el('summary',null,L('كيف نقلته كل جهة','How each outlet framed it')));const ul=el('ul');
@@ -207,7 +207,7 @@ function fuel(host){
   if(!F.length){s.append(el('p','empty',L('تُضاف أسعار الوقود حين يتأكد السعر الرسمي من مصدرين.','Fuel prices are added once confirmed by two sources.')));host.append(s);return}
   F.forEach(c=>{const b=el('div','fuel-c');b.append(el('b',null,`${ar()?c.country.ar:c.country.en} · ${ar()?c.period.ar:c.period.en}`));const ul=el('ul');
     c.items.forEach(i=>{const li=el('li');li.append(el('span',null,ar()?i.ar:i.en),el('b','num',`${nf(i.price)} ${ar()?c.unit.ar:c.unit.en}`));ul.append(li)});b.append(ul);
-    const src=el('div','src');src.append(el('span','lbl',L('المصادر:','Sources:')));c.sources.forEach(x=>src.append(a_(`${x.name} · ${K.fmtDate(x.date)}`,x.url,true)));b.append(badge(new Set(c.sources.map(x=>{try{return new URL(x.url).hostname.split('.').slice(-2).join('.')}catch(e){return x.name}})).size),src);s.append(b)});
+    const src=el('div','src');src.append(el('span','lbl',L('المصادر:','Sources:')));c.sources.forEach(x=>src.append(a_(`\u2068${x.name}\u2069 · ${K.fmtDate(x.date)}`,x.url,true)));b.append(badge(new Set(c.sources.map(x=>{try{return new URL(x.url).hostname.split('.').slice(-2).join('.')}catch(e){return x.name}})).size),src);s.append(b)});
   host.append(s);
 }
 
@@ -297,7 +297,7 @@ function culture(main){
 function numberCard(){
   const n=(ED.number&&ED.number.sources&&ED.number.sources.length>=2&&ED.number.date>=new Date(Date.now()-2*864e5).toISOString().slice(0,10))?ED.number:null;
   const s=el('section','numday');s.append(el('span','eyebrow',L('خبر اليوم في رقم','Today in one number')));
-  if(n){s.append(el('b','num',n.value),el('p',null,ar()?n.ar:n.en));const src=el('div','src');src.append(el('span','lbl',L('المصادر:','Sources:')));n.sources.forEach(x=>src.append(a_(`${x.name} · ${K.fmtDate(x.date)}`,x.url,true)));s.append(src);return s}
+  if(n){s.append(el('b','num',n.value),el('p',null,ar()?n.ar:n.en));const src=el('div','src');src.append(el('span','lbl',L('المصادر:','Sources:')));n.sources.forEach(x=>src.append(a_(`\u2068${x.name}\u2069 · ${K.fmtDate(x.date)}`,x.url,true)));s.append(src);return s}
   const g=D&&D.number;if(!g)return null;
   s.append(el('b','num','$'+nf(g.v)),el('p',null,L('سعر أونصة الذهب في السوق العالمية الآن، واتفق عليه مزوّدان مستقلان.','The global spot price of an ounce of gold now, agreed by two independent providers.')));
   const src=el('div','src');src.append(el('span','lbl',L('المزوّدان:','Providers:')),a_('Gold-API','https://gold-api.com/',true),a_('Currency-API','https://github.com/fawazahmed0/exchange-api',true));const more=a_(L('الذهب والعملات ←','Gold and currencies →'),'#d-money');more.className='more';s.append(src,more);return s;

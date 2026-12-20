@@ -71,10 +71,19 @@ let VIEW='today',QUERY='',FILTER={};
 const saved=()=>store.get('khabar-saved',{});
 
 /* ---------- data ---------- */
-const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}).then(j=>window.KH_SRC?window.KH_SRC.walk(j):j);
 // الرئيسية تكفيها نسخة الخلاصة بلا خريطة الطريق (data/brief-home.json، تُشتق من brief.json عند كل مزامنة)،
 // وبقية الصفحات والأدوات تحمّل الملف الكامل (fullBrief). إن تعذّرت المختصرة يُحمَّل الملف الكامل تلقائياً.
-const prepBrief=b=>{b.zones.forEach(z=>{z.all=z.all||z.items;z.items=z.all.filter(i=>i[LANG])});return b};
+// دمج المواعيد المكررة في خريطة الطريق: الدائرة نفسها والتاريخان نفساهما وتطابق ثلاثة أرباع كلمات النص الأقصر؛ يبقى الأطول نصاً وتُجمع مصادر الاثنين
+const RD_STOP=new Set('the and for with from into its will new after that this of to in on at by a an'.split(' '));
+const rdTok=r=>new Set(String(r.en||r.ar||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>2&&!RD_STOP.has(w)));
+function dedupRoad(list){if(!Array.isArray(list))return list;const out=[];
+  list.forEach(r=>{const tr=rdTok(r);const d=tr.size&&out.find(o=>o.zone===r.zone&&(o.date||'')===(r.date||'')&&(o.to||'')===(r.to||'')&&(o.from||'')===(r.from||'')&&(o.month||'')===(r.month||'')&&(()=>{const to=o._t;let n=0;tr.forEach(w=>{if(to.has(w))n++});return to.size&&n/Math.min(to.size,tr.size)>=.75})());
+    if(!d){out.push(Object.assign({},r,{_t:tr,src:[...(r.src||[])]}));return}
+    const keep=String(r.ar||'').length>String(d.ar||'').length;if(keep){['ar','en'].forEach(k=>{if(r[k])d[k]=r[k]});d._t=tr}
+    if(!d.scn&&r.scn)d.scn=r.scn;(r.src||[]).forEach(s=>{if(!d.src.includes(s))d.src.push(s)})});
+  out.forEach(o=>delete o._t);return out}
+const prepBrief=b=>{b.zones.forEach(z=>{z.all=z.all||z.items;z.items=z.all.filter(i=>i[LANG])});if(b.roadmap)b.roadmap=dedupRoad(b.roadmap);return b};
 async function fullBrief(){if(!BRIEF||!BRIEF.lite)return;try{BRIEF=prepBrief(await getJSON('data/brief.json'))}catch(e){}}
 async function load(briefId){
   const bu=briefId?`data/archive/${briefId}.json`:'data/brief.json',lite=!briefId&&VIEW==='today';
@@ -125,7 +134,7 @@ function header(){
 /* ---------- pieces ---------- */
 function srcLine(ids,label){
   const S=BRIEF.sources,box=el('div','src');box.append(el('span','lbl',(label||(ids.length>1?t('sources'):t('source')))+':'));
-  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`${s[LANG]||s.ar} · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});
+  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`\u2068${s[LANG]||s.ar}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});
   return box;
 }
 function hl(node,text){
@@ -184,7 +193,7 @@ function latest(zone){
   const list=HEAD&&HEAD[zone]&&HEAD[zone][LANG];if(!list||!list.length)return null;
   const w=el('div','latest');w.append(el('h3',null,t('latest')));
   const ul=el('ul');list.slice(0,8).forEach(h=>{const li=el('li'),a=el('a',null,h.title);a.href=h.link;a.target='_blank';a.rel='noopener';li.append(a);
-    const s=el('div','src');s.append(el('span','lbl',t('source')+':'),el('span',null,`${h.source} · ${fmtDate(h.date)}`));li.append(s);ul.append(li)});
+    const s=el('div','src');s.append(el('span','lbl',t('source')+':'),el('span',null,`\u2068${h.source}\u2069 · ${fmtDate(h.date)}`));li.append(s);ul.append(li)});
   w.append(ul);if(HEAD.updated)w.append(el('p','basis',`${t('updated')}: ${fmtDate(HEAD.updated.slice(0,10))}، ${fmtTime(HEAD.updated)}`.replace('، ',LANG==='en'?', ':'، ')));return w;
 }
 function zoneSection(z,full){
@@ -236,7 +245,7 @@ function markets(){
 const numFmt=(v,dec)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
 const mItems=()=>MARSAD?MARSAD.indicators.filter(i=>!(ADMIN.marsad_hidden||[]).includes(i.id)):[];
 function mSrc(ids,label){const S=MARSAD.sources,box=el('div','src');box.append(el('span','lbl',(label||(ids.length>1?t('sources'):t('source')))+':'));
-  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`${s[LANG]||s.ar} · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});return box}
+  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`\u2068${s[LANG]||s.ar}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});return box}
 function mLabel(i,k){if(k==='prev'){if(!i.prev)return t('m_prev');const d=(Date.parse(i.now.d)-Date.parse(i.prev.d))/864e5;return d===1?t('m_yday'):t('m_prev')}
   if(k==='month')return i.cadence==='monthly'?t('m_lastmonth'):t('m_month');return t('m_week')}
 function ruler(i){
@@ -294,7 +303,7 @@ function viewMarsad(){
   const h=el('div','ed-head');h.append(el('span','eyebrow',L('مقارنات اليوم','Today\'s comparisons')),el('h1',null,t('marsad_t')),el('p','mute',t('marsad_intro')));
   if(MARSAD)h.append(el('p','basis',`${t('updated')}: ${fmtDate(MARSAD.updated.slice(0,10))}، ${fmtTime(MARSAD.updated)}`.replace('، ',LANG==='en'?', ':'، ')));main.append(h);
   const it=mItems();if(!it.length){main.append(el('p','empty',L('لم يُنشر المرصد بعد.','The Marsad has not been published yet.')));return}
-  {const st=it.filter(i=>i.stale).length;if(st)main.append(el('p','auto-note',st===it.length?L('لم تتجدد قراءات المرصد بعد آخر توثيق؛ تظهر كل قراءة بتاريخها وعلامة «قراءة قديمة» حتى تُضاف قراءات موثّقة جديدة.','The Marsad readings have not been refreshed since they were last documented; each shows its date and a “Stale reading” mark until new documented readings are added.'):L(`${countAr(st,['مؤشر واحد','مؤشران','مؤشرات','مؤشراً','مؤشر'])} لم تتجدد قراءته بعد آخر توثيق، ويظهر بتاريخه وعلامة «قراءة قديمة».`,`${st} indicator${st===1?' has':'s have'} not been refreshed and show${st===1?'s':''} the date with a “Stale reading” mark.`)))}
+  {const st=it.filter(i=>i.stale).length;if(st)main.append(el('p','auto-note',st===it.length?L('لم تتجدد قراءات المرصد بعد آخر توثيق؛ تظهر كل قراءة بتاريخها وعلامة «قراءة قديمة» حتى تُضاف قراءات موثّقة جديدة.','The Marsad readings have not been refreshed since they were last documented; each shows its date and a “Stale reading” mark until new documented readings are added.'):L(`${countAr(st,['مؤشر واحد','مؤشران','مؤشرات','مؤشراً','مؤشر'])} ${st===1?'لم تتجدد قراءته بعد آخر توثيق، ويظهر بتاريخه':st===2?'لم تتجدد قراءتهما بعد آخر توثيق، ويظهران بتاريخيهما':'لم تتجدد قراءاتها بعد آخر توثيق، وتظهر بتواريخها'} وعلامة «قراءة قديمة».`,`${st} indicator${st===1?' has':'s have'} not been refreshed and show${st===1?'s':''} the date with a “Stale reading” mark.`)))}
   ZONES.forEach(z=>{const zi=it.filter(i=>i.zone===z);if(!zi.length)return;const sec=el('section','zone');const hd=el('div','zone-head'),dot=el('span','dot');dot.style.background=ZC[z];
     hd.append(dot,el('h2',null,t(z)));sec.append(hd);const g=el('div','m-grid full');zi.forEach(i=>g.append(mCard(i,true)));sec.append(g);main.append(sec)});
   const m=el('section','zone');const mh=el('div','zone-head');mh.append(el('h2',null,L('كيف نحسب','How we calculate')));m.append(mh);
@@ -349,7 +358,7 @@ const lvl=l=>{const x=LVL[l]||LVL.calm;return {t:LANG==='en'?x[1]:x[0],c:x[2]}};
 function lvlPill(w){const x=lvl(w.level),s=el('span','lvl');s.style.setProperty('--lc',x.c);s.append(el('i'),x.t);s.title=L(`${w.incidents_3d||0} حادثة موثّقة في آخر 3 أيام`,`${w.incidents_3d||0} documented incidents in the last 3 days`);return s}
 function msrc(S,ids,label){
   const box=el('div','src');box.append(el('span','lbl',(label||(ids.length>1?t('sources'):t('source')))+':'));
-  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`${s[LANG]||s.ar} · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});return box}
+  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`\u2068${s[LANG]||s.ar}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});return box}
 const nOutlets=n=>nCount(n,['جهة مستقلة واحدة','جهتين مستقلتين','جهات مستقلة','جهة مستقلة','جهة مستقلة'],['independent outlet','independent outlets']);
 function verified(n){const b=el('span','verif'+(n>=3?' strong':''));b.append(el('i'),L(`مؤكد من ${nOutlets(n)}`,`Confirmed by ${nOutlets(n)}`));return b}
 function milCard(it,S,color){
@@ -486,7 +495,7 @@ function climateBlock(){
   if(!list.length){w.append(el('p','empty',L('لا يوجد الآن خبر مناخي مؤكد من جهتين مستقلتين.','No climate story is confirmed by two independent outlets right now.')));return w}
   const ul=el('ul','items');list.forEach(x=>{const li=el('li','item');li.style.setProperty('--zc','var(--sea)');
     li.append(el('span','cat',x.outlets===2?L('مؤكد من جهتين مستقلتين','Confirmed by two independent outlets'):L(`مؤكد من ${x.outlets} جهات مستقلة`,`Confirmed by ${x.outlets} independent outlets`)),el('p',null,x.title));
-    const box=el('div','src');box.append(el('span','lbl',t('sources')+':'));x.sources.forEach(s=>{const a=el('a',null,`${s.name} · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});
+    const box=el('div','src');box.append(el('span','lbl',t('sources')+':'));x.sources.forEach(s=>{const a=el('a',null,`\u2068${s.name}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});
     if(x.data){const a=el('a',null,`GDACS · ${x.data.date?fmtDate(x.data.date):''}`);a.href=x.data.url;a.target='_blank';a.rel='noopener';box.append(a)}
     li.append(box);ul.append(li)});
   w.append(ul);return w;
@@ -515,23 +524,27 @@ function viewRoadmap(){
   const dp=dohaParts(new Date()),today=`${dp.year}-${dp.month}-${dp.day}`;
   // المواعيد بشهر دون يوم تختفي أيضاً بعد انقضاء شهرها
   const month=today.slice(0,7),key=r=>r.date||(r.month?r.month+'-99':'9999');
-  const all=[...BRIEF.roadmap].filter(r=>r.date?r.date>=today:(!r.month||r.month>=month)).sort((a,b)=>key(a).localeCompare(key(b)));
+  // الفترة تُكتب بصيغتين في البيانات: from حتى date، أو date حتى to؛ نوحّدهما فيبقى الحدث الجاري ظاهراً حتى نهايته
+  const rs=r=>r.from||(r.to&&r.to!==r.date?r.date:null),re=r=>r.to||r.date;
+  // الترتيب بتاريخ البدء الفعلي: ما بدأ ولم ينتهِ يُعرض اليوم وفي أول القائمة، ثم بقية المواعيد بتاريخ بدئها
+  const ek=r=>{if(!r.date)return key(r);const a=rs(r);return a?(a<today?today:a):r.date},og=r=>{const a=r.date&&rs(r);return a&&a<=today?0:1};
+  const all=[...BRIEF.roadmap].filter(r=>r.date?re(r)>=today:(!r.month||r.month>=month)).sort((a,b)=>ek(a).localeCompare(ek(b))||og(a)-og(b)||re(a)?.localeCompare(re(b)||'')||0);
   if(!all.length){main.append(el('p','empty',L('لا مواعيد قادمة مسجّلة الآن، وتُحدَّث مع الخلاصة التالية.','No upcoming dates are listed right now; they are refreshed with the next brief.')));return}
   // تصفية حسب الدائرة، مع عدد المواعيد في كل دائرة
   const zf=FILTER.road||null,ch=el('div','chips road-filter');ch.setAttribute('role','group');ch.setAttribute('aria-label',L('تصفية حسب الدائرة','Filter by circle'));
   [null,...ZONES].forEach(z=>{const n=z?all.filter(r=>r.zone===z).length:all.length;if(z&&!n)return;const b=el('button','chip',`${z?t(z):t('all')} (${n})`);b.type='button';b.setAttribute('aria-pressed',String(zf===z));b.onclick=()=>{FILTER.road=z;render()};ch.append(b)});
   main.append(ch);
   const items=zf?all.filter(r=>r.zone===zf):all;
-  const card=r=>{const li=el('li'),w=el('div','when');if(r.date===today||(r.from&&r.from<=today&&r.date>=today))li.classList.add('is-today');
-    if(r.date){w.append(r.from?fmtRange(r.from,r.date):fmtDate(r.date));const d=new Date(r.date+'T00:00:00Z');w.append(el('small',null,r.from?'':DAYS[LANG][d.getUTCDay()]))}
+  const card=r=>{const li=el('li'),w=el('div','when'),a=r.date?rs(r):null,z=r.date?re(r):null;if(r.date===today||(a&&a<=today&&z>=today))li.classList.add('is-today');
+    if(r.date){w.append(a?fmtRange(a,z):fmtDate(z));const d=new Date(z+'T00:00:00Z');w.append(el('small',null,a?'':DAYS[LANG][d.getUTCDay()]))}
     else{w.append(r.month?fmtDate(r.month):'—');w.append(el('small',null,t('tbd')))}
-    if(li.classList.contains('is-today'))w.append(el('span','today-chip',r.from&&r.date!==today?L('جارٍ الآن','Ongoing'):L('اليوم','Today')));
+    if(li.classList.contains('is-today'))w.append(el('span','today-chip',a&&a<today?L('جارٍ الآن','Ongoing'):L('اليوم','Today')));
     const what=el('div','what'),zc=el('span','zchip',t(r.zone));zc.style.background=ZC[r.zone];zc.dataset.zone=r.zone;if(r.zone==='world')zc.style.color='var(--bg)';
     what.append(zc,el('p',null,r[LANG]),srcLine(r.src));
     if(r.scn){const s=el('p','scn');s.append(el('b',null,t('scenario')+' ('+t('outlook_tag')+'): '),r.scn[LANG]);what.append(s)}
     li.append(w,what);return li};
   // المواعيد مجمّعة حسب الشهر، وما لم يُعلن موعده في آخر القائمة
-  const groups=[];items.forEach(r=>{const g=(r.date||r.month||'').slice(0,7)||'tbd';let last=groups[groups.length-1];if(!last||last.g!==g)groups.push(last={g,list:[]});last.list.push(r)});
+  const groups=[];items.forEach(r=>{const g=(r.date?ek(r):r.month||'').slice(0,7)||'tbd';let last=groups[groups.length-1];if(!last||last.g!==g)groups.push(last={g,list:[]});last.list.push(r)});
   groups.forEach(({g,list})=>{const hd=el('h2','road-month');hd.append(g==='tbd'?t('tbd'):fmtDate(g),el('span','count',nDates(list.length)));
     const ol=el('ol','road');list.forEach(r=>ol.append(card(r)));main.append(hd,ol)});
 }

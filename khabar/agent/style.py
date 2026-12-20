@@ -98,8 +98,50 @@ def check_headline(h, where, out, lang='ar', required=True):
     check_text(h, where, out, lang, lead_max=0, body_max=0, sent_max=0)
 
 
+def _src_names():
+    """الأسماء الموحّدة للجهات من assets/srcnames.js (مصدر واحد للعرض وللفحص)."""
+    import os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'srcnames.js')
+    try:
+        js = open(p, encoding='utf-8').read()
+    except OSError:
+        return {}, set()
+    by = dict(re.findall(r"'([a-z0-9.-]+\.[a-z]{2,})':'([^']+)'", js.split('const ALIAS')[0]))
+    m = re.search(r"ALIAS=new Set\(\[(.*?)\]\)", js, re.S)
+    alias = set(re.findall(r"'([^']+)'", m.group(1))) if m else set()
+    return by, alias
+
+
+def canon_src(name, url, by, alias):
+    from urllib.parse import urlparse
+    host = (urlparse(url or '').hostname or '').removeprefix('www.')
+    c = by.get(host)
+    if not c or not isinstance(name, str):
+        return name
+    if '(' in c:
+        return c
+    m = re.match(r'^(.*?)\s*(\([^)]*\))?\s*$', name)
+    suf = m.group(2) if m and m.group(2) else ''
+    inner = suf[1:-1].strip() if suf else ''
+    return f'{c} {suf}' if inner and inner != c and inner not in alias else c
+
+
+def check_sources(b, out):
+    """تنبيه: اسم الجهة يُكتب بالصيغة الموحّدة نفسها في كل خلاصة (قاعدة توحيد الأسماء)."""
+    by, alias = _src_names()
+    seen = set()
+    for sid, s in (b.get('sources') or {}).items():
+        if not isinstance(s, dict):
+            continue
+        c = canon_src(s.get('ar'), s.get('url'), by, alias)
+        if c != s.get('ar') and (s.get('ar'), c) not in seen:
+            seen.add((s.get('ar'), c))
+            out.append(('warn', f'sources/{sid}', f'اسم الجهة «{s.get("ar")}»، والموحّد «{c}»'))
+
+
 def check_brief(b):
     out, auto = [], bool(b.get('auto'))
+    check_sources(b, out)
     th = (b.get('thread') or {})
     if not auto:
         n = words(th.get('ar'))
