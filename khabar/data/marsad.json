@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T23:50:11+03:00",
+ "updated": "2026-12-21T05:52:42+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -698,62 +698,56 @@
     "en": "Posted price, excluding workmanship"
    },
    "now": {
+    "d": "2026-12-21",
+    "v": 5790.0,
+    "src": [
+     "br-2026-12-21-am-y7-gld21"
+    ]
+   },
+   "prev": {
     "d": "2026-12-20",
     "v": 5790.0,
     "src": [
      "br-2026-12-20-am-y7-gld20a"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-18",
-    "v": 5835.0,
-    "src": [
-     "br-2026-12-18-md-c24-gld18m",
-     "br-2026-12-18-md-mas-gld18m"
     ],
-    "chg": -45.0,
-    "pct": -0.77
+    "chg": 0.0,
+    "pct": 0.0
    },
    "week": {
-    "d": "2026-12-13",
-    "v": 5900.0,
+    "d": "2026-12-14",
+    "v": 5890.0,
     "src": [
-     "br-2026-12-13-nt-c24-gld13n"
+     "br-2026-12-14-am-elw-gld14a"
     ],
-    "chg": -110.0,
-    "pct": -1.86
+    "chg": -100.0,
+    "pct": -1.7
    },
    "month": {
-    "d": "2026-11-20",
-    "v": 5475.0,
+    "d": "2026-11-21",
+    "v": 5450.0,
     "src": [
-     "br-2026-11-20-nt-eb-gold20",
-     "br-2026-11-20-nt-bk-gold20n",
-     "br-2026-11-20-nt-ma-gold20"
+     "br-2026-11-21-nt-y7-goldwk21",
+     "br-2026-11-21-nt-ms-goldam21"
     ],
-    "chg": 315.0,
-    "pct": 5.75
+    "chg": 340.0,
+    "pct": 6.24
    },
    "est": {
     "tier": "b",
-    "lo": 5690.0,
-    "hi": 5890.0,
-    "until": "2026-12-27",
+    "lo": 5706.0,
+    "hi": 5874.0,
+    "until": "2026-12-28",
     "sessions": 20,
-    "avg_move": 0.77,
+    "avg_move": 0.65,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.77%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 0.77%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.65%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 0.65%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 56,
+   "sessions": 57,
    "spark": [
-    [
-     "2026-11-10",
-     6210.0
-    ],
     [
      "2026-11-11",
      6105.0
@@ -892,6 +886,10 @@
     ],
     [
      "2026-12-20",
+     5790.0
+    ],
+    [
+     "2026-12-21",
      5790.0
     ]
    ]
@@ -1597,10 +1595,19 @@
   }
  ],
  "record": {
-  "total": 68,
-  "scored": 37,
-  "hits": 25,
+  "total": 69,
+  "scored": 38,
+  "hits": 26,
   "items": [
+   {
+    "id": "goldeg",
+    "made": "2026-12-21",
+    "base": 5790.0,
+    "tier": "b",
+    "lo": 5706.0,
+    "hi": 5874.0,
+    "until": "2026-12-28"
+   },
    {
     "id": "tasi",
     "made": "2026-12-20",
@@ -1851,7 +1858,15 @@
     "tier": "b",
     "lo": 5747.0,
     "hi": 6033.0,
-    "until": "2026-12-21"
+    "until": "2026-12-21",
+    "result": {
+     "d": "2026-12-21",
+     "v": 5790.0,
+     "src": [
+      "br-2026-12-21-am-y7-gld21"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "egx30",
@@ -2035,23 +2050,6 @@
      ],
      "hit": true
     }
-   },
-   {
-    "id": "tasi",
-    "made": "2026-12-09",
-    "base": 10127.69,
-    "tier": "b",
-    "lo": 10000.1,
-    "hi": 10255.28,
-    "until": "2026-12-16",
-    "result": {
-     "d": "2026-12-16",
-     "v": 9795.68,
-     "src": [
-      "br-2026-12-16-md-yf-tasi16m"
-     ],
-     "hit": false
-    }
    }
   ]
  },
@@ -2164,23 +2162,17 @@
    "date": "2026-11-30",
    "url": "https://www.qatar-tribune.com/article/267197/latest-news/qatarenergy-announces-fuel-prices-for-december"
   },
-  "br-2026-11-20-nt-eb-gold20": {
-   "ar": "صدى البلد",
-   "en": "Elbalad",
-   "date": "2026-11-20",
-   "url": "https://www.elbalad.news/7188233"
+  "br-2026-11-21-nt-y7-goldwk21": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-11-21",
+   "url": "https://www.youm7.com/story/2026/11/21/x/7623866"
   },
-  "br-2026-11-20-nt-bk-gold20n": {
-   "ar": "بانكير",
-   "en": "Banker",
-   "date": "2026-11-20",
-   "url": "https://www.banker.news/161922"
-  },
-  "br-2026-11-20-nt-ma-gold20": {
+  "br-2026-11-21-nt-ms-goldam21": {
    "ar": "مصراوي",
    "en": "Masrawy",
-   "date": "2026-11-20",
-   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/20/3081593/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%8A%D9%87%D8%A8%D8%B7-%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%8A%D9%81%D9%82%D8%AF-170-%D8%AC%D9%86%D9%8A%D9%87%D8%A7"
+   "date": "2026-11-21",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/21/3081999"
   },
   "br-2026-11-08-am-bn-goldqa": {
    "ar": "بانكير نيوز",
@@ -2494,18 +2486,6 @@
    "date": "2026-12-18",
    "url": "https://finance.yahoo.com/quote/DFMGI.AE/"
   },
-  "br-2026-12-18-md-c24-gld18m": {
-   "ar": "القاهرة 24",
-   "en": "Cairo 24",
-   "date": "2026-12-18",
-   "url": "https://www.cairo24.com/2549879"
-  },
-  "br-2026-12-18-md-mas-gld18m": {
-   "ar": "مصراوي",
-   "en": "Masrawy",
-   "date": "2026-12-18",
-   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/18/3095762/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%8A%D8%B1%D8%AA%D9%81%D8%B9-%D8%A8%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9"
-  },
   "br-2026-12-18-nt-yf-spx18n": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
@@ -2553,6 +2533,12 @@
    "en": "Amwal Al Ghad",
    "date": "2026-12-20",
    "url": "https://amwalalghad.com/2026/12/20/%d8%b6%d8%b9%d9%81-%d8%a7%d9%84%d8%b3%d9%8a%d9%88%d9%84%d8%a9-%d9%8a%d8%a8%d9%82%d9%8a-%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84/"
+  },
+  "br-2026-12-21-am-y7-gld21": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-21",
+   "url": "https://www.youm7.com/story/2026/12/21/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%89-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86-21-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1/7662516"
   }
  }
 }
