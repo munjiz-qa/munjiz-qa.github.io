@@ -72,15 +72,19 @@ a{color:var(--brand)}
 .nv .cnt{margin-inline-start:auto;background:var(--r);color:#fff;border-radius:999px;font-size:11px;padding:0 7px;line-height:18px}
 main{padding:22px max(16px,env(safe-area-inset-right,0px)) 90px max(16px,env(safe-area-inset-left,0px));min-width:0;max-width:1400px;width:100%}
 .bnav{display:none}
+/* زر التثبيت العائم لا يغطي العنصر المُركَّز عليه أسفل الصفحة (WCAG 2.4.11) */
+html{scroll-padding-bottom:80px}.side{scroll-padding-bottom:80px;padding-bottom:90px}
 @media (max-width:980px){
   .shell{grid-template-columns:minmax(0,1fr)}
   .side{position:fixed;inset:62px 0 0 auto;width:min(300px,86vw);z-index:50;transform:translateX(105%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.2);height:auto}
   .side.open{transform:none}
-  /* the closed menu leaves the keyboard order, so focus never lands on hidden links */
+  /* القائمة المغلقة تخرج من ترتيب لوحة المفاتيح، فلا يصل التركيز إلى روابط مخفية */
   .side{visibility:hidden;transition:transform .2s,visibility 0s linear .2s}.side.open{visibility:visible;transition:transform .2s,visibility 0s}
   .bnav{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:45;background:var(--surface);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
   .bnav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;color:var(--muted);padding:5px 0;cursor:pointer}
   .bnav button[aria-current="page"]{color:var(--brand);font-weight:600}
+  /* العنصر المُركَّز عليه بلوحة المفاتيح يقف فوق شريط التنقل السفلي الثابت (WCAG 2.4.11) */
+  html:has(.bnav){scroll-padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 }
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:44}
 
