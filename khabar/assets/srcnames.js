@@ -3,6 +3,10 @@
 // بحسب نطاق رابطها، مع إبقاء ما بين القوسين (الوكالة الناقلة) كما هو. لا يغيّر الروابط ولا التواريخ ولا البيانات المحفوظة.
 (function(){
 const BY_HOST={
+  'masrawy.com':'مصراوي','aa.com.tr':'وكالة الأناضول','reuters.com':'رويترز','arabic.cnn.com':'سي إن إن بالعربية',
+  'news.un.org':'أخبار الأمم المتحدة','elaph.com':'إيلاف','ar.libyaobserver.ly':'ليبيا أوبزرفر','alyaum.com':'اليوم','dabangasudan.org':'دبنقا',
+  'al-akhbar.com':'الأخبار','sharjah24.ae':'الشارقة 24','tasnimnews.ir':'تسنيم','swissinfo.ch':'سويس إنفو','radiotamazuj.org':'راديو تمازج',
+  'azertag.az':'أذرتاج','facebook.com':'فيسبوك','hawarnews.com':'وكالة أنباء هاوار',
   'aawsat.com':'الشرق الأوسط','rtarabic.com':'آر تي عربي','skynewsarabia.com':'سكاي نيوز عربية','aljazeera.net':'الجزيرة نت',
   'bbc.com':'بي بي سي','bbc.co.uk':'بي بي سي','dw.com':'دويتشه فيله','enabbaladi.net':'عنب بلدي','arabic.euronews.com':'يورونيوز عربي',
   'sabanew.net':'وكالة سبأ','alayam.com':'الأيام البحرينية','annahar.com':'النهار','yemenmonitor.com':'يمن مونيتور','alghad.tv':'قناة الغد',
@@ -24,6 +28,9 @@ const BY_HOST={
 const ALIAS=new Set(['ذا بينينسولا','بنينسولا','ذا بننسولا','ذا بنينسولا','جلف تايمز','الخليج تايمز','الخليج تايمز القطرية','جلف نيوز','ذا ناشونال','قطر تربيون','عمان أوبزرفر','جريدة الراية','جريدة البورصة','البورصة','جريدة البيان','سعودي غازيت','تايمز أوف عمان']);
 // الرسم الإنجليزي الواحد للجهة (للواجهة الإنجليزية)
 const BY_HOST_EN={
+  'masrawy.com':'Masrawy','aa.com.tr':'Anadolu Agency','reuters.com':'Reuters','sana.sy':'SANA','spa.gov.sa':'Saudi Press Agency',
+  'saba.ye':'Saba News Agency','lana.gov.ly':'Libyan News Agency (LANA)','south24.net':'South24 Center','arabic.cnn.com':'CNN Arabic',
+  'news.un.org':'UN News','azertag.az':'AZERTAC',
   'aawsat.com':'Asharq Al-Awsat','rtarabic.com':'RT Arabic','skynewsarabia.com':'Sky News Arabia','aljazeera.net':'Al Jazeera Net',
   'bbc.com':'BBC','bbc.co.uk':'BBC','theguardian.com':'The Guardian','alquds.co.uk':'Al-Quds Al-Arabi','lemonde.fr':'Le Monde',
   'ukrinform.net':'Ukrinform','kyivindependent.com':'The Kyiv Independent','haaretz.com':'Haaretz','dw.com':'DW','enabbaladi.net':'Enab Baladi',
@@ -59,19 +66,20 @@ function canon(name,url,en){
   const inner=suf?suf.slice(1,-1).trim():'';return inner&&inner!==c&&!ALIAS.has(inner)?c+' '+suf:c;
 }
 // يمرّ على أي كائن فيه رابط واسم (ar أو en أو name) ويوحّد الاسم بلغته
-// للاسم الآلي تُستنتج اللغة من نص الخبر نفسه أو من الخبر الحاوي لقائمة المصادر؛ وعند الالتباس يُقدَّم الاسم العربي
+// لغة اسم المصدر تتبع لغة الخبر (نصه أو الخبر الحاوي لقائمة المصادر): «رويترز» تحت خبر عربي و«Reuters» تحت خبر إنجليزي.
+// إن لم يكن للجهة اسم بتلك اللغة بقي اسمها كما ورد؛ وعند التباس اللغة يُعامل الاسم بحسب رسمه، والآلي منه بالعربية
 const AR=/[\u0600-\u06FF]/;
 function lang(o,h){
   const t=o.title||o.ar||o.text||o.headline||o.h||'';
   if(typeof t==='string'&&t){return AR.test(t)?0:(o.ar?0:1)}
   if(typeof o.en==='string'&&o.en&&!o.ar&&!o.url)return 1;
-  return h|0;
+  return h;
 }
 function walk(o,d,h){
   if(!o||typeof o!=='object'||(d|0)>12)return o;
   if(Array.isArray(o)){for(const x of o)walk(x,(d|0)+1,h);return o}
   const l=lang(o,h);
-  if(typeof o.url==='string'){if(typeof o.ar==='string')o.ar=canon(o.ar,o.url);if(typeof o.en==='string')o.en=canon(o.en,o.url,1);if(typeof o.name==='string')o.name=canon(o.name,o.url,junk(o.name)?l:!AR.test(o.name))}
+  if(typeof o.url==='string'){if(typeof o.ar==='string')o.ar=canon(o.ar,o.url);if(typeof o.en==='string')o.en=canon(o.en,o.url,1);if(typeof o.name==='string')o.name=canon(o.name,o.url,l!==undefined?l:junk(o.name)?0:!AR.test(o.name))}
   for(const k in o){const v=o[k];if(v&&typeof v==='object')walk(v,(d|0)+1,k==='en'?1:k==='ar'?0:l)}
   return o;
 }
