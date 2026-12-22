@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-21T21:10:32.234Z",
+ "updated": "2026-12-22T01:02:24.517Z",
  "rule": "two_independent_outlets",
  "window_h": 48,
  "feeds": {
   "un:en": 0,
-  "reliefweb:en": 0,
+  "reliefweb:en": 4,
   "guardian:en": "error",
   "bbc:en": 1,
   "aljazeera:en": 0,
-  "icn:en": 3,
+  "icn:en": 4,
   "grist:en": 5,
   "chn:en": "error",
   "yale:en": 1,
@@ -16,18 +16,18 @@
   "sciam:en": 1,
   "france24:en": 1,
   "dw:en": 0,
-  "google:en": 162,
+  "google:en": 161,
   "un:ar": 0,
   "bbc:ar": 0,
-  "aljazeera:ar": 0,
+  "aljazeera:ar": 1,
   "dw:ar": 0,
   "france24:ar": 0,
   "aawsat:ar": 3,
-  "annahar:ar": 1,
+  "annahar:ar": 0,
   "alquds:ar": 0,
   "youm7:ar": 0,
   "skynews:ar": 0,
-  "google:ar": 97
+  "google:ar": 93
  },
  "ar": [
   {
@@ -63,36 +63,57 @@
     }
    ],
    "data": null
-  },
+  }
+ ],
+ "en": [
   {
-   "id": "ar-2026122018-g3xru0",
-   "title": "تقلبات جوية وأجواء حارة.. مفاجآة في حالة الطقس لمدة 5 أيام",
-   "date": "2026-12-20T18:10:00.000Z",
-   "outlets": 2,
-   "grade": "confirmed",
+   "id": "en-2026122002-tx7392",
+   "title": "Powerful floods leave 11 dead, 12 missing in Ecuador",
+   "date": "2026-12-20T02:25:06.000Z",
+   "outlets": 4,
+   "grade": "strong",
    "methods": [
-    "outlets"
+    "outlets",
+    "data"
    ],
    "sources": [
     {
-     "name": "صدى البلد",
-     "title": "تقلبات جوية وأجواء حارة.. مفاجآة في حالة الطقس لمدة 5 أيام",
-     "url": "https://www.elbalad.news/7224696",
+     "name": "Macau Business",
+     "title": "Powerful floods leave 11 dead, 12 missing in Ecuador",
+     "url": "https://macaubusiness.com/powerful-floods-leave-11-dead-12-missing-in-ecuador/",
      "date": "2026-12-20",
      "official": false
     },
     {
-     "name": "إقرأ نيوز",
-     "title": "تقلبات جوية وأجواء حارة.. مفاجآت في حالة الطقس خلال الأيام المقبلة",
-     "url": "https://www.iqraa.news/487520/%D8%AA%D9%82%D9%84%D8%A8%D8%A7%D8%AA-%D8%AC%D9%88%D9%8A%D8%A9-%D9%88%D8%A3%D8%AC%D9%88%D8%A7%D8%A1-%D8%AD%D8%A7%D8%B1%D8%A9-%D9%85%D9%81%D8%A7%D8%AC%D8%A2%D8%AA-%D9%81%D9%8A-%D8%AD%D8%A7%D9%84%D8%A9/",
+     "name": "NewsCord",
+     "title": "Powerful floods leave 11 dead and more missing in Ecuador",
+     "url": "https://newscord.org/watchdog/article/57867bba-5022-4bb9-9804-15cf6f0fffa7",
+     "date": "2026-12-20",
+     "official": false
+    },
+    {
+     "name": "MedyaPress",
+     "title": "Ecuador floods leave 11 dead and 12 missing",
+     "url": "https://medya.press/en/ecuador-floods-leave-11-dead-and-12-missing/",
+     "date": "2026-12-20",
+     "official": false
+    },
+    {
+     "name": "BBC",
+     "title": "Ecuador flash flood leaves 19 dead in fishing town",
+     "url": "https://www.bbc.com/news/articles/c8y5542lpp35o",
      "date": "2026-12-21",
      "official": false
     }
    ],
-   "data": null
-  }
- ],
- "en": [
+   "data": {
+    "name": "GDACS",
+    "title": "Flood in Ecuador",
+    "alert": "Green",
+    "url": "https://www.gdacs.org/report.aspx?eventid=1104167&episodeid=41&eventtype=FL",
+    "date": "2026-12-21"
+   }
+  },
   {
    "id": "en-2026122111-hgnigh",
    "title": "EU talks on ‘Made in Europe’ rules and car emissions collapse",
@@ -118,57 +139,16 @@
      "official": false
     },
     {
-     "name": "PUKmedia",
-     "title": "EU Talks on 'Made in Europe' Rules and Car Emissions Targets Collapse",
-     "url": "https://www.pukmedia.com/EN/Details/83826",
-     "date": "2026-12-21",
-     "official": false
-    },
-    {
      "name": "EU Perspectives",
      "title": "EU governments fail to agree on ‘Made in Europe’ rules and car emissions",
      "url": "https://euperspectives.eu/2026/12/eu-made-in-europe-car-emissions-negotiations/",
      "date": "2026-12-21",
      "official": false
-    }
-   ],
-   "data": null
-  },
-  {
-   "id": "en-2026122000-9igrwv",
-   "title": "Powerful floods leave 11 dead and more missing in Ecuador",
-   "date": "2026-12-20T00:09:22.000Z",
-   "outlets": 4,
-   "grade": "strong",
-   "methods": [
-    "outlets"
-   ],
-   "sources": [
-    {
-     "name": "Al Jazeera",
-     "title": "Powerful floods leave 11 dead and more missing in Ecuador",
-     "url": "https://www.aljazeera.com/news/2026/12/19/powerful-floods-leave-11-dead-and-more-missing-in-ecuador",
-     "date": "2026-12-20",
-     "official": false
     },
     {
-     "name": "Macau Business",
-     "title": "Powerful floods leave 11 dead, 12 missing in Ecuador",
-     "url": "https://macaubusiness.com/powerful-floods-leave-11-dead-12-missing-in-ecuador/",
-     "date": "2026-12-20",
-     "official": false
-    },
-    {
-     "name": "MedyaPress",
-     "title": "Ecuador floods leave 11 dead and 12 missing",
-     "url": "https://medya.press/en/ecuador-floods-leave-11-dead-and-12-missing/",
-     "date": "2026-12-20",
-     "official": false
-    },
-    {
-     "name": "BBC",
-     "title": "Ecuador flash flood leaves 19 dead in fishing town",
-     "url": "https://www.bbc.com/news/articles/c8y5542lpp35o",
+     "name": "AFP.com",
+     "title": "EU nations fail to reach deal on car emissions, 'Made in Europe'",
+     "url": "https://www.afp.com/de/node/3859053",
      "date": "2026-12-21",
      "official": false
     }
@@ -204,7 +184,7 @@
   }
  ],
  "dropped": {
-  "ar": 48,
-  "en": 122
+  "ar": 51,
+  "en": 129
  }
 }
