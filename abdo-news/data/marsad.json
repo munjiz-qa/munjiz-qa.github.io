@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T17:50:46+03:00",
+ "updated": "2026-12-24T00:03:30+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -1145,7 +1145,7 @@
     }
    },
    "note": null,
-   "stale": false,
+   "stale": true,
    "sessions": 21,
    "spark": [
     [
@@ -1432,29 +1432,29 @@
     "en": "Session close"
    },
    "now": {
+    "d": "2026-12-23",
+    "v": 7378.43,
+    "src": [
+     "br-2026-12-23-nt-yf-spx23n"
+    ]
+   },
+   "prev": {
     "d": "2026-12-22",
     "v": 7318.09,
     "src": [
      "br-2026-12-22-nt-yf-spx22n"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-21",
-    "v": 7349.11,
-    "src": [
-     "br-2026-12-21-nt-yf-spx21n"
     ],
-    "chg": -31.02,
-    "pct": -0.42
+    "chg": 60.34,
+    "pct": 0.82
    },
    "week": {
-    "d": "2026-12-15",
-    "v": 6893.44,
+    "d": "2026-12-16",
+    "v": 6973.4,
     "src": [
-     "br-2026-12-15-nt-yf-spx15n"
+     "br-2026-12-16-nt-yf-spx16n"
     ],
-    "chg": 424.65,
-    "pct": 6.16
+    "chg": 405.03,
+    "pct": 5.81
    },
    "month": {
     "d": "2026-11-23",
@@ -1464,29 +1464,25 @@
      "br-2026-11-24-pm-cp-ws24",
      "br-2026-11-24-pm-yf-ws24"
     ],
-    "chg": 80.92,
-    "pct": 1.12
+    "chg": 141.26,
+    "pct": 1.95
    },
    "est": {
     "tier": "b",
-    "lo": 7148.11,
-    "hi": 7488.07,
-    "until": "2026-12-29",
+    "lo": 7204.36,
+    "hi": 7552.5,
+    "until": "2026-12-30",
     "sessions": 20,
-    "avg_move": 1.04,
+    "avg_move": 1.06,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.04%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 1.04%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.06%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 1.06%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 45,
+   "sessions": 46,
    "spark": [
-    [
-     "2026-11-12",
-     7592.4
-    ],
     [
      "2026-11-13",
      7561.67
@@ -1594,13 +1590,17 @@
     [
      "2026-12-22",
      7318.09
+    ],
+    [
+     "2026-12-23",
+     7378.43
     ]
    ]
   }
  ],
  "record": {
-  "total": 83,
-  "scored": 51,
+  "total": 84,
+  "scored": 52,
   "hits": 34,
   "items": [
    {
@@ -1610,6 +1610,15 @@
     "tier": "b",
     "lo": 9700.71,
     "hi": 9950.99,
+    "until": "2026-12-30"
+   },
+   {
+    "id": "spx",
+    "made": "2026-12-23",
+    "base": 7378.43,
+    "tier": "b",
+    "lo": 7204.36,
+    "hi": 7552.5,
     "until": "2026-12-30"
    },
    {
@@ -1888,7 +1897,15 @@
     "tier": "b",
     "lo": 6772.97,
     "hi": 7173.83,
-    "until": "2026-12-23"
+    "until": "2026-12-23",
+    "result": {
+     "d": "2026-12-23",
+     "v": 7378.43,
+     "src": [
+      "br-2026-12-23-nt-yf-spx23n"
+     ],
+     "hit": false
+    }
    },
    {
     "id": "qse",
@@ -2026,23 +2043,6 @@
       "br-2026-12-22-pm-amw-egx22p"
      ],
      "hit": false
-    }
-   },
-   {
-    "id": "tasi",
-    "made": "2026-12-14",
-    "base": 10022.86,
-    "tier": "b",
-    "lo": 9913.33,
-    "hi": 10132.39,
-    "until": "2026-12-21",
-    "result": {
-     "d": "2026-12-21",
-     "v": 9945.94,
-     "src": [
-      "br-2026-12-21-md-yf-tasi21m"
-     ],
-     "hit": true
     }
    }
   ]
@@ -2647,6 +2647,12 @@
    "en": "Veto Gate",
    "date": "2026-12-23",
    "url": "https://www.vetogate.com/5797401"
+  },
+  "br-2026-12-23-nt-yf-spx23n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance: S&P 500",
+   "date": "2026-12-23",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   }
  }
 }
