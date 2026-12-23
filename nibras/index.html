@@ -72,6 +72,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .builder{background:var(--surface);border:1px solid var(--line);border-radius:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);
   max-height:calc(100vh - 96px);overflow:auto;display:flex;flex-direction:column}
 @media (max-width:960px){.builder{position:static;max-height:none}}
+/* العنصر المُركَّز عليه داخل منشئ التقارير يبقى فوق تذييله الثابت وزر التثبيت (WCAG 2.4.11) */
+@media (min-width:961px){.builder{scroll-padding-bottom:104px}html{scroll-padding-bottom:80px}}
 .b-head{padding:16px 18px 6px}
 .b-head h1{font-family:var(--f-display);font-size:21px;margin:0;color:var(--maroon);font-weight:600}
 .b-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
