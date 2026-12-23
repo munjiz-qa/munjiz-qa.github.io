@@ -69,6 +69,7 @@ function canon(name,url,en){
 // لغة اسم المصدر تتبع لغة الخبر (نصه أو الخبر الحاوي لقائمة المصادر): «رويترز» تحت خبر عربي و«Reuters» تحت خبر إنجليزي.
 // إن لم يكن للجهة اسم بتلك اللغة بقي اسمها كما ورد؛ وعند التباس اللغة يُعامل الاسم بحسب رسمه، والآلي منه بالعربية
 const AR=/[\u0600-\u06FF]/;
+const DIG=/[\u0660-\u0669\u06F0-\u06F9]/,DIG_G=/[\u0660-\u0669\u06F0-\u06F9]/g,DIG_KEYS=['title','name','text','headline','ar','summary','h'];
 function lang(o,h){
   const t=o.title||o.ar||o.text||o.headline||o.h||'';
   if(typeof t==='string'&&t){return AR.test(t)?0:(o.ar?0:1)}
@@ -79,6 +80,8 @@ function walk(o,d,h){
   if(!o||typeof o!=='object'||(d|0)>12)return o;
   if(Array.isArray(o)){for(const x of o)walk(x,(d|0)+1,h);return o}
   const l=lang(o,h);
+  // الأرقام في الأخبار والمصادر بالرسم الواحد المعتمد في الموقع (0–9)، ولو وردت هندية أو فارسية في عنوان مرصود آلياً
+  if(typeof o.url==='string'||Array.isArray(o.sources))for(const k of DIG_KEYS){const v=o[k];if(typeof v==='string'&&DIG.test(v))o[k]=v.replace(DIG_G,c=>String((c.charCodeAt(0)&15)%10))}
   if(typeof o.url==='string'){if(typeof o.ar==='string')o.ar=canon(o.ar,o.url);if(typeof o.en==='string')o.en=canon(o.en,o.url,1);if(typeof o.name==='string')o.name=canon(o.name,o.url,l!==undefined?l:junk(o.name)?0:!AR.test(o.name))}
   for(const k in o){const v=o[k];if(v&&typeof v==='object')walk(v,(d|0)+1,k==='en'?1:k==='ar'?0:l)}
   return o;
