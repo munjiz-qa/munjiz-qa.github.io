@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T18:55:54.389Z",
+ "updated": "2026-12-24T19:03:19.675Z",
  "rule": "two_independent_outlets",
  "window_h": 48,
  "feeds": {
@@ -16,7 +16,7 @@
   "sciam:en": 1,
   "france24:en": 2,
   "dw:en": 1,
-  "google:en": 181,
+  "google:en": 182,
   "un:ar": 0,
   "bbc:ar": 0,
   "aljazeera:ar": 0,
@@ -27,7 +27,7 @@
   "alquds:ar": 0,
   "youm7:ar": 0,
   "skynews:ar": 0,
-  "google:ar": 112
+  "google:ar": 113
  },
  "ar": [
   {
@@ -243,7 +243,8 @@
    "outlets": 4,
    "grade": "strong",
    "methods": [
-    "outlets"
+    "outlets",
+    "data"
    ],
    "sources": [
     {
@@ -275,7 +276,13 @@
      "official": false
     }
    ],
-   "data": null
+   "data": {
+    "name": "GDACS",
+    "title": "Flood in Bolivia",
+    "alert": "Green",
+    "url": "https://www.gdacs.org/report.aspx?eventid=1104324&episodeid=3&eventtype=FL",
+    "date": "2026-12-24"
+   }
   },
   {
    "id": "en-2026122404-dsc31r",
@@ -319,6 +326,47 @@
    "data": null
   },
   {
+   "id": "en-2026122307-2xota6",
+   "title": "At least eight dead amid floods, landslides across Indonesia",
+   "date": "2026-12-23T07:17:00.000Z",
+   "outlets": 3,
+   "grade": "strong",
+   "methods": [
+    "outlets",
+    "data"
+   ],
+   "sources": [
+    {
+     "name": "The Straits Times",
+     "title": "At least eight dead amid floods, landslides across Indonesia",
+     "url": "https://www.straitstimes.com/asia/se-asia/at-least-eight-dead-amid-floods-landslides-across-indonesia",
+     "date": "2026-12-23",
+     "official": false
+    },
+    {
+     "name": "Magzter",
+     "title": "At least eight dead in floods and landslides across Indonesia",
+     "url": "https://www.magzter.com/stories/newspaper/The-Straits-Times/AT-LEAST-EIGHT-DEAD-IN-FLOODS-AND-LANDSLIDES-ACROSS-INDONESIA",
+     "date": "2026-12-23",
+     "official": false
+    },
+    {
+     "name": "Batam News Asia",
+     "title": "Indonesia Floods and Landslides: At Least Eight Dead as Heavy Rain Batters Several Provinces",
+     "url": "https://batamnewsasia.com/2026/12/24/indonesia-floods-and-landslides-at-least-eight-dead-as-heavy-rain-batters-several-provinces/",
+     "date": "2026-12-24",
+     "official": false
+    }
+   ],
+   "data": {
+    "name": "GDACS",
+    "title": "Flood in Indonesia",
+    "alert": "Green",
+    "url": "https://www.gdacs.org/report.aspx?eventid=1104253&episodeid=152&eventtype=FL",
+    "date": "2026-12-24"
+   }
+  },
+  {
    "id": "en-2026122405-gkughu",
    "title": "Climate change cost London’s economy £2.5bn this summer",
    "date": "2026-12-24T05:00:09.000Z",
@@ -346,33 +394,26 @@
    "data": null
   },
   {
-   "id": "en-2026122307-2xota6",
-   "title": "At least eight dead amid floods, landslides across Indonesia",
-   "date": "2026-12-23T07:17:00.000Z",
-   "outlets": 3,
-   "grade": "strong",
+   "id": "en-2026122417-ogbbv7",
+   "title": "Jerome Barkum, whose clutch catch helped end Jets’ playoff drought, dead at 76",
+   "date": "2026-12-24T17:29:35.000Z",
+   "outlets": 2,
+   "grade": "confirmed",
    "methods": [
     "outlets"
    ],
    "sources": [
     {
-     "name": "The Straits Times",
-     "title": "At least eight dead amid floods, landslides across Indonesia",
-     "url": "https://www.straitstimes.com/asia/se-asia/at-least-eight-dead-amid-floods-landslides-across-indonesia",
-     "date": "2026-12-23",
+     "name": "New York Daily News",
+     "title": "Jerome Barkum, whose clutch catch helped end Jets’ playoff drought, dead at 76",
+     "url": "https://www.nydailynews.com/2026/12/24/jerome-barkum-whose-clutch-catch-helped-end-jets-playoff-drought-dead-at-76/",
+     "date": "2026-12-24",
      "official": false
     },
     {
-     "name": "Magzter",
-     "title": "At least eight dead in floods and landslides across Indonesia",
-     "url": "https://www.magzter.com/stories/newspaper/The-Straits-Times/AT-LEAST-EIGHT-DEAD-IN-FLOODS-AND-LANDSLIDES-ACROSS-INDONESIA",
-     "date": "2026-12-23",
-     "official": false
-    },
-    {
-     "name": "Batam News Asia",
-     "title": "Indonesia Floods and Landslides: At Least Eight Dead as Heavy Rain Batters Several Provinces",
-     "url": "https://batamnewsasia.com/2026/12/24/indonesia-floods-and-landslides-at-least-eight-dead-as-heavy-rain-batters-several-provinces/",
+     "name": "Newsday",
+     "title": "Jerome Barkum dead; versatile receiver who helped Jets end playoff drought was 76",
+     "url": "https://www.newsday.com/sports/football/jets/jets-jerome-barkum-obit-bembb416",
      "date": "2026-12-24",
      "official": false
     }
@@ -408,7 +449,7 @@
   }
  ],
  "dropped": {
-  "ar": 46,
-  "en": 148
+  "ar": 47,
+  "en": 147
  }
 }
