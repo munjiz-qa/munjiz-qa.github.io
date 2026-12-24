@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T11:52:00+03:00",
+ "updated": "2026-12-24T17:57:17+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -927,58 +927,58 @@
     "en": "Session close"
    },
    "now": {
+    "d": "2026-12-24",
+    "v": 50760.0,
+    "src": [
+     "br-2026-12-24-pm-amw-egx24p",
+     "br-2026-12-24-pm-mal-egx24p"
+    ]
+   },
+   "prev": {
     "d": "2026-12-23",
     "v": 50806.0,
     "src": [
      "br-2026-12-23-pm-amw-egx23p",
      "br-2026-12-23-pm-vet-egx23p"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-22",
-    "v": 50609.0,
-    "src": [
-     "br-2026-12-22-pm-vet-egx22p",
-     "br-2026-12-22-pm-amw-egx22p"
     ],
-    "chg": 197.0,
-    "pct": 0.39
+    "chg": -46.0,
+    "pct": -0.09
    },
    "week": {
-    "d": "2026-12-16",
-    "v": 49005.0,
+    "d": "2026-12-17",
+    "v": 50029.0,
     "src": [
-     "br-2026-12-16-pm-amw-egx16p",
-     "br-2026-12-16-pm-vet-egx16p"
+     "br-2026-12-17-pm-amw-egx17p",
+     "br-2026-12-17-pm-vet-egx17p"
     ],
-    "chg": 1801.0,
-    "pct": 3.68
+    "chg": 731.0,
+    "pct": 1.46
    },
    "month": {
-    "d": "2026-11-23",
-    "v": 50711.0,
+    "d": "2026-11-24",
+    "v": 50885.33,
     "src": [
-     "br-2026-11-24-am-c24-egx23",
-     "br-2026-11-24-am-y7-egx23"
+     "br-2026-11-25-md-c24-egx24c",
+     "br-2026-11-25-md-amw-egx24"
     ],
-    "chg": 95.0,
-    "pct": 0.19
+    "chg": -125.33,
+    "pct": -0.25
    },
    "est": {
     "tier": "b",
-    "lo": 50038.71,
-    "hi": 51573.29,
-    "until": "2026-12-30",
+    "lo": 50013.84,
+    "hi": 51506.16,
+    "until": "2026-12-31",
     "sessions": 20,
-    "avg_move": 0.68,
+    "avg_move": 0.66,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.68%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 0.68%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.66%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 0.66%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 47,
+   "sessions": 48,
    "spark": [
     [
      "2026-11-15",
@@ -1095,6 +1095,10 @@
     [
      "2026-12-23",
      50806.0
+    ],
+    [
+     "2026-12-24",
+     50760.0
     ]
    ]
   },
@@ -1609,9 +1613,9 @@
   }
  ],
  "record": {
-  "total": 88,
-  "scored": 56,
-  "hits": 37,
+  "total": 89,
+  "scored": 57,
+  "hits": 38,
   "items": [
    {
     "id": "tasi",
@@ -1638,6 +1642,15 @@
     "tier": "b",
     "lo": 5545.0,
     "hi": 5705.0,
+    "until": "2026-12-31"
+   },
+   {
+    "id": "egx30",
+    "made": "2026-12-24",
+    "base": 50760.0,
+    "tier": "b",
+    "lo": 50013.84,
+    "hi": 51506.16,
     "until": "2026-12-31"
    },
    {
@@ -1932,7 +1945,16 @@
     "tier": "b",
     "lo": 49062.21,
     "hi": 50995.79,
-    "until": "2026-12-24"
+    "until": "2026-12-24",
+    "result": {
+     "d": "2026-12-24",
+     "v": 50760.0,
+     "src": [
+      "br-2026-12-24-pm-amw-egx24p",
+      "br-2026-12-24-pm-mal-egx24p"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "dfm",
@@ -2036,23 +2058,6 @@
      ],
      "hit": false
     }
-   },
-   {
-    "id": "tasi",
-    "made": "2026-12-15",
-    "base": 9929.38,
-    "tier": "b",
-    "lo": 9812.5,
-    "hi": 10046.26,
-    "until": "2026-12-22",
-    "result": {
-     "d": "2026-12-22",
-     "v": 9888.21,
-     "src": [
-      "br-2026-12-22-md-yf-tasi22m"
-     ],
-     "hit": true
-    }
    }
   ]
  },
@@ -2141,17 +2146,17 @@
    "date": "2026-11-27",
    "url": "https://www.thenationalnews.com/business/markets/2026/11/27/dubais-stock-market-rises-14-per-cent-in-november/"
   },
-  "br-2026-11-24-am-c24-egx23": {
+  "br-2026-11-25-md-c24-egx24c": {
    "ar": "القاهرة 24",
    "en": "Cairo 24",
-   "date": "2026-11-23",
-   "url": "https://www.cairo24.com/2534434"
+   "date": "2026-11-24",
+   "url": "https://www.cairo24.com/2535112"
   },
-  "br-2026-11-24-am-y7-egx23": {
-   "ar": "اليوم السابع",
-   "en": "Youm7",
-   "date": "2026-11-23",
-   "url": "https://www.youm7.com/story/2026/11/23/x/7629646"
+  "br-2026-11-25-md-amw-egx24": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-11-24",
+   "url": "https://amwalalghad.com/2026/11/24/%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AA%D8%BA%D9%84%D9%82-%D8%AC%D9%84%D8%B3%D8%A9-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-%D8%B9%D9%84-6/"
   },
   "br-2026-11-30-md-to-fuel": {
    "ar": "تايم آوت الدوحة",
@@ -2668,6 +2673,18 @@
    "en": "Yahoo Finance",
    "date": "2026-12-24",
    "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-24-pm-amw-egx24p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-24",
+   "url": "https://amwalalghad.com/2026/12/24/%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-egx30-%d9%8a%d8%aa%d8%b1%d8%a7%d8%ac%d8%b9-%d9%88%d8%ad%d9%8a%d8%af%d9%8b%d8%a7-%d9%81%d9%8a-%d8%ae-5/"
+  },
+  "br-2026-12-24-pm-mal-egx24p": {
+   "ar": "المال",
+   "en": "Al Mal News",
+   "date": "2026-12-24",
+   "url": "https://almalnews.com/2156067/"
   }
  }
 }
