@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T17:57:17+03:00",
+ "updated": "2026-12-24T23:50:11+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -1446,61 +1446,55 @@
     "en": "Session close"
    },
    "now": {
+    "d": "2026-12-24",
+    "v": 7430.93,
+    "src": [
+     "br-2026-12-24-nt-yf-spx24n"
+    ]
+   },
+   "prev": {
     "d": "2026-12-23",
     "v": 7378.43,
     "src": [
      "br-2026-12-23-nt-yf-spx23n"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-22",
-    "v": 7318.09,
-    "src": [
-     "br-2026-12-22-nt-yf-spx22n"
     ],
-    "chg": 60.34,
-    "pct": 0.82
+    "chg": 52.5,
+    "pct": 0.71
    },
    "week": {
-    "d": "2026-12-16",
-    "v": 6973.4,
+    "d": "2026-12-17",
+    "v": 7196.81,
     "src": [
-     "br-2026-12-16-nt-yf-spx16n"
+     "br-2026-12-17-nt-yf-spx17n"
     ],
-    "chg": 405.03,
-    "pct": 5.81
+    "chg": 234.12,
+    "pct": 3.25
    },
    "month": {
-    "d": "2026-11-23",
-    "v": 7237.17,
+    "d": "2026-11-24",
+    "v": 7201.09,
     "src": [
-     "br-2026-11-24-pm-ja-ws24",
-     "br-2026-11-24-pm-cp-ws24",
-     "br-2026-11-24-pm-yf-ws24"
+     "br-2026-11-25-nt-tk-asia25"
     ],
-    "chg": 141.26,
-    "pct": 1.95
+    "chg": 229.84,
+    "pct": 3.19
    },
    "est": {
     "tier": "b",
-    "lo": 7204.36,
-    "hi": 7552.5,
-    "until": "2026-12-30",
+    "lo": 7251.82,
+    "hi": 7610.04,
+    "until": "2026-12-31",
     "sessions": 20,
-    "avg_move": 1.06,
+    "avg_move": 1.08,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.06%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 1.06%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.08%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 1.08%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 46,
+   "sessions": 47,
    "spark": [
-    [
-     "2026-11-13",
-     7561.67
-    ],
     [
      "2026-11-16",
      7416.59
@@ -1608,13 +1602,17 @@
     [
      "2026-12-23",
      7378.43
+    ],
+    [
+     "2026-12-24",
+     7430.93
     ]
    ]
   }
  ],
  "record": {
-  "total": 89,
-  "scored": 57,
+  "total": 90,
+  "scored": 58,
   "hits": 38,
   "items": [
    {
@@ -1624,6 +1622,15 @@
     "tier": "b",
     "lo": 9695.42,
     "hi": 9937.34,
+    "until": "2026-12-31"
+   },
+   {
+    "id": "spx",
+    "made": "2026-12-24",
+    "base": 7430.93,
+    "tier": "b",
+    "lo": 7251.82,
+    "hi": 7610.04,
     "until": "2026-12-31"
    },
    {
@@ -1902,7 +1909,15 @@
     "tier": "b",
     "lo": 6966.03,
     "hi": 7427.59,
-    "until": "2026-12-24"
+    "until": "2026-12-24",
+    "result": {
+     "d": "2026-12-24",
+     "v": 7430.93,
+     "src": [
+      "br-2026-12-24-nt-yf-spx24n"
+     ],
+     "hit": false
+    }
    },
    {
     "id": "qse",
@@ -2037,24 +2052,6 @@
      "v": 5635.0,
      "src": [
       "br-2026-12-23-md-c24-gld23m"
-     ],
-     "hit": false
-    }
-   },
-   {
-    "id": "egx30",
-    "made": "2026-12-16",
-    "base": 49005.0,
-    "tier": "b",
-    "lo": 48163.26,
-    "hi": 49846.74,
-    "until": "2026-12-23",
-    "result": {
-     "d": "2026-12-23",
-     "v": 50806.0,
-     "src": [
-      "br-2026-12-23-pm-amw-egx23p",
-      "br-2026-12-23-pm-vet-egx23p"
      ],
      "hit": false
     }
@@ -2212,23 +2209,11 @@
    "date": "2026-11-02",
    "url": "https://cappnotes.substack.com/p/closing-look-monday-november-2-2026"
   },
-  "br-2026-11-24-pm-ja-ws24": {
-   "ar": "جورنال آرتا",
-   "en": "Journal Arta",
-   "date": "2026-11-24",
-   "url": "https://journalarta.com/en/2026/11/24/stock-market-today-sp-500-closes-4-73-higher-nasdaq-jumps-6-51-as-vix-plunges/"
-  },
-  "br-2026-11-24-pm-cp-ws24": {
-   "ar": "كوين بيبر",
-   "en": "Coinpaper",
-   "date": "2026-11-24",
-   "url": "https://coinpaper.com/39344/s-and-p-500-and-nasdaq-live-us-stocks-drop-after-monday-s-4-7-and-6-5-rally"
-  },
-  "br-2026-11-24-pm-yf-ws24": {
-   "ar": "ياهو فاينانس (زاكس)",
-   "en": "Yahoo Finance (Zacks)",
-   "date": "2026-11-24",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-nov-24-080800306.html"
+  "br-2026-11-25-nt-tk-asia25": {
+   "ar": "تريدينغ كي",
+   "en": "TradingKey",
+   "date": "2026-11-25",
+   "url": "https://www.tradingkey.com/analysis/stocks/more/262321404-japan-south-korea-stocks-kospi-nikkei-softbank-sk-hynix-samsung-kioxia-tradingkey"
   },
   "br-2026-11-26-md-aw-tasi25": {
    "ar": "الشرق الأوسط",
@@ -2685,6 +2670,12 @@
    "en": "Al Mal News",
    "date": "2026-12-24",
    "url": "https://almalnews.com/2156067/"
+  },
+  "br-2026-12-24-nt-yf-spx24n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-24",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   }
  }
 }
