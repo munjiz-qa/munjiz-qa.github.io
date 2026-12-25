@@ -1,4 +1,6 @@
 'use strict';
+// توحيد رقم الجوال قبل التحقق: يُقبل الرقم الملصق أو المعبّأ تلقائياً بمسافات أو شرطات أو أقواس أو بالبادئة 00
+const normPhone=v=>String(v||'').replace(/[\s\-().\u00a0]/g,'').replace(/^00/,'+');
 // Shared by the Arabic page (index.html) and the English page (en/index.html); the <html lang> decides.
 const EN=document.documentElement.lang==='en';
 const CFG=window.MUNJIZ_CONFIG||{};
@@ -218,6 +220,7 @@ function openSvc(code){const s=byCode[code];if(!s||!dlg)return;const d=s.d||{};
    ${d.docs&&d.docs.length?`<h4>${T.docs}</h4><ul>${d.docs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><a class="btn ghost sm" href="checklist.html?s=${s.c}">📋 ${L('جهّز هذه المستندات في قائمة تؤشّر عليها','Prepare these documents as a tick list')}</a></p>`:''}
    ${d.out?`<h4>${T.out}</h4><p>${esc(d.out)}</p>`:''}
    ${d.time?`<h4>${T.time}</h4><p>${esc(d.time)}</p>`:''}
+   <p><a class="btn ghost sm" href="call.html?t=${encodeURIComponent(s.c)}">📞 ${L('احجز مكالمة نشرح لك فيها هذه الخدمة','Book a call about this service')}</a></p>
    ${d.note?`<p class="dnote">${esc(d.note)}</p>`:''}
    ${s.kind!=='consult'?`<p class="mute sm">${T.govFee}</p>`:''}`;
   const a=$('dlgAdd');a.textContent=cart.has(code)?T.inCalc:T.addCalc;a.onclick=()=>{if(!cart.has(code))toggleCart(code);a.textContent=T.inCalc};
@@ -242,9 +245,9 @@ function show(v,trail){const home=v==='home';here=location.hash;
   const td=document.querySelector('.today-sec');if(td)td.hidden=!home;
   VIEWS.forEach(k=>secs[k].hidden=k!==v);
   crumbs(home?[]:trail||[[T.sec[v],'#'+v]]);
-  document.title=(home?'':T.sec[v]+' | ')+TITLE;
+  document.title=home?HOME_TITLE:T.sec[v]+' | '+TITLE;
   window.scrollTo({top:0,behavior:'instant'});view=v}
-const TITLE=document.title.split(' | ')[0];
+const HOME_TITLE=document.title,TITLE=HOME_TITLE.split(' | ')[0];
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');
   if(/^#svc=/.test(h)){e.preventDefault();openSvc(h.slice(5));return}
   if(h===location.hash){e.preventDefault();route(h)}});
@@ -277,7 +280,7 @@ const fType=$('fType'),fPlan=$('fPlan');
 function syncPlan(){const ind=fType.value==='ind';if(ind)fPlan.value='';fPlan.disabled=ind}
 fType.addEventListener('change',syncPlan);fPlan.addEventListener('change',()=>{if(fPlan.value)fType.value='org'});syncPlan();
 $('f').addEventListener('submit',async e=>{e.preventDefault();
-  const n=$('fName').value.trim(),ph=$('fPhone').value.replace(/\s/g,''),sv=$('fSvc').value.trim(),em=$('fMail').value.trim();
+  const n=$('fName').value.trim(),ph=normPhone($('fPhone').value),sv=$('fSvc').value.trim(),em=$('fMail').value.trim();
   let ok=true;
   $('eName').textContent=n?'':T.eName;if(!n)ok=false;
   const phOk=/^(\+?974)?[3567]\d{7}$/.test(ph)||/^(\+|00)[1-9]\d{7,14}$/.test(ph);$('ePhone').textContent=phOk?'':T.ePhone;if(!phOk)ok=false;
@@ -355,7 +358,7 @@ $('rNew').onclick=()=>{try{localStorage.removeItem(RKEY)}catch(e){}window.__clie
   ['rName','rPhone','rMail','rCo','fName','fPhone','fMail','fCo'].forEach(id=>{const el=$(id);if(el)el.value=''});
   $('rOk').checked=false;$('rNew').hidden=true;const w=$('who');if(w)w.hidden=true;$('rName').focus();toast(L('سجّل بيانات العميل الجديد.','Enter the new client\'s details.'))};
 $('regF').addEventListener('submit',e=>{e.preventDefault();
-  const n=$('rName').value.trim(),ph=$('rPhone').value.replace(/\s/g,''),em=$('rMail').value.trim(),co=$('rCo').value.trim();let ok=true;
+  const n=$('rName').value.trim(),ph=normPhone($('rPhone').value),em=$('rMail').value.trim(),co=$('rCo').value.trim();let ok=true;
   $('erName').textContent=n?'':L('اكتب الاسم.','Enter your name.');if(!n)ok=false;
   const phOk=/^(\+?974)?[3567]\d{7}$/.test(ph)||/^(\+|00)[1-9]\d{7,14}$/.test(ph);$('erPhone').textContent=phOk?'':T.ePhone;if(!phOk)ok=false;
   const emOk=!em||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);$('erMail').textContent=emOk?'':T.eMail;if(!emOk)ok=false;

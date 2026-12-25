@@ -80,6 +80,7 @@
     pill = document.createElement('button'); pill.type = 'button'; pill.className = 'pwi-pill'; pill.innerHTML = ico + esc(T.app); pill.title = T.head(name); pill.onclick = install;
     document.body.appendChild(pill);
     render();
+    document.documentElement.classList.remove('pwi-pre');
     // إن غطّى رأسُ الصفحة الثابت الشريطَ يُعرض الشريط عائماً أسفل الشاشة حتى يبقى ظاهراً
     requestAnimationFrame(() => setTimeout(() => {
       if (!bar || bar.hidden || !bar.offsetHeight) return; const r = bar.getBoundingClientRect(), el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
@@ -128,6 +129,8 @@
     const ml = document.querySelector('link[rel=manifest]');
     if (ml) { try { man = await (await fetch(ml.href)).json(); } catch (e) {} }
     name = man.short_name || man.name || name;
+    // في الواجهة الإنجليزية يُعرض الاسم الإنجليزي للمنصة إن عرّفته الصفحة (meta application-name-en)، لا الاسم العربي داخل جملة إنجليزية
+    if (en) { const ne = document.querySelector('meta[name="application-name-en"]')?.content; if (ne) name = ne; }
     const ic = (man.icons || []).filter(i => i.src && !/maskable/.test(i.purpose || '')).sort((a, b) => (parseInt(b.sizes) || 0) - (parseInt(a.sizes) || 0));
     const i192 = ic.find(i => parseInt(i.sizes) <= 256) || ic[0];
     icon = i192 ? new URL(i192.src, ml ? ml.href : base).href : (document.querySelector('link[rel=apple-touch-icon],link[rel~=icon]')?.href || '');

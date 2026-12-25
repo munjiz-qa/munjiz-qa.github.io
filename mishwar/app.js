@@ -967,11 +967,14 @@ ${r.note ? `<p style="margin:8px 0 0">${E(r.note)}</p>` : ''}
       startMk = new maplibregl.Marker({ element: el('me-dot', '') }); meMk = new maplibregl.Marker({ element: el('me-dot', '') });
       destMk = new maplibregl.Marker({ element: el('', '<svg viewBox="0 0 30 40" width="32" height="42"><path d="M15 39s13-14 13-24A13 13 0 0 0 2 15c0 10 13 24 13 24z" fill="#ef6a4c" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="5" fill="#fff"/></svg>'), anchor: 'bottom' });
       carMk = new maplibregl.Marker({ element: el('', '<svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="22" fill="rgba(47,124,246,.18)"/><path d="M24 7l12 32-12-7-12 7z" fill="#0f2a3d" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></svg>'), rotationAlignment: 'map', pitchAlignment: 'map' });
+      // إن لم تكتمل الخريطة خلال 25 ثانية تظهر رسالة واضحة وزر لإعادة المحاولة بدل شاشة تحميل لا تنتهي
+      const slow = setTimeout(() => { if (!window.__mishwarReady) mapFail(); }, 25000);
       map.on('load', () => {
+        clearTimeout(slow); $('#load').classList.remove('fail');
         bar.style.width = '100%'; setTimeout(() => $('#load').hidden = true, 200);
         const sv = LS.get('start', null); setFrom(sv && sv.label !== 'موقعي الحالي' ? sv : DEFAULT_START, false);
         autoLocate();
-        wire(); updStreet(); home(); syncReports(); loadFeed(); deepLink(); listVoices();
+        wire(); updStreet(); home(); creditFollow(); syncReports(); loadFeed(); deepLink(); listVoices();
         voice = OPT.voiceMode !== 'mute' && voice; applyMapType(); if (!OPT.view3d) map.jumpTo({ pitch: 0 }); applyView(false);
         setInterval(syncReports, 60000); setInterval(loadFeed, 10 * 60000); setInterval(() => { if (!R && !nav) home(); }, 60000);
         setTimeout(() => profile(mode), 300);
@@ -979,10 +982,20 @@ ${r.note ? `<p style="margin:8px 0 0">${E(r.note)}</p>` : ''}
       });
       map.on('error', e => { window.__mishwarErr = (window.__mishwarErr || []).concat(String(e && e.error && e.error.message || e)); });
     } catch (e) {
-      $('#load').innerHTML = '<div><h1>تعذّر تحميل الخريطة</h1><p>تحقّق من الاتصال بالإنترنت ثم أعد فتح الصفحة.</p></div>';
+      mapFail();
       window.__mishwarErr = [String(e)];
     }
   }
+  function mapFail() {
+    const l = $('#load'); if (!l || l.hidden) return;
+    l.classList.add('fail'); l.setAttribute('role', 'alert');
+    l.innerHTML = '<div><h1>تعذّر تحميل الخريطة</h1><p>تحقّق من الاتصال بالإنترنت ثم أعد المحاولة.</p><p style="margin-top:16px"><button type="button" class="btn" id="mapRetry">أعد المحاولة</button></p></div>';
+    $('#mapRetry').onclick = () => location.reload(); $('#mapRetry').focus();
+  }
   window.MISHWAR = { state: () => ({ R, ST, nav, mode, start, dest, reports, official, feed, me, vector: VECTOR }), setDest: p => setDest(p), plan: () => plan(), addReport: (t, at) => addReport(t, at), get map() { return map; } };
+  // على الجوال تغطي اللوحة السفلية حقوق الخريطة (© OpenStreetMap)، فتتبع الحقوق الحافة العليا للوحة
+  function creditFollow() { const d = $('#dock'); if (!d || !window.ResizeObserver) return;
+    const set = () => { const r = d.getBoundingClientRect(); document.documentElement.style.setProperty('--dockH', (r.height && r.top < innerHeight ? Math.max(0, Math.round(innerHeight - r.top)) : 0) + 'px'); };
+    new ResizeObserver(set).observe(d); addEventListener('resize', set); set(); }
   boot();
 })();

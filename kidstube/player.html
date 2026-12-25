@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><title>كيدز تيوب</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#yt,iframe{position:absolute;inset:0;width:100%;height:100%;border:0}</style></head>
+<body><div id="yt"></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), vid = q.get('v') || '', P = null, parentWin = window.parent;
+  function send(m) { try { parentWin.postMessage(Object.assign({ kt: 1 }, m), '*'); } catch (e) {} }
+  window.onYouTubeIframeAPIReady = function () {
+    P = new YT.Player('yt', {
+      host: 'https://www.youtube-nocookie.com', videoId: vid,
+      playerVars: { autoplay: 1, controls: 0, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0, playsinline: 1, cc_load_policy: 0, hl: 'ar', origin: location.origin, widget_referrer: location.href },
+      events: {
+        onReady: function () { send({ ev: 'ready' }); try { P.playVideo(); } catch (e) {} },
+        onStateChange: function (e) { send({ ev: 'state', s: e.data }); },
+        onError: function (e) { send({ ev: 'error', code: e.data }); }
+      }
+    });
+    setInterval(function () {
+      if (!P || !P.getCurrentTime) return;
+      try { send({ ev: 'time', t: P.getCurrentTime() || 0, d: P.getDuration() || 0, vol: P.getVolume(), muted: P.isMuted(), s: P.getPlayerState() }); } catch (e) {}
+    }, 500);
+  };
+  window.addEventListener('message', function (e) {
+    if (e.source !== parentWin) return;
+    var m = e.data || {}; if (!m.kt || !P || !P.playVideo) return;
+    try {
+      switch (m.cmd) {
+        case 'play': P.playVideo(); break;
+        case 'pause': P.pauseVideo(); break;
+        case 'stop': P.stopVideo(); break;
+        case 'seek': P.seekTo(Math.max(0, m.t), true); break;
+        case 'load': P.loadVideoById(m.v); break;
+        case 'vol': P.setVolume(Math.max(0, Math.min(100, m.v))); if (m.v > 0) P.unMute(); break;
+        case 'mute': P.mute(); break;
+        case 'unmute': P.unMute(); break;
+      }
+    } catch (err) {}
+  });
+  var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
+  s.onerror = function () { send({ ev: 'error', code: 'net' }); }; document.head.appendChild(s);
+})();
+</script></body></html>

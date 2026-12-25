@@ -72,13 +72,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .builder{background:var(--surface);border:1px solid var(--line);border-radius:14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px);
   max-height:calc(100vh - 96px);overflow:auto;display:flex;flex-direction:column}
 @media (max-width:960px){.builder{position:static;max-height:none}}
+/* العنصر المُركَّز عليه داخل منشئ التقارير يبقى فوق تذييله الثابت وزر التثبيت (WCAG 2.4.11) */
+@media (min-width:961px){.builder{scroll-padding-bottom:104px}html{scroll-padding-bottom:80px}}
 .b-head{padding:16px 18px 6px}
 .b-head h1{font-family:var(--f-display);font-size:21px;margin:0;color:var(--maroon);font-weight:600}
 .b-head p{margin:2px 0 0;color:var(--muted);font-size:13px}
 .step{padding:12px 18px 14px;border-top:1px solid var(--line);display:grid;gap:8px}
 .step>h2{margin:0;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
 .step>h2 span{width:22px;height:22px;border-radius:50%;background:var(--maroon);color:var(--on-maroon);font-size:12px;display:grid;place-items:center;flex:none}
-.step>h2 .lnk{margin-inline-start:auto;font-weight:500;font-size:12px;color:var(--maroon);background:none;border:0;cursor:pointer;padding:0}
+.step>h2 .lnk{margin-inline-start:auto;font-weight:500;font-size:12px;color:var(--maroon);background:none;border:0;cursor:pointer;padding:0 2px;min-height:24px}
 .field{display:grid;gap:4px}
 .field label{font-size:12.5px;color:var(--muted)}
 .inp{width:100%;background:var(--chip);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-width:0}
@@ -91,7 +93,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .chip input:focus-visible+span{outline:2px solid var(--sand);outline-offset:2px}
 .tree{display:grid;gap:4px}
 .ck{display:flex;align-items:flex-start;gap:8px;font-size:14px;cursor:pointer;padding:3px 0}
-.ck input{accent-color:var(--maroon);width:16px;height:16px;margin-top:4px;flex:none}
+/* أهداف اللمس بمقاس 24 بكسل على الأقل (WCAG 2.5.8) */
+.ck input{accent-color:var(--maroon);width:24px;height:24px;margin-top:0;flex:none}
 .ck small{color:var(--muted);display:block;font-size:12px;line-height:1.4}
 .sub{margin-inline-start:24px;padding-inline-start:10px;border-inline-start:2px solid var(--maroon-soft);display:grid;gap:0}
 .grp{font-size:11.5px;color:var(--muted);letter-spacing:.3px;margin-top:4px}
@@ -265,7 +268,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wbanner>div{display:flex;gap:10px;align-items:flex-start;background:#FBEDE9;color:#5A1A12;border:1px solid #EFC2B6;border-inline-start:5px solid var(--crit);border-radius:10px;padding:10px 14px;font-size:13.5px}
 .wbanner b{white-space:nowrap}
 .wbanner span{flex:1;min-width:0}
-.wbanner button{background:none;border:0;color:inherit;cursor:pointer;font-size:18px;line-height:1;padding:0 4px}
+.wbanner button{background:none;border:0;color:inherit;cursor:pointer;font-size:18px;line-height:1;padding:0 4px;min-width:24px;min-height:24px}
 .sm{font-size:11.5px;color:#6B5D61;line-height:1.4}
 .muted{color:var(--muted)}
 .btn.sm{padding:4px 10px;font-size:12.5px}

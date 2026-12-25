@@ -35,6 +35,8 @@ function ago(iso) {
 }
 const hoursSince = iso => (Date.now() - new Date(iso)) / 3600000;
 const num = n => Number(n || 0).toLocaleString('en-US');
+// العدد مع معدوده وفق قواعد العربية: واحد، مثنى، 3–10 جمع، 11–99 مفرد منصوب، والمئات مفرد مجرور («21 قسماً»، «5 مباريات»، «مؤشران»)
+const cnt = (n, one, two, few, many, gen) => { n = +n || 0; if (n === 1) return one; if (n === 2) return two; const r = n % 100; return `${num(n)} ${r >= 3 && r <= 10 ? few : r >= 11 ? many : (gen || many)}`; };
 
 // ---------- التشفير ----------
 const b64d = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
@@ -218,7 +220,7 @@ async function evalPlatform(p) {
 
 async function khabarStats(p, o, add) {
   const base = p.path ? p.path + '/data/' : 'data/';
-  const [b, l, k] = await Promise.allSettled([raw(p.repo, base + 'brief.json'), raw(p.repo, base + 'ledger.json'), raw(p.repo, base + 'breaking.json')]);
+  const [b, l, k, mr] = await Promise.allSettled([raw(p.repo, base + 'brief.json'), raw(p.repo, base + 'ledger.json'), raw(p.repo, base + 'breaking.json'), raw(p.repo, base + 'marsad.json')]);
   if (b.status === 'fulfilled') {
     const br = b.value, items = (br.zones || []).reduce((n, z) => n + (z.items || []).length, 0), srcs = Object.keys(br.sources || {}).length;
     const ls = l.value?.summary;
@@ -229,6 +231,20 @@ async function khabarStats(p, o, add) {
     if (br.auto) add('info', `${p.name}: الخلاصة الحالية آلية من الطيار الآلي، وستحل محلها الخلاصة التحريرية في موعدها التالي`, p.site);
     if (ls?.broken) add('warn', `${p.name}: ${plural(ls.broken, 'رابط مصدر معطّل', 'رابطا مصدر معطّلان', 'روابط مصادر معطّلة', 'رابط مصدر معطّلاً')} في الخلاصة`, p.site + '#ledger');
   } else o.rows.unshift(['الخلاصة الحالية', '<span class="skel">تعذّرت القراءة</span>']);
+  // إدارة المحتوى (25 نوفمبر 2026): شاشة المدير الشامل لإضافة كل محتوى الموقع وتعديله وحذفه وترتيبه، وبوابة الخادم تفحص كل نشر منها
+  try {
+    const cm = p.site.replace(/\/?$/, '/').replace('/khabar/', '/abdo-news/') + 'admin/content/';
+    let st = '';
+    try { const c = await raw(p.repo, base + 'cms-status.json'); st = c.ok ? ` · آخر نشر منها سليم ${ago(c.checked)}` : ` · <span class="pill bad">أُلغي آخر نشر منها</span> ${ago(c.checked)}`; if (!c.ok) add('warn', `${p.name}: أُلغي آخر نشر من «إدارة المحتوى» لمخالفته قواعد التوثيق أو الأسلوب`, cm); } catch (e) { st = ' · لم يُنشر منها شيء بعد'; }
+    o.rows.unshift(['إدارة المحتوى', `<a href="${esc(cm)}" target="_blank" rel="noopener">فتح الشاشة</a>${st}`]);
+    if (!(p.links || []).some(l => /admin\/content/.test(l.u))) p.links = [...(p.links || []), {t: 'إدارة المحتوى', u: cm}];
+  } catch (e) {}
+  if (mr.status === 'fulfilled') {
+    const ind = mr.value.indicators || [], stale = ind.filter(i => i.stale), rec = mr.value.record || {};
+    o.rows.push(['مرصد المقارنات', `${cnt(ind.length, 'مؤشر واحد', 'مؤشران', 'مؤشرات', 'مؤشراً', 'مؤشر')} · ${cnt(ind.filter(i => i.est && i.est.tier !== 'c').length, 'تقدير واحد', 'تقديران', 'تقديرات', 'تقديراً', 'تقدير')} · ${rec.scored ? `أصاب ${rec.hits}/${rec.scored}` : 'لا محاسبة بعد'} · ${ago(mr.value.updated)}`]);
+    if (stale.length) add('warn', `${p.name}: ${stale.length === 1 ? 'مؤشر واحد من مؤشرات المرصد لم تتجدد قراءته' : stale.length === 2 ? 'مؤشران من مؤشرات المرصد لم تتجدد قراءتهما' : stale.length + ' من مؤشرات المرصد لم تتجدد قراءاتها'} (${stale.map(i => i.ar).join('، ')})`, p.site + '#marsad');
+    if (hoursSince(mr.value.updated) > 30) add('warn', `${p.name}: المرصد لم يُبنَ منذ ${ago(mr.value.updated).replace('قبل ', '')}`, p.site + '#marsad');
+  } else o.rows.push(['مرصد المقارنات', '<span class="skel">تعذّرت القراءة</span>']);
   // القسم العسكري وملفات الحروب (منذ 17 نوفمبر 2026): كل خبر بجهتين مستقلتين، ومؤشر تصعيد لكل حرب
   const [m, w] = await Promise.allSettled([raw(p.repo, base + 'military.json'), raw(p.repo, base + 'wars.json')]);
   if (m.status === 'fulfilled') {
@@ -244,9 +260,9 @@ async function khabarStats(p, o, add) {
   try {
     const d = await raw(p.repo, base + 'desks.json'), n = Object.values(d.desks || {}).reduce((s, x) => s + (x.items || []).length, 0);
     const empty = (d.meta || []).filter(m => !(d.desks[m.id]?.items || []).length).map(m => m.ar);
-    o.rows.push(['الأقسام الموضوعية', `<a href="${esc(p.site)}#desks" target="_blank" rel="noopener">${(d.meta || []).length} قسماً</a> · ${n} خبراً موثّقاً · ${Object.keys(d.rates?.fx || {}).length} عملة${d.rates?.gold ? ' · الذهب' : ''} · ${(d.sports?.matches || []).length} مباراة · ${ago(d.updated)}`]);
+    o.rows.push(['الأقسام الموضوعية', `<a href="${esc(p.site)}#desks" target="_blank" rel="noopener">${cnt((d.meta || []).length, 'قسم واحد', 'قسمان', 'أقسام', 'قسماً', 'قسم')}</a> · ${cnt(n, 'خبر واحد موثّق', 'خبران موثّقان', 'أخبار موثّقة', 'خبراً موثّقاً', 'خبر موثّق')} · ${cnt(Object.keys(d.rates?.fx || {}).length, 'عملة واحدة', 'عملتان', 'عملات', 'عملة', 'عملة')}${d.rates?.gold ? ' · الذهب' : ''} · ${cnt((d.sports?.matches || []).length, 'مباراة واحدة', 'مباراتان', 'مباريات', 'مباراة', 'مباراة')} · ${ago(d.updated)}`]);
     if (hoursSince(d.updated) > 8) add('warn', `${p.name}: الأقسام الموضوعية لم تتجدد منذ ${ago(d.updated).replace('قبل ', '')}`, p.site + '#desks');
-    if (empty.length > 6) add('info', `${p.name}: ${empty.length} أقسام بلا خبر مؤكد من جهتين الآن (${esc(empty.slice(0, 4).join('، '))}…)`, p.site + '#desks');
+    if (empty.length > 6) add('info', `${p.name}: ${cnt(empty.length, 'قسم واحد', 'قسمان', 'أقسام', 'قسماً', 'قسم')} بلا خبر مؤكد من جهتين الآن (${esc(empty.slice(0, 4).join('، '))}…)`, p.site + '#desks');
   } catch (e) { o.rows.push(['الأقسام الموضوعية', '<span class="skel">تعذّرت القراءة</span>']); }
   // تنزيلات التقارير (18 نوفمبر 2026): إحصاء عام بلا أي بيانات عن الزائر، من خادم «خبر» على Cloudflare (assets/report.js في الموقع)
   try {
@@ -266,14 +282,27 @@ async function khabarStats(p, o, add) {
     const SN = {today: 'اليوم', qatar: 'قطر', gulf: 'الخليج', egypt: 'مصر', world: 'العالم', military: 'العسكري', wars: 'الحروب', war: 'ملف حرب', desks: 'الأقسام', brief: 'الخلاصة', weather: 'الطقس', forecast: 'التوقعات', countries: 'الأوضاع في الدول', newsletter: 'النشرة', partners: 'الشراكة', account: 'الحساب'};
     const top = (o, N, k) => Object.entries(o || {}).sort((a, b) => b[1] - a[1]).slice(0, k || 3).map(([v, n]) => `${(N && N[v]) || v} ${num(n)}`).join('، ');
     const fb = Object.values(s.fallbacks || {}).reduce((a, b) => a + b, 0);
-    o.rows.push(['الاستماع', s.total ? `${num(s.total)} مرة تشغيل في 30 يوماً · اليوم ${num(s.today)} · امرأة ${num(s.genders?.f || 0)} · رجل ${num(s.genders?.m || 0)} · اللغات: ${esc(top(s.langs, LN, 4))}${top(s.sections, SN) ? ' · الأكثر استماعاً: ' + esc(top(s.sections, SN)) : ''}${fb ? ' · بديل لعدم توفر الصوت: ' + num(fb) : ''}` : 'لم يُستعمل الاستماع بعد']);
+    o.rows.push(['الاستماع', s.total ? `${cnt(s.total, 'مرة تشغيل واحدة', 'مرتا تشغيل', 'مرات تشغيل', 'مرة تشغيل', 'مرة تشغيل')} في 30 يوماً · اليوم ${num(s.today)} · امرأة ${num(s.genders?.f || 0)} · رجل ${num(s.genders?.m || 0)} · اللغات: ${esc(top(s.langs, LN, 4))}${top(s.sections, SN) ? ' · الأكثر استماعاً: ' + esc(top(s.sections, SN)) : ''}${fb ? ' · بديل لعدم توفر الصوت: ' + num(fb) : ''}` : 'لم يُستعمل الاستماع بعد']);
     if (s.total >= 20 && fb / s.total > 0.5) add('info', `${p.name}: أكثر من نصف مرات الاستماع على أجهزة بلا الصوت المطلوب؛ يُستحسن شرح تثبيت الأصوات للقراء`, p.site);
   } catch (e) { o.rows.push(['الاستماع', '<span class="skel">تعذّرت القراءة</span>']); }
+  // التقارير الخاصة (19 نوفمبر 2026): تقارير يطلبها القارئ ويجهّزها الموقع من الأخبار الموثّقة، وتقارير محرَّرة في data/special/. الإحصاء أعداد مجمّعة فقط
+  try {
+    const ix = await raw(p.repo, base + 'special/index.json'), R = ix.reports || [];
+    let use = '';
+    try {
+      const api = /workers\.dev/.test(p.site || '') ? p.site.replace(/\/$/, '') : 'https://khabar.baseeratactions.workers.dev';
+      const r = await fetch(api + '/api/special', {cache: 'no-store'}); if (!r.ok) throw new Error('http' + r.status);
+      const s = await r.json();
+      use = ` · في 30 يوماً: الزيارات ${num(s.views || 0)} · تقارير مولَّدة ${num(s.generated || 0)} · فتح تقارير محرَّرة ${num(s.opened || 0)} · تنزيلات ${num(s.downloads || 0)} · استماع ${num(s.listens || 0)} · طلبات ${num(s.requests || 0)}${s.empty ? ' · بلا نتيجة ' + num(s.empty) : ''}`;
+      if ((s.empty || 0) >= 5) add('info', `${p.name}: ${cnt(s.empty, 'طلب تقرير خاص', 'طلبا تقرير خاص', 'طلبات تقارير خاصة', 'طلباً لتقارير خاصة', 'طلب تقرير خاص')} لم تجد مادة موثّقة؛ تستحق تقارير محرَّرة`, p.site + 'admin/');
+    } catch (e) { use = ' · الإحصاء يظهر هنا بعد تحديث خادم Cloudflare، ومتاح الآن في صندوق الإدارة'; }
+    o.rows.push(['التقارير الخاصة', `<a href="${esc(p.site)}special/" target="_blank" rel="noopener">تقارير محرَّرة: ${R.length}</a>${R.length ? ' · آخرها: ' + esc(R.slice().sort((a, b) => String(b.updated).localeCompare(String(a.updated)))[0].title.ar) : ''}${use}`]);
+  } catch (e) { o.rows.push(['التقارير الخاصة', '<span class="skel">تعذّرت القراءة</span>']); }
   // الأوضاع في الدول (18 نوفمبر 2026): مؤشر استقرار يومي لكل دولة، وكل خبر من جهتين مستقلتين
   try {
     const c = await raw(p.repo, base + 'countries.json'), C = c.countries || {};
     const L = {stable: ['ok', 'مستقر'], strained: ['warn', 'تحت الضغط'], unstable: ['bad', 'مضطرب'], nodata: ['', 'بيانات غير كافية']}, T = {up: '↑', down: '↓', flat: '→'};
-    o.rows.push(['الأوضاع في الدول', `<a href="${esc(p.site)}#countries" target="_blank" rel="noopener">${(c.meta || []).length} دولة</a> · ${Object.values(C).reduce((s, x) => s + (x.items || []).length, 0)} خبراً موثّقاً · ${ago(c.updated)}<br>` +
+    o.rows.push(['الأوضاع في الدول', `<a href="${esc(p.site)}#countries" target="_blank" rel="noopener">${cnt((c.meta || []).length, 'دولة واحدة', 'دولتان', 'دول', 'دولة', 'دولة')}</a> · ${cnt(Object.values(C).reduce((s, x) => s + (x.items || []).length, 0), 'خبر واحد موثّق', 'خبران موثّقان', 'أخبار موثّقة', 'خبراً موثّقاً', 'خبر موثّق')} · ${ago(c.updated)}<br>` +
       (c.meta || []).map(m => { const i = C[m.id]?.index || {}, l = L[i.level] || L.nodata; return `<a href="${esc(p.site)}#c-${esc(m.id)}" target="_blank" rel="noopener"><span class="pill ${l[0]}">${esc(m.ar)}: ${i.score ?? '—'} ${T[i.trend] || ''}</span></a>`; }).join(' ')]);
     if (hoursSince(c.updated) > 8) add('warn', `${p.name}: الأوضاع في الدول لم تتجدد منذ ${ago(c.updated).replace('قبل ', '')}`, p.site + '#countries');
     const worse = (c.meta || []).filter(m => C[m.id]?.index?.trend === 'down').map(m => m.ar);
@@ -285,7 +314,7 @@ async function khabarStats(p, o, add) {
     const L = {improve: ['ok', 'تحسّن'], stable: ['ok', 'استقرار'], watch: ['warn', 'مراقبة'], deteriorate: ['bad', 'تدهور']};
     const top = Object.entries(C).sort((a, b) => b[1].p_worse - a[1].p_worse).slice(0, 6);
     const rec = f.record || {};
-    o.rows.push(['التوقعات', `<a href="${esc(p.site)}forecast/" target="_blank" rel="noopener">${Object.keys(C).length} دولة</a> · ${f.events_count || 0} حدثاً موثّقاً · ${ago(f.updated)} · سجل الدقة: ${rec.resolved ? 'براير ' + (rec.by?.['7']?.brier ?? '—') : 'يبدأ الحسم بعد أسبوع'}<br>` +
+    o.rows.push(['التوقعات', `<a href="${esc(p.site)}forecast/" target="_blank" rel="noopener">${cnt(Object.keys(C).length, 'دولة واحدة', 'دولتان', 'دول', 'دولة', 'دولة')}</a> · ${cnt(f.events_count, 'حدث واحد موثّق', 'حدثان موثّقان', 'أحداث موثّقة', 'حدثاً موثّقاً', 'حدث موثّق')} · ${ago(f.updated)} · سجل الدقة: ${rec.resolved ? 'براير ' + (rec.by?.['7']?.brier ?? '—') : 'يبدأ الحسم بعد أسبوع'}<br>` +
       top.map(([id, c]) => { const l = L[c.outlook] || L.stable; return `<a href="${esc(p.site)}forecast/#c=${esc(id)}" target="_blank" rel="noopener"><span class="pill ${l[0]}">${esc(c.ar)}: ${l[1]} ${Math.round(c.p_worse * 100)}٪</span></a>`; }).join(' ')]);
     if (hoursSince(f.updated) > 8) add('warn', `${p.name}: التوقعات لم تُحسب منذ ${ago(f.updated).replace('قبل ', '')}`, p.site + 'forecast/');
   } catch (e) { o.rows.push(['التوقعات', '<span class="skel">تعذّرت القراءة</span>']); }

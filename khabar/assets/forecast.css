@@ -29,7 +29,8 @@ main.fc{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding-block:
 .fc-card{border:1px solid var(--line);border-top:6px solid var(--oc);border-radius:14px;background:var(--surface);padding:18px;display:grid;gap:10px}
 .fc-card-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .fc-card-top h2{font-size:clamp(1.5rem,4vw,2rem)}
-.fc-tag{color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
+/* لون حالة التوقع من البيانات يُغمَّق خلف النص الأبيض ليحقق تباين WCAG AA (فحص 6 ديسمبر 2026) */
+.fc-tag{background:color-mix(in srgb,var(--fcc,#555) 60%,#000);color:#fff;border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
 .fc-sub{font-size:.9rem}
 .fc-big{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
 .fc-big b{font-size:clamp(2.2rem,8vw,3.2rem);line-height:1;color:var(--oc)}
@@ -139,3 +140,8 @@ li[data-pol="-1"] .fc-pol{color:var(--fc-w)} li[data-pol="1"] .fc-pol{color:var(
   .top,.fc-controls,.foot,#board,.fc-acts,#toast{display:none!important}
   .fc-panel,.fc-card{break-inside:avoid;border-color:#ccc}
 }
+
+/* ألوان النص المأخوذة من لون المؤشر: أغمق قليلاً نهاراً وأفتح ليلاً، ليتحقق تباين WCAG AA مع بقاء اللون نفسه */
+.fc-big b,.fc-asp b{color:color-mix(in srgb,var(--oc) 80%,#000)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fc-big b,:root:not([data-theme="light"]) .fc-asp b{color:color-mix(in srgb,var(--oc) 70%,#fff)}}
+:root[data-theme="dark"] .fc-big b,:root[data-theme="dark"] .fc-asp b{color:color-mix(in srgb,var(--oc) 70%,#fff)}

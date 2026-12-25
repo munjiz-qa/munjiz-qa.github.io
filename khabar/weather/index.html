@@ -10,6 +10,7 @@
 <meta property="og:title" content="الطقس والمناخ | عبدو نيوز">
 <meta property="og:description" content="طقس مكانك وتوقعاته وتنبيهات الخطر، وأخبار المناخ حول العالم بمصادرها.">
 <meta property="og:image" content="https://munjiz-qa.github.io/abdo-news/assets/og.png">
+<meta property="og:image:alt" content="شعار عبدو نيوز (Abdo News) مع فقاعة حوار وعلامة تحقق، وعبارة «خلاصة يومك الموثّقة من الدوحة إلى العالم»">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://munjiz-qa.github.io/abdo-news/weather/">
 <meta property="og:site_name" content="عبدو نيوز">
@@ -23,7 +24,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@500&family=Reem+Kufi:wght@500;700&display=swap">
 <link rel="stylesheet" href="../assets/khabar.css">
 <link rel="stylesheet" href="../assets/weather.css">
-<script>try{var t=localStorage.getItem('khabar-theme');if(t)document.documentElement.dataset.theme=t;var l=localStorage.getItem('khabar-lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
+<script>try{document.documentElement.classList.add('tp');var t=localStorage.getItem('khabar-theme');if(t)document.documentElement.dataset.theme=t;var l=localStorage.getItem('khabar-lang');if(l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -106,9 +107,11 @@
 </footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<script src="../assets/config.js"></script>
+<script src="../assets/config.js"></script><script src="../assets/srcnames.js"></script>
 <script src="../assets/weather.js"></script>
 <script src="../assets/report.js" defer></script>
 <script src="../assets/listen.js" defer></script>
+<script>/* مكان زرّي «تقرير» و«استمع» محجوز في رأس الصفحة حتى يظهرا، فلا ينزاح المحتوى تحتهما */
+(function(){var t0=Date.now();(function x(){if(document.querySelector('.ls-inline')||Date.now()-t0>15000)document.documentElement.classList.remove('tp');else setTimeout(x,150)})()})();</script>
 </body>
 </html>

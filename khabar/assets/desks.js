@@ -8,11 +8,15 @@ const {el}=K;
 const L=(a,e)=>K.LANG==='en'?e:a;
 const ar=()=>K.LANG!=='en';
 let D=null,ED=null,LIVE=null;
-const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}).then(j=>window.KH_SRC?window.KH_SRC.walk(j):j);
+// الرئيسية تكفيها نسخة مختصرة من الأقسام (data/desks-home.json، تُشتق من desks.json عند كل مزامنة)،
+// وصفحات الأقسام والأدوات تحمّل الملف الكامل. إن تعذّرت المختصرة يُحمَّل الملف الكامل تلقائياً.
 async function load(){
-  if(D&&ED)return;
-  const [d,e]=await Promise.all([getJSON('data/desks.json').catch(()=>null),getJSON('data/editorial.json').catch(()=>null)]);
-  D=d;ED=e||{};
+  const v=location.hash.slice(1)||'today',full=v!=='today'&&!v.startsWith('b-');
+  if(D&&ED&&(!D.lite||!full))return;
+  const [d,e]=await Promise.all([(full?Promise.reject():getJSON('data/desks-home.json')).catch(()=>getJSON('data/desks.json')).catch(()=>null),
+    ED?ED:getJSON('data/editorial.json').catch(()=>null)]);
+  if(d||!D)D=d;ED=e||{};
 }
 const off=()=>new Set((K.ADMIN.desks_off)||[]);
 const hid=()=>new Set((K.ADMIN.desks_hidden)||[]);
@@ -41,7 +45,7 @@ function card(it,m){
   if(it.lang!==K.LANG)top.append(el('span','dk-lang',it.lang==='ar'?L('بالعربية','In Arabic'):L('بالإنجليزية','In English')));
   li.append(top,el('p',null,it.title));
   const box=el('div','src');box.append(el('span','lbl',L('المصادر:','Sources:')));
-  it.sources.forEach(s=>box.append(a_(`${s.name} · ${K.fmtDate(s.date)}`,s.url,true)));li.append(box);
+  it.sources.forEach(s=>box.append(a_(`\u2068${s.name}\u2069 · ${K.fmtDate(s.date)}`,s.url,true)));li.append(box);
   // مقارنة التغطيات: عنوان كل جهة كما نشرته
   if(it.sources.length>=2&&it.sources.some(s=>s.title&&s.title!==it.title)){
     const d=el('details','cover');d.append(el('summary',null,L('كيف نقلته كل جهة','How each outlet framed it')));const ul=el('ul');
@@ -119,7 +123,8 @@ function viewHub(main){
   const o=off();
   const extra=[['agenda',L('أجندة الأسبوع','The week ahead'),'#3A5FB0'],['explain',L('اشرح لي','Explain it'),'#1D7A70'],['search',L('البحث في الأرشيف','Search the archive'),'#14212E'],['listen',L('الملخص الصوتي','Audio brief'),'#E39A2D'],['quiz',L('اختبار الأسبوع','Weekly quiz'),'#7A3FB0'],['method',L('منهجيتنا','Our method'),'#1D7A70'],['corrections',L('سجل التصحيحات','Corrections'),'#C4392F'],['outlets',L('موثوقية المصادر','Source reliability'),'#566270'],['ask',L('اسأل عبدو نيوز','Ask Abdo News'),'#E39A2D'],['opinion',L('رأي وتحليل','Opinion'),'#566270'],['newsletter',L('النشرة اليومية','Daily newsletter'),'#1D7A70'],['partners',L('انشر عبدو نيوز عندك','Share Abdo News'),'#3A5FB0']];
   GROUPS.forEach(([g,a,e])=>{
-    const list=D.meta.filter(m=>m.group===g&&!o.has(m.id));if(!list.length&&g!=='trust')return;
+    const ord=K.ADMIN.desks_order||[],rk=id=>{const i=ord.indexOf(id);return i<0?999:i};
+    const list=D.meta.filter(m=>m.group===g&&!o.has(m.id)).map((m,i)=>[m,i]).sort((a,b)=>rk(a[0].id)-rk(b[0].id)||a[1]-b[1]).map(x=>x[0]);if(!list.length&&g!=='trust')return;
     const s=el('section','zone');const h=el('div','zone-head');h.append(el('h2',null,ar()?a:e));s.append(h);
     const grid=el('div','dk-grid');
     list.forEach(m=>{const its=items(m.id);const c=el('a','dk-card');c.href='#d-'+m.id;c.style.setProperty('--zc',m.color);
@@ -202,7 +207,7 @@ function fuel(host){
   if(!F.length){s.append(el('p','empty',L('تُضاف أسعار الوقود حين يتأكد السعر الرسمي من مصدرين.','Fuel prices are added once confirmed by two sources.')));host.append(s);return}
   F.forEach(c=>{const b=el('div','fuel-c');b.append(el('b',null,`${ar()?c.country.ar:c.country.en} · ${ar()?c.period.ar:c.period.en}`));const ul=el('ul');
     c.items.forEach(i=>{const li=el('li');li.append(el('span',null,ar()?i.ar:i.en),el('b','num',`${nf(i.price)} ${ar()?c.unit.ar:c.unit.en}`));ul.append(li)});b.append(ul);
-    const src=el('div','src');src.append(el('span','lbl',L('المصادر:','Sources:')));c.sources.forEach(x=>src.append(a_(`${x.name} · ${K.fmtDate(x.date)}`,x.url,true)));b.append(badge(new Set(c.sources.map(x=>{try{return new URL(x.url).hostname.split('.').slice(-2).join('.')}catch(e){return x.name}})).size),src);s.append(b)});
+    const src=el('div','src');src.append(el('span','lbl',L('المصادر:','Sources:')));c.sources.forEach(x=>src.append(a_(`\u2068${x.name}\u2069 · ${K.fmtDate(x.date)}`,x.url,true)));b.append(badge(new Set(c.sources.map(x=>{try{return new URL(x.url).hostname.split('.').slice(-2).join('.')}catch(e){return x.name}})).size),src);s.append(b)});
   host.append(s);
 }
 
@@ -292,7 +297,7 @@ function culture(main){
 function numberCard(){
   const n=(ED.number&&ED.number.sources&&ED.number.sources.length>=2&&ED.number.date>=new Date(Date.now()-2*864e5).toISOString().slice(0,10))?ED.number:null;
   const s=el('section','numday');s.append(el('span','eyebrow',L('خبر اليوم في رقم','Today in one number')));
-  if(n){s.append(el('b','num',n.value),el('p',null,ar()?n.ar:n.en));const src=el('div','src');src.append(el('span','lbl',L('المصادر:','Sources:')));n.sources.forEach(x=>src.append(a_(`${x.name} · ${K.fmtDate(x.date)}`,x.url,true)));s.append(src);return s}
+  if(n){s.append(el('b','num',n.value),el('p',null,ar()?n.ar:n.en));const src=el('div','src');src.append(el('span','lbl',L('المصادر:','Sources:')));n.sources.forEach(x=>src.append(a_(`\u2068${x.name}\u2069 · ${K.fmtDate(x.date)}`,x.url,true)));s.append(src);return s}
   const g=D&&D.number;if(!g)return null;
   s.append(el('b','num','$'+nf(g.v)),el('p',null,L('سعر أونصة الذهب في السوق العالمية الآن، واتفق عليه مزوّدان مستقلان.','The global spot price of an ounce of gold now, agreed by two independent providers.')));
   const src=el('div','src');src.append(el('span','lbl',L('المزوّدان:','Providers:')),a_('Gold-API','https://gold-api.com/',true),a_('Currency-API','https://github.com/fawazahmed0/exchange-api',true));const more=a_(L('الذهب والعملات ←','Gold and currencies →'),'#d-money');more.className='more';s.append(src,more);return s;

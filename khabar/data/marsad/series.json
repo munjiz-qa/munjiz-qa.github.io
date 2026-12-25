@@ -1,0 +1,5290 @@
+{
+ "v": 1,
+ "note": "سجل «مرصد خبر»: كل قراءة بمصدرها. يضيف المحرر القراءات الجديدة ثم يشغّل khabar/agent/marsad.py",
+ "indicators": [
+  {
+   "id": "qse",
+   "zone": "qatar",
+   "ar": "المؤشر العام لبورصة قطر",
+   "en": "QE General Index",
+   "unit": {
+    "ar": "نقطة",
+    "en": "pts"
+   },
+   "dec": 2,
+   "cadence": "daily",
+   "measure": {
+    "ar": "إغلاق الجلسة",
+    "en": "Session close"
+   }
+  },
+  {
+   "id": "goldqa",
+   "zone": "qatar",
+   "ar": "جرام الذهب عيار 21 في قطر",
+   "en": "Gold 21K per gram, Qatar",
+   "unit": {
+    "ar": "ريال",
+    "en": "QAR"
+   },
+   "dec": 2,
+   "cadence": "daily",
+   "measure": {
+    "ar": "السعر المعلن صباحاً",
+    "en": "Morning posted price"
+   }
+  },
+  {
+   "id": "fuel95",
+   "zone": "qatar",
+   "ar": "بنزين سوبر 95 في قطر",
+   "en": "Super 95 petrol, Qatar",
+   "unit": {
+    "ar": "ريال/لتر",
+    "en": "QAR/L"
+   },
+   "dec": 2,
+   "cadence": "monthly",
+   "measure": {
+    "ar": "السعر الشهري من قطر للطاقة",
+    "en": "Monthly price set by QatarEnergy"
+   }
+  },
+  {
+   "id": "tasi",
+   "zone": "gulf",
+   "ar": "مؤشر السوق السعودية (تاسي)",
+   "en": "Saudi TASI",
+   "unit": {
+    "ar": "نقطة",
+    "en": "pts"
+   },
+   "dec": 2,
+   "cadence": "daily",
+   "measure": {
+    "ar": "إغلاق الجلسة",
+    "en": "Session close"
+   }
+  },
+  {
+   "id": "dfm",
+   "zone": "gulf",
+   "ar": "المؤشر العام لسوق دبي المالي",
+   "en": "DFM General Index",
+   "unit": {
+    "ar": "نقطة",
+    "en": "pts"
+   },
+   "dec": 2,
+   "cadence": "daily",
+   "measure": {
+    "ar": "إغلاق الجلسة",
+    "en": "Session close"
+   }
+  },
+  {
+   "id": "usdegp",
+   "zone": "egypt",
+   "ar": "الدولار أمام الجنيه المصري",
+   "en": "US dollar in Egyptian pounds",
+   "unit": {
+    "ar": "جنيه",
+    "en": "EGP"
+   },
+   "dec": 2,
+   "cadence": "daily",
+   "measure": {
+    "ar": "سعر البيع في البنك المركزي المصري",
+    "en": "Central Bank of Egypt sell rate"
+   }
+  },
+  {
+   "id": "goldeg",
+   "zone": "egypt",
+   "ar": "جرام الذهب عيار 21 في مصر",
+   "en": "Gold 21K per gram, Egypt",
+   "unit": {
+    "ar": "جنيه",
+    "en": "EGP"
+   },
+   "dec": 0,
+   "cadence": "daily",
+   "measure": {
+    "ar": "السعر المعلن دون مصنعية",
+    "en": "Posted price, excluding workmanship"
+   }
+  },
+  {
+   "id": "egx30",
+   "zone": "egypt",
+   "ar": "مؤشر البورصة المصرية EGX30",
+   "en": "EGX30",
+   "unit": {
+    "ar": "نقطة",
+    "en": "pts"
+   },
+   "dec": 2,
+   "cadence": "daily",
+   "measure": {
+    "ar": "إغلاق الجلسة",
+    "en": "Session close"
+   }
+  },
+  {
+   "id": "brent",
+   "zone": "world",
+   "ar": "خام برنت",
+   "en": "Brent crude",
+   "unit": {
+    "ar": "دولار/برميل",
+    "en": "$/bbl"
+   },
+   "dec": 2,
+   "cadence": "daily",
+   "measure": {
+    "ar": "سعر التسوية للعقود الآجلة",
+    "en": "Futures settlement"
+   }
+  },
+  {
+   "id": "xau",
+   "zone": "world",
+   "ar": "أونصة الذهب",
+   "en": "Gold per ounce",
+   "unit": {
+    "ar": "دولار",
+    "en": "USD"
+   },
+   "dec": 2,
+   "cadence": "daily",
+   "measure": {
+    "ar": "الإغلاق اليومي للسعر الفوري",
+    "en": "Daily spot close"
+   }
+  },
+  {
+   "id": "spx",
+   "zone": "world",
+   "ar": "مؤشر ستاندرد آند بورز 500",
+   "en": "S&P 500",
+   "unit": {
+    "ar": "نقطة",
+    "en": "pts"
+   },
+   "dec": 2,
+   "cadence": "daily",
+   "measure": {
+    "ar": "إغلاق الجلسة",
+    "en": "Session close"
+   }
+  }
+ ],
+ "sources": {
+  "sharq-qse-1025": {
+   "ar": "الشرق",
+   "en": "Al Sharq",
+   "date": "2026-10-25",
+   "url": "https://al-sharq.com/article/25/10/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D9%85%D8%B1%D8%AA%D9%81%D8%B9%D8%A7-77"
+  },
+  "alamssar-qse-1022": {
+   "ar": "الأمصار",
+   "en": "Al Amssar",
+   "date": "2026-10-22",
+   "url": "https://www.alamssar.com/500305"
+  },
+  "sharq-qse-1018": {
+   "ar": "الشرق",
+   "en": "Al Sharq",
+   "date": "2026-10-18",
+   "url": "https://al-sharq.com/article/18/10/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D9%85%D9%86%D8%AE%D9%81%D8%B6%D8%A7-128"
+  },
+  "sharq-qse-0923": {
+   "ar": "الشرق",
+   "en": "Al Sharq",
+   "date": "2026-09-23",
+   "url": "https://al-sharq.com/article/23/09/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D8%B9%D9%84%D9%89-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-24"
+  },
+  "banker-goldqa-1025": {
+   "ar": "البنكر",
+   "en": "Banker News",
+   "date": "2026-10-25",
+   "url": "https://www.banker.news/157454"
+  },
+  "banker-goldqa-1024": {
+   "ar": "البنكر",
+   "en": "Banker News",
+   "date": "2026-10-24",
+   "url": "https://www.banker.news/157339"
+  },
+  "cmub-goldqa-1018": {
+   "ar": "القاهرة مباشر",
+   "en": "Cairo Mubasher",
+   "date": "2026-10-18",
+   "url": "https://www.cairomubasher.com/242775"
+  },
+  "marsal-fuel-0930": {
+   "ar": "مرسال قطر",
+   "en": "Marsal Qatar",
+   "date": "2026-09-30",
+   "url": "https://marsalqatar.qa/post/91031/%D9%82%D8%B7%D8%B1-%D9%84%D9%84%D8%B7%D8%A7%D9%82%D8%A9-%D8%AA%D8%B9%D9%84%D9%86-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D9%82%D9%88%D8%AF-%D9%84"
+  },
+  "dora-tasi-1025": {
+   "ar": "صحيفة درة",
+   "en": "Dora",
+   "date": "2026-10-25",
+   "url": "https://dora.sa/508976/"
+  },
+  "alsaudi-tasi-1022": {
+   "ar": "السعودية الإخبارية",
+   "en": "Alsaudi News",
+   "date": "2026-10-22",
+   "url": "https://alsaudi.news/ecconomy/tadawul/2210/111933"
+  },
+  "slaati-tasi-1018": {
+   "ar": "صحيفة سلطي",
+   "en": "Slaati",
+   "date": "2026-10-18",
+   "url": "https://slaati.com/2026/10/18/p2874218.html"
+  },
+  "madina-tasi-0927": {
+   "ar": "المدينة",
+   "en": "Al Madina",
+   "date": "2026-09-27",
+   "url": "https://www.al-madina.com/article/1006951/%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/%D8%AA%D8%A7%D8%B3%D9%8A-%D9%8A%D8%BA%D9%84%D9%82-%D9%85%D8%B1%D8%AA%D9%81%D8%B9%D8%A7-%D8%B9%D9%86%D8%AF-%D9%85%D8%B3%D8%AA%D9%88%D9%89-10681-%D9%86%D9%82%D8%B7%D8%A9"
+  },
+  "watan-tasi-1024": {
+   "ar": "الوطن السعودية",
+   "en": "Al Watan (Saudi)",
+   "date": "2026-10-24",
+   "url": "https://www.alwatan.com.sa/article/1187811"
+  },
+  "ey-dfm-1024": {
+   "ar": "الإمارات اليوم",
+   "en": "Emarat Al Youm",
+   "date": "2026-10-24",
+   "url": "https://www.emaratalyoum.com/business/local/2026-10-24-1.2095591"
+  },
+  "alain-usd-1026": {
+   "ar": "العين الإخبارية",
+   "en": "Al Ain News",
+   "date": "2026-10-26",
+   "url": "https://al-ain.com/article/dollar-rate-today-in-egypt-monday-26-oct-2026"
+  },
+  "c24-usd-1025": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-10-25",
+   "url": "https://www.cairo24.com/2517920"
+  },
+  "borsaa-usd-1022": {
+   "ar": "البورصة نيوز",
+   "en": "Alborsaa News",
+   "date": "2026-10-22",
+   "url": "https://www.alborsaanews.com/2026/10/22/2001243"
+  },
+  "mig-usd-1019": {
+   "ar": "المصري في الخليج",
+   "en": "Almasry in Gulf",
+   "date": "2026-10-19",
+   "url": "https://www.almasryingulf.com/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A7%D8%B1-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86-19-%D8%A3%D9%83%D8%AA%D9%88/"
+  },
+  "borsaa-usd-0924": {
+   "ar": "البورصة نيوز",
+   "en": "Alborsaa News",
+   "date": "2026-09-24",
+   "url": "https://www.alborsaanews.com/2026/09/24/1994733"
+  },
+  "khf-gold-1026": {
+   "ar": "خلف الحدث",
+   "en": "Khalf Elhadth",
+   "date": "2026-10-26",
+   "url": "https://khalfelhadth.com/148528"
+  },
+  "c24-gold-1025": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-10-25",
+   "url": "https://www.cairo24.com/2517760"
+  },
+  "dostor-gold-1019": {
+   "ar": "الدستور",
+   "en": "Al Dostor",
+   "date": "2026-10-19",
+   "url": "https://www.dostor.org/5744728"
+  },
+  "ahram-gold-0924": {
+   "ar": "بوابة الأهرام",
+   "en": "Al-Ahram Gate",
+   "date": "2026-09-24",
+   "url": "https://gate.ahram.org.eg/News/5933286.aspx"
+  },
+  "c24-egx-1025": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-10-25",
+   "url": "https://www.cairo24.com/2517844"
+  },
+  "c24-egx-1022": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-10-22",
+   "url": "https://www.cairo24.com/2516335"
+  },
+  "youlyou-egx-1019": {
+   "ar": "يوليو",
+   "en": "Youlyou",
+   "date": "2026-10-19",
+   "url": "https://www.youlyou.com/76167"
+  },
+  "youlyou-egx-0924": {
+   "ar": "يوليو",
+   "en": "Youlyou",
+   "date": "2026-09-24",
+   "url": "https://www.youlyou.com/60155"
+  },
+  "asiaone-brent-1023": {
+   "ar": "رويترز عبر آسيا ون",
+   "en": "Reuters via AsiaOne",
+   "date": "2026-10-24",
+   "url": "https://www.asiaone.com/money/oil-prices-jump-383-houthi-attacks-oil-spill-highest-settlement-april"
+  },
+  "profile-brent-1022": {
+   "ar": "بروفايل نيوز (بيانات رويترز)",
+   "en": "Profile News (Reuters data)",
+   "date": "2026-10-23",
+   "url": "https://www.profilenews.com/en/oil-prices-today-2/"
+  },
+  "energynow-brent-1016": {
+   "ar": "إنرجي ناو",
+   "en": "EnergyNow",
+   "date": "2026-10-16",
+   "url": "https://energynow.com/2026/10/oil-surges-as-middle-east-supply-fears-push-brent-near-110-and-wti-above-100-both-post-strong-weekly-gains/"
+  },
+  "pfl-brent-0925": {
+   "ar": "تقرير PFL للبترول",
+   "en": "PFL Petroleum Report",
+   "date": "2026-09-25",
+   "url": "https://pflpetroleum.com/reports/petroleum-daily-report-9-25-2026/"
+  },
+  "mgc-gold-2026-10": {
+   "ar": "ماي جولد كالك، أرشيف أكتوبر",
+   "en": "MyGoldCalc, October archive",
+   "date": "2026-10-25",
+   "url": "https://mygoldcalc.com/gold-price/2026/10"
+  },
+  "mgc-gold-2026-09": {
+   "ar": "ماي جولد كالك، أرشيف سبتمبر",
+   "en": "MyGoldCalc, September archive",
+   "date": "2026-09-30",
+   "url": "https://mygoldcalc.com/gold-price/2026/09"
+  },
+  "yahoo-spx-1023": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-10-23",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-october-23-dow-sp-500-nasdaq-tesla-meta-093000521.html"
+  },
+  "abc-spx-1022": {
+   "ar": "إيه بي سي نيوز (أسوشيتد برس)",
+   "en": "ABC News (AP)",
+   "date": "2026-10-22",
+   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-thursday-10222026-137490327"
+  },
+  "abc-spx-1016": {
+   "ar": "إيه بي سي نيوز (أسوشيتد برس)",
+   "en": "ABC News (AP)",
+   "date": "2026-10-16",
+   "url": "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-friday-10162026-137331951"
+  },
+  "krmg-spx-0925": {
+   "ar": "KRMG (أسوشيتد برس)",
+   "en": "KRMG (AP)",
+   "date": "2026-09-25",
+   "url": "https://krmg.com/2026/09/25/how-major-us-stock-indexes-fared-friday-9-25-2026/"
+  },
+  "br-2026-10-30-am-br-oil": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-10-30",
+   "url": "https://brecorder.com/news/40446606/oil-prices-settle-lower"
+  },
+  "br-2026-11-04-am-cap-close3": {
+   "ar": "كاب نوتس «Closing Look»",
+   "en": "Capp Notes \"Closing Look\"",
+   "date": "2026-11-03",
+   "url": "https://cappnotes.substack.com/p/closing-look-tuesday-november-3-2026"
+  },
+  "br-2026-11-04-am-tv-asia": {
+   "ar": "سي إن بي سي تي في 18 (تريدنغ فيو)",
+   "en": "CNBC TV18 (TradingView)",
+   "date": "2026-11-04",
+   "url": "https://www.tradingview.com/news/cnbctv:f2e7d71b9094b:0/"
+  },
+  "br-2026-11-06-am-nt-oil6": {
+   "ar": "ذا نيشن التايلاندية",
+   "en": "The Nation Thailand",
+   "date": "2026-11-06",
+   "url": "https://www.nationthailand.com/news/world/40073162"
+  },
+  "br-2026-11-08-nt-ff-oil7": {
+   "ar": "فاينانس فيدز",
+   "en": "FinanceFeeds",
+   "date": "2026-11-07",
+   "url": "https://financefeeds.com/brent-crude-oil-price-98-32-saturday-week-ahead-us-iran-deal-bets-cpi-10-november-bull-105-bear-93/"
+  },
+  "br-2026-11-11-am-ebn-mkt10": {
+   "ar": "يوراسيا بيزنس نيوز",
+   "en": "Eurasia Business News",
+   "date": "2026-11-11",
+   "url": "https://eurasiabusinessnews.com/2026/11/11/stock-market-today-dow-jones-nasdaq-sp-500-fall-on-november-10-2026-oil-and-gold-retreat/"
+  },
+  "br-2026-11-13-am-nt-oil13": {
+   "ar": "ذا نيشن تايلاند",
+   "en": "The Nation Thailand",
+   "date": "2026-11-12",
+   "url": "https://www.nationthailand.com/news/world/40073442"
+  },
+  "br-2026-11-15-nt-nt-oil14": {
+   "ar": "ذا نيشن تايلاند",
+   "en": "The Nation Thailand",
+   "date": "2026-11-14",
+   "url": "https://www.nationthailand.com/news/world/40073488"
+  },
+  "br-2026-11-17-am-nt-oil17": {
+   "ar": "ذا نيشن تايلاند (رويترز)",
+   "en": "The Nation Thailand (Reuters)",
+   "date": "2026-11-17",
+   "url": "https://www.nationthailand.com/news/world/40073582"
+  },
+  "br-2026-11-19-am-enx-oil18s": {
+   "ar": "يورونكست (رويترز)",
+   "en": "Euronext Live (Reuters)",
+   "date": "2026-11-18",
+   "url": "https://live.euronext.com/en/financial-news/oil-prices-settle-lower-traders-weigh-surplus-supply-outlook"
+  },
+  "br-2026-11-19-am-bbm-oil18": {
+   "ar": "بي بي سي برمودا (رويترز)",
+   "en": "Bermuda Broadcasting (Reuters)",
+   "date": "2026-11-18",
+   "url": "https://bbc.bm/oil-prices-settle-lower-as-traders-weigh-surplus-supply-outlook"
+  },
+  "br-2026-11-19-am-enx-asia19": {
+   "ar": "يورونكست (رويترز)",
+   "en": "Euronext Live (Reuters)",
+   "date": "2026-11-19",
+   "url": "https://live.euronext.com/en/financial-news/stocks-rise-after-anthropic-ipo-pricing-sets-stage-blockbuster-debut"
+  },
+  "br-2026-11-24-am-c24-oil23": {
+   "ar": "القاهرة 24 (رويترز)",
+   "en": "Cairo 24 (Reuters)",
+   "date": "2026-11-23",
+   "url": "https://www.cairo24.com/2534808"
+  },
+  "br-2026-11-24-am-qna-oil24": {
+   "ar": "وكالة الأنباء القطرية (قنا)",
+   "en": "Qatar News Agency (QNA)",
+   "date": "2026-11-24",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-11/24/oil-prices-fall-more-than-3-percent-at-settlement"
+  },
+  "br-2026-11-25-am-nt-oil24": {
+   "ar": "ذا نيشن تايلاند",
+   "en": "The Nation Thailand",
+   "date": "2026-11-25",
+   "url": "https://nationthailand.com/news/world/40073886"
+  },
+  "br-2026-11-25-am-ra-oil24": {
+   "ar": "رالييز (رويترز)",
+   "en": "Rallies.ai (Reuters)",
+   "date": "2026-11-24",
+   "url": "https://rallies.ai/news/oil-settles-up-2-as-traders-weigh-continued-hormuz-ship-attacks-49ed49d098482c83"
+  },
+  "br-2026-11-27-am-qna-oil27": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-11-27",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-11/27/oil-prices-rise-more-than-1-on-renewed-middle-east-tensions"
+  },
+  "br-2026-11-27-am-ry-oil27": {
+   "ar": "الراية",
+   "en": "Al Raya",
+   "date": "2026-11-27",
+   "url": "https://www.raya.com/2026/11/27/أسعار-النفط-ترتفع-بأكثر-من-1-بالمئة-عند-التسوية"
+  },
+  "br-2026-11-29-nt-ral-oil27": {
+   "ar": "رالِيز (رويترز)",
+   "en": "Rallies.ai (Reuters)",
+   "date": "2026-11-27",
+   "url": "https://rallies.ai/news/oil-notches-first-weekly-gain-in-november-on-supply-fears-24b1b0295756c425"
+  },
+  "br-2026-11-29-nt-ib-oil27": {
+   "ar": "إنفوباي",
+   "en": "Infobae",
+   "date": "2026-11-27",
+   "url": "https://www.infobae.com/america/mundo/2026/11/27/el-brent-registra-una-subida-semanal-por-los-riesgos-sobre-el-suministro-mundial/"
+  },
+  "br-2026-12-02-am-qna-oil2a": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-02",
+   "url": "https://qna.org.qa/ar-QA/News-Area/News/2026-12/2/%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%A7%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D8%A8%D9%86%D8%AD%D9%88-5-%D8%A8%D8%A7%D9%84%D9%85%D9%8A%D8%A9"
+  },
+  "br-2026-12-02-am-nat-oil1n": {
+   "ar": "ذا ناشونال",
+   "en": "The National",
+   "date": "2026-12-01",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/01/oil-up-nearly-5-on-supply-concerns-amid-rising-regional-tension/"
+  },
+  "br-2026-12-03-am-qna-oil3": {
+   "ar": "وكالة الأنباء القطرية (رويترز)",
+   "en": "Qatar News Agency (Reuters)",
+   "date": "2026-12-03",
+   "url": "https://qna.org.qa/ar-QA/News-Area/News/2026-12/3/%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%AF-%D8%A7%D9%84%D8%A7%D8%AC%D9%84%D8%A9-%D9%84%D8%AE%D8%A7%D9%85-%D8%A8%D8%B1%D9%86%D8%AA-%D8%AA%D8%AA%D8%AE%D8%B7%D9%89-95-%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%A7-%D9%84%D9%84%D8%A8%D8%B1%D9%85%D9%8A%D9%84"
+  },
+  "br-2026-12-05-nt-rig-oil4": {
+   "ar": "ريغزون (بلومبرغ)",
+   "en": "Rigzone (Bloomberg)",
+   "date": "2026-12-04",
+   "url": "https://www.rigzone.com/news/wire/oil_ends_week_lower_amid_market_slump-04-dec-2026-185247-article/"
+  },
+  "br-2026-12-05-nt-up-oil3": {
+   "ar": "أردو بوينت",
+   "en": "UrduPoint",
+   "date": "2026-12-04",
+   "url": "https://www.urdupoint.com/en/business/oil-prices-fall-brent-settles-at-9294-per-2304129.html"
+  },
+  "br-2026-11-02-am-br-gulf": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-10-29",
+   "url": "https://www.brecorder.com/news/40446519/gulf-bourses-retreat-as-bank-stocks-ease-on-yemen-iran-war-worries"
+  },
+  "br-2026-11-02-am-br-gulf2": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-10-30",
+   "url": "https://www.brecorder.com/news/40446552/gulf-bourses-retreat-on-yemen-iran-war-worries"
+  },
+  "br-2026-11-03-am-br-gulf3": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-02",
+   "url": "https://www.brecorder.com/news/40447058/major-gulf-markets-rise-as-investors-weigh-iran-qatar-talks"
+  },
+  "br-2026-11-04-am-br-gulf4": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-03",
+   "url": "https://www.brecorder.com/news/40447229/gulf-bourses-mixed-as-fears-over-us-strikes-offset-iran-saudi-talks"
+  },
+  "br-2026-11-05-md-br-gulf5": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-04",
+   "url": "https://www.brecorder.com/news/40447401/dubai-leads-gulf-gains-as-investors-assess-us-midterm-fallout-and-iran-standoff"
+  },
+  "br-2026-11-09-md-br-gulf5c": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-05",
+   "url": "https://www.brecorder.com/news/40447593/most-gulf-equities-gain-on-easing-iran-fears-after-us-midterms-earnings"
+  },
+  "br-2026-11-10-md-br-gulf9": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-09",
+   "url": "https://www.brecorder.com/news/40448128/gulf-markets-gain-on-hopes-iran-strikes-will-stay-off-the-table"
+  },
+  "br-2026-11-11-md-br-gulf10": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-10",
+   "url": "https://www.brecorder.com/news/40448270/gulf-stocks-close-higher-as-trump-dials-back-iran-strike-talk"
+  },
+  "br-2026-11-16-md-br-gulf11": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-11",
+   "url": "https://www.brecorder.com/news/40448440/gulf-markets-rise-as-investors-assess-iran-war-shipping-risks"
+  },
+  "br-2026-11-17-md-br-gulf16": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-16",
+   "url": "https://www.brecorder.com/news/40449190/gulf-bourses-recover-losses-amid-regional-security-fears"
+  },
+  "br-2026-11-18-md-br-gulf17": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-17",
+   "url": "https://www.brecorder.com/news/40449367/gulf-bourses-close-mixed-as-shipping-security-concerns-linger"
+  },
+  "br-2026-11-30-pm-kt-dfm27": {
+   "ar": "خليج تايمز",
+   "en": "Khaleej Times",
+   "date": "2026-11-27",
+   "url": "https://www.khaleejtimes.com/business/dubai-stocks-wipe-out-all-war-losses-as-banks-and-property-lead-rally"
+  },
+  "br-2026-11-30-pm-tn-dfm27": {
+   "ar": "ذا ناشيونال",
+   "en": "The National",
+   "date": "2026-11-27",
+   "url": "https://www.thenationalnews.com/business/markets/2026/11/27/dubais-stock-market-rises-14-per-cent-in-november/"
+  },
+  "br-2026-12-01-am-edge-mkt30n": {
+   "ar": "ذا إيدج للاستشارات",
+   "en": "The Edge Consultancy",
+   "date": "2026-11-30",
+   "url": "https://edgeconsultancykw.com/middle-east-market-wrap-30-november-2026/"
+  },
+  "br-2026-12-05-nt-bu-uae4n": {
+   "ar": "بزنس أبترن",
+   "en": "Business Upturn",
+   "date": "2026-12-04",
+   "url": "https://businessupturn.com/asia/middle-east-asia/united-arab-emirates/dubai-and-abu-dhabi-stocks-close-higher-on-friday-2/"
+  },
+  "br-2026-12-05-nt-brec-uae4n": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-12-04",
+   "url": "https://www.brecorder.com/news/40452104/uae-markets-climb-as-dib-fab-lead-post-holiday-rebound"
+  },
+  "br-2026-10-27-am-c24-egx2": {
+   "ar": "القاهرة 24",
+   "en": "Cairo24",
+   "date": "2026-10-26",
+   "url": "https://www.cairo24.com/2518489"
+  },
+  "br-2026-10-28-am-c24-egx3": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-10-27",
+   "url": "https://www.cairo24.com/2519119"
+  },
+  "br-2026-10-29-am-osl-egx": {
+   "ar": "أصول مصر",
+   "en": "Osoul Misr",
+   "date": "2026-10-28",
+   "url": "https://www.osoulmisrmagazine.com/451274"
+  },
+  "br-2026-11-01-am-cm-egx": {
+   "ar": "القاهرة مباشر",
+   "en": "Cairo Mubasher",
+   "date": "2026-10-29",
+   "url": "https://www.cairomubasher.com/247654"
+  },
+  "br-2026-11-02-am-ag-egx": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-11-01",
+   "url": "https://en.amwalalghad.com/egx-closes-in-red-area-on-november-1st"
+  },
+  "br-2026-11-03-am-yl-egx": {
+   "ar": "يوليو",
+   "en": "Youlyou",
+   "date": "2026-11-02",
+   "url": "https://www.youlyou.com/85380"
+  },
+  "br-2026-11-04-am-c24-egx": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-03",
+   "url": "https://www.cairo24.com/2523160"
+  },
+  "br-2026-11-05-md-eq-egx4": {
+   "ar": "العقارية",
+   "en": "Al Aqaria",
+   "date": "2026-11-04",
+   "url": "https://www.aleqaria.com.eg/post/details/356738/%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-98112"
+  },
+  "br-2026-11-08-md-c24-egx5": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-05",
+   "url": "https://www.cairo24.com/2524344"
+  },
+  "br-2026-11-09-am-c24-egx8": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-08",
+   "url": "https://www.cairo24.com/2525707"
+  },
+  "br-2026-11-10-md-bn-egx9": {
+   "ar": "بانكير نيوز",
+   "en": "Banker News",
+   "date": "2026-11-09",
+   "url": "https://www.banker.news/159788"
+  },
+  "br-2026-11-11-md-c24-egx10": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-10",
+   "url": "https://www.cairo24.com/2526941"
+  },
+  "br-2026-11-12-md-yly-egx11": {
+   "ar": "يوليو",
+   "en": "Youlyou",
+   "date": "2026-11-11",
+   "url": "https://www.youlyou.com/92043"
+  },
+  "br-2026-11-15-am-mz-egxw13": {
+   "ar": "الميزان",
+   "en": "Al Mezan",
+   "date": "2026-11-13",
+   "url": "https://www.almezan.news/261787"
+  },
+  "br-2026-11-16-am-yl-egx15": {
+   "ar": "يوليو",
+   "en": "Youlyou",
+   "date": "2026-11-15",
+   "url": "https://www.youlyou.com/94931"
+  },
+  "br-2026-11-17-md-bor-egx16": {
+   "ar": "جريدة البورصة",
+   "en": "Alborsa News",
+   "date": "2026-11-16",
+   "url": "https://alborsaanews.com/2026/11/16/2006899"
+  },
+  "br-2026-11-18-am-ms-egx17": {
+   "ar": "المصدر",
+   "en": "Almasdar",
+   "date": "2026-11-17",
+   "url": "https://www.almasdar.com/176153"
+  },
+  "br-2026-11-18-am-ei-egx17": {
+   "ar": "إيجي إن",
+   "en": "EgyIn",
+   "date": "2026-11-17",
+   "url": "https://www.egyin.com/article/161223/%D9%87%D8%A8%D9%88%D8%B7-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A-%D9%8A%D8%B6%D8%B1%D8%A8-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%A8%D8%AE%D8%AA%D8%A7%D9%85-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1"
+  },
+  "br-2026-11-19-am-mz-egx18": {
+   "ar": "الميزان",
+   "en": "Al Mezan",
+   "date": "2026-11-18",
+   "url": "https://www.almezan.news/261997"
+  },
+  "br-2026-11-19-am-ai-egx18": {
+   "ar": "أسواق للمعلومات",
+   "en": "Aswaq Information",
+   "date": "2026-11-18",
+   "url": "https://www.aswaqinformation.com/259663"
+  },
+  "br-2026-11-22-am-amw-egx19": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-11-19",
+   "url": "https://amwalalghad.com/2026/11/19/%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AA%D9%86%D9%87%D9%8A-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7/"
+  },
+  "br-2026-11-22-am-egyin-egxc19": {
+   "ar": "إيجي إن",
+   "en": "Egy In",
+   "date": "2026-11-19",
+   "url": "https://www.egyin.com/article/161665/%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA-%D9%85%D8%AD%D9%84%D9%8A%D8%A9-%D8%AA%D8%B6%D8%BA%D8%B7-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1-%D9%84%D8%AE%D8%B3%D8%A7%D8%B1%D8%A9"
+  },
+  "br-2026-11-23-md-y7-egx22c": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-11-22",
+   "url": "https://www.youm7.com/story/2026/11/22/x/7628279"
+  },
+  "br-2026-11-23-md-sho-egx22c": {
+   "ar": "الشروق",
+   "en": "Shorouk News",
+   "date": "2026-11-22",
+   "url": "https://www.shorouknews.com/news/view.aspx?cdate=22112026&id=ebde0c31-c584-4bcc-898f-f03244fe1d2e"
+  },
+  "br-2026-11-24-am-c24-egx23": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-23",
+   "url": "https://www.cairo24.com/2534434"
+  },
+  "br-2026-11-24-am-y7-egx23": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-11-23",
+   "url": "https://www.youm7.com/story/2026/11/23/x/7629646"
+  },
+  "br-2026-11-25-md-c24-egx24c": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-24",
+   "url": "https://www.cairo24.com/2535112"
+  },
+  "br-2026-11-25-md-amw-egx24": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-11-24",
+   "url": "https://amwalalghad.com/2026/11/24/%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B1%D9%8A%D8%A9-%D8%AA%D8%BA%D9%84%D9%82-%D8%AC%D9%84%D8%B3%D8%A9-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-%D8%B9%D9%84-6/"
+  },
+  "br-2026-11-26-am-ms-egx25": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-25",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/25/3084334"
+  },
+  "br-2026-11-26-am-yl-egx25": {
+   "ar": "يوليو",
+   "en": "Youlyou",
+   "date": "2026-11-25",
+   "url": "https://www.youlyou.com/102735"
+  },
+  "br-2026-11-29-md-mw-egx26": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-26",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/26/3084942/%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%85%D8%B9-%D8%AE%D8%AA%D8%A7%D9%85-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%AC%D9%84%D8%B3%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A"
+  },
+  "br-2026-11-29-md-c24-egxc26": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-26",
+   "url": "https://www.cairo24.com/2536394"
+  },
+  "br-2026-11-30-pm-ms-egx29": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-29",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/29/3086375/x"
+  },
+  "br-2026-11-30-pm-yy-egx29": {
+   "ar": "يوليو",
+   "en": "Youlyou",
+   "date": "2026-11-29",
+   "url": "https://www.youlyou.com/105550"
+  },
+  "br-2026-12-01-am-y7-egx30n": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-11-30",
+   "url": "https://www.youm7.com/story/2026/11/30/18%D9%85%D9%84%D9%8A%D8%A7%D8%B1-%D8%AC%D9%86%D9%8A%D9%87-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA-%D9%88119%D9%85%D9%84%D9%8A%D8%A7%D8%B1%D8%A7-%D9%85%D9%83%D8%A7%D8%B3%D8%A8-%D8%AE%D8%AA%D8%A7%D9%85-%D9%82%D9%88%D9%89-%D9%84%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A5%D8%AB%D9%86%D9%8A%D9%86/7638085"
+  },
+  "br-2026-12-01-am-mas-egx30n": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-30",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/30/3086932/%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%85%D8%B9-%D8%AE%D8%AA%D8%A7%D9%85-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%AC%D9%84%D8%B3%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86"
+  },
+  "br-2026-12-02-md-c24-egx1p": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-01",
+   "url": "https://www.cairo24.com/2539159"
+  },
+  "br-2026-12-03-md-mas-egx2p": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-02",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/2/3088054/%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%85%D8%B9-%D8%AE%D8%AA%D8%A7%D9%85-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%AC%D9%84%D8%B3%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1"
+  },
+  "br-2026-12-03-md-y7-egx2p": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-02",
+   "url": "https://www.youm7.com/story/2026/12/2/%D9%86%D9%87%D8%A7%D9%8A%D8%A9-%D8%B3%D9%84%D8%B3%D9%84%D8%A9-%D8%B5%D8%B9%D9%88%D8%AF-%D9%84%D9%803-%D8%AC%D9%84%D8%B3%D8%A7%D8%AA-%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D8%AC%D8%A7%D9%86%D8%A8-%D8%AA%D8%B6%D8%BA%D8%B7-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9/7640783"
+  },
+  "br-2026-12-05-nt-mas-egx3p": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-03",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/3/3088582/%D9%87%D8%A8%D9%88%D8%B7-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A-%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%85%D8%B9-%D8%AE%D8%AA%D8%A7%D9%85-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%AC%D9%84%D8%B3%D8%A9-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3"
+  },
+  "br-2026-12-05-nt-shr-egxw3p": {
+   "ar": "الشروق",
+   "en": "Shorouk News",
+   "date": "2026-12-03",
+   "url": "https://www.shorouknews.com/news/view.aspx?cdate=03122026&id=5137a661-102b-4ad1-a405-3e193e25d724"
+  },
+  "br-2026-11-30-md-to-fuel": {
+   "ar": "تايم آوت الدوحة",
+   "en": "Time Out Doha",
+   "date": "2026-11-01",
+   "url": "https://www.timeoutdoha.com/news/qatar-fuel-prices-november-2026-revealed"
+  },
+  "br-2026-12-05-nt-pen-fuel30p": {
+   "ar": "بنينسولا",
+   "en": "The Peninsula",
+   "date": "2026-11-30",
+   "url": "https://thepeninsulaqatar.com/article/30/11/2026/qatarenergy-announces-fuel-prices-for-december-2026"
+  },
+  "br-2026-12-05-nt-qt-fuel30p": {
+   "ar": "قطر تريبيون",
+   "en": "Qatar Tribune",
+   "date": "2026-11-30",
+   "url": "https://www.qatar-tribune.com/article/267197/latest-news/qatarenergy-announces-fuel-prices-for-december"
+  },
+  "br-2026-10-23-pm-youm7-gold": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-10-23",
+   "url": "https://youm7.com/story/2026/10/23/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-23-10-2026-%D8%B9%D9%8A%D8%A7%D8%B1/7589955"
+  },
+  "br-2026-10-23-pm-youm7-gold22": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-10-22",
+   "url": "https://www.youm7.com/story/2026/10/22/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-22-%D8%A3%D9%83%D8%AA%D9%88%D8%A8%D8%B1-2026-%D8%B9%D9%8A%D8%A7%D8%B1/7588640"
+  },
+  "br-2026-10-24-pm-youm7-goldpm": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-10-24",
+   "url": "https://www.youm7.com/story/2026/10/24/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-24-10-2026-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%8A%D8%B3%D8%AC%D9%84-6290-%D8%AC%D9%86%D9%8A%D9%87%D9%8B%D8%A7/7590868"
+  },
+  "br-2026-10-27-pm-c24-gold3": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-10-27",
+   "url": "https://www.cairo24.com/2519067"
+  },
+  "br-2026-10-28-pm-c24-gold2": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-10-28",
+   "url": "https://www.cairo24.com/2519511"
+  },
+  "br-2026-10-29-pm-c24-gold": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-10-29",
+   "url": "https://www.cairo24.com/2520265"
+  },
+  "br-2026-10-30-pm-dst-gold": {
+   "ar": "الدستور",
+   "en": "Al Dostor",
+   "date": "2026-10-30",
+   "url": "https://www.dostor.org/5757814"
+  },
+  "br-2026-10-31-pm-bl-acc": {
+   "ar": "صدى البلد",
+   "en": "Sada El Balad",
+   "date": "2026-10-31",
+   "url": "https://www.elbalad.news/7162625"
+  },
+  "br-2026-11-02-am-bn-gold": {
+   "ar": "بانكير نيوز",
+   "en": "Banker News",
+   "date": "2026-11-01",
+   "url": "https://www.banker.news/158334"
+  },
+  "br-2026-11-02-pm-c24-gold": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-02",
+   "url": "https://www.cairo24.com/2522400"
+  },
+  "br-2026-11-02-pm-bn-gold": {
+   "ar": "بانكير نيوز",
+   "en": "Banker News",
+   "date": "2026-11-01",
+   "url": "https://www.banker.news/158334"
+  },
+  "br-2026-11-03-pm-aw-gold": {
+   "ar": "أسواق إنفورميشن",
+   "en": "Aswaq Information",
+   "date": "2026-11-03",
+   "url": "https://www.aswaqinformation.com/258772"
+  },
+  "br-2026-11-03-pm-c24-gold2": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-03",
+   "url": "https://www.cairo24.com/2522923"
+  },
+  "br-2026-11-05-am-om-gold4": {
+   "ar": "أصول مصر",
+   "en": "Osoul Misr",
+   "date": "2026-11-04",
+   "url": "https://www.osoulmisrmagazine.com/451771"
+  },
+  "br-2026-11-05-nt-bn-gold5c": {
+   "ar": "بلدنا اليوم",
+   "en": "Baladna Elyoum",
+   "date": "2026-11-05",
+   "url": "https://www.baladnaelyoum.com/1161473"
+  },
+  "br-2026-11-06-pm-eb-gold6e": {
+   "ar": "صدى البلد",
+   "en": "Sada Elbalad",
+   "date": "2026-11-06",
+   "url": "https://www.elbalad.news/7170076"
+  },
+  "br-2026-11-07-nt-am-gold7": {
+   "ar": "أهل مصر",
+   "en": "Ahl Masr",
+   "date": "2026-11-07",
+   "url": "https://ahlmasrnews.com/news/economy/13502874/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B3%D8%A8%D8%AA-7-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-2026"
+  },
+  "br-2026-11-08-nt-m2030-gold8": {
+   "ar": "مصر 2030",
+   "en": "Masr 2030",
+   "date": "2026-11-08",
+   "url": "https://www.msr2030.com/594920"
+  },
+  "br-2026-11-09-nt-m2030-gold9": {
+   "ar": "مصر 2030",
+   "en": "Masr 2030",
+   "date": "2026-11-09",
+   "url": "https://www.msr2030.com/595081"
+  },
+  "br-2026-11-10-nt-cm-gold10c": {
+   "ar": "القاهرة مباشر",
+   "en": "Cairo Mubasher",
+   "date": "2026-11-10",
+   "url": "https://www.cairomubasher.com/251611"
+  },
+  "br-2026-11-11-nt-cm-gold11": {
+   "ar": "القاهرة مباشر",
+   "en": "Cairo Mubasher",
+   "date": "2026-11-11",
+   "url": "https://cairomubasher.com/252029"
+  },
+  "br-2026-11-11-nt-khl-gold11": {
+   "ar": "خليجيون",
+   "en": "Khaligyoun",
+   "date": "2026-11-11",
+   "url": "https://www.khaligyoun.com/728546/"
+  },
+  "br-2026-11-12-nt-m30-gold12": {
+   "ar": "مصر 2030",
+   "en": "Masr 2030",
+   "date": "2026-11-12",
+   "url": "https://www.msr2030.com/595470"
+  },
+  "br-2026-11-12-nt-elb-gold12b": {
+   "ar": "صدى البلد",
+   "en": "Sada El Balad",
+   "date": "2026-11-12",
+   "url": "https://www.elbalad.news/7177692"
+  },
+  "br-2026-11-13-nt-mal-gold13": {
+   "ar": "جريدة المال",
+   "en": "Al Mal News",
+   "date": "2026-11-13",
+   "url": "https://almalnews.com/2147020/"
+  },
+  "br-2026-11-13-nt-bn-gold13": {
+   "ar": "بانكير",
+   "en": "Banker",
+   "date": "2026-11-13",
+   "url": "https://www.banker.news/160527"
+  },
+  "br-2026-11-14-nt-bg-gold14": {
+   "ar": "بانكي جيت",
+   "en": "Bankygate",
+   "date": "2026-11-14",
+   "url": "https://www.bankygate.com/202518"
+  },
+  "br-2026-11-15-nt-m30-gold15": {
+   "ar": "مصر 2030",
+   "en": "Masr 2030",
+   "date": "2026-11-15",
+   "url": "https://www.msr2030.com/595755"
+  },
+  "br-2026-11-16-nt-m2030-gold16": {
+   "ar": "مصر 2030",
+   "en": "Masr 2030",
+   "date": "2026-11-16",
+   "url": "https://www.msr2030.com/595885"
+  },
+  "br-2026-11-17-nt-c24-gold17": {
+   "ar": "القاهرة 24",
+   "en": "Cairo24",
+   "date": "2026-11-17",
+   "url": "https://www.cairo24.com/2530847"
+  },
+  "br-2026-11-18-nt-cm-gold18n": {
+   "ar": "القاهرة مباشر",
+   "en": "Cairo Mubasher",
+   "date": "2026-11-18",
+   "url": "https://www.cairomubasher.com/254071"
+  },
+  "br-2026-11-18-nt-m30-gold18n": {
+   "ar": "مصر 2030",
+   "en": "Misr 2030",
+   "date": "2026-11-18",
+   "url": "https://www.msr2030.com/596130"
+  },
+  "br-2026-11-19-nt-msr-gold19": {
+   "ar": "مصر 2030",
+   "en": "Msr 2030",
+   "date": "2026-11-19",
+   "url": "https://www.msr2030.com/596296"
+  },
+  "br-2026-11-19-nt-mash-gold19": {
+   "ar": "المشهد",
+   "en": "Al Mashhad",
+   "date": "2026-11-19",
+   "url": "https://www.almashhad.news/news/507574"
+  },
+  "br-2026-11-20-nt-eb-gold20": {
+   "ar": "صدى البلد",
+   "en": "Elbalad",
+   "date": "2026-11-20",
+   "url": "https://www.elbalad.news/7188233"
+  },
+  "br-2026-11-20-nt-bk-gold20n": {
+   "ar": "بانكير",
+   "en": "Banker",
+   "date": "2026-11-20",
+   "url": "https://www.banker.news/161922"
+  },
+  "br-2026-11-20-nt-ma-gold20": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-20",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/20/3081593/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%8A%D9%87%D8%A8%D8%B7-%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-%D8%B9%D9%8A%D8%A7%D8%B1-21-%D9%8A%D9%81%D9%82%D8%AF-170-%D8%AC%D9%86%D9%8A%D9%87%D8%A7"
+  },
+  "br-2026-11-21-nt-y7-goldwk21": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-11-21",
+   "url": "https://www.youm7.com/story/2026/11/21/x/7623866"
+  },
+  "br-2026-11-21-nt-ms-goldam21": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-21",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/21/3081999"
+  },
+  "br-2026-11-22-nt-y7-gold22c": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-11-22",
+   "url": "https://www.youm7.com/story/2026/11/22/x/7628249"
+  },
+  "br-2026-11-22-nt-elb-gold22c": {
+   "ar": "صدى البلد",
+   "en": "Elbalad News",
+   "date": "2026-11-22",
+   "url": "https://www.elbalad.news/7190176"
+  },
+  "br-2026-11-23-nt-mr-gold23n": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-23",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/23/3083358"
+  },
+  "br-2026-11-23-nt-elb-gold23n": {
+   "ar": "صدى البلد",
+   "en": "Sada El Balad",
+   "date": "2026-11-23",
+   "url": "https://www.elbalad.news/7191726"
+  },
+  "br-2026-11-24-nt-mr-gold24n": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-24",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/24/3083885"
+  },
+  "br-2026-12-05-nt-msr-gold25n": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-25",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/25/3084422/انخفض-145-جنيها-سعر-الذهب-اليوم-في-مصر-يواصل-الهبوط-بحلول-التعاملات-المسائية"
+  },
+  "br-2026-12-05-nt-bal-gold25n": {
+   "ar": "صدى البلد",
+   "en": "Sada El Balad",
+   "date": "2026-11-25",
+   "url": "https://www.elbalad.news/7194430"
+  },
+  "br-2026-11-26-nt-msr-gold26": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-26",
+   "url": "https://masrawy.com/news/news_economy/details/2026/11/26/3085030/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%8A%D8%B1%D8%AA%D9%81%D8%B9-%D8%A8%D8%AD%D9%84%D9%88%D9%84-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A6%D9%8A%D8%A9"
+  },
+  "br-2026-11-26-nt-cm-day26": {
+   "ar": "القاهرة مباشر",
+   "en": "Cairo Mubasher",
+   "date": "2026-11-26",
+   "url": "https://www.cairomubasher.com/256754"
+  },
+  "br-2026-11-28-md-c24-gold28": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-28",
+   "url": "https://www.cairo24.com/2537142"
+  },
+  "br-2026-11-28-md-ms-gold28": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-28",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/28/3085637"
+  },
+  "br-2026-11-29-nt-y7-gold28n": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-11-28",
+   "url": "https://www.youm7.com/story/2026/11/28/x/7635860"
+  },
+  "br-2026-11-29-nt-ms-gold28b": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-11-28",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/28/3085735"
+  },
+  "br-2026-12-01-am-y7-gold30m": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-11-30",
+   "url": "https://youm7.com/story/2026/11/30/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%85%D8%B3%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86-30-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-2026/7638292"
+  },
+  "br-2026-12-01-am-cm-gold30m": {
+   "ar": "القاهرة مباشر",
+   "en": "Cairo Mubasher",
+   "date": "2026-11-30",
+   "url": "https://www.cairomubasher.com/258275"
+  },
+  "br-2026-12-01-nt-y7-gold1d": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-01",
+   "url": "https://www.youm7.com/story/2026/12/1/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-1-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%B9%D9%8A%D8%A7%D8%B1/7638301"
+  },
+  "br-2026-12-01-nt-kh-gold1d": {
+   "ar": "خلف الحدث",
+   "en": "Khalf El Hadth",
+   "date": "2026-12-01",
+   "url": "https://khalfelhadth.com/166975"
+  },
+  "br-2026-12-02-nt-y7-gold2p": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-02",
+   "url": "https://www.youm7.com/story/2026/12/2/%D8%A2%D8%AE%D8%B1-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D9%84%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%B9%D9%8A%D8%A7%D8%B1-24-%D8%A8%D9%806582-%D8%AC%D9%86%D9%8A%D9%87%D8%A7/7640849"
+  },
+  "br-2026-12-04-am-wt-gold3": {
+   "ar": "الوطن",
+   "en": "El Watan News",
+   "date": "2026-12-03",
+   "url": "https://www.elwatannews.com/news/details/8409590"
+  },
+  "br-2026-12-04-am-mas-gold3": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-03",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/3/3088635/سعر-الذهب-اليوم-في-مصر-يواصل-الصعود-وعيار-21-يرتفع-110-جنيهات"
+  },
+  "br-2026-12-04-nt-ew-g4p": {
+   "ar": "الوطن",
+   "en": "El Watan News",
+   "date": "2026-12-04",
+   "url": "https://www.elwatannews.com/news/details/8409937"
+  },
+  "br-2026-12-04-nt-y7-g4p": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-04",
+   "url": "https://www.youm7.com/story/2026/12/4/سعر-الذهب-اليوم-هبوط-المعدن-الأصفر-رغم-استمرار-مشتريات-البنوك/7642825"
+  },
+  "br-2026-12-05-nt-elw-gold5": {
+   "ar": "الوطن",
+   "en": "El Watan News",
+   "date": "2026-12-05",
+   "url": "https://www.elwatannews.com/news/details/8410566"
+  },
+  "br-2026-12-05-nt-msr-gold5": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-05",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/5/3089338"
+  },
+  "br-2026-10-24-am-cm-goldqa": {
+   "ar": "القاهرة مباشر",
+   "en": "Cairo Mubasher",
+   "date": "2026-10-23",
+   "url": "https://www.cairomubasher.com/245122"
+  },
+  "br-2026-11-08-am-bn-goldqa": {
+   "ar": "بانكير نيوز",
+   "en": "Banker News",
+   "date": "2026-11-05",
+   "url": "https://www.banker.news/158998"
+  },
+  "br-2026-12-05-nt-kfh-goldqa8": {
+   "ar": "خلف الحدث",
+   "en": "Khalf El Hadath",
+   "date": "2026-11-08",
+   "url": "https://khalfelhadth.com/154718"
+  },
+  "br-2026-10-27-am-br-gulf": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-10-26",
+   "url": "https://www.brecorder.com/news/40446000/most-gulf-bourses-rebound-on-iran-diplomacy-hopes-egypt-falls-ahead-of-saudi-defence-vote"
+  },
+  "br-2026-10-28-am-br-gulf2": {
+   "ar": "بزنس ريكوردر",
+   "en": "Business Recorder",
+   "date": "2026-10-27",
+   "url": "https://www.brecorder.com/news/40446146/most-gulf-bourses-advance-as-saudi-defence-pact-countries-push-for-peace"
+  },
+  "br-2026-10-29-am-br-gulf3": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-10-28",
+   "url": "https://www.brecorder.com/news/40446329/gulf-equities-mixed-as-ras-tanura-strike-unnerves-investors"
+  },
+  "br-2026-11-01-am-pen-qse": {
+   "ar": "ذا بنينسولا (قنا)",
+   "en": "The Peninsula (QNA)",
+   "date": "2026-10-29",
+   "url": "https://thepeninsulaqatar.com/article/29/10/2026/qse-index-closes-lower-32"
+  },
+  "br-2026-11-02-am-kh-qse": {
+   "ar": "خليجيون",
+   "en": "Khaligyoun",
+   "date": "2026-11-01",
+   "url": "https://www.khaligyoun.com/725519/"
+  },
+  "br-2026-11-03-am-ab-qse": {
+   "ar": "جريدة البورصة",
+   "en": "Al Borsa News",
+   "date": "2026-11-02",
+   "url": "https://alborsaanews.com/2026/11/02/2003408"
+  },
+  "br-2026-11-04-am-eb-qse": {
+   "ar": "صدى البلد",
+   "en": "Sada El Balad",
+   "date": "2026-11-03",
+   "url": "https://www.elbalad.news/7166627"
+  },
+  "br-2026-11-05-md-eb-qse4": {
+   "ar": "صدى البلد",
+   "en": "Sada Elbalad",
+   "date": "2026-11-04",
+   "url": "https://www.elbalad.news/7167937"
+  },
+  "br-2026-11-08-am-br-gulf5c": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-05",
+   "url": "https://www.brecorder.com/news/40447593/most-gulf-equities-gain-on-easing-iran-fears-after-us-midterms-earnings"
+  },
+  "br-2026-11-09-md-elb-qse8": {
+   "ar": "صدى البلد (قنا)",
+   "en": "Sada Elbalad (QNA)",
+   "date": "2026-11-08",
+   "url": "https://www.elbalad.news/7172621"
+  },
+  "br-2026-11-11-am-br-gulf10": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-10",
+   "url": "https://www.brecorder.com/news/40448270/gulf-stocks-close-higher-as-trump-dials-back-iran-strike-talk"
+  },
+  "br-2026-11-12-am-br-gulf11": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-11",
+   "url": "https://www.brecorder.com/news/40448440/gulf-markets-rise-as-investors-assess-iran-war-shipping-risks"
+  },
+  "br-2026-11-15-am-pen-qse12c": {
+   "ar": "ذا بينينسولا (قنا)",
+   "en": "The Peninsula (QNA)",
+   "date": "2026-11-12",
+   "url": "https://thepeninsulaqatar.com/article/12/11/2026/qse-index-closes-lower-on-thursday"
+  },
+  "br-2026-11-16-am-br-gulf15": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-15",
+   "url": "https://www.brecorder.com/news/40449028/gulf-bourses-slide-as-hormuz-tensions-and-houthi-strikes-rattle-traders"
+  },
+  "br-2026-11-17-am-br-gulf16": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-16",
+   "url": "https://www.brecorder.com/news/40449190/gulf-bourses-recover-losses-amid-regional-security-fears"
+  },
+  "br-2026-11-18-md-pen-qsec17": {
+   "ar": "ذا بينينسولا",
+   "en": "The Peninsula",
+   "date": "2026-11-17",
+   "url": "https://thepeninsulaqatar.com/article/17/11/2026/qatar-stock-market-closes-lower-as-index-falls-027"
+  },
+  "br-2026-11-19-md-c24-gulfmk18": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-11-18",
+   "url": "https://www.cairo24.com/2531664"
+  },
+  "br-2026-11-19-md-br-gulf18": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-18",
+   "url": "https://www.brecorder.com/news/40449563/most-gulf-bourses-in-the-red-as-us-iran-hostilities-build"
+  },
+  "br-2026-11-22-am-sh-qse21": {
+   "ar": "الشرق",
+   "en": "Al Sharq",
+   "date": "2026-11-21",
+   "url": "https://al-sharq.com/article/21/11/2026/%D8%AE%D8%A8%D8%B1%D8%A7%D8%A1-%D9%85%D8%A7%D9%84%D9%8A%D9%88%D9%86-%D9%84%D9%80-%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A3%D8%AF%D8%A7%D8%A1-%D8%A5%D9%8A%D8%AC%D8%A7%D8%A8%D9%8A-%D9%84%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%88%D8%B9%D9%88%D8%AF%D8%A9-%D8%A7%D9%84%D8%B2%D8%AE%D9%85-%D8%A7%D9%84%D8%B4%D8%B1%D8%A7%D8%A6%D9%8A-%D8%B1%D8%BA%D9%85-%D8%A7%D9%84%D8%B6%D8%BA%D9%88%D8%B7-%D8%A7%D9%84%D8%A8%D9%8A%D8%B9%D9%8A%D8%A9"
+  },
+  "br-2026-11-22-am-alb-qse19": {
+   "ar": "جريدة البورصة (قنا)",
+   "en": "Al Borsa News (QNA)",
+   "date": "2026-11-19",
+   "url": "https://alborsaanews.com/2026/11/19/2007698"
+  },
+  "br-2026-11-23-am-qna-qse22c": {
+   "ar": "وكالة الأنباء القطرية (قنا)",
+   "en": "Qatar News Agency (QNA)",
+   "date": "2026-11-22",
+   "url": "https://www.qna.org.qa/en/News-Area/News/2026-11/22/qse-index-closes-lower"
+  },
+  "br-2026-11-23-am-bor-qse22c": {
+   "ar": "جريدة البورصة",
+   "en": "Alborsa News",
+   "date": "2026-11-22",
+   "url": "https://alborsaanews.com/2026/11/22/2008099"
+  },
+  "br-2026-11-24-pm-qna-qse23c": {
+   "ar": "وكالة الأنباء القطرية (قنا)",
+   "en": "Qatar News Agency (QNA)",
+   "date": "2026-11-23",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-11/23/qse-index-closes-higher"
+  },
+  "br-2026-11-24-pm-sh-qse23c": {
+   "ar": "الشرق (قنا)",
+   "en": "Al Sharq (QNA)",
+   "date": "2026-11-23",
+   "url": "https://www.al-sharq.com/article/23/11/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D8%B9%D9%84%D9%89-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-30"
+  },
+  "br-2026-11-25-am-qna-qse24n": {
+   "ar": "وكالة الأنباء القطرية (قنا)",
+   "en": "Qatar News Agency (QNA)",
+   "date": "2026-11-24",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-11/24/qse-index-closes-higher"
+  },
+  "br-2026-11-25-am-sh-qse24n": {
+   "ar": "الشرق (قنا)",
+   "en": "Al Sharq (QNA)",
+   "date": "2026-11-24",
+   "url": "https://al-sharq.com/article/24/11/2026/مؤشر-بورصة-قطر-يغلق-تداولاته-مرتفعا-81"
+  },
+  "br-2026-11-26-am-qna-qse25": {
+   "ar": "وكالة الأنباء القطرية (قنا)",
+   "en": "Qatar News Agency (QNA)",
+   "date": "2026-11-25",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-11/25/qse-index-closes-lower"
+  },
+  "br-2026-11-26-am-sh-qse25": {
+   "ar": "الشرق (قنا)",
+   "en": "Al Sharq (QNA)",
+   "date": "2026-11-25",
+   "url": "https://www.al-sharq.com/article/25/11/2026/مؤشر-بورصة-قطر-يغلق-تداولاته-منخفضا-136"
+  },
+  "br-2026-11-29-md-mars-qse26": {
+   "ar": "مرسال قطر (قنا)",
+   "en": "Marsal Qatar (QNA)",
+   "date": "2026-11-26",
+   "url": "https://marsalqatar.qa/post/93418/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D9%85"
+  },
+  "br-2026-11-29-md-mub-qsew26": {
+   "ar": "مباشر",
+   "en": "Mubasher",
+   "date": "2026-11-26",
+   "url": "https://www.mubasher.info/news/21589679/%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D8%AA%D9%86%D8%AE%D9%81%D8%B6-0-42-%D8%AE%D9%84%D8%A7%D9%84-%D8%A3%D8%B3%D8%A8%D9%88%D8%B9"
+  },
+  "br-2026-11-30-am-qna-qse29": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-11-29",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-11/29/qatar-stock-market-edges-higher-as-index-closes-at-10024-points"
+  },
+  "br-2026-12-01-am-pen-qse30p": {
+   "ar": "بنينسولا",
+   "en": "The Peninsula",
+   "date": "2026-11-30",
+   "url": "https://thepeninsulaqatar.com/article/30/11/2026/qatar-stock-exchange-index-closes-higher-9"
+  },
+  "br-2026-12-02-am-qna-qse1p": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-01",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-12/1/qse-index-closes-lower"
+  },
+  "br-2026-12-03-am-qna-qse2p": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-02",
+   "url": "https://qna.org.qa/en/news/news-details?id=qse-index-closes-higher&date=2/12/2026"
+  },
+  "br-2026-12-05-nt-sh-qse3p": {
+   "ar": "الشرق",
+   "en": "Al Sharq",
+   "date": "2026-12-03",
+   "url": "https://www.al-sharq.com/article/03/12/2026/مؤشر-بورصة-قطر-يغلق-تداولاته-مرتفعا-83"
+  },
+  "br-2026-12-05-nt-qna-qse3p": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-03",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-12/3/qse-index-closes-higher"
+  },
+  "br-2026-10-27-am-yf-close": {
+   "ar": "ياهو فاينانس (موتلي فول)",
+   "en": "Yahoo Finance (The Motley Fool)",
+   "date": "2026-10-26",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-oct-26-215000106.html"
+  },
+  "br-2026-10-28-pm-ts-close": {
+   "ar": "ذا ستريت",
+   "en": "TheStreet",
+   "date": "2026-10-27",
+   "url": "https://www.thestreet.com/stock-market-today/stock-market-today-dow-jones-sp-500-nasdaq-updates-oct-27-2026"
+  },
+  "br-2026-10-29-am-ilv-wrap": {
+   "ar": "إنفستنغ لايف (نسخة منشورة)",
+   "en": "investingLive (republished)",
+   "date": "2026-10-28",
+   "url": "https://www.louisvelazquez.com/investinglive-americas-fx-news-wrap-28-oct-fed-holds-rates-yield-curve-steepens-as-big-tech-earnings-diverge/"
+  },
+  "br-2026-10-30-am-yf-fool": {
+   "ar": "ياهو فاينانس (موتلي فول)",
+   "en": "Yahoo Finance (Motley Fool)",
+   "date": "2026-10-29",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-oct-29-211602513.html"
+  },
+  "br-2026-11-02-pm-cap-close": {
+   "ar": "كاب نوتس",
+   "en": "Capp Notes",
+   "date": "2026-10-30",
+   "url": "https://cappnotes.substack.com/p/closing-look-friday-october-30-2026"
+  },
+  "br-2026-11-03-pm-cap-close2": {
+   "ar": "كاب نوتس «Closing Look»",
+   "en": "Capp Notes \"Closing Look\"",
+   "date": "2026-11-02",
+   "url": "https://cappnotes.substack.com/p/closing-look-monday-november-2-2026"
+  },
+  "br-2026-11-05-am-cap-close3": {
+   "ar": "كاب نوتس «Closing Look»",
+   "en": "Capp Notes \"Closing Look\"",
+   "date": "2026-11-03",
+   "url": "https://cappnotes.substack.com/p/closing-look-tuesday-november-3-2026"
+  },
+  "br-2026-11-05-pm-st-close4": {
+   "ar": "ستوك تايتان",
+   "en": "Stocktitan",
+   "date": "2026-11-04",
+   "url": "https://www.stocktitan.net/articles/stock-market-today-live-november-4-2026"
+  },
+  "br-2026-11-05-pm-sg-close4": {
+   "ar": "ستراتيجيتز",
+   "en": "Strategitz",
+   "date": "2026-11-04",
+   "url": "https://strategitz.substack.com/p/global-markets-close-november-4-2026"
+  },
+  "br-2026-11-06-md-ja-close6": {
+   "ar": "جورنال آرتا",
+   "en": "JournalArta",
+   "date": "2026-11-06",
+   "url": "https://journalarta.com/en/2026/11/06/wall-street-close-nasdaq-sinks-5-52-and-sp-500-falls-4-36-as-ai-stocks-slide/"
+  },
+  "br-2026-11-06-md-st-close5": {
+   "ar": "ستوك تايتن",
+   "en": "StockTitan",
+   "date": "2026-11-05",
+   "url": "https://www.stocktitan.net/articles/stock-market-today-live-november-5-2026"
+  },
+  "br-2026-11-09-md-cn-close6": {
+   "ar": "كاب نوتس",
+   "en": "CappNotes",
+   "date": "2026-11-06",
+   "url": "https://cappnotes.substack.com/p/closing-look-friday-november-6-2026"
+  },
+  "br-2026-11-09-md-st-close6": {
+   "ar": "ستوك تايتن",
+   "en": "StockTitan",
+   "date": "2026-11-06",
+   "url": "https://www.stocktitan.net/articles/stock-market-today-live-november-6-2026"
+  },
+  "br-2026-11-10-pm-inv-ws9": {
+   "ar": "إنفستنغ.كوم",
+   "en": "Investing.com",
+   "date": "2026-11-09",
+   "url": "https://www.investing.com/news/stock-market-news/us-stocks-higher-at-close-of-trade-dow-jones-industrial-average-up-215-5013309"
+  },
+  "br-2026-11-11-pm-ebn-mkt10": {
+   "ar": "يوراسيا بيزنس نيوز",
+   "en": "Eurasia Business News",
+   "date": "2026-11-11",
+   "url": "https://eurasiabusinessnews.com/2026/11/11/stock-market-today-dow-jones-nasdaq-sp-500-fall-on-november-10-2026-oil-and-gold-retreat/"
+  },
+  "br-2026-11-12-pm-yf-close11": {
+   "ar": "ياهو فاينانس (أسوشيتد برس)",
+   "en": "Yahoo Finance (AP)",
+   "date": "2026-11-11",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211834867.html"
+  },
+  "br-2026-11-12-pm-cp24-ws12": {
+   "ar": "سي بي 24 (أسوشيتد برس)",
+   "en": "CP24 (AP)",
+   "date": "2026-11-12",
+   "url": "https://www.cp24.com/news/money/2026/11/12/nvidia-shares-plunge-13-at-open-after-ceo-jensen-huang-resigns/"
+  },
+  "br-2026-11-13-pm-ap-ws13": {
+   "ar": "دبليو بي تي إف (أسوشيتد برس)",
+   "en": "WPTF (AP)",
+   "date": "2026-11-12",
+   "url": "https://www.wptf.com/2026/11/12/wall-street-shakes-with-swings-for-nvidia-and-oil-prices-but-recovers-most-of-its-early-losses/"
+  },
+  "br-2026-11-16-pm-krmg-ws13": {
+   "ar": "أسوشيتد برس عبر KRMG",
+   "en": "AP via 96.5 KRMG",
+   "date": "2026-11-13",
+   "url": "https://krmg.com/2026/11/13/how-major-us-stock-indexes-fared-friday-11-13-2026/"
+  },
+  "br-2026-11-17-pm-bnn-ws16": {
+   "ar": "بي إن إن بلومبرغ (أسوشيتد برس)",
+   "en": "BNN Bloomberg (AP)",
+   "date": "2026-11-16",
+   "url": "https://www.bnnbloomberg.ca/markets/nasdaq/2026/11/16/stocks-decline-on-tech-sell-off-as-concerns-over-the-nvidia-fallout-persist/"
+  },
+  "br-2026-11-18-pm-ms-ws17": {
+   "ar": "ماركت سكرينر (رويترز)",
+   "en": "MarketScreener (Reuters)",
+   "date": "2026-11-17",
+   "url": "https://www.marketscreener.com/news/wall-street-ends-lower-ahead-of-nvidia-results-focus-turns-to-anthropic-debut-ce785edcdc81fe2d"
+  },
+  "br-2026-11-18-pm-yh-ws17": {
+   "ar": "ياهو فاينانس (موتلي فول)",
+   "en": "Yahoo Finance (Motley Fool)",
+   "date": "2026-11-17",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nov-17-222310679.html"
+  },
+  "br-2026-11-19-pm-vp-ws18": {
+   "ar": "فيستا بي غلوبال",
+   "en": "VistaP Global",
+   "date": "2026-11-18",
+   "url": "https://vistapglobal.com/u-s-stock-market-today-november-18-2026-dow-falls-561-points-nasdaq-rises-ahead-of-anthropic-ipo-ant-eprx-googl-modd-nvda-ser-tgt/"
+  },
+  "br-2026-11-19-pm-yf-ws18": {
+   "ar": "ياهو فايننس (موتلي فول)",
+   "en": "Yahoo Finance (Motley Fool)",
+   "date": "2026-11-18",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-nov-18-221135469.html"
+  },
+  "br-2026-11-20-md-kitco-pm19": {
+   "ar": "كيتكو",
+   "en": "Kitco News",
+   "date": "2026-11-19",
+   "url": "https://www.kitco.com/news/article/2026-11-19/gold-falls-below-3650-silver-tumbles-fed-rate-concerns-pressure-metals"
+  },
+  "br-2026-11-20-md-mscr-ws19": {
+   "ar": "ماركت سكرينر (رويترز)",
+   "en": "MarketScreener (Reuters)",
+   "date": "2026-11-19",
+   "url": "https://www.marketscreener.com/news/wall-street-ends-sharply-lower-after-anthropic-s-stock-market-debut-ce785ed2de89f427"
+  },
+  "br-2026-11-23-pm-yf-close20": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-11-20",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-november-19-dow-sp-500-nasdaq-anthropic-nvidia-volatility-092827348.html"
+  },
+  "br-2026-11-23-pm-bnn-ap20": {
+   "ar": "بي إن إن بلومبرغ (أسوشيتد برس)",
+   "en": "BNN Bloomberg (AP)",
+   "date": "2026-11-20",
+   "url": "https://www.bnnbloomberg.ca/markets/2026/11/20/tech-stocks-pull-us-markets-lower-early-with-anthropics-historic-debut-doing-little-to-slow-rout/"
+  },
+  "br-2026-11-24-pm-ja-ws24": {
+   "ar": "جورنال آرتا",
+   "en": "Journal Arta",
+   "date": "2026-11-24",
+   "url": "https://journalarta.com/en/2026/11/24/stock-market-today-sp-500-closes-4-73-higher-nasdaq-jumps-6-51-as-vix-plunges/"
+  },
+  "br-2026-11-24-pm-cp-ws24": {
+   "ar": "كوين بيبر",
+   "en": "Coinpaper",
+   "date": "2026-11-24",
+   "url": "https://coinpaper.com/39344/s-and-p-500-and-nasdaq-live-us-stocks-drop-after-monday-s-4-7-and-6-5-rally"
+  },
+  "br-2026-11-24-pm-yf-ws24": {
+   "ar": "ياهو فاينانس (زاكس)",
+   "en": "Yahoo Finance (Zacks)",
+   "date": "2026-11-24",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-news-nov-24-080800306.html"
+  },
+  "br-2026-11-25-nt-tk-asia25": {
+   "ar": "تريدينغ كي",
+   "en": "TradingKey",
+   "date": "2026-11-25",
+   "url": "https://www.tradingkey.com/analysis/stocks/more/262321404-japan-south-korea-stocks-kospi-nikkei-softbank-sk-hynix-samsung-kioxia-tradingkey"
+  },
+  "br-2026-11-27-pm-yf-spx25": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-11-25",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-11-30-nt-jb-ws27": {
+   "ar": "جي بيز نيوز",
+   "en": "JBizNews",
+   "date": "2026-11-27",
+   "url": "https://jbiznews.com/u-s-stocks-close-sharply-higher-in-shortened-black-friday-session-and-post-big-weekly-gains-dow-jones-industrial-average-up-1-18-sp-500-up-1-60-nasdaq-composite-up-2-31/"
+  },
+  "br-2026-11-30-nt-tk-ws27": {
+   "ar": "تريدنغ كي",
+   "en": "TradingKey",
+   "date": "2026-11-27",
+   "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262325775-nasdaq-leads-black-friday-rally-dow-posts-best-week-since-2022-tradingkey"
+  },
+  "br-2026-12-01-nt-fox-ws1d": {
+   "ar": "فوكس بزنس",
+   "en": "Fox Business",
+   "date": "2026-11-30",
+   "url": "https://www.foxbusiness.com/markets/stocks-11-30-2026"
+  },
+  "br-2026-12-01-nt-saxo-1d": {
+   "ar": "ساكسو بنك",
+   "en": "Saxo Bank",
+   "date": "2026-12-01",
+   "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-1-december-2026-01122026"
+  },
+  "br-2026-12-02-nt-qna-ws2a": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-02",
+   "url": "https://qna.org.qa/ar-QA/News-Area/News/2026-12/2/%D9%85%D9%88%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%B3%D9%87%D9%85-%D8%A7%D9%84%D8%A7%D9%85%D8%B1%D9%8A%D9%83%D9%8A%D8%A9-%D8%AA%D8%BA%D9%84%D9%82-%D8%B9%D9%84%D9%89-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9"
+  },
+  "br-2026-12-02-nt-il-asia2a": {
+   "ar": "إنفستينغ لايف",
+   "en": "investingLive",
+   "date": "2026-12-02",
+   "url": "https://investinglive.com/stocks/asia-stock-market-open-nikkei-kospi-surge-as-wall-street-recovery-gathers-steam/"
+  },
+  "br-2026-12-03-nt-tk-ws3": {
+   "ar": "تريدينغ كي",
+   "en": "TradingKey",
+   "date": "2026-12-02",
+   "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262332070-dow-rises-nasdaq-slips-as-nvidia-falls-after-huang-testimony-tradingkey"
+  },
+  "br-2026-12-03-nt-wtop-ws3": {
+   "ar": "دبليو تي أو بي (أسوشيتد برس)",
+   "en": "WTOP (AP)",
+   "date": "2026-12-02",
+   "url": "https://wtop.com/national/2026/12/how-major-us-stock-indexes-fared-wednesday-12-2-2026"
+  },
+  "br-2026-12-04-pm-qna-ws4": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-04",
+   "url": "https://qna.org.qa/ar-QA/News-Area/News/2026-12/4/موشرات-الاسهم-الامريكية-تغلق-على-تباين"
+  },
+  "br-2026-12-04-pm-wtop-ws4": {
+   "ar": "دبليو تي أو بي (أسوشيتد برس)",
+   "en": "WTOP (AP)",
+   "date": "2026-12-03",
+   "url": "https://wtop.com/news/2026/12/how-major-us-stock-indexes-fared-thursday-12-3-2026/"
+  },
+  "br-2026-12-05-nt-pt-ws4": {
+   "ar": "بورتفوليو تيرمينال",
+   "en": "Portfolio Terminal",
+   "date": "2026-12-04",
+   "url": "https://portfolio-terminal.com/markets/stock-market-close/december-4-2026"
+  },
+  "br-2026-12-05-nt-yf-gspc4n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-04",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-10-27-am-an-tasi": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-10-26",
+   "url": "https://arabnews.com/finance/closing-bell-saudi-stock-market-rises-34-3008356"
+  },
+  "br-2026-11-01-am-br-gulf": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-10-29",
+   "url": "https://www.brecorder.com/news/40446519/gulf-bourses-retreat-as-bank-stocks-ease-on-yemen-iran-war-worries"
+  },
+  "br-2026-11-01-am-br-gulf2": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-10-30",
+   "url": "https://www.brecorder.com/news/40446552/gulf-bourses-retreat-on-yemen-iran-war-worries"
+  },
+  "br-2026-11-02-am-osm-tasi": {
+   "ar": "أصول مصر",
+   "en": "Osoul Misr",
+   "date": "2026-11-01",
+   "url": "https://www.osoulmisrmagazine.com/451575"
+  },
+  "br-2026-11-08-md-br-gulf5c": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-05",
+   "url": "https://www.brecorder.com/news/40447593/most-gulf-equities-gain-on-easing-iran-fears-after-us-midterms-earnings"
+  },
+  "br-2026-11-09-md-ky-tasi9": {
+   "ar": "الخبر اليمني (بيانات بلومبرغ)",
+   "en": "Al-Khabar Al-Yemeni (Bloomberg data)",
+   "date": "2026-11-09",
+   "url": "https://alkhabaralyemeni.net/2026/11/09/363046/"
+  },
+  "br-2026-11-11-md-an-tasi10": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-11-10",
+   "url": "https://www.arabnews.com/finance/closing-bell-saudi-stocks-extend-gains-as-tadawul-closes-at-3-week-high-3010965"
+  },
+  "br-2026-11-12-md-br-gulf11": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-11",
+   "url": "https://www.brecorder.com/news/40448440/gulf-markets-rise-as-investors-assess-iran-war-shipping-risks"
+  },
+  "br-2026-11-15-am-an-tasi12": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-11-12",
+   "url": "https://www.arabnews.com/finance/closing-bell-saudi-arabias-tadawul-rises-018-to-highest-level-in-a-month-3011427"
+  },
+  "br-2026-11-16-md-an-tasi15": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-11-15",
+   "url": "https://www.arabnews.com/finance/closing-bell-saudi-main-index-slips-to-close-at-10258-3012054"
+  },
+  "br-2026-11-17-md-an-tasi16": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-11-16",
+   "url": "https://www.arabnews.com/finance/closing-bell-saudi-arabias-stock-market-stays-flat-to-close-at-10264-3012284"
+  },
+  "br-2026-11-22-md-osm-tasi19": {
+   "ar": "مجلة أصول مصر",
+   "en": "Osoul Misr Magazine",
+   "date": "2026-11-19",
+   "url": "https://www.osoulmisrmagazine.com/452997"
+  },
+  "br-2026-11-22-md-br-gulf19": {
+   "ar": "بزنس ريكوردر (رويترز)",
+   "en": "Business Recorder (Reuters)",
+   "date": "2026-11-19",
+   "url": "https://www.brecorder.com/news/40449751/most-gulf-stocks-retreat-on-iran-strife-traders-eye-fed-signals"
+  },
+  "br-2026-11-25-md-ajel-tasi22": {
+   "ar": "صحيفة عاجل (واس)",
+   "en": "Ajel (SPA)",
+   "date": "2026-11-22",
+   "url": "https://ajel.sa/economy/sqjg0mgpf"
+  },
+  "br-2026-11-25-md-elb-tasi22": {
+   "ar": "صدى البلد (أ ش أ)",
+   "en": "Elbalad News (MENA)",
+   "date": "2026-11-22",
+   "url": "https://www.elbalad.news/7190178"
+  },
+  "br-2026-11-26-md-aw-tasi25": {
+   "ar": "الشرق الأوسط",
+   "en": "Asharq Al-Awsat",
+   "date": "2026-11-25",
+   "url": "https://aawsat.com/node/5345531"
+  },
+  "br-2026-11-29-md-urg-tasi26": {
+   "ar": "أرجنت نيوز (واس)",
+   "en": "Urgent News (SPA)",
+   "date": "2026-11-26",
+   "url": "https://urgent.news/2026/11/26/saudi-stock-market-closes-higher-at-9-923-points-with-sar-2-4bn-trades"
+  },
+  "br-2026-11-30-md-aq-tasi29": {
+   "ar": "الاقتصاد",
+   "en": "Al Eqtsad",
+   "date": "2026-11-29",
+   "url": "https://www.aleqtsad.org/%D8%AA%D8%A7%D8%B3%D9%8A-%D9%8A%D8%B3%D8%AA%D8%B9%D9%8A%D8%AF-%D8%AD%D8%A7%D8%AC%D8%B2-10-%D8%A2%D9%84%D8%A7%D9%81-%D9%86%D9%82%D8%B7%D8%A9-%D9%84%D8%A3%D9%88%D9%84-%D9%85%D8%B1%D8%A9-%D9%81%D9%8A/"
+  },
+  "br-2026-11-30-md-aw-tasi29": {
+   "ar": "الشرق الأوسط",
+   "en": "Asharq Al-Awsat",
+   "date": "2026-11-29",
+   "url": "https://aawsat.com/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/5346933-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%BA%D9%84%D9%82-%D9%85%D8%B1%D8%AA%D9%81%D8%B9%D8%A9-09-%D9%81%D9%88%D9%82-10-%D8%A2%D9%84%D8%A7%D9%81-%D9%86%D9%82%D8%B7%D8%A9"
+  },
+  "br-2026-12-01-am-an-tasi30n": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-11-30",
+   "url": "https://www.arabnews.com/business/closing-bell-saudi-stocks-rise-113-as-trading-value-quadruples-to-213bn-3014621"
+  },
+  "br-2026-12-03-md-an-tasi2p": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-12-02",
+   "url": "https://www.arabnews.com/finance/closing-bell-saudi-stocks-gain-051-as-tadawul-reaches-11-session-peak-3014910"
+  },
+  "br-2026-12-05-nt-an-tasi3p": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-12-03",
+   "url": "https://www.arabnews.com/finance/closing-bell-saudi-stocks-edge-higher-tadawul-closes-at-10224-3015079"
+  },
+  "br-2026-12-06-am-y7-gold6": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-06",
+   "url": "https://www.youm7.com/story/2026/12/6/x/7644215"
+  },
+  "br-2026-12-06-am-mas-gold5e": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-05",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/5/3089437/x"
+  },
+  "br-2026-12-06-md-yf-tasi6m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-06",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-06-pm-amw-egx6p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-06",
+   "url": "https://amwalalghad.com/2026/12/06/%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%aa%d8%ae%d8%b3%d8%b1-16-4-%d9%85%d9%84%d9%8a%d8%a7%d8%b1-%d8%ac%d9%86%d9%8a%d9%87-%d8%a8%d8%ae%d8%aa%d8%a7/"
+  },
+  "br-2026-12-06-pm-amw-egxa6p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-06",
+   "url": "https://amwalalghad.com/2026/12/06/%d9%85%d8%ad%d9%84%d9%84%d9%88%d9%86-%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%a8%d9%8a%d9%86-%d9%85%d8%ad%d8%a7%d9%88%d9%84%d8%a7%d8%aa-%d8%a7%d9%84/"
+  },
+  "br-2026-12-06-pm-sh-qse6p": {
+   "ar": "الشرق (قنا)",
+   "en": "Al Sharq (QNA)",
+   "date": "2026-12-06",
+   "url": "https://www.al-sharq.com/article/06/12/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D9%85%D8%B1%D8%AA%D9%81%D8%B9%D8%A7-84"
+  },
+  "br-2026-12-06-pm-yf-qse6p": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-06",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-07-md-yf-egx7m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-07",
+   "url": "https://finance.yahoo.com/quote/%5ECASE30/"
+  },
+  "br-2026-12-07-md-shr-egx7m": {
+   "ar": "الشروق",
+   "en": "Shorouk News",
+   "date": "2026-12-07",
+   "url": "https://www.shorouknews.com/news/view.aspx?cdate=07122026&id=2f2ea216-9e7f-4cfd-a0d2-eb27c8abdb85"
+  },
+  "br-2026-12-07-md-yf-qse7m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-07",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-07-md-yf-tasi7m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-07",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-07-pm-amw-gld7p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-07",
+   "url": "https://amwalalghad.com/2026/12/07/998623/"
+  },
+  "br-2026-12-07-pm-mas-gld7p": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-07",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/7/3090291/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%8A%D9%88%D8%A7%D8%B5%D9%84-%D8%A7%D9%84%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D9%85%D9%86%D8%AA%D8%B5%D9%81-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86"
+  },
+  "br-2026-12-07-nt-yf-gspc7n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-07",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-08-md-yf-egx8m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-08",
+   "url": "https://finance.yahoo.com/quote/%5ECASE30/"
+  },
+  "br-2026-12-08-md-shr-egx8m": {
+   "ar": "الشروق",
+   "en": "Shorouk News",
+   "date": "2026-12-08",
+   "url": "https://www.shorouknews.com/news/view.aspx?cdate=08122026&id=436e0789-7710-4115-a819-9db437b39f0b"
+  },
+  "br-2026-12-08-md-yf-qse8m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-08",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-08-md-sh-qse8m": {
+   "ar": "الشرق",
+   "en": "Al Sharq",
+   "date": "2026-12-08",
+   "url": "https://al-sharq.com/article/08/12/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%AD%D9%82%D9%82-%D9%85%D9%83%D8%A7%D8%B3%D8%A8-%D8%A8%D9%80-873-%D9%86%D9%82%D8%B7%D8%A9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D9%87%D9%84-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA"
+  },
+  "br-2026-12-08-md-yf-tasi8m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-08",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-08-pm-yf-spx8p": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-08",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-09-am-y7-gld9": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-09",
+   "url": "https://www.youm7.com/story/2026/12/9/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1-9-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%B9%D9%8A%D8%A7%D8%B1-21/7648077"
+  },
+  "br-2026-12-09-am-mye-gld9": {
+   "ar": "المصري اليوم",
+   "en": "Al-Masry Al-Youm",
+   "date": "2026-12-09",
+   "url": "https://www.almasryalyoum.com/news/details/4432879"
+  },
+  "br-2026-12-09-pm-amw-egx9p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-09",
+   "url": "https://amwalalghad.com/2026/12/09/%d9%85%d8%a4%d8%b4%d8%b1%d8%a7%d8%aa-%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%aa%d8%aa%d8%b1%d8%a7%d8%ac%d8%b9-%d8%a8%d8%ae%d8%aa%d8%a7%d9%85-%d8%aa/"
+  },
+  "br-2026-12-09-pm-mas-egx9p": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-09",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/9/3091549/%D9%87%D8%A8%D9%88%D8%B7-%D8%AC%D9%85%D8%A7%D8%B9%D9%8A-%D9%84%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%85%D8%B9-%D8%AE%D8%AA%D8%A7%D9%85-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%AC%D9%84%D8%B3%D8%A9-%D8%A7%D9%84%D8%A3%D8%B1%D8%A8%D8%B9%D8%A7%D8%A1#news-LatestPosts-HP"
+  },
+  "br-2026-12-09-pm-sh-qse9p": {
+   "ar": "الشرق",
+   "en": "Al Sharq",
+   "date": "2026-12-09",
+   "url": "https://al-sharq.com/article/09/12/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D8%B9%D9%84%D9%89-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-32"
+  },
+  "br-2026-12-09-pm-yf-qse9p": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-09",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-09-pm-an-tasi9p": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-12-09",
+   "url": "https://www.arabnews.com/finance/closing-bell-saudi-stocks-edge-down-054-to-close-at-10128-3015803"
+  },
+  "br-2026-12-09-pm-amw-tasi9p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-09",
+   "url": "https://amwalalghad.com/2026/12/09/%d9%85%d8%a4%d8%b4%d8%b1-%d8%aa%d8%a7%d8%b3%d9%8a-%d9%8a%d8%aa%d8%b1%d8%a7%d8%ac%d8%b9-0-54-%d9%81%d9%8a-%d8%ae%d8%aa%d8%a7%d9%85-%d8%aa%d8%b9%d8%a7%d9%85%d9%84%d8%a7%d8%aa-%d8%a7%d9%84/"
+  },
+  "br-2026-12-09-nt-yf-spx9n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-09",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-10-am-y7-gld10a": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-10",
+   "url": "https://www.youm7.com/story/2026/12/10/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%AE%D9%85%D9%8A%D8%B3-10-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB/7649538"
+  },
+  "br-2026-12-10-pm-amw-egx10p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-10",
+   "url": "https://amwalalghad.com/2026/12/10/%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%aa%d9%86%d9%87%d9%8a-%d8%aa%d8%b9%d8%a7%d9%85%d9%84%d8%a7%d8%aa-%d8%a7%d9%84%d8%ae%d9%85%d9%8a%d8%b3-%d8%b9-3/"
+  },
+  "br-2026-12-10-pm-elw-egx10p": {
+   "ar": "الوطن",
+   "en": "El Watan News",
+   "date": "2026-12-10",
+   "url": "https://www.elwatannews.com/news/details/8414255"
+  },
+  "br-2026-12-10-pm-qna-qse10p": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-10",
+   "url": "https://qna.org.qa/ar-QA/news/news-details?id=%D9%85%D9%88%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D9%85%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9%D8%A7&date=10/12/2026"
+  },
+  "br-2026-12-10-pm-yf-qse10p": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-10",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-10-pm-an-tasi10p": {
+   "ar": "عرب نيوز",
+   "en": "Arab News",
+   "date": "2026-12-10",
+   "url": "https://www.arabnews.com/business/closing-bell-saudi-stocks-rebound-as-tasi-edges-up-018-to-10146-3015978"
+  },
+  "br-2026-12-10-pm-yf-tasi10p": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-10",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-10-nt-yf-spx10n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-10",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-10-nt-bor-ws10n": {
+   "ar": "البورصة نيوز",
+   "en": "Alborsa News",
+   "date": "2026-12-10",
+   "url": "https://alborsaanews.com/2026/12/10/2012819"
+  },
+  "br-2026-12-11-nt-yf-spx11n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-11",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-13-md-yf-qse13m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-13",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-13-md-qna-qse13m": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-13",
+   "url": "https://qna.org.qa/ar-QA/news/news-details?id=%D9%85%D9%88%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D9%87%D9%84-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A8%D9%86%D8%B3%D8%A8%D8%A9-021-%D8%A8%D8%A7%D9%84%D9%85%D9%8A%D8%A9&date=13/12/2026"
+  },
+  "br-2026-12-13-md-yf-tasi13m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-13",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-13-pm-amw-egx13p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-13",
+   "url": "https://amwalalghad.com/2026/12/13/%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%aa%d9%86%d9%87%d9%8a-%d8%aa%d8%b9%d8%a7%d9%85%d9%84%d8%a7%d8%aa-%d8%a7%d9%84%d8%a3%d8%ad%d8%af-%d8%b9%d9%84/"
+  },
+  "br-2026-12-13-pm-shr-egx13p": {
+   "ar": "الشروق",
+   "en": "Shorouk News",
+   "date": "2026-12-13",
+   "url": "https://www.shorouknews.com/news/view.aspx?cdate=13122026&id=27c68a8a-ea5e-4f42-9130-1ea2fba8b8ab"
+  },
+  "br-2026-12-13-nt-c24-gld13n": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-13",
+   "url": "https://www.cairo24.com/2546375"
+  },
+  "br-2026-12-14-am-elw-gld14a": {
+   "ar": "الوطن",
+   "en": "El Watan News",
+   "date": "2026-12-14",
+   "url": "https://www.elwatannews.com/news/details/8416367"
+  },
+  "br-2026-12-14-md-yf-qse14m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-14",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-14-md-qna-qse14m": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-14",
+   "url": "https://qna.org.qa/ar-QA/news/news-details?id=%D9%85%D9%88%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%AD%D9%82%D9%82-%D9%85%D9%83%D8%A7%D8%B3%D8%A8-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D9%87%D9%84-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-701-%D9%86%D9%82%D8%B7%D8%A9&date=14/12/2026"
+  },
+  "br-2026-12-14-md-yf-tasi14m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-14",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-14-pm-vet-egx14p": {
+   "ar": "فيتو",
+   "en": "Vetogate",
+   "date": "2026-12-14",
+   "url": "https://www.vetogate.com/5791161"
+  },
+  "br-2026-12-14-pm-amw-egx14p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-14",
+   "url": "https://amwalalghad.com/2026/12/14/%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%aa%d8%ba%d9%84%d9%82-%d8%aa%d8%b9%d8%a7%d9%85%d9%84%d8%a7%d8%aa-%d8%a7%d9%84%d8%a7%d8%ab%d9%86%d9%8a%d9%86-%d8%b9%d9%84%d9%89-%d8%aa%d8%b1%d8%a7%d8%ac/"
+  },
+  "br-2026-12-14-pm-yf-spx14p": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-14",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-15-am-elw-gld15a": {
+   "ar": "الوطن",
+   "en": "El Watan News",
+   "date": "2026-12-15",
+   "url": "https://www.elwatannews.com/news/details/8417077"
+  },
+  "br-2026-12-15-md-yf-qse15m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-15",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-15-md-qna-qse15m": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-15",
+   "url": "https://qna.org.qa/ar-QA/news/news-details?id=%D9%85%D9%88%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%AA%D8%B1%D8%A7%D8%AC%D8%B9-005-%D8%A8%D8%A7%D9%84%D9%85%D9%8A%D8%A9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D9%87%D9%84-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA&date=15/12/2026"
+  },
+  "br-2026-12-15-md-yf-tasi15m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-15",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-15-pm-yf-dfm15p": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-15",
+   "url": "https://finance.yahoo.com/quote/DFMGI.AE/"
+  },
+  "br-2026-12-15-pm-shr-egx15p": {
+   "ar": "الشروق",
+   "en": "Shorouk News",
+   "date": "2026-12-15",
+   "url": "https://www.shorouknews.com/news/view.aspx?cdate=15122026&id=44bef188-7f81-44cc-be56-822c75ed9b0e"
+  },
+  "br-2026-12-15-pm-c24-egx15p": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-15",
+   "url": "https://www.cairo24.com/2548330"
+  },
+  "br-2026-12-15-nt-yf-spx15n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-15",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-16-md-yf-dfm16m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-16",
+   "url": "https://finance.yahoo.com/quote/DFMGI.AE/"
+  },
+  "br-2026-12-16-md-c24-gld16m": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-16",
+   "url": "https://www.cairo24.com/2548716"
+  },
+  "br-2026-12-16-md-vet-gld16m": {
+   "ar": "فيتو",
+   "en": "Vetogate",
+   "date": "2026-12-16",
+   "url": "https://www.vetogate.com/5792354"
+  },
+  "br-2026-12-16-md-yf-qse16m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-16",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-16-md-yf-tasi16m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-16",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-16-pm-amw-egx16p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-16",
+   "url": "https://amwalalghad.com/2026/12/16/%d8%b6%d8%ba%d9%88%d8%b7-%d8%a8%d9%8a%d8%b9%d9%8a%d8%a9-%d8%aa%d8%af%d9%81%d8%b9-%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d9%84%d9%85%d9%88%d8%a7%d8%b5/"
+  },
+  "br-2026-12-16-pm-vet-egx16p": {
+   "ar": "فيتو",
+   "en": "Vetogate",
+   "date": "2026-12-16",
+   "url": "https://www.vetogate.com/5792615"
+  },
+  "br-2026-12-16-nt-yf-spx16n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-16",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-17-md-yf-dfm17m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-17",
+   "url": "https://finance.yahoo.com/quote/DFMGI.AE/"
+  },
+  "br-2026-12-17-md-c24-gld17m": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-17",
+   "url": "https://www.cairo24.com/2549301"
+  },
+  "br-2026-12-17-md-yf-tasi17m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-17",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-17-pm-amw-egx17p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-17",
+   "url": "https://amwalalghad.com/2026/12/17/%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%aa%d9%86%d9%87%d9%8a-%d8%aa%d8%b9%d8%a7%d9%85%d9%84%d8%a7%d8%aa-%d8%a7%d9%84%d8%ae%d9%85%d9%8a%d8%b3-%d8%b9-4/"
+  },
+  "br-2026-12-17-pm-vet-egx17p": {
+   "ar": "فيتو",
+   "en": "Vetogate",
+   "date": "2026-12-17",
+   "url": "https://www.vetogate.com/5793348"
+  },
+  "br-2026-12-17-pm-qna-qse17p": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-17",
+   "url": "https://qna.org.qa/ar-QA/news/news-details?id=%D9%85%D9%88%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D8%B9%D9%84%D9%89-%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6&date=17/12/2026"
+  },
+  "br-2026-12-17-pm-yf-qse17p": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-17",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-17-nt-yf-spx17n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-17",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-18-md-yf-dfm18m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-18",
+   "url": "https://finance.yahoo.com/quote/DFMGI.AE/"
+  },
+  "br-2026-12-18-md-c24-gld18m": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-18",
+   "url": "https://www.cairo24.com/2549879"
+  },
+  "br-2026-12-18-md-mas-gld18m": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-18",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/18/3095762/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%8A%D8%B1%D8%AA%D9%81%D8%B9-%D8%A8%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9"
+  },
+  "br-2026-12-18-nt-yf-spx18n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-18",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-19-am-yf-bz19a": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-19",
+   "url": "https://finance.yahoo.com/quote/BZG27.NYM/"
+  },
+  "br-2026-12-20-am-y7-gld20a": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-20",
+   "url": "https://www.youm7.com/story/2026/12/20/%D8%B3%D8%B9%D8%B1-%D8%AC%D8%B1%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%A3%D8%AD%D8%AF-20-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026/7661206"
+  },
+  "br-2026-12-20-md-yf-qse20m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-20",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-20-md-sh-qse20m": {
+   "ar": "الشرق",
+   "en": "Al Sharq",
+   "date": "2026-12-20",
+   "url": "https://al-sharq.com/article/20/12/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%AD%D9%82%D9%82-%D9%85%D9%83%D8%A7%D8%B3%D8%A8-%D8%A8%D9%80-5318-%D9%86%D9%82%D8%B7%D8%A9-%D9%81%D9%8A-%D9%85%D8%B3%D8%AA%D9%87%D9%84-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA"
+  },
+  "br-2026-12-20-md-yf-tasi20m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-20",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-20-pm-vet-egx20p": {
+   "ar": "فيتو",
+   "en": "Veto Gate",
+   "date": "2026-12-20",
+   "url": "https://www.vetogate.com/5795303"
+  },
+  "br-2026-12-20-pm-amw-egx20p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-20",
+   "url": "https://amwalalghad.com/2026/12/20/%d8%b6%d8%b9%d9%81-%d8%a7%d9%84%d8%b3%d9%8a%d9%88%d9%84%d8%a9-%d9%8a%d8%a8%d9%82%d9%8a-%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d9%81%d9%8a-%d8%a7%d9%84/"
+  },
+  "br-2026-12-21-am-y7-gld21": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-21",
+   "url": "https://www.youm7.com/story/2026/12/21/%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%89-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86-21-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-2026-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1/7662516"
+  },
+  "br-2026-12-21-md-yf-dfm21m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-21",
+   "url": "https://finance.yahoo.com/quote/DFMGI.AE/"
+  },
+  "br-2026-12-21-md-yf-qse21m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-21",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-21-md-yf-tasi21m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-21",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-21-pm-amw-egx21p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-21",
+   "url": "https://amwalalghad.com/2026/12/21/%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%aa%d8%ba%d9%84%d9%82-%d8%aa%d8%b9%d8%a7%d9%85%d9%84%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d8%ab%d9%86%d9%8a%d9%86-21/"
+  },
+  "br-2026-12-21-pm-vet-egx21p": {
+   "ar": "فيتو",
+   "en": "Veto Gate",
+   "date": "2026-12-21",
+   "url": "https://www.vetogate.com/5796023"
+  },
+  "br-2026-12-21-nt-yf-spx21n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-21",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-22-am-y7-gld22": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2026-12-22",
+   "url": "https://www.youm7.com/story/2026/12/22/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A7%D8%A1-22-%D8%AF%D9%8A%D8%B3%D9%85%D8%A8%D8%B1-%D8%A7%D8%B3%D8%AA%D9%82%D8%B1%D8%A7%D8%B1-%D8%B9%D9%8A%D8%A7%D8%B1/7663935"
+  },
+  "br-2026-12-22-md-yf-dfm22m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-22",
+   "url": "https://finance.yahoo.com/quote/DFMGI.AE/"
+  },
+  "br-2026-12-22-md-yf-qse22m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-22",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-22-md-yf-tasi22m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-22",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-22-pm-vet-egx22p": {
+   "ar": "فيتو",
+   "en": "Veto Gate",
+   "date": "2026-12-22",
+   "url": "https://www.vetogate.com/5796762"
+  },
+  "br-2026-12-22-pm-amw-egx22p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-22",
+   "url": "https://amwalalghad.com/2026/12/22/%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%aa%d8%b1%d8%aa%d9%81%d8%b9-%d8%ac%d9%85%d8%a7%d8%b9%d9%8a%d9%8b%d8%a7-%d9%88%d8%a7%d9%84%d9%85%d8%a4%d8%b4/"
+  },
+  "br-2026-12-22-nt-yf-spx22n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-22",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-23-md-yf-dfm23m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-23",
+   "url": "https://finance.yahoo.com/quote/DFMGI.AE/"
+  },
+  "br-2026-12-23-md-c24-gld23m": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-23",
+   "url": "https://www.cairo24.com/2552572"
+  },
+  "br-2026-12-23-md-yf-qse23m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-23",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-23-md-yf-tasi23m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-23",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-23-pm-amw-egx23p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-23",
+   "url": "https://amwalalghad.com/2026/12/23/%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-%d8%aa%d8%ba%d9%84%d9%82-%d8%aa%d8%b9%d8%a7%d9%85%d9%84%d8%a7%d8%aa-%d8%a7%d9%84%d8%a3%d8%b1%d8%a8%d8%b9%d8%a7-20/"
+  },
+  "br-2026-12-23-pm-vet-egx23p": {
+   "ar": "فيتو",
+   "en": "Veto Gate",
+   "date": "2026-12-23",
+   "url": "https://www.vetogate.com/5797401"
+  },
+  "br-2026-12-23-nt-yf-spx23n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance: S&P 500",
+   "date": "2026-12-23",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-24-md-yf-dfm24m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-24",
+   "url": "https://finance.yahoo.com/quote/DFMGI.AE/"
+  },
+  "br-2026-12-24-md-c24-gld24m": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-24",
+   "url": "https://www.cairo24.com/2553141"
+  },
+  "br-2026-12-24-md-yf-qse24m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-24",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-24-md-yf-tasi24m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-24",
+   "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-24-pm-amw-egx24p": {
+   "ar": "أموال الغد",
+   "en": "Amwal Al Ghad",
+   "date": "2026-12-24",
+   "url": "https://amwalalghad.com/2026/12/24/%d8%a7%d9%84%d8%a8%d9%88%d8%b1%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d8%b5%d8%b1%d9%8a%d8%a9-egx30-%d9%8a%d8%aa%d8%b1%d8%a7%d8%ac%d8%b9-%d9%88%d8%ad%d9%8a%d8%af%d9%8b%d8%a7-%d9%81%d9%8a-%d8%ae-5/"
+  },
+  "br-2026-12-24-pm-mal-egx24p": {
+   "ar": "المال",
+   "en": "Al Mal News",
+   "date": "2026-12-24",
+   "url": "https://almalnews.com/2156067/"
+  },
+  "br-2026-12-24-nt-yf-spx24n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-24",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-25-md-c24-gld25m": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-25",
+   "url": "https://www.cairo24.com/2553686"
+  },
+  "br-2026-12-25-md-mas-gld25m": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-25",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/25/3099049/سعر-الذهب-اليوم-في-مصر-يرتفع-ببداية-تعاملات-الجمعة"
+  },
+  "br-2026-12-25-pm-nat-oil25p": {
+   "ar": "ذا ناشيونال",
+   "en": "The National",
+   "date": "2026-12-25",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/"
+  },
+  "br-2026-12-25-pm-qna-kw25p": {
+   "ar": "وكالة الأنباء القطرية (قنا)",
+   "en": "Qatar News Agency (QNA)",
+   "date": "2026-12-25",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-12/25/kuwaiti-oil-price-down-by-usd-231-pb"
+  }
+ },
+ "obs": {
+  "qse": [
+   {
+    "d": "2026-09-23",
+    "v": 9545.54,
+    "src": [
+     "sharq-qse-0923"
+    ]
+   },
+   {
+    "d": "2026-10-18",
+    "v": 8633.57,
+    "src": [
+     "sharq-qse-1018"
+    ]
+   },
+   {
+    "d": "2026-10-22",
+    "v": 8611.1,
+    "src": [
+     "alamssar-qse-1022"
+    ]
+   },
+   {
+    "d": "2026-10-25",
+    "v": 8615.48,
+    "src": [
+     "sharq-qse-1025"
+    ]
+   },
+   {
+    "d": "2026-10-26",
+    "v": 8852.0,
+    "src": [
+     "br-2026-10-27-am-br-gulf"
+    ]
+   },
+   {
+    "d": "2026-10-27",
+    "v": 9151.0,
+    "src": [
+     "br-2026-10-28-am-br-gulf2"
+    ]
+   },
+   {
+    "d": "2026-10-28",
+    "v": 9214.0,
+    "src": [
+     "br-2026-10-29-am-br-gulf3"
+    ]
+   },
+   {
+    "d": "2026-10-29",
+    "v": 9151.18,
+    "src": [
+     "br-2026-11-01-am-pen-qse"
+    ]
+   },
+   {
+    "d": "2026-11-01",
+    "v": 9575.48,
+    "src": [
+     "br-2026-11-02-am-kh-qse"
+    ]
+   },
+   {
+    "d": "2026-11-02",
+    "v": 9590.72,
+    "src": [
+     "br-2026-11-03-am-ab-qse",
+     "br-2026-11-03-am-br-gulf3"
+    ]
+   },
+   {
+    "d": "2026-11-03",
+    "v": 9614.07,
+    "src": [
+     "br-2026-11-04-am-eb-qse",
+     "br-2026-11-04-am-br-gulf4"
+    ]
+   },
+   {
+    "d": "2026-11-04",
+    "v": 9884.17,
+    "src": [
+     "br-2026-11-05-md-eb-qse4",
+     "br-2026-11-05-md-br-gulf5"
+    ]
+   },
+   {
+    "d": "2026-11-05",
+    "v": 10066.0,
+    "src": [
+     "br-2026-11-08-am-br-gulf5c"
+    ]
+   },
+   {
+    "d": "2026-11-08",
+    "v": 10014.83,
+    "src": [
+     "br-2026-11-09-md-elb-qse8"
+    ]
+   },
+   {
+    "d": "2026-11-09",
+    "v": 10108.0,
+    "src": [
+     "br-2026-11-10-md-br-gulf9"
+    ]
+   },
+   {
+    "d": "2026-11-10",
+    "v": 10177.0,
+    "src": [
+     "br-2026-11-11-am-br-gulf10"
+    ]
+   },
+   {
+    "d": "2026-11-11",
+    "v": 10124.0,
+    "src": [
+     "br-2026-11-12-am-br-gulf11"
+    ]
+   },
+   {
+    "d": "2026-11-12",
+    "v": 10028.38,
+    "src": [
+     "br-2026-11-15-am-pen-qse12c"
+    ]
+   },
+   {
+    "d": "2026-11-15",
+    "v": 9848.0,
+    "src": [
+     "br-2026-11-16-am-br-gulf15"
+    ]
+   },
+   {
+    "d": "2026-11-16",
+    "v": 10107.0,
+    "src": [
+     "br-2026-11-17-am-br-gulf16"
+    ]
+   },
+   {
+    "d": "2026-11-17",
+    "v": 10079.41,
+    "src": [
+     "br-2026-11-18-md-pen-qsec17"
+    ]
+   },
+   {
+    "d": "2026-11-18",
+    "v": 10078.06,
+    "src": [
+     "br-2026-11-19-md-c24-gulfmk18",
+     "br-2026-11-19-md-br-gulf18"
+    ]
+   },
+   {
+    "d": "2026-11-19",
+    "v": 10062.79,
+    "src": [
+     "br-2026-11-22-am-sh-qse21",
+     "br-2026-11-22-am-alb-qse19"
+    ]
+   },
+   {
+    "d": "2026-11-22",
+    "v": 9902.87,
+    "src": [
+     "br-2026-11-23-am-qna-qse22c",
+     "br-2026-11-23-am-bor-qse22c"
+    ]
+   },
+   {
+    "d": "2026-11-23",
+    "v": 9977.81,
+    "src": [
+     "br-2026-11-24-pm-qna-qse23c",
+     "br-2026-11-24-pm-sh-qse23c"
+    ]
+   },
+   {
+    "d": "2026-11-24",
+    "v": 10051.53,
+    "src": [
+     "br-2026-11-25-am-qna-qse24n",
+     "br-2026-11-25-am-sh-qse24n"
+    ]
+   },
+   {
+    "d": "2026-11-25",
+    "v": 10024.44,
+    "src": [
+     "br-2026-11-26-am-qna-qse25",
+     "br-2026-11-26-am-sh-qse25"
+    ]
+   },
+   {
+    "d": "2026-11-26",
+    "v": 10020.18,
+    "src": [
+     "br-2026-11-29-md-mars-qse26",
+     "br-2026-11-29-md-mub-qsew26"
+    ]
+   },
+   {
+    "d": "2026-11-29",
+    "v": 10024.39,
+    "src": [
+     "br-2026-11-30-am-qna-qse29"
+    ]
+   },
+   {
+    "d": "2026-11-30",
+    "v": 10250.76,
+    "src": [
+     "br-2026-12-01-am-pen-qse30p"
+    ]
+   },
+   {
+    "d": "2026-12-01",
+    "v": 10227.2,
+    "src": [
+     "br-2026-12-02-am-qna-qse1p"
+    ]
+   },
+   {
+    "d": "2026-12-02",
+    "v": 10262.45,
+    "src": [
+     "br-2026-12-03-am-qna-qse2p"
+    ]
+   },
+   {
+    "d": "2026-12-03",
+    "v": 10289.41,
+    "src": [
+     "br-2026-12-05-nt-sh-qse3p",
+     "br-2026-12-05-nt-qna-qse3p"
+    ]
+   },
+   {
+    "d": "2026-12-06",
+    "v": 10292.22,
+    "src": [
+     "br-2026-12-06-pm-sh-qse6p",
+     "br-2026-12-06-pm-yf-qse6p"
+    ]
+   },
+   {
+    "d": "2026-12-07",
+    "v": 10384.98,
+    "src": [
+     "br-2026-12-07-md-yf-qse7m"
+    ]
+   },
+   {
+    "d": "2026-12-08",
+    "v": 10451.65,
+    "src": [
+     "br-2026-12-08-md-yf-qse8m",
+     "br-2026-12-08-md-sh-qse8m"
+    ]
+   },
+   {
+    "d": "2026-12-09",
+    "v": 10531.94,
+    "src": [
+     "br-2026-12-09-pm-sh-qse9p",
+     "br-2026-12-09-pm-yf-qse9p"
+    ]
+   },
+   {
+    "d": "2026-12-10",
+    "v": 10508.83,
+    "src": [
+     "br-2026-12-10-pm-qna-qse10p",
+     "br-2026-12-10-pm-yf-qse10p"
+    ]
+   },
+   {
+    "d": "2026-12-13",
+    "v": 10447.45,
+    "src": [
+     "br-2026-12-13-md-yf-qse13m",
+     "br-2026-12-13-md-qna-qse13m"
+    ]
+   },
+   {
+    "d": "2026-12-14",
+    "v": 10475.57,
+    "src": [
+     "br-2026-12-14-md-yf-qse14m",
+     "br-2026-12-14-md-qna-qse14m"
+    ]
+   },
+   {
+    "d": "2026-12-15",
+    "v": 10506.87,
+    "src": [
+     "br-2026-12-15-md-yf-qse15m",
+     "br-2026-12-15-md-qna-qse15m"
+    ]
+   },
+   {
+    "d": "2026-12-16",
+    "v": 10444.41,
+    "src": [
+     "br-2026-12-16-md-yf-qse16m"
+    ]
+   },
+   {
+    "d": "2026-12-17",
+    "v": 10436.54,
+    "src": [
+     "br-2026-12-17-pm-qna-qse17p",
+     "br-2026-12-17-pm-yf-qse17p"
+    ]
+   },
+   {
+    "d": "2026-12-20",
+    "v": 10490.21,
+    "src": [
+     "br-2026-12-20-md-yf-qse20m",
+     "br-2026-12-20-md-sh-qse20m"
+    ]
+   },
+   {
+    "d": "2026-12-21",
+    "v": 10520.34,
+    "src": [
+     "br-2026-12-21-md-yf-qse21m"
+    ]
+   },
+   {
+    "d": "2026-12-22",
+    "v": 10465.82,
+    "src": [
+     "br-2026-12-22-md-yf-qse22m"
+    ]
+   },
+   {
+    "d": "2026-12-23",
+    "v": 10503.98,
+    "src": [
+     "br-2026-12-23-md-yf-qse23m"
+    ]
+   },
+   {
+    "d": "2026-12-24",
+    "v": 10491.36,
+    "src": [
+     "br-2026-12-24-md-yf-qse24m"
+    ]
+   }
+  ],
+  "goldqa": [
+   {
+    "d": "2026-10-18",
+    "v": 426.33,
+    "src": [
+     "cmub-goldqa-1018"
+    ]
+   },
+   {
+    "d": "2026-10-23",
+    "v": 420.78,
+    "src": [
+     "br-2026-10-24-am-cm-goldqa"
+    ]
+   },
+   {
+    "d": "2026-10-24",
+    "v": 412.19,
+    "src": [
+     "banker-goldqa-1024"
+    ]
+   },
+   {
+    "d": "2026-10-25",
+    "v": 409.28,
+    "src": [
+     "banker-goldqa-1025"
+    ]
+   },
+   {
+    "d": "2026-11-05",
+    "v": 414.4,
+    "src": [
+     "br-2026-11-08-am-bn-goldqa"
+    ]
+   },
+   {
+    "d": "2026-11-08",
+    "v": 416.98,
+    "src": [
+     "br-2026-12-05-nt-kfh-goldqa8"
+    ]
+   }
+  ],
+  "fuel95": [
+   {
+    "d": "2026-09-01",
+    "v": 2.1,
+    "src": [
+     "marsal-fuel-0930"
+    ],
+    "note": {
+     "ar": "ثابت دون تغيير في أكتوبر وفق المصدر",
+     "en": "Unchanged in October per the source"
+    }
+   },
+   {
+    "d": "2026-10-01",
+    "v": 2.1,
+    "src": [
+     "marsal-fuel-0930"
+    ]
+   },
+   {
+    "d": "2026-11-01",
+    "v": 2.1,
+    "src": [
+     "br-2026-11-30-md-to-fuel"
+    ]
+   },
+   {
+    "d": "2026-12-01",
+    "v": 2.1,
+    "src": [
+     "br-2026-12-05-nt-pen-fuel30p",
+     "br-2026-12-05-nt-qt-fuel30p"
+    ]
+   }
+  ],
+  "tasi": [
+   {
+    "d": "2026-09-27",
+    "v": 10681.84,
+    "src": [
+     "madina-tasi-0927"
+    ]
+   },
+   {
+    "d": "2026-10-18",
+    "v": 10189.77,
+    "src": [
+     "slaati-tasi-1018"
+    ]
+   },
+   {
+    "d": "2026-10-22",
+    "v": 9695.86,
+    "src": [
+     "alsaudi-tasi-1022"
+    ]
+   },
+   {
+    "d": "2026-10-25",
+    "v": 9438,
+    "src": [
+     "dora-tasi-1025"
+    ]
+   },
+   {
+    "d": "2026-10-26",
+    "v": 9761.78,
+    "src": [
+     "br-2026-10-27-am-an-tasi"
+    ]
+   },
+   {
+    "d": "2026-10-27",
+    "v": 9986.0,
+    "src": [
+     "br-2026-10-28-am-br-gulf2"
+    ]
+   },
+   {
+    "d": "2026-10-28",
+    "v": 10023.0,
+    "src": [
+     "br-2026-10-29-am-br-gulf3"
+    ]
+   },
+   {
+    "d": "2026-10-29",
+    "v": 9922.0,
+    "src": [
+     "br-2026-11-01-am-br-gulf",
+     "br-2026-11-01-am-br-gulf2"
+    ]
+   },
+   {
+    "d": "2026-11-01",
+    "v": 9838.28,
+    "src": [
+     "br-2026-11-02-am-osm-tasi"
+    ]
+   },
+   {
+    "d": "2026-11-02",
+    "v": 9883.0,
+    "src": [
+     "br-2026-11-03-am-br-gulf3"
+    ]
+   },
+   {
+    "d": "2026-11-03",
+    "v": 9876.0,
+    "src": [
+     "br-2026-11-04-am-br-gulf4"
+    ]
+   },
+   {
+    "d": "2026-11-04",
+    "v": 10039.0,
+    "src": [
+     "br-2026-11-05-md-br-gulf5"
+    ]
+   },
+   {
+    "d": "2026-11-05",
+    "v": 10095.0,
+    "src": [
+     "br-2026-11-08-md-br-gulf5c"
+    ]
+   },
+   {
+    "d": "2026-11-08",
+    "v": 10016.0,
+    "src": [
+     "br-2026-11-09-md-ky-tasi9"
+    ]
+   },
+   {
+    "d": "2026-11-09",
+    "v": 10107.0,
+    "src": [
+     "br-2026-11-10-md-br-gulf9"
+    ]
+   },
+   {
+    "d": "2026-11-10",
+    "v": 10168.1,
+    "src": [
+     "br-2026-11-11-md-an-tasi10",
+     "br-2026-11-11-md-br-gulf10"
+    ]
+   },
+   {
+    "d": "2026-11-11",
+    "v": 10308.0,
+    "src": [
+     "br-2026-11-12-md-br-gulf11"
+    ]
+   },
+   {
+    "d": "2026-11-12",
+    "v": 10326.47,
+    "src": [
+     "br-2026-11-15-am-an-tasi12"
+    ]
+   },
+   {
+    "d": "2026-11-15",
+    "v": 10258.0,
+    "src": [
+     "br-2026-11-16-md-an-tasi15"
+    ]
+   },
+   {
+    "d": "2026-11-16",
+    "v": 10264.0,
+    "src": [
+     "br-2026-11-17-md-an-tasi16"
+    ]
+   },
+   {
+    "d": "2026-11-17",
+    "v": 10253.0,
+    "src": [
+     "br-2026-11-18-md-br-gulf17"
+    ]
+   },
+   {
+    "d": "2026-11-18",
+    "v": 10200.16,
+    "src": [
+     "br-2026-11-19-md-c24-gulfmk18",
+     "br-2026-11-19-md-br-gulf18"
+    ]
+   },
+   {
+    "d": "2026-11-19",
+    "v": 10158.9,
+    "src": [
+     "br-2026-11-22-md-osm-tasi19",
+     "br-2026-11-22-md-br-gulf19"
+    ]
+   },
+   {
+    "d": "2026-11-22",
+    "v": 9960.44,
+    "src": [
+     "br-2026-11-25-md-ajel-tasi22",
+     "br-2026-11-25-md-elb-tasi22"
+    ]
+   },
+   {
+    "d": "2026-11-25",
+    "v": 9914.0,
+    "src": [
+     "br-2026-11-26-md-aw-tasi25"
+    ]
+   },
+   {
+    "d": "2026-11-26",
+    "v": 9923.65,
+    "src": [
+     "br-2026-11-29-md-urg-tasi26"
+    ]
+   },
+   {
+    "d": "2026-11-29",
+    "v": 10009.22,
+    "src": [
+     "br-2026-11-30-md-aq-tasi29",
+     "br-2026-11-30-md-aw-tasi29"
+    ]
+   },
+   {
+    "d": "2026-11-30",
+    "v": 10121.91,
+    "src": [
+     "br-2026-12-01-am-an-tasi30n",
+     "br-2026-12-01-am-edge-mkt30n"
+    ]
+   },
+   {
+    "d": "2026-12-02",
+    "v": 10208.54,
+    "src": [
+     "br-2026-12-03-md-an-tasi2p"
+    ]
+   },
+   {
+    "d": "2026-12-03",
+    "v": 10223.76,
+    "src": [
+     "br-2026-12-05-nt-an-tasi3p"
+    ]
+   },
+   {
+    "d": "2026-12-06",
+    "v": 10212.82,
+    "src": [
+     "br-2026-12-06-md-yf-tasi6m"
+    ]
+   },
+   {
+    "d": "2026-12-07",
+    "v": 10202.78,
+    "src": [
+     "br-2026-12-07-md-yf-tasi7m"
+    ]
+   },
+   {
+    "d": "2026-12-08",
+    "v": 10201.0,
+    "src": [
+     "br-2026-12-08-md-yf-tasi8m"
+    ]
+   },
+   {
+    "d": "2026-12-09",
+    "v": 10127.69,
+    "src": [
+     "br-2026-12-09-pm-an-tasi9p",
+     "br-2026-12-09-pm-amw-tasi9p"
+    ]
+   },
+   {
+    "d": "2026-12-10",
+    "v": 10145.93,
+    "src": [
+     "br-2026-12-10-pm-an-tasi10p",
+     "br-2026-12-10-pm-yf-tasi10p"
+    ]
+   },
+   {
+    "d": "2026-12-13",
+    "v": 10125.94,
+    "src": [
+     "br-2026-12-13-md-yf-tasi13m"
+    ]
+   },
+   {
+    "d": "2026-12-14",
+    "v": 10022.86,
+    "src": [
+     "br-2026-12-14-md-yf-tasi14m"
+    ]
+   },
+   {
+    "d": "2026-12-15",
+    "v": 9929.38,
+    "src": [
+     "br-2026-12-15-md-yf-tasi15m"
+    ]
+   },
+   {
+    "d": "2026-12-16",
+    "v": 9795.68,
+    "src": [
+     "br-2026-12-16-md-yf-tasi16m"
+    ]
+   },
+   {
+    "d": "2026-12-17",
+    "v": 9849.64,
+    "src": [
+     "br-2026-12-17-md-yf-tasi17m"
+    ]
+   },
+   {
+    "d": "2026-12-20",
+    "v": 9969.7,
+    "src": [
+     "br-2026-12-20-md-yf-tasi20m"
+    ]
+   },
+   {
+    "d": "2026-12-21",
+    "v": 9945.94,
+    "src": [
+     "br-2026-12-21-md-yf-tasi21m"
+    ]
+   },
+   {
+    "d": "2026-12-22",
+    "v": 9888.21,
+    "src": [
+     "br-2026-12-22-md-yf-tasi22m"
+    ]
+   },
+   {
+    "d": "2026-12-23",
+    "v": 9825.85,
+    "src": [
+     "br-2026-12-23-md-yf-tasi23m"
+    ]
+   },
+   {
+    "d": "2026-12-24",
+    "v": 9816.38,
+    "src": [
+     "br-2026-12-24-md-yf-tasi24m"
+    ]
+   }
+  ],
+  "dfm": [
+   {
+    "d": "2026-10-23",
+    "v": 5734.19,
+    "src": [
+     "ey-dfm-1024"
+    ],
+    "note": {
+     "ar": "إغلاق الأسبوع",
+     "en": "Weekly close"
+    }
+   },
+   {
+    "d": "2026-10-29",
+    "v": 5818.0,
+    "src": [
+     "br-2026-11-02-am-br-gulf",
+     "br-2026-11-02-am-br-gulf2"
+    ]
+   },
+   {
+    "d": "2026-11-02",
+    "v": 5808.0,
+    "src": [
+     "br-2026-11-03-am-br-gulf3"
+    ]
+   },
+   {
+    "d": "2026-11-03",
+    "v": 5811.0,
+    "src": [
+     "br-2026-11-04-am-br-gulf4"
+    ]
+   },
+   {
+    "d": "2026-11-04",
+    "v": 6041.0,
+    "src": [
+     "br-2026-11-05-md-br-gulf5"
+    ]
+   },
+   {
+    "d": "2026-11-05",
+    "v": 6043.0,
+    "src": [
+     "br-2026-11-09-md-br-gulf5c"
+    ]
+   },
+   {
+    "d": "2026-11-09",
+    "v": 6087.0,
+    "src": [
+     "br-2026-11-10-md-br-gulf9"
+    ]
+   },
+   {
+    "d": "2026-11-10",
+    "v": 6170.0,
+    "src": [
+     "br-2026-11-11-md-br-gulf10"
+    ]
+   },
+   {
+    "d": "2026-11-11",
+    "v": 6221.0,
+    "src": [
+     "br-2026-11-16-md-br-gulf11"
+    ]
+   },
+   {
+    "d": "2026-11-16",
+    "v": 6212.0,
+    "src": [
+     "br-2026-11-17-md-br-gulf16"
+    ]
+   },
+   {
+    "d": "2026-11-17",
+    "v": 6248.0,
+    "src": [
+     "br-2026-11-18-md-br-gulf17"
+    ]
+   },
+   {
+    "d": "2026-11-27",
+    "v": 6575.0,
+    "src": [
+     "br-2026-11-30-pm-kt-dfm27",
+     "br-2026-11-30-pm-tn-dfm27"
+    ]
+   },
+   {
+    "d": "2026-11-30",
+    "v": 6754.21,
+    "src": [
+     "br-2026-12-01-am-edge-mkt30n"
+    ]
+   },
+   {
+    "d": "2026-12-04",
+    "v": 6755.66,
+    "src": [
+     "br-2026-12-05-nt-bu-uae4n",
+     "br-2026-12-05-nt-brec-uae4n"
+    ]
+   },
+   {
+    "d": "2026-12-15",
+    "v": 6919.62,
+    "src": [
+     "br-2026-12-15-pm-yf-dfm15p",
+     "br-2026-12-15-pm-shr-egx15p"
+    ]
+   },
+   {
+    "d": "2026-12-16",
+    "v": 6914.12,
+    "src": [
+     "br-2026-12-16-md-yf-dfm16m"
+    ]
+   },
+   {
+    "d": "2026-12-17",
+    "v": 6895.96,
+    "src": [
+     "br-2026-12-17-md-yf-dfm17m"
+    ]
+   },
+   {
+    "d": "2026-12-18",
+    "v": 6858.86,
+    "src": [
+     "br-2026-12-18-md-yf-dfm18m"
+    ]
+   },
+   {
+    "d": "2026-12-21",
+    "v": 6834.53,
+    "src": [
+     "br-2026-12-21-md-yf-dfm21m"
+    ]
+   },
+   {
+    "d": "2026-12-22",
+    "v": 6810.27,
+    "src": [
+     "br-2026-12-22-md-yf-dfm22m"
+    ]
+   },
+   {
+    "d": "2026-12-23",
+    "v": 6814.57,
+    "src": [
+     "br-2026-12-23-md-yf-dfm23m"
+    ]
+   },
+   {
+    "d": "2026-12-24",
+    "v": 6867.33,
+    "src": [
+     "br-2026-12-24-md-yf-dfm24m"
+    ]
+   }
+  ],
+  "usdegp": [
+   {
+    "d": "2026-09-24",
+    "v": 51.49,
+    "src": [
+     "borsaa-usd-0924"
+    ]
+   },
+   {
+    "d": "2026-10-19",
+    "v": 53.6,
+    "src": [
+     "mig-usd-1019"
+    ]
+   },
+   {
+    "d": "2026-10-22",
+    "v": 55.38,
+    "src": [
+     "borsaa-usd-1022"
+    ]
+   },
+   {
+    "d": "2026-10-25",
+    "v": 55.89,
+    "src": [
+     "alain-usd-1026",
+     "c24-usd-1025"
+    ]
+   }
+  ],
+  "goldeg": [
+   {
+    "d": "2026-09-24",
+    "v": 6235,
+    "src": [
+     "ahram-gold-0924"
+    ],
+    "note": {
+     "ar": "سعر الشراء المعلن",
+     "en": "Posted buy price"
+    }
+   },
+   {
+    "d": "2026-10-19",
+    "v": 6270,
+    "src": [
+     "dostor-gold-1019"
+    ]
+   },
+   {
+    "d": "2026-10-23",
+    "v": 6280.0,
+    "src": [
+     "br-2026-10-23-pm-youm7-gold",
+     "br-2026-10-23-pm-youm7-gold22"
+    ]
+   },
+   {
+    "d": "2026-10-24",
+    "v": 6290.0,
+    "src": [
+     "br-2026-10-24-pm-youm7-goldpm"
+    ]
+   },
+   {
+    "d": "2026-10-25",
+    "v": 6275,
+    "src": [
+     "c24-gold-1025"
+    ]
+   },
+   {
+    "d": "2026-10-26",
+    "v": 6290,
+    "src": [
+     "khf-gold-1026"
+    ]
+   },
+   {
+    "d": "2026-10-27",
+    "v": 6325.0,
+    "src": [
+     "br-2026-10-27-pm-c24-gold3"
+    ]
+   },
+   {
+    "d": "2026-10-28",
+    "v": 6395.0,
+    "src": [
+     "br-2026-10-28-pm-c24-gold2"
+    ]
+   },
+   {
+    "d": "2026-10-29",
+    "v": 6360.0,
+    "src": [
+     "br-2026-10-29-pm-c24-gold"
+    ]
+   },
+   {
+    "d": "2026-10-30",
+    "v": 6345.0,
+    "src": [
+     "br-2026-10-30-pm-dst-gold"
+    ]
+   },
+   {
+    "d": "2026-10-31",
+    "v": 6200.0,
+    "src": [
+     "br-2026-10-31-pm-bl-acc"
+    ]
+   },
+   {
+    "d": "2026-11-01",
+    "v": 6150.0,
+    "src": [
+     "br-2026-11-02-am-bn-gold"
+    ]
+   },
+   {
+    "d": "2026-11-02",
+    "v": 6125.0,
+    "src": [
+     "br-2026-11-02-pm-c24-gold",
+     "br-2026-11-02-pm-bn-gold"
+    ]
+   },
+   {
+    "d": "2026-11-03",
+    "v": 6150.0,
+    "src": [
+     "br-2026-11-03-pm-aw-gold",
+     "br-2026-11-03-pm-c24-gold2"
+    ]
+   },
+   {
+    "d": "2026-11-04",
+    "v": 6220.0,
+    "src": [
+     "br-2026-11-05-am-om-gold4"
+    ]
+   },
+   {
+    "d": "2026-11-05",
+    "v": 6265.0,
+    "src": [
+     "br-2026-11-05-nt-bn-gold5c"
+    ]
+   },
+   {
+    "d": "2026-11-06",
+    "v": 6240.0,
+    "src": [
+     "br-2026-11-06-pm-eb-gold6e"
+    ]
+   },
+   {
+    "d": "2026-11-07",
+    "v": 6215.0,
+    "src": [
+     "br-2026-11-07-nt-am-gold7"
+    ]
+   },
+   {
+    "d": "2026-11-08",
+    "v": 6225.0,
+    "src": [
+     "br-2026-11-08-nt-m2030-gold8"
+    ]
+   },
+   {
+    "d": "2026-11-09",
+    "v": 6245.0,
+    "src": [
+     "br-2026-11-09-nt-m2030-gold9"
+    ]
+   },
+   {
+    "d": "2026-11-10",
+    "v": 6210.0,
+    "src": [
+     "br-2026-11-10-nt-cm-gold10c"
+    ]
+   },
+   {
+    "d": "2026-11-11",
+    "v": 6105.0,
+    "src": [
+     "br-2026-11-11-nt-cm-gold11",
+     "br-2026-11-11-nt-khl-gold11"
+    ]
+   },
+   {
+    "d": "2026-11-12",
+    "v": 6065.0,
+    "src": [
+     "br-2026-11-12-nt-m30-gold12",
+     "br-2026-11-12-nt-elb-gold12b"
+    ]
+   },
+   {
+    "d": "2026-11-13",
+    "v": 5975.0,
+    "src": [
+     "br-2026-11-13-nt-mal-gold13",
+     "br-2026-11-13-nt-bn-gold13"
+    ]
+   },
+   {
+    "d": "2026-11-14",
+    "v": 5960.0,
+    "src": [
+     "br-2026-11-14-nt-bg-gold14"
+    ]
+   },
+   {
+    "d": "2026-11-15",
+    "v": 5975.0,
+    "src": [
+     "br-2026-11-15-nt-m30-gold15"
+    ]
+   },
+   {
+    "d": "2026-11-16",
+    "v": 5930.0,
+    "src": [
+     "br-2026-11-16-nt-m2030-gold16"
+    ]
+   },
+   {
+    "d": "2026-11-17",
+    "v": 5905.0,
+    "src": [
+     "br-2026-11-17-nt-c24-gold17"
+    ]
+   },
+   {
+    "d": "2026-11-18",
+    "v": 5795.0,
+    "src": [
+     "br-2026-11-18-nt-cm-gold18n",
+     "br-2026-11-18-nt-m30-gold18n"
+    ]
+   },
+   {
+    "d": "2026-11-19",
+    "v": 5745.0,
+    "src": [
+     "br-2026-11-19-nt-msr-gold19",
+     "br-2026-11-19-nt-mash-gold19"
+    ]
+   },
+   {
+    "d": "2026-11-20",
+    "v": 5475.0,
+    "src": [
+     "br-2026-11-20-nt-eb-gold20",
+     "br-2026-11-20-nt-bk-gold20n",
+     "br-2026-11-20-nt-ma-gold20"
+    ]
+   },
+   {
+    "d": "2026-11-21",
+    "v": 5450.0,
+    "src": [
+     "br-2026-11-21-nt-y7-goldwk21",
+     "br-2026-11-21-nt-ms-goldam21"
+    ]
+   },
+   {
+    "d": "2026-11-22",
+    "v": 5520.0,
+    "src": [
+     "br-2026-11-22-nt-y7-gold22c",
+     "br-2026-11-22-nt-elb-gold22c"
+    ]
+   },
+   {
+    "d": "2026-11-23",
+    "v": 5720.0,
+    "src": [
+     "br-2026-11-23-nt-mr-gold23n",
+     "br-2026-11-23-nt-elb-gold23n"
+    ]
+   },
+   {
+    "d": "2026-11-24",
+    "v": 5640.0,
+    "src": [
+     "br-2026-11-24-nt-mr-gold24n"
+    ]
+   },
+   {
+    "d": "2026-11-25",
+    "v": 5495.0,
+    "src": [
+     "br-2026-12-05-nt-msr-gold25n",
+     "br-2026-12-05-nt-bal-gold25n"
+    ]
+   },
+   {
+    "d": "2026-11-26",
+    "v": 5630.0,
+    "src": [
+     "br-2026-11-26-nt-msr-gold26",
+     "br-2026-11-26-nt-cm-day26"
+    ]
+   },
+   {
+    "d": "2026-11-27",
+    "v": 5800.0,
+    "src": [
+     "br-2026-11-28-md-c24-gold28",
+     "br-2026-11-28-md-ms-gold28"
+    ]
+   },
+   {
+    "d": "2026-11-28",
+    "v": 5800.0,
+    "src": [
+     "br-2026-11-29-nt-y7-gold28n",
+     "br-2026-11-29-nt-ms-gold28b"
+    ]
+   },
+   {
+    "d": "2026-11-30",
+    "v": 5810.0,
+    "src": [
+     "br-2026-12-01-am-y7-gold30m",
+     "br-2026-12-01-am-cm-gold30m"
+    ]
+   },
+   {
+    "d": "2026-12-01",
+    "v": 5810.0,
+    "src": [
+     "br-2026-12-01-nt-y7-gold1d",
+     "br-2026-12-01-nt-kh-gold1d"
+    ]
+   },
+   {
+    "d": "2026-12-02",
+    "v": 5760.0,
+    "src": [
+     "br-2026-12-02-nt-y7-gold2p"
+    ]
+   },
+   {
+    "d": "2026-12-03",
+    "v": 5820.0,
+    "src": [
+     "br-2026-12-04-am-wt-gold3",
+     "br-2026-12-04-am-mas-gold3"
+    ]
+   },
+   {
+    "d": "2026-12-04",
+    "v": 5765.0,
+    "src": [
+     "br-2026-12-04-nt-ew-g4p",
+     "br-2026-12-04-nt-y7-g4p"
+    ]
+   },
+   {
+    "d": "2026-12-05",
+    "v": 5900.0,
+    "src": [
+     "br-2026-12-05-nt-elw-gold5",
+     "br-2026-12-05-nt-msr-gold5"
+    ]
+   },
+   {
+    "d": "2026-12-06",
+    "v": 5900.0,
+    "src": [
+     "br-2026-12-06-am-y7-gold6",
+     "br-2026-12-06-am-mas-gold5e"
+    ]
+   },
+   {
+    "d": "2026-12-07",
+    "v": 5925.0,
+    "src": [
+     "br-2026-12-07-pm-amw-gld7p",
+     "br-2026-12-07-pm-mas-gld7p"
+    ]
+   },
+   {
+    "d": "2026-12-09",
+    "v": 5940.0,
+    "src": [
+     "br-2026-12-09-am-y7-gld9",
+     "br-2026-12-09-am-mye-gld9"
+    ]
+   },
+   {
+    "d": "2026-12-10",
+    "v": 5940.0,
+    "src": [
+     "br-2026-12-10-am-y7-gld10a"
+    ]
+   },
+   {
+    "d": "2026-12-13",
+    "v": 5900.0,
+    "src": [
+     "br-2026-12-13-nt-c24-gld13n"
+    ]
+   },
+   {
+    "d": "2026-12-14",
+    "v": 5890.0,
+    "src": [
+     "br-2026-12-14-am-elw-gld14a"
+    ]
+   },
+   {
+    "d": "2026-12-15",
+    "v": 5850.0,
+    "src": [
+     "br-2026-12-15-am-elw-gld15a"
+    ]
+   },
+   {
+    "d": "2026-12-16",
+    "v": 5865.0,
+    "src": [
+     "br-2026-12-16-md-c24-gld16m",
+     "br-2026-12-16-md-vet-gld16m"
+    ]
+   },
+   {
+    "d": "2026-12-17",
+    "v": 5810.0,
+    "src": [
+     "br-2026-12-17-md-c24-gld17m"
+    ]
+   },
+   {
+    "d": "2026-12-18",
+    "v": 5835.0,
+    "src": [
+     "br-2026-12-18-md-c24-gld18m",
+     "br-2026-12-18-md-mas-gld18m"
+    ]
+   },
+   {
+    "d": "2026-12-20",
+    "v": 5790.0,
+    "src": [
+     "br-2026-12-20-am-y7-gld20a"
+    ]
+   },
+   {
+    "d": "2026-12-21",
+    "v": 5790.0,
+    "src": [
+     "br-2026-12-21-am-y7-gld21"
+    ]
+   },
+   {
+    "d": "2026-12-22",
+    "v": 5740.0,
+    "src": [
+     "br-2026-12-22-am-y7-gld22"
+    ]
+   },
+   {
+    "d": "2026-12-23",
+    "v": 5635.0,
+    "src": [
+     "br-2026-12-23-md-c24-gld23m"
+    ]
+   },
+   {
+    "d": "2026-12-24",
+    "v": 5625.0,
+    "src": [
+     "br-2026-12-24-md-c24-gld24m"
+    ]
+   },
+   {
+    "d": "2026-12-25",
+    "v": 5625.0,
+    "src": [
+     "br-2026-12-25-md-c24-gld25m",
+     "br-2026-12-25-md-mas-gld25m"
+    ]
+   }
+  ],
+  "egx30": [
+   {
+    "d": "2026-09-24",
+    "v": 53776.69,
+    "src": [
+     "youlyou-egx-0924"
+    ]
+   },
+   {
+    "d": "2026-10-19",
+    "v": 51098.83,
+    "src": [
+     "youlyou-egx-1019"
+    ]
+   },
+   {
+    "d": "2026-10-22",
+    "v": 51052,
+    "src": [
+     "c24-egx-1022"
+    ]
+   },
+   {
+    "d": "2026-10-25",
+    "v": 49234,
+    "src": [
+     "c24-egx-1025"
+    ]
+   },
+   {
+    "d": "2026-10-26",
+    "v": 48416.0,
+    "src": [
+     "br-2026-10-27-am-c24-egx2"
+    ]
+   },
+   {
+    "d": "2026-10-27",
+    "v": 50104.0,
+    "src": [
+     "br-2026-10-28-am-c24-egx3"
+    ]
+   },
+   {
+    "d": "2026-10-28",
+    "v": 49281.0,
+    "src": [
+     "br-2026-10-29-am-osl-egx"
+    ]
+   },
+   {
+    "d": "2026-10-29",
+    "v": 49596.0,
+    "src": [
+     "br-2026-11-01-am-cm-egx"
+    ]
+   },
+   {
+    "d": "2026-11-01",
+    "v": 48744.01,
+    "src": [
+     "br-2026-11-02-am-ag-egx"
+    ]
+   },
+   {
+    "d": "2026-11-02",
+    "v": 48403.14,
+    "src": [
+     "br-2026-11-03-am-yl-egx"
+    ]
+   },
+   {
+    "d": "2026-11-03",
+    "v": 49255.0,
+    "src": [
+     "br-2026-11-04-am-c24-egx"
+    ]
+   },
+   {
+    "d": "2026-11-04",
+    "v": 50650.0,
+    "src": [
+     "br-2026-11-05-md-eq-egx4"
+    ]
+   },
+   {
+    "d": "2026-11-05",
+    "v": 51152.0,
+    "src": [
+     "br-2026-11-08-md-c24-egx5"
+    ]
+   },
+   {
+    "d": "2026-11-08",
+    "v": 50812.0,
+    "src": [
+     "br-2026-11-09-am-c24-egx8"
+    ]
+   },
+   {
+    "d": "2026-11-09",
+    "v": 51414.0,
+    "src": [
+     "br-2026-11-10-md-bn-egx9"
+    ]
+   },
+   {
+    "d": "2026-11-10",
+    "v": 52483.0,
+    "src": [
+     "br-2026-11-11-md-c24-egx10"
+    ]
+   },
+   {
+    "d": "2026-11-11",
+    "v": 52500.47,
+    "src": [
+     "br-2026-11-12-md-yly-egx11"
+    ]
+   },
+   {
+    "d": "2026-11-12",
+    "v": 52023.0,
+    "src": [
+     "br-2026-11-15-am-mz-egxw13"
+    ]
+   },
+   {
+    "d": "2026-11-15",
+    "v": 52187.0,
+    "src": [
+     "br-2026-11-16-am-yl-egx15"
+    ]
+   },
+   {
+    "d": "2026-11-16",
+    "v": 52199.0,
+    "src": [
+     "br-2026-11-17-md-bor-egx16"
+    ]
+   },
+   {
+    "d": "2026-11-17",
+    "v": 51681.62,
+    "src": [
+     "br-2026-11-18-am-ms-egx17",
+     "br-2026-11-18-am-ei-egx17"
+    ]
+   },
+   {
+    "d": "2026-11-18",
+    "v": 51544.8,
+    "src": [
+     "br-2026-11-19-am-mz-egx18",
+     "br-2026-11-19-am-ai-egx18"
+    ]
+   },
+   {
+    "d": "2026-11-19",
+    "v": 51458.0,
+    "src": [
+     "br-2026-11-22-am-amw-egx19",
+     "br-2026-11-22-am-egyin-egxc19"
+    ]
+   },
+   {
+    "d": "2026-11-22",
+    "v": 49989.79,
+    "src": [
+     "br-2026-11-23-md-y7-egx22c",
+     "br-2026-11-23-md-sho-egx22c"
+    ]
+   },
+   {
+    "d": "2026-11-23",
+    "v": 50711.0,
+    "src": [
+     "br-2026-11-24-am-c24-egx23",
+     "br-2026-11-24-am-y7-egx23"
+    ]
+   },
+   {
+    "d": "2026-11-24",
+    "v": 50885.33,
+    "src": [
+     "br-2026-11-25-md-c24-egx24c",
+     "br-2026-11-25-md-amw-egx24"
+    ]
+   },
+   {
+    "d": "2026-11-25",
+    "v": 50538.66,
+    "src": [
+     "br-2026-11-26-am-ms-egx25",
+     "br-2026-11-26-am-yl-egx25"
+    ]
+   },
+   {
+    "d": "2026-11-26",
+    "v": 50311.0,
+    "src": [
+     "br-2026-11-29-md-mw-egx26",
+     "br-2026-11-29-md-c24-egxc26"
+    ]
+   },
+   {
+    "d": "2026-11-29",
+    "v": 50747.0,
+    "src": [
+     "br-2026-11-30-pm-ms-egx29",
+     "br-2026-11-30-pm-yy-egx29"
+    ]
+   },
+   {
+    "d": "2026-11-30",
+    "v": 51151.0,
+    "src": [
+     "br-2026-12-01-am-y7-egx30n",
+     "br-2026-12-01-am-mas-egx30n"
+    ]
+   },
+   {
+    "d": "2026-12-01",
+    "v": 51439.0,
+    "src": [
+     "br-2026-12-02-md-c24-egx1p"
+    ]
+   },
+   {
+    "d": "2026-12-02",
+    "v": 51108.0,
+    "src": [
+     "br-2026-12-03-md-mas-egx2p",
+     "br-2026-12-03-md-y7-egx2p"
+    ]
+   },
+   {
+    "d": "2026-12-03",
+    "v": 50909.0,
+    "src": [
+     "br-2026-12-05-nt-mas-egx3p",
+     "br-2026-12-05-nt-shr-egxw3p"
+    ]
+   },
+   {
+    "d": "2026-12-06",
+    "v": 50810.82,
+    "src": [
+     "br-2026-12-06-pm-amw-egx6p",
+     "br-2026-12-06-pm-amw-egxa6p"
+    ]
+   },
+   {
+    "d": "2026-12-07",
+    "v": 51057.7,
+    "src": [
+     "br-2026-12-07-md-yf-egx7m",
+     "br-2026-12-07-md-shr-egx7m"
+    ]
+   },
+   {
+    "d": "2026-12-08",
+    "v": 51417.7,
+    "src": [
+     "br-2026-12-08-md-yf-egx8m",
+     "br-2026-12-08-md-shr-egx8m"
+    ]
+   },
+   {
+    "d": "2026-12-09",
+    "v": 50947.0,
+    "src": [
+     "br-2026-12-09-pm-amw-egx9p",
+     "br-2026-12-09-pm-mas-egx9p"
+    ]
+   },
+   {
+    "d": "2026-12-10",
+    "v": 50725.0,
+    "src": [
+     "br-2026-12-10-pm-amw-egx10p",
+     "br-2026-12-10-pm-elw-egx10p"
+    ]
+   },
+   {
+    "d": "2026-12-13",
+    "v": 50116.0,
+    "src": [
+     "br-2026-12-13-pm-amw-egx13p",
+     "br-2026-12-13-pm-shr-egx13p"
+    ]
+   },
+   {
+    "d": "2026-12-14",
+    "v": 49667.0,
+    "src": [
+     "br-2026-12-14-pm-vet-egx14p",
+     "br-2026-12-14-pm-amw-egx14p"
+    ]
+   },
+   {
+    "d": "2026-12-15",
+    "v": 49651.0,
+    "src": [
+     "br-2026-12-15-pm-c24-egx15p",
+     "br-2026-12-15-pm-shr-egx15p"
+    ]
+   },
+   {
+    "d": "2026-12-16",
+    "v": 49005.0,
+    "src": [
+     "br-2026-12-16-pm-amw-egx16p",
+     "br-2026-12-16-pm-vet-egx16p"
+    ]
+   },
+   {
+    "d": "2026-12-17",
+    "v": 50029.0,
+    "src": [
+     "br-2026-12-17-pm-amw-egx17p",
+     "br-2026-12-17-pm-vet-egx17p"
+    ]
+   },
+   {
+    "d": "2026-12-20",
+    "v": 50302.0,
+    "src": [
+     "br-2026-12-20-pm-vet-egx20p",
+     "br-2026-12-20-pm-amw-egx20p"
+    ]
+   },
+   {
+    "d": "2026-12-21",
+    "v": 50414.0,
+    "src": [
+     "br-2026-12-21-pm-amw-egx21p",
+     "br-2026-12-21-pm-vet-egx21p"
+    ]
+   },
+   {
+    "d": "2026-12-22",
+    "v": 50609.0,
+    "src": [
+     "br-2026-12-22-pm-vet-egx22p",
+     "br-2026-12-22-pm-amw-egx22p"
+    ]
+   },
+   {
+    "d": "2026-12-23",
+    "v": 50806.0,
+    "src": [
+     "br-2026-12-23-pm-amw-egx23p",
+     "br-2026-12-23-pm-vet-egx23p"
+    ]
+   },
+   {
+    "d": "2026-12-24",
+    "v": 50760.0,
+    "src": [
+     "br-2026-12-24-pm-amw-egx24p",
+     "br-2026-12-24-pm-mal-egx24p"
+    ]
+   }
+  ],
+  "brent": [
+   {
+    "d": "2026-09-25",
+    "v": 104.32,
+    "src": [
+     "pfl-brent-0925"
+    ]
+   },
+   {
+    "d": "2026-10-16",
+    "v": 109.86,
+    "src": [
+     "energynow-brent-1016"
+    ]
+   },
+   {
+    "d": "2026-10-22",
+    "v": 113.17,
+    "src": [
+     "profile-brent-1022"
+    ]
+   },
+   {
+    "d": "2026-10-23",
+    "v": 116.72,
+    "src": [
+     "asiaone-brent-1023"
+    ]
+   },
+   {
+    "d": "2026-10-29",
+    "v": 114.88,
+    "src": [
+     "br-2026-10-30-am-br-oil"
+    ]
+   },
+   {
+    "d": "2026-11-03",
+    "v": 103.6,
+    "src": [
+     "br-2026-11-04-am-cap-close3",
+     "br-2026-11-04-am-tv-asia"
+    ]
+   },
+   {
+    "d": "2026-11-05",
+    "v": 98.29,
+    "src": [
+     "br-2026-11-06-am-nt-oil6"
+    ]
+   },
+   {
+    "d": "2026-11-06",
+    "v": 98.32,
+    "src": [
+     "br-2026-11-08-nt-ff-oil7"
+    ]
+   },
+   {
+    "d": "2026-11-10",
+    "v": 91.49,
+    "src": [
+     "br-2026-11-11-am-ebn-mkt10"
+    ]
+   },
+   {
+    "d": "2026-11-12",
+    "v": 95.82,
+    "src": [
+     "br-2026-11-13-am-nt-oil13"
+    ]
+   },
+   {
+    "d": "2026-11-13",
+    "v": 95.84,
+    "src": [
+     "br-2026-11-15-nt-nt-oil14"
+    ]
+   },
+   {
+    "d": "2026-11-16",
+    "v": 92.44,
+    "src": [
+     "br-2026-11-17-am-nt-oil17"
+    ]
+   },
+   {
+    "d": "2026-11-18",
+    "v": 91.95,
+    "src": [
+     "br-2026-11-19-am-enx-oil18s",
+     "br-2026-11-19-am-bbm-oil18",
+     "br-2026-11-19-am-enx-asia19"
+    ]
+   },
+   {
+    "d": "2026-11-23",
+    "v": 89.37,
+    "src": [
+     "br-2026-11-24-am-c24-oil23",
+     "br-2026-11-24-am-qna-oil24"
+    ]
+   },
+   {
+    "d": "2026-11-24",
+    "v": 91.4,
+    "src": [
+     "br-2026-11-25-am-nt-oil24",
+     "br-2026-11-25-am-ra-oil24"
+    ]
+   },
+   {
+    "d": "2026-11-26",
+    "v": 96.57,
+    "src": [
+     "br-2026-11-27-am-qna-oil27",
+     "br-2026-11-27-am-ry-oil27"
+    ]
+   },
+   {
+    "d": "2026-11-27",
+    "v": 95.44,
+    "src": [
+     "br-2026-11-29-nt-ral-oil27",
+     "br-2026-11-29-nt-ib-oil27"
+    ]
+   },
+   {
+    "d": "2026-12-01",
+    "v": 94.79,
+    "src": [
+     "br-2026-12-02-am-qna-oil2a",
+     "br-2026-12-02-am-nat-oil1n"
+    ]
+   },
+   {
+    "d": "2026-12-02",
+    "v": 95.43,
+    "src": [
+     "br-2026-12-03-am-qna-oil3"
+    ]
+   },
+   {
+    "d": "2026-12-04",
+    "v": 91.63,
+    "src": [
+     "br-2026-12-05-nt-rig-oil4",
+     "br-2026-12-05-nt-up-oil3"
+    ]
+   },
+   {
+    "d": "2026-12-18",
+    "v": 90.48,
+    "src": [
+     "br-2026-12-19-am-yf-bz19a"
+    ]
+   },
+   {
+    "d": "2026-12-24",
+    "v": 90.8,
+    "src": [
+     "br-2026-12-25-pm-nat-oil25p",
+     "br-2026-12-25-pm-qna-kw25p"
+    ]
+   }
+  ],
+  "spx": [
+   {
+    "d": "2026-09-25",
+    "v": 7743.41,
+    "src": [
+     "krmg-spx-0925"
+    ]
+   },
+   {
+    "d": "2026-10-16",
+    "v": 7659.44,
+    "src": [
+     "abc-spx-1016"
+    ]
+   },
+   {
+    "d": "2026-10-22",
+    "v": 7663.43,
+    "src": [
+     "abc-spx-1022"
+    ]
+   },
+   {
+    "d": "2026-10-23",
+    "v": 7623.68,
+    "src": [
+     "yahoo-spx-1023"
+    ]
+   },
+   {
+    "d": "2026-10-26",
+    "v": 7677.0,
+    "src": [
+     "br-2026-10-27-am-yf-close"
+    ]
+   },
+   {
+    "d": "2026-10-27",
+    "v": 7722.6,
+    "src": [
+     "br-2026-10-28-pm-ts-close"
+    ]
+   },
+   {
+    "d": "2026-10-28",
+    "v": 7744.38,
+    "src": [
+     "br-2026-10-29-am-ilv-wrap"
+    ]
+   },
+   {
+    "d": "2026-10-29",
+    "v": 7720.0,
+    "src": [
+     "br-2026-10-30-am-yf-fool"
+    ]
+   },
+   {
+    "d": "2026-10-30",
+    "v": 7580.07,
+    "src": [
+     "br-2026-11-02-pm-cap-close"
+    ]
+   },
+   {
+    "d": "2026-11-02",
+    "v": 7541.4,
+    "src": [
+     "br-2026-11-03-pm-cap-close2"
+    ]
+   },
+   {
+    "d": "2026-11-03",
+    "v": 7568.92,
+    "src": [
+     "br-2026-11-05-am-cap-close3"
+    ]
+   },
+   {
+    "d": "2026-11-04",
+    "v": 7688.62,
+    "src": [
+     "br-2026-11-05-pm-st-close4",
+     "br-2026-11-05-pm-sg-close4"
+    ]
+   },
+   {
+    "d": "2026-11-05",
+    "v": 7353.73,
+    "src": [
+     "br-2026-11-06-md-ja-close6",
+     "br-2026-11-06-md-st-close5"
+    ]
+   },
+   {
+    "d": "2026-11-06",
+    "v": 7376.86,
+    "src": [
+     "br-2026-11-09-md-cn-close6",
+     "br-2026-11-09-md-st-close6"
+    ]
+   },
+   {
+    "d": "2026-11-09",
+    "v": 7549.94,
+    "src": [
+     "br-2026-11-10-pm-inv-ws9"
+    ]
+   },
+   {
+    "d": "2026-11-10",
+    "v": 7520.93,
+    "src": [
+     "br-2026-11-11-pm-ebn-mkt10"
+    ]
+   },
+   {
+    "d": "2026-11-11",
+    "v": 7619.38,
+    "src": [
+     "br-2026-11-12-pm-yf-close11",
+     "br-2026-11-12-pm-cp24-ws12"
+    ]
+   },
+   {
+    "d": "2026-11-12",
+    "v": 7592.4,
+    "src": [
+     "br-2026-11-13-pm-ap-ws13"
+    ]
+   },
+   {
+    "d": "2026-11-13",
+    "v": 7561.67,
+    "src": [
+     "br-2026-11-16-pm-krmg-ws13"
+    ]
+   },
+   {
+    "d": "2026-11-16",
+    "v": 7416.59,
+    "src": [
+     "br-2026-11-17-pm-bnn-ws16"
+    ]
+   },
+   {
+    "d": "2026-11-17",
+    "v": 7340.53,
+    "src": [
+     "br-2026-11-18-pm-ms-ws17",
+     "br-2026-11-18-pm-yh-ws17"
+    ]
+   },
+   {
+    "d": "2026-11-18",
+    "v": 7323.63,
+    "src": [
+     "br-2026-11-19-pm-vp-ws18",
+     "br-2026-11-19-pm-yf-ws18"
+    ]
+   },
+   {
+    "d": "2026-11-19",
+    "v": 7175.83,
+    "src": [
+     "br-2026-11-20-md-kitco-pm19",
+     "br-2026-11-20-md-mscr-ws19"
+    ]
+   },
+   {
+    "d": "2026-11-20",
+    "v": 6910.77,
+    "src": [
+     "br-2026-11-23-pm-yf-close20",
+     "br-2026-11-23-pm-bnn-ap20"
+    ]
+   },
+   {
+    "d": "2026-11-23",
+    "v": 7237.17,
+    "src": [
+     "br-2026-11-24-pm-ja-ws24",
+     "br-2026-11-24-pm-cp-ws24",
+     "br-2026-11-24-pm-yf-ws24"
+    ]
+   },
+   {
+    "d": "2026-11-24",
+    "v": 7201.09,
+    "src": [
+     "br-2026-11-25-nt-tk-asia25"
+    ]
+   },
+   {
+    "d": "2026-11-25",
+    "v": 7182.78,
+    "src": [
+     "br-2026-11-27-pm-yf-spx25"
+    ]
+   },
+   {
+    "d": "2026-11-27",
+    "v": 7297.49,
+    "src": [
+     "br-2026-11-30-nt-jb-ws27",
+     "br-2026-11-30-nt-tk-ws27"
+    ]
+   },
+   {
+    "d": "2026-11-30",
+    "v": 7344.73,
+    "src": [
+     "br-2026-12-01-nt-fox-ws1d",
+     "br-2026-12-01-nt-saxo-1d"
+    ]
+   },
+   {
+    "d": "2026-12-01",
+    "v": 7405.51,
+    "src": [
+     "br-2026-12-02-nt-qna-ws2a",
+     "br-2026-12-02-nt-il-asia2a"
+    ]
+   },
+   {
+    "d": "2026-12-02",
+    "v": 7401.26,
+    "src": [
+     "br-2026-12-03-nt-tk-ws3",
+     "br-2026-12-03-nt-wtop-ws3"
+    ]
+   },
+   {
+    "d": "2026-12-03",
+    "v": 7405.7,
+    "src": [
+     "br-2026-12-04-pm-qna-ws4",
+     "br-2026-12-04-pm-wtop-ws4"
+    ]
+   },
+   {
+    "d": "2026-12-04",
+    "v": 7297.07,
+    "src": [
+     "br-2026-12-05-nt-pt-ws4",
+     "br-2026-12-05-nt-yf-gspc4n"
+    ]
+   },
+   {
+    "d": "2026-12-07",
+    "v": 7222.56,
+    "src": [
+     "br-2026-12-07-nt-yf-gspc7n"
+    ]
+   },
+   {
+    "d": "2026-12-08",
+    "v": 7252.46,
+    "src": [
+     "br-2026-12-08-pm-yf-spx8p"
+    ]
+   },
+   {
+    "d": "2026-12-09",
+    "v": 7258.05,
+    "src": [
+     "br-2026-12-09-nt-yf-spx9n"
+    ]
+   },
+   {
+    "d": "2026-12-10",
+    "v": 7046.53,
+    "src": [
+     "br-2026-12-10-nt-yf-spx10n",
+     "br-2026-12-10-nt-bor-ws10n"
+    ]
+   },
+   {
+    "d": "2026-12-11",
+    "v": 7066.09,
+    "src": [
+     "br-2026-12-11-nt-yf-spx11n"
+    ]
+   },
+   {
+    "d": "2026-12-14",
+    "v": 7113.7,
+    "src": [
+     "br-2026-12-14-pm-yf-spx14p"
+    ]
+   },
+   {
+    "d": "2026-12-15",
+    "v": 6893.44,
+    "src": [
+     "br-2026-12-15-nt-yf-spx15n"
+    ]
+   },
+   {
+    "d": "2026-12-16",
+    "v": 6973.4,
+    "src": [
+     "br-2026-12-16-nt-yf-spx16n"
+    ]
+   },
+   {
+    "d": "2026-12-17",
+    "v": 7196.81,
+    "src": [
+     "br-2026-12-17-nt-yf-spx17n"
+    ]
+   },
+   {
+    "d": "2026-12-18",
+    "v": 7298.15,
+    "src": [
+     "br-2026-12-18-nt-yf-spx18n"
+    ]
+   },
+   {
+    "d": "2026-12-21",
+    "v": 7349.11,
+    "src": [
+     "br-2026-12-21-nt-yf-spx21n"
+    ]
+   },
+   {
+    "d": "2026-12-22",
+    "v": 7318.09,
+    "src": [
+     "br-2026-12-22-nt-yf-spx22n"
+    ]
+   },
+   {
+    "d": "2026-12-23",
+    "v": 7378.43,
+    "src": [
+     "br-2026-12-23-nt-yf-spx23n"
+    ]
+   },
+   {
+    "d": "2026-12-24",
+    "v": 7430.93,
+    "src": [
+     "br-2026-12-24-nt-yf-spx24n"
+    ]
+   }
+  ],
+  "xau": [
+   {
+    "d": "2026-09-14",
+    "v": 4328.97,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-15",
+    "v": 4290.03,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-16",
+    "v": 4328.04,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-17",
+    "v": 4309.49,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-18",
+    "v": 4392.54,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-19",
+    "v": 4377.92,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-21",
+    "v": 4353.57,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-22",
+    "v": 4322.82,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-23",
+    "v": 4326.6,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-24",
+    "v": 4284.8,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-25",
+    "v": 4278.65,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-26",
+    "v": 4285.29,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-28",
+    "v": 4155.68,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-29",
+    "v": 4141.92,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-09-30",
+    "v": 4196.89,
+    "src": [
+     "mgc-gold-2026-09"
+    ]
+   },
+   {
+    "d": "2026-10-02",
+    "v": 4183.39,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-03",
+    "v": 4140.79,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-05",
+    "v": 4164.14,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-06",
+    "v": 4155.11,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-07",
+    "v": 4118.23,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-08",
+    "v": 4121.39,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-09",
+    "v": 4185.13,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-10",
+    "v": 4194.4,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-12",
+    "v": 4179.74,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-13",
+    "v": 4183.72,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-14",
+    "v": 4144.58,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-15",
+    "v": 4153.59,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-16",
+    "v": 4173.83,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-17",
+    "v": 4165.58,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-19",
+    "v": 4171.46,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-20",
+    "v": 4121.55,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-21",
+    "v": 4125.75,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-22",
+    "v": 4073.75,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-23",
+    "v": 4028.66,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   },
+   {
+    "d": "2026-10-24",
+    "v": 3995.87,
+    "src": [
+     "mgc-gold-2026-10"
+    ]
+   }
+  ]
+ },
+ "notes": {
+  "qse": {
+   "ar": "تحرك المؤشر في نطاق ضيق خلال الأسبوع، لكنه ما زال أدنى بنحو عُشر قيمته مما كان عليه قبل شهر، فالهبوط الكبير وقع قبل منتصف أكتوبر.",
+   "en": "The index moved in a narrow range this week, but it is still about a tenth below its level a month ago: the big drop came before mid-October.",
+   "src": [
+    "sharq-qse-1025",
+    "sharq-qse-1018",
+    "sharq-qse-0923"
+   ],
+   "date": "2026-10-26"
+  },
+  "goldqa": {
+   "ar": "تبع الذهب في قطر الهبوط العالمي، فخسر جرام عيار 21 نحو 4% في أسبوع.",
+   "en": "Gold in Qatar followed the global decline: the 21K gram lost about 4% in a week.",
+   "src": [
+    "banker-goldqa-1025",
+    "cmub-goldqa-1018"
+   ],
+   "date": "2026-10-26"
+  },
+  "fuel95": {
+   "ar": "ثبّتت قطر للطاقة سعر السوبر 95 والديزل لشهر أكتوبر وخفّضت الممتاز 91. وتُعلن أسعار نوفمبر في آخر أيام أكتوبر.",
+   "en": "QatarEnergy held Super 95 and diesel for October and cut Premium 91. November prices are announced at the end of October.",
+   "src": [
+    "marsal-fuel-0930"
+   ],
+   "date": "2026-10-26"
+  },
+  "tasi": {
+   "ar": "فقد المؤشر نحو 411 نقطة في الأسبوع المنتهي يوم الخميس وفق الوطن السعودية، ثم تراجع بقوة مجدداً يوم الأحد.",
+   "en": "The index lost about 411 points in the week to Thursday, according to Al Watan, then fell sharply again on Sunday.",
+   "src": [
+    "watan-tasi-1024",
+    "dora-tasi-1025"
+   ],
+   "date": "2026-10-26"
+  },
+  "dfm": {
+   "ar": "أول قراءة في سجل المرصد لهذا المؤشر، وتكتمل المقارنات مع تسجيل الجلسات القادمة.",
+   "en": "The first reading of this index in the Marsad ledger. Comparisons fill in as new sessions are recorded.",
+   "src": [
+    "ey-dfm-1024"
+   ],
+   "date": "2026-10-26"
+  },
+  "usdegp": {
+   "ar": "بلغ الدولار مستوى قياسياً أمام الجنيه بختام تعاملات الأحد وفق العين الإخبارية، التي تذكر صافي بيع أجانب لأدوات الدين الحكومية بنحو 2.1 مليار دولار الأسبوع الماضي، وهو ما يفسّر جانباً من الضغط على الجنيه.",
+   "en": "The dollar hit a record against the pound at Sunday's close, according to Al Ain News, which reports net foreign selling of about $2.1 billion in government debt last week, a likely part of the pressure on the pound.",
+   "src": [
+    "alain-usd-1026"
+   ],
+   "date": "2026-10-26"
+  },
+  "goldeg": {
+   "ar": "رغم هبوط الأونصة عالمياً خلال الأسبوع، بقي جرام عيار 21 في مصر شبه ثابت، لأن صعود الدولار أمام الجنيه عوّض أثر الهبوط العالمي على السعر المحلي.",
+   "en": "Although the ounce fell globally this week, the 21K gram in Egypt barely moved, because the dollar's rise against the pound offset the global drop in the local price.",
+   "src": [
+    "khf-gold-1026",
+    "mgc-gold-2026-10",
+    "alain-usd-1026"
+   ],
+   "date": "2026-10-26"
+  },
+  "egx30": {
+   "ar": "جاءت خسارة الأسبوع كلها تقريباً في جلستين: الخميس بتراجع 3.41% ثم الأحد بتراجع 3.56%.",
+   "en": "Almost all of the week's loss came in two sessions: Thursday, down 3.41%, then Sunday, down 3.56%.",
+   "src": [
+    "c24-egx-1022",
+    "c24-egx-1025"
+   ],
+   "date": "2026-10-26"
+  },
+  "brent": {
+   "ar": "صعد برنت يوم الجمعة إلى أعلى تسوية منذ 29 أبريل، مع تقارير عن هجمات للحوثيين وتسرب نفطي، وفق رويترز.",
+   "en": "Brent rose on Friday to its highest settlement since 29 April, amid reports of Houthi attacks and an oil spill, according to Reuters.",
+   "src": [
+    "asiaone-brent-1023"
+   ],
+   "date": "2026-10-26"
+  },
+  "xau": {
+   "ar": "ثلاث جلسات تراجع متتالية نزلت بالأونصة دون 4,000 دولار في بيانات المصدر.",
+   "en": "Three straight daily declines took the ounce below $4,000 in the source data.",
+   "src": [
+    "mgc-gold-2026-10"
+   ],
+   "date": "2026-10-26"
+  },
+  "spx": {
+   "ar": "أنهى المؤشر الأسبوع قرب مستواه قبل أسبوع، وهو أدنى قليلاً مما كان عليه قبل شهر.",
+   "en": "The index ended the week close to its level a week earlier, and slightly below where it stood a month ago.",
+   "src": [
+    "yahoo-spx-1023",
+    "abc-spx-1016",
+    "krmg-spx-0925"
+   ],
+   "date": "2026-10-26"
+  }
+ }
+}

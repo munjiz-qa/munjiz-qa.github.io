@@ -154,7 +154,8 @@ fieldset.f{border:0;padding:0;margin:0}
 .chips input{accent-color:var(--deep)}
 .chips label:has(input:checked){border-color:var(--deep);background:var(--tint)}
 .agree{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;font-weight:500!important}
-.agree input{width:auto;margin-top:6px;accent-color:var(--deep)}
+.agree input{width:22px;height:22px;min-width:22px;margin-top:2px;flex:none;padding:0;cursor:pointer;accent-color:var(--deep)}
+.agree>span{flex:1;min-width:0}
 .hp{position:absolute;inset-inline-start:-5000px;width:1px;height:1px;overflow:hidden}
 .form-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .result{grid-column:1/-1;border-radius:12px;padding:14px 16px;background:var(--tint);display:flex;flex-direction:column;gap:10px}

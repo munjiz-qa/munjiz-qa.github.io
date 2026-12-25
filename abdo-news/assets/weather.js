@@ -22,7 +22,7 @@ const T={
  climate_rule:['لا يُنشر هنا خبر إلا إذا نقلته جهتان مستقلتان على الأقل، ولكل جهة عنوانها كما نشرته وتاريخه ورابطه الأصلي. يُحدَّث آلياً كل 3 ساعات ومع كل خلاصة من خلاصات اليوم الأربع.','A story appears here only if at least two independent outlets reported it, each shown with its own headline, date and original link. Updated automatically every 3 hours and with each of the day\'s four briefs.'],
  method_h:['مصادر هذا القسم وطريقة الحساب','Sources and method'],
  footer_note:['كل رقم في هذا القسم منسوب إلى مصدره برابط مباشر. التقدير الآلي للخطر اجتهاد مبني على التوقعات المذكورة، ولا يغني عن تعليمات الجهة الرسمية في بلدك.','Every figure in this section links to its source. The automatic hazard estimate is a judgement based on the cited forecasts and does not replace instructions from your official authority.'],
- today:['اليوم','Today'],qatar:['قطر','Qatar'],gulf:['الخليج','The Gulf'],egypt:['مصر','Egypt'],world:['العالم','The World'],military:['القسم العسكري','Military'],wars:['الحروب الدائرة','Ongoing wars'],roadmap:['خريطة الطريق','Roadmap'],ledger:['الشفافية','Transparency'],saved:['المحفوظ','Saved'],about:['من نحن','About us'],weather:['الطقس والمناخ','Weather'],
+ special:['تقارير خاصة','Special reports'],today:['اليوم','Today'],qatar:['قطر','Qatar'],gulf:['الخليج','The Gulf'],egypt:['مصر','Egypt'],world:['العالم','The World'],military:['القسم العسكري','Military'],wars:['الحروب الدائرة','Ongoing wars'],roadmap:['خريطة الطريق','Roadmap'],ledger:['الشفافية','Transparency'],saved:['المحفوظ','Saved'],about:['من نحن','About us'],weather:['الطقس والمناخ','Weather'],
  theme_dark:['الوضع الليلي','Dark mode'],theme_light:['الوضع النهاري','Light mode']
 };
 const t=k=>(T[k]||[k,k])[LANG==='en'?1:0];
@@ -143,7 +143,7 @@ const dir=d=>d==null?'':DIRS[LANG][Math.round(((d%360)+360)%360/45)%8];
 async function getJSON(u,ms=15000){
   for(let k=0;;k++){
     const r=await fetch(u,{signal:AbortSignal.timeout?AbortSignal.timeout(ms):undefined});
-    if(r.ok)return r.json();
+    if(r.ok){const j=await r.json();return window.KH_SRC?window.KH_SRC.walk(j):j}
     if(k<2&&(r.status===429||r.status>=500)){await new Promise(z=>setTimeout(z,1200*(k+1)));continue}
     throw new Error(r.status+' '+u);
   }
@@ -172,10 +172,10 @@ function header(){
   const dark=document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches);
   $('#theme-btn').setAttribute('aria-label',dark?t('theme_light'):t('theme_dark'));
   document.title=LANG==='en'?'Weather & Climate | Abdo News':'الطقس والمناخ | عبدو نيوز';
-  const ZC={qatar:'var(--dawn)',gulf:'var(--sea)',egypt:'var(--nile)',world:'var(--deep-ink)',military:'#8A3A2E',wars:'#C4392F'};
+  const ZC={qatar:'var(--dawn)',gulf:'var(--sea)',egypt:'var(--nile)',world:'var(--deep-ink)',military:'#8A3A2E',wars:'#C4392F',special:'#0F6E8C'};
   const tabs=$('#tabs');tabs.textContent='';
-  ['today','qatar','gulf','egypt','world','military','wars','weather','roadmap','ledger','saved','about'].forEach(id=>{
-    const a=el('a','tab');a.href=id==='weather'?'./':'../#'+id;if(ZC[id]){const i=el('i');i.style.background=ZC[id];a.append(i)}
+  ['today','qatar','gulf','egypt','world','military','wars','special','weather','roadmap','ledger','saved','about'].forEach(id=>{
+    const a=el('a','tab');a.href=id==='weather'?'./':id==='special'?'../special/':'../#'+id;if(ZC[id]){const i=el('i');i.style.background=ZC[id];a.append(i)}
     if(id==='weather'){a.setAttribute('aria-current','page');a.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="9" cy="9" r="4" fill="currentColor"/><path d="M7 20h10a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.3 1.5A3.3 3.3 0 0 0 7 20z" fill="none" stroke="currentColor" stroke-width="2"/></svg>')}
     a.append(t(id));tabs.append(a)});
   const cur=tabs.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
@@ -376,7 +376,7 @@ async function officialHazards(){
         advice:L('لا يمكن التنبؤ بالزلازل، وقد تتبع الزلزال هزات ارتدادية. راجع إرشادات الدفاع المدني.','Earthquakes cannot be predicted and aftershocks may follow. Check civil defence guidance.'),
         src:[[`USGS · ${fmtDate(new Date(f.properties.time).toISOString().slice(0,10))}`,f.properties.url]]})});
   if(nws){if(nws.status==='fulfilled'){const SV={Extreme:3,Severe:3,Moderate:2,Minor:1};(nws.value.features||[]).slice(0,5).forEach(f=>{const e=f.properties;
-      out.push({kind:'nws-'+e.id,l:SV[e.severity]||1,title:e.event,text:e.headline||'',advice:(e.instruction||'').slice(0,300),src:[[`${e.senderName||'NWS'} · ${fmtDate((e.sent||e.effective||'').slice(0,10))}`,`https://forecast.weather.gov/MapClick.php?lat=${p.lat}&lon=${p.lon}`]]})})}else errors.push('NWS')}
+      out.push({kind:'nws-'+e.id,l:SV[e.severity]||1,title:e.event,text:e.headline||'',advice:(e.instruction||'').slice(0,300),src:[[`\u2068${e.senderName||'NWS'}\u2069 · ${fmtDate((e.sent||e.effective||'').slice(0,10))}`,`https://forecast.weather.gov/MapClick.php?lat=${p.lat}&lon=${p.lon}`]]})})}else errors.push('NWS')}
   if(PLACE!==p)return;HZ.official=out.sort((a,b)=>b.l-a.l);HZ.errors=errors;
 }
 function renderDanger(){
@@ -410,7 +410,7 @@ function renderClimate(){
     const v=el('div','verify');v.append(el('span','g'+(x.grade==='strong'?' strong':''),x.grade==='strong'?L('مؤكد بقوة','Strongly confirmed'):L('مؤكد','Confirmed')),
       el('span',null,LANG==='en'?`${x.outlets} independent outlets`:(x.outlets===2?'جهتان مستقلتان':`${x.outlets} جهات مستقلة`)));
     (x.methods||[]).forEach(m=>v.append(el('span','m',L(MTH[m][0],MTH[m][1]))));li.append(v);
-    const sl=el('ul','src-list');x.sources.forEach(s=>{const r=el('li');r.append(el('span','on',`${s.name} · ${fmtDate(s.date)}`));if(s.official)r.append(el('span','off',L('رسمي','official')));r.append(srcA(s.title,s.url));sl.append(r)});
+    const sl=el('ul','src-list');x.sources.forEach(s=>{const r=el('li');r.append(el('span','on',`\u2068${s.name}\u2069 · ${fmtDate(s.date)}`));if(s.official)r.append(el('span','off',L('رسمي','official')));r.append(srcA(s.title,s.url));sl.append(r)});
     if(x.data){const r=el('li');r.append(el('span','on',`${L('بيانات','Data')}: GDACS · ${x.data.date?fmtDate(x.data.date):''}`),srcA(x.data.title,x.data.url));sl.append(r)}
     li.append(sl);ul.append(li)});
   const up=el('p','basis mute');up.style.fontSize='.8rem';up.textContent=`${L('آخر تحديث','Updated')}: ${fmtDate(CLIMATE.updated.slice(0,10))} · ${new Date(CLIMATE.updated).toLocaleTimeString(LANG==='en'?'en-GB':'ar-QA',{timeZone:'Asia/Qatar',hour:'numeric',minute:'2-digit',numberingSystem:'latn'})} ${L('بتوقيت الدوحة','Doha time')}`;up.id='climate-updated';$('#climate-updated')?.remove();ul.after(up);

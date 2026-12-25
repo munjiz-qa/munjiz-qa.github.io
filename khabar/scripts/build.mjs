@@ -6,6 +6,7 @@
 // الاستخدام: node khabar/scripts/build.mjs
 import {readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync} from 'node:fs';
 
+const OG_ALT = 'شعار عبدو نيوز (Abdo News) مع فقاعة حوار وعلامة تحقق، وعبارة «خلاصة يومك الموثّقة من الدوحة إلى العالم»';
 const K = 'khabar/', DATA = K + 'data/', SITE = 'https://munjiz-qa.github.io/abdo-news/';
 const rj = (f, d) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch (e) { return d; } };
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -20,7 +21,8 @@ const search = [], seenTxt = new Set();
 for (const b of briefs) for (const z of b.zones || []) for (const i of z.items || []) {
   const key = String(i.ar || i.en || '').slice(0, 70); if (seenTxt.has(key)) continue; seenTxt.add(key);
   const src = (i.src || []).map(s => b.sources?.[s]).filter(Boolean);
-  search.push([b.id, z.id, i.id, cut(i.ar, 200), cut(i.en, 170), src.slice(0, 2).map(s => [s.ar || s.en, s.url])]);
+  const hA = i.h?.ar ? i.h.ar + '. ' : '', hE = i.h?.en ? i.h.en + '. ' : '';
+  search.push([b.id, z.id, i.id, cut(hA + (i.ar || ''), 200), cut(hE + (i.en || ''), 170), src.slice(0, 2).map(s => [s.ar || s.en, s.url])]);
 }
 writeFileSync(DATA + 'search.json', JSON.stringify({updated: new Date().toISOString(), fields: ['brief', 'zone', 'item', 'ar', 'en', 'sources'], items: search}));
 
@@ -41,10 +43,10 @@ writeFileSync(DATA + 'transparency.json', JSON.stringify({updated: new Date().to
 
 // ---------- RSS ----------
 mkdirSync(K + 'feeds', {recursive: true});
-const rss = (title, link, desc, lang, items) => `<?xml version="1.0" encoding="UTF-8"?>
+const rss = (title, link, desc, lang, items, file) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>${esc(title)}</title><link>${esc(link)}</link><description>${esc(desc)}</description><language>${lang}</language>
-<atom:link href="${esc(SITE + 'feeds/')}" rel="self" type="application/rss+xml"/>
+<atom:link href="${esc(SITE + 'feeds/' + file)}" rel="self" type="application/rss+xml"/>
 ${items.map(i => `<item><title>${esc(i.title)}</title><link>${esc(i.link)}</link><guid isPermaLink="false">${esc(i.guid)}</guid><pubDate>${new Date(i.date).toUTCString()}</pubDate><description>${esc(i.desc)}</description></item>`).join('\n')}
 </channel></rss>
 `;
@@ -52,21 +54,24 @@ const brief = rj(DATA + 'brief.json', null);
 if (brief) for (const lang of ['ar', 'en']) {
   const items = brief.zones.flatMap(z => z.items.filter(i => i[lang]).map(i => {
     const src = (i.src || []).map(s => brief.sources[s]).filter(Boolean);
-    return {title: cut(i[lang], 140), link: SITE + '#i-' + i.id, guid: brief.id + '/' + i.id, date: brief.published, desc: i[lang] + '\n\n' + (lang === 'ar' ? 'المصادر: ' : 'Sources: ') + src.map(s => `${s[lang] || s.ar} ${s.url}`).join(' · ')};
+    return {title: cut(i.h?.[lang] || i[lang], 140), link: SITE + '#i-' + i.id, guid: brief.id + '/' + i.id, date: brief.published, desc: i[lang] + '\n\n' + (lang === 'ar' ? 'المصادر: ' : 'Sources: ') + src.map(s => `${s[lang] || s.ar} ${s.url}`).join(' · ')};
   }));
-  writeFileSync(`${K}feeds/brief${lang === 'en' ? '-en' : ''}.xml`, rss(lang === 'ar' ? 'عبدو نيوز: الخلاصة اليومية الموثّقة' : 'Abdo News: the verified daily brief', SITE, lang === 'ar' ? 'كل خبر بمصدره ورابطه الأصلي' : 'Every story with its source and original link', lang, items));
+  const file = `brief${lang === 'en' ? '-en' : ''}.xml`;
+  writeFileSync(`${K}feeds/${file}`, rss(lang === 'ar' ? 'عبدو نيوز: الخلاصة اليومية الموثّقة' : 'Abdo News: the verified daily brief', SITE, lang === 'ar' ? 'كل خبر بمصدره ورابطه الأصلي' : 'Every story with its source and original link', lang, items, file));
 }
 if (desks) for (const m of desks.meta) for (const lang of ['ar', 'en']) {
   const items = (desks.desks[m.id]?.items || []).filter(i => i.lang === lang).map(i => ({title: i.title, link: SITE + '#d-' + m.id, guid: i.id, date: i.t,
     desc: (lang === 'ar' ? 'مؤكد من جهتين مستقلتين على الأقل. المصادر: ' : 'Confirmed by at least two independent outlets. Sources: ') + i.sources.map(s => `${s.name} ${s.url}`).join(' · ')}));
-  writeFileSync(`${K}feeds/${m.id}${lang === 'en' ? '-en' : ''}.xml`, rss(`${lang === 'ar' ? 'عبدو نيوز' : 'Abdo News'}: ${m[lang]}`, SITE + '#d-' + m.id, m[lang], lang, items));
+  const file = `${m.id}${lang === 'en' ? '-en' : ''}.xml`;
+  writeFileSync(`${K}feeds/${file}`, rss(`${lang === 'ar' ? 'عبدو نيوز' : 'Abdo News'}: ${m[lang]}`, SITE + '#d-' + m.id, m[lang], lang, items, file));
 }
 
 // ---------- خرائط الموقع ----------
-const urls = ['', 'weather/', 'forecast/', '#desks', '#military', '#wars', '#method', ...(desks ? desks.meta.map(m => '#d-' + m.id) : [])];
+// الصفحات القابلة للفهرسة فقط (embed/ وaccount/ وadmin/ تحمل noindex فلا تُدرج)، ومعها تاريخ آخر تحديث للخلاصة
+const lastmod = brief?.published ? `<lastmod>${esc(brief.published)}</lastmod>` : '';
 writeFileSync(K + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${['', 'weather/', 'forecast/', 'newsletter/', 'embed/', 'partners/'].map(u => `<url><loc>${SITE}${u}</loc><changefreq>hourly</changefreq></url>`).join('\n')}
+${['', 'weather/', 'forecast/', 'special/', 'newsletter/', 'partners/'].map(u => `<url><loc>${SITE}${u}</loc>${u === '' ? lastmod : ''}<changefreq>${u === 'newsletter/' || u === 'partners/' ? 'weekly' : 'hourly'}</changefreq></url>`).join('\n')}
 </urlset>
 `);
 // Google News: خلاصات اليومين الأخيرين
@@ -82,15 +87,15 @@ mkdirSync(K + 's', {recursive: true});
 const share = (file, title, desc, to, date) => writeFileSync(K + 's/' + file, `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(cut(title, 90))} | عبدو نيوز</title><meta name="description" content="${esc(cut(desc, 200))}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="عبدو نيوز"><meta property="og:title" content="${esc(cut(title, 110))}"><meta property="og:description" content="${esc(cut(desc, 200))}">
-<meta property="og:image" content="${SITE}assets/og.png"><meta property="og:url" content="${SITE}s/${file}"><meta property="article:published_time" content="${esc(date)}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(cut(title, 110))}"><meta name="twitter:description" content="${esc(cut(desc, 200))}"><meta name="twitter:image" content="${SITE}assets/og.png">
+<meta property="og:image" content="${SITE}assets/og.png"><meta property="og:image:alt" content="${OG_ALT}"><meta property="og:url" content="${SITE}s/${file}"><meta property="article:published_time" content="${esc(date)}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(cut(title, 110))}"><meta name="twitter:description" content="${esc(cut(desc, 200))}"><meta name="twitter:image" content="${SITE}assets/og.png"><meta name="twitter:image:alt" content="${OG_ALT}">
 <link rel="canonical" href="${SITE}${to}"><meta http-equiv="refresh" content="0;url=../${to}"></head>
 <body style="font-family:Tahoma,sans-serif;padding:24px"><p>${esc(title)}</p><p><a href="../${to}">اقرأ الخبر بمصادره في «عبدو نيوز»</a></p></body></html>
 `);
 const keep = new Set();
 if (brief) for (const z of brief.zones) for (const i of z.items) {
   const src = (i.src || []).map(x => brief.sources[x]).filter(Boolean), f = `${brief.id}-${i.id}.html`; keep.add(f);
-  share(f, i.ar || i.en, 'المصادر: ' + src.map(x => x.ar || x.en).join('، '), '#i-' + i.id, brief.published);
+  share(f, i.h?.ar || i.ar || i.en, (i.h?.ar ? cut(i.ar, 140) + ' · ' : '') + 'المصادر: ' + src.map(x => x.ar || x.en).join('، '), '#i-' + i.id, brief.published);
 }
 if (desks) for (const [id, d] of Object.entries(desks.desks)) for (const i of d.items) {
   const f = `d-${i.id}.html`; keep.add(f);
@@ -101,4 +106,3 @@ for (const f of readdirSync(K + 's')) {
   if (!keep.has(f) && (!m || Date.now() - new Date(m[1]) > 4 * 864e5) && !(f.startsWith('d-') && keep.size && !keep.has(f) && false)) { try { unlinkSync(K + 's/' + f); } catch (e) {} }
 }
 console.log(`فهرس البحث ${search.length} خبراً من ${briefs.length} خلاصة؛ الشفافية ${Object.keys(months).length} أشهر؛ RSS ${readdirSync(K + 'feeds').length} ملفاً.`);
-void urls;

@@ -2,8 +2,13 @@
 <meta name="description" content="صمّم موقع نشاطك التجاري بالوصف أو بصوتك، وشاهده يتشكّل أمامك بسعر واضح، ثم أرسل طلبك."><meta name="theme-color" content="#1F3A5F" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#151E2B" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="بناء بيلدر"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta property="og:type" content="website"><meta property="og:title" content="بناء بيلدر لتصميم المواقع"><meta property="og:description" content="صمّم موقع نشاطك التجاري بالوصف أو بصوتك، وشاهده يتشكّل أمامك بسعر واضح، ثم أرسل طلبك."><meta property="og:image" content="icons/icon-512.png">
-<style>body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta property="og:type" content="website"><meta property="og:title" content="بناء بيلدر لتصميم المواقع">
+<meta property="og:url" content="https://munjiz-qa.github.io/binaa-builder/">
+<meta property="og:site_name" content="بناء بيلدر"><meta property="og:description" content="صمّم موقع نشاطك التجاري بالوصف أو بصوتك، وشاهده يتشكّل أمامك بسعر واضح، ثم أرسل طلبك."><meta property="og:image" content="https://munjiz-qa.github.io/binaa-builder/icons/icon-512.png">
+<meta property="og:image:alt" content="شعار بناء بيلدر لتصميم المواقع">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://munjiz-qa.github.io/binaa-builder/">
+<style>body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.skip-link{position:fixed;inset-inline-start:12px;top:-80px;z-index:2147483647;background:#1F3A5F;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.skip-link:focus{top:12px;outline:3px solid #D9962A;outline-offset:2px}main:focus,.hero:focus{outline:none}</style>
 <title>بناء بيلدر لتصميم المواقع</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Baloo+Bhaijaan+2:wght@500;700&display=swap">
@@ -521,7 +526,7 @@ tbody tr.row:hover{background:var(--sunk)}
 .s-price{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
 .s-price b{color:var(--sp);font-size:16px}
 .s-add{font-size:12px;background:var(--sp);color:#fff;border-radius:8px;padding:5px 10px;white-space:nowrap}
-.s-stars{color:#E4A11B;font-size:13px;letter-spacing:1px}
+.s-stars{color:#A86800;font-size:13px;letter-spacing:1px}
 .s-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .s-filter span{border:1px solid color-mix(in srgb,var(--sink) 16%,transparent);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px}
 .s-filter span:first-child{background:var(--sp);color:#fff;border-color:var(--sp)}
@@ -565,9 +570,11 @@ tbody tr.row:hover{background:var(--sunk)}
 .s-float svg{width:24px;height:24px;color:#fff}
 .s-badge{display:inline-flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--ss) 25%,#fff);color:var(--sink);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;margin-bottom:12px}
 .L-classic .s-badge,.L-bold .s-badge{background:rgba(255,255,255,.18);color:#fff}
+.L-classic .s-badge .s-stars,.L-bold .s-badge .s-stars{color:#FFD36B}
 .L-luxe .s-badge{background:transparent;border:1px solid var(--ss);color:var(--ss)}
 </style>
 </head><body>
+<a class="skip-link" href="#main">تخطَّ إلى المحتوى الرئيسي</a><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.skip-link');if(!a)return;var m=document.getElementById(a.getAttribute('href').slice(1))||document.querySelector('main')||document.querySelector('#root .hero');if(!m)return;e.preventDefault();if(!m.hasAttribute('tabindex'))m.setAttribute('tabindex','-1');m.focus();m.scrollIntoView({block:'start'})});</script>
 <header class="top">
   <div class="wrap">
     <button class="brandmark" data-act="go" data-to="home" id="brand">
@@ -583,7 +590,7 @@ tbody tr.row:hover{background:var(--sunk)}
     <nav class="nav" id="nav"></nav>
   </div>
 </header>
-<main>
+<main id="main" tabindex="-1">
   <section class="view" id="v-home"></section>
   <section class="view" id="v-build"></section>
   <section class="view" id="v-track"><div class="wrap" style="padding-block:24px 40px" id="track-root"></div></section>
@@ -1718,7 +1725,7 @@ async function connect(){
 }
 
 /* ================= v3: APP SHELL, IDEA-TO-SITE, LOGO STUDIO, QUALITY SCORE, SHARING ================= */
-const APP = !!window.MDK_APP; // installable build (PWA) served from its own host, without the claude.ai runtime
+const APP = !!window.MDK_APP; // installable build (PWA) served from its own host, without the hosted runtime
 const isStandalone = () => { try { return matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; } catch { return false; } };
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const inFrame = (() => { try { return window.top !== window; } catch { return true; } })();

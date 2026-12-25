@@ -1,6 +1,6 @@
 'use strict';
 // «عبدو نيوز»: يعرض خلاصة اليوم من data/brief.json، والعناوين الآلية من data/headlines.json، والعاجل والإخفاء من data/admin.json،
-// وميزان الثقة وسجل الشفافية من data/ledger.json، والعاجل الآلي من data/breaking.json.
+// وميزان الثقة وسجل الشفافية من data/ledger.json، والعاجل الآلي من data/breaking.json، ومرصد المقارنات من data/marsad.json.
 (function(){
 const CFG=window.KHABAR_CONFIG||{};
 const $=s=>document.querySelector(s);
@@ -39,7 +39,15 @@ const T={
  auto_breaking:['رصد آلي','Auto-detected'],checked_by:['دقّقه المدقق المستقل','Independently fact-checked'],
  nums_ok:['الأرقام مطابقة لمصادرها','Figures match their sources'],nums_review:['رقم قيد المراجعة','Figure under review'],
  trust:['ميزان الثقة','Trust meter'],weather:['الطقس والمناخ','Weather'],climate:['مناخ العالم','World climate'],
- military:['القسم العسكري','Military'],wars:['الحروب الدائرة','Ongoing wars'],countries:['الأوضاع في الدول','Countries'],forecast:['التوقعات','Forecasts'],desks:['الأقسام','Desks']
+ military:['القسم العسكري','Military'],wars:['الحروب الدائرة','Ongoing wars'],countries:['الأوضاع في الدول','Countries'],forecast:['التوقعات','Forecasts'],desks:['الأقسام','Desks'],special:['تقارير خاصة','Special reports'],
+ marsad:['المرصد','Marsad'],marsad_t:['مرصد عبدو نيوز','Abdo News Marsad'],
+ marsad_intro:['أرقام اليوم بجوار الجلسة السابقة وقبل أسبوع وقبل شهر. كل قراءة بمصدرها، وما لا مصدر له يبقى فارغاً.','Today\'s figures beside the previous session, a week ago and a month ago. Every reading has its source; anything unsourced stays blank.'],
+ m_prev:['السابق','Previous'],m_yday:['أمس','Yesterday'],m_week:['قبل أسبوع','A week ago'],m_month:['قبل شهر','A month ago'],m_lastmonth:['الشهر الماضي','Last month'],
+ m_gap:['لم يُوثَّق','Not documented'],m_est:['تقدير','Estimate'],m_est_week:['تقدير للأسبوع القادم','Estimate for the coming week'],
+ m_tier_a:['الدرجة أ: توقع منشور لجهة معتمدة','Tier A: published forecast by a recognised body'],m_tier_b:['الدرجة ب: نطاق إحصائي من عبدو نيوز','Tier B: Abdo News statistical range'],m_tier_c:['الدرجة ج: لا تقدير','Tier C: no estimate'],
+ m_until:['حتى','until'],m_more:['التحليل والتقدير والمصادر','Analysis, estimate and sources'],m_all:['المرصد كاملاً','Full Marsad'],
+ m_read:['قراءة عبدو نيوز','Abdo News reading'],m_stale:['قراءة قديمة','Stale reading'],m_measure:['المقياس','Measure'],
+ m_record:['سجل صدق التقديرات','Estimate track record'],m_not_advice:['التقديرات اجتهاد حسابي معلن الأساس، وليست نصيحة استثمارية.','Estimates are transparent calculations, not investment advice.']
 };
 const t=k=>(T[k]||[k,k])[LANG==='en'?1:0];
 const ZC={qatar:'var(--dawn)',gulf:'var(--sea)',egypt:'var(--nile)',world:'var(--ink)'};
@@ -58,20 +66,34 @@ const nSources=n=>nCount(n,['مصدر موثّق واحد','مصدران موث�
 const fmtRange=(a,b)=>{const A=fmtDate(a).split(' '),B=fmtDate(b);return a.slice(0,7)===b.slice(0,7)?`${A[0]}–${B}`:a.slice(0,4)===b.slice(0,4)?`${A[0]} ${A[1]} – ${B}`:`${fmtDate(a)} – ${B}`};
 function fmtTime(isoDT){const p=dohaParts(new Date(isoDT));const h=+p.hour,m=p.minute;if(LANG==='en')return `${String(h).padStart(2,'0')}:${m} Doha time`;const h12=h%12||12;return `${h12}:${m} ${h<12?'صباحاً':'مساءً'} بتوقيت الدوحة`}
 
-let BRIEF=null,HEAD=null,ADMIN={breaking:null,hidden:[]},ARCH=null,LEDGER=null,AUTOB=null,CLIM=null;
+let BRIEF=null,HEAD=null,ADMIN={breaking:null,hidden:[],marsad_hidden:[]},ARCH=null,LEDGER=null,AUTOB=null,CLIM=null,MARSAD=null;
 let VIEW='today',QUERY='',FILTER={};
 const saved=()=>store.get('khabar-saved',{});
 
 /* ---------- data ---------- */
-const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}).then(j=>window.KH_SRC?window.KH_SRC.walk(j):j);
+// الرئيسية تكفيها نسخة الخلاصة بلا خريطة الطريق (data/brief-home.json، تُشتق من brief.json عند كل مزامنة)،
+// وبقية الصفحات والأدوات تحمّل الملف الكامل (fullBrief). إن تعذّرت المختصرة يُحمَّل الملف الكامل تلقائياً.
+// دمج المواعيد المكررة في خريطة الطريق: الدائرة نفسها والتاريخان نفساهما وتطابق ثلاثة أرباع كلمات النص الأقصر؛ يبقى الأطول نصاً وتُجمع مصادر الاثنين
+const RD_STOP=new Set('the and for with from into its will new after that this of to in on at by a an'.split(' '));
+const rdTok=r=>new Set(String(r.en||r.ar||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').split(/\s+/).filter(w=>w.length>2&&!RD_STOP.has(w)));
+function dedupRoad(list){if(!Array.isArray(list))return list;const out=[];
+  list.forEach(r=>{const tr=rdTok(r);const d=tr.size&&out.find(o=>o.zone===r.zone&&(o.date||'')===(r.date||'')&&(o.to||'')===(r.to||'')&&(o.from||'')===(r.from||'')&&(o.month||'')===(r.month||'')&&(()=>{const to=o._t;let n=0;tr.forEach(w=>{if(to.has(w))n++});return to.size&&n/Math.min(to.size,tr.size)>=.75})());
+    if(!d){out.push(Object.assign({},r,{_t:tr,src:[...(r.src||[])]}));return}
+    const keep=String(r.ar||'').length>String(d.ar||'').length;if(keep){['ar','en'].forEach(k=>{if(r[k])d[k]=r[k]});d._t=tr}
+    if(!d.scn&&r.scn)d.scn=r.scn;(r.src||[]).forEach(s=>{if(!d.src.includes(s))d.src.push(s)})});
+  out.forEach(o=>delete o._t);return out}
+const prepBrief=b=>{b.zones.forEach(z=>{z.all=z.all||z.items;z.items=z.all.filter(i=>i[LANG])});if(b.roadmap)b.roadmap=dedupRoad(b.roadmap);return b};
+async function fullBrief(){if(!BRIEF||!BRIEF.lite)return;try{BRIEF=prepBrief(await getJSON('data/brief.json'))}catch(e){}}
 async function load(briefId){
-  const bu=briefId?`data/archive/${briefId}.json`:'data/brief.json';
-  const [b,h,a,ar,lg,ab]=await Promise.all([getJSON(bu),getJSON('data/headlines.json').catch(()=>null),getJSON('data/admin.json').catch(()=>null),getJSON('data/archive/index.json').catch(()=>null),getJSON('data/ledger.json').catch(()=>null),getJSON('data/breaking.json').catch(()=>null)]);
+  const bu=briefId?`data/archive/${briefId}.json`:'data/brief.json',lite=!briefId&&VIEW==='today';
+  const cl=getJSON('data/climate.json').catch(()=>null);
+  const [b,h,a,ar,lg,ab,ms]=await Promise.all([lite?getJSON('data/brief-home.json').catch(()=>getJSON(bu)):getJSON(bu),getJSON('data/headlines.json').catch(()=>null),getJSON('data/admin.json').catch(()=>null),getJSON('data/archive/index.json').catch(()=>null),getJSON('data/ledger.json').catch(()=>null),getJSON('data/breaking.json').catch(()=>null),getJSON('data/marsad.json').catch(()=>null)]);
   // أخبار المناخ (كل خبر من جهتين مستقلتين) تُعرض مع كل خلاصة، ولا يتعطل شيء إن لم تتوفر
-  CLIM=await getJSON('data/climate.json').catch(()=>null);
+  CLIM=await cl;
   // الخلاصة الآلية تحمل عناوين كل لغة من مصادرها، فلا يظهر في كل لغة إلا ما نُشر بها
-  b.zones.forEach(z=>{z.all=z.all||z.items;z.items=z.all.filter(i=>i[LANG])});
-  BRIEF=b;HEAD=h;if(a)ADMIN=Object.assign({breaking:null,hidden:[]},a);ARCH=ar;LEDGER=lg;AUTOB=ab;
+  prepBrief(b);
+  BRIEF=b;HEAD=h;if(a)ADMIN=Object.assign({breaking:null,hidden:[],marsad_hidden:[]},a);ARCH=ar;LEDGER=lg;AUTOB=ab;MARSAD=ms;
 }
 
 /* ---------- header ---------- */
@@ -85,8 +107,12 @@ function header(){
   $('#theme-btn').setAttribute('aria-label',dark?t('theme_light'):t('theme_dark'));
   document.title=LANG==='en'?'Abdo News | Your daily brief from Doha to the world':'عبدو نيوز | خلاصة يومك من الدوحة إلى العالم';
   const tabs=$('#tabs');tabs.textContent='';
-  [['today'],...ZONES.map(z=>[z,ZC[z]]),['military','#8A3A2E'],['wars','#C4392F'],['countries','#1F3A93'],['forecast','#D9A21A'],['desks','#7A3FB0'],['weather'],['roadmap'],['ledger'],['saved'],['about']].forEach(([id,c])=>{
-    const a=el('a','tab');a.href=id==='weather'?'weather/':id==='forecast'?'forecast/':'#'+id;if(c){const i=el('i');i.style.background=c==='var(--ink)'?'var(--deep-ink)':c;a.append(i)}a.append(t(id));
+  // ترتيب الأقسام وإخفاؤها من شاشة «إدارة المحتوى» (admin.json: tabs_order وtabs_off)؛ «اليوم» يبقى ظاهراً دائماً
+  let NAV=[['today'],['marsad'],...ZONES.map(z=>[z,ZC[z]]),['military','#8A3A2E'],['wars','#C4392F'],['countries','#1F3A93'],['forecast','#D9A21A'],['desks','#7A3FB0'],['special','#0F6E8C'],['weather'],['roadmap'],['ledger'],['saved'],['about']];
+  {const ord=ADMIN.tabs_order||[],off=new Set(ADMIN.tabs_off||[]);const r=id=>{const i=ord.indexOf(id);return i<0?999:i};
+   if(ord.length)NAV=NAV.map((x,i)=>[x,i]).sort((a,b)=>r(a[0][0])-r(b[0][0])||a[1]-b[1]).map(x=>x[0]);NAV=NAV.filter(([id])=>id==='today'||!off.has(id))}
+  NAV.forEach(([id,c])=>{
+    const a=el('a','tab');a.href=id==='weather'?'weather/':id==='forecast'?'forecast/':id==='special'?'special/':'#'+id;if(c){const i=el('i');i.style.background=c==='var(--ink)'?'var(--deep-ink)':c;a.append(i)}a.append(t(id));
     if(id===VIEW||(id==='today'&&VIEW.startsWith('b-'))||(id==='wars'&&VIEW.startsWith('war-'))||(id==='countries'&&window.KC&&KC.has(VIEW))||(id==='desks'&&window.KD&&KD.has(VIEW)))a.setAttribute('aria-current','page');tabs.append(a)});
   if(window.KD)KD.a11y();
   const cur=tabs.querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'center'});
@@ -108,7 +134,7 @@ function header(){
 /* ---------- pieces ---------- */
 function srcLine(ids,label){
   const S=BRIEF.sources,box=el('div','src');box.append(el('span','lbl',(label||(ids.length>1?t('sources'):t('source')))+':'));
-  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`${s[LANG]||s.ar} · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});
+  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`\u2068${s[LANG]||s.ar}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});
   return box;
 }
 function hl(node,text){
@@ -125,13 +151,13 @@ const ICON={
  stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',
  copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
 };
-function shareText(it){const S=BRIEF.sources;return `${it[LANG]}\n\n${t('sources')}: ${it.src.map(id=>`${S[id][LANG]} (${fmtDate(S[id].date)}) ${S[id].url}`).join('\n')}\n\n${t('brand')}: ${(CFG.SITE||location.href.split('#')[0])+'s/'+BRIEF.id+'-'+it.id+'.html'}`}
+function shareText(it){const S=BRIEF.sources;return `${it.h&&it.h[LANG]?it.h[LANG]+'\n\n':''}${it[LANG]}\n\n${t('sources')}: ${it.src.map(id=>`${S[id][LANG]} (${fmtDate(S[id].date)}) ${S[id].url}`).join('\n')}\n\n${t('brand')}: ${(CFG.SITE||location.href.split('#')[0])+'s/'+BRIEF.id+'-'+it.id+'.html'}`}
 function toast(m){const n=$('#toast');n.textContent=m;n.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>n.hidden=true,2200)}
 function copyText(s){const done=()=>toast(t('copied'));try{navigator.clipboard.writeText(s).then(done,()=>fallback(s,done))}catch(e){fallback(s,done)}}
 function fallback(s,done){const ta=el('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()}
 function itemCard(it,zone){
   const li=el('li','item');li.style.setProperty('--zc',ZC[zone]);li.dataset.zone=zone;li.id='i-'+it.id;
-  li.append(el('span','cat',it.cat[LANG]));const p=el('p');hl(p,it[LANG]);li.append(p);
+  li.append(el('span','cat',it.cat[LANG]));if(it.h&&it.h[LANG]){const h3=el('h3','it-h');hl(h3,it.h[LANG]);li.append(h3)}const p=el('p');hl(p,it[LANG]);li.append(p);
   const tr=trust(it);if(tr)li.append(tr);
   const f=el('div','item-foot');f.append(srcLine(it.src));
   const acts=el('div','acts'),sv=saved(),isS=!!sv[it.id];
@@ -140,7 +166,7 @@ function itemCard(it,zone){
   const bw=el('a','act');bw.innerHTML=ICON.wa;bw.append(el('span',null,t('share')));bw.href='https://wa.me/?text='+encodeURIComponent(shareText(it));bw.target='_blank';bw.rel='noopener';
   const bc=el('button','act');bc.type='button';bc.innerHTML=ICON.copy;bc.setAttribute('aria-label',t('copy'));bc.onclick=()=>copyText(shareText(it));
   acts.append(bs,bw,bc);
-  if(window.KD)acts.append(KD.shareBtn({text:it[LANG],tag:it.cat[LANG],link:(CFG.SITE||location.href.split('#')[0])+'s/'+BRIEF.id+'-'+it.id+'.html',sources:it.src.map(id=>({name:BRIEF.sources[id][LANG],date:BRIEF.sources[id].date,url:BRIEF.sources[id].url}))}),KD.reportBtn(it.id,it[LANG]));
+  if(window.KD)acts.append(KD.shareBtn({text:(it.h&&it.h[LANG]?it.h[LANG]+'. ':'')+it[LANG],tag:it.cat[LANG],link:(CFG.SITE||location.href.split('#')[0])+'s/'+BRIEF.id+'-'+it.id+'.html',sources:it.src.map(id=>({name:BRIEF.sources[id][LANG],date:BRIEF.sources[id].date,url:BRIEF.sources[id].url}))}),KD.reportBtn(it.id,it[LANG]));
   f.append(acts);li.append(f);return li;
 }
 function outletsLabel(n){if(LANG==='en')return n===1?'1 outlet':`${n} independent outlets`;return n===1?'جهة واحدة':n===2?'جهتان مستقلتان':`${n} جهات مستقلة`}
@@ -167,14 +193,14 @@ function latest(zone){
   const list=HEAD&&HEAD[zone]&&HEAD[zone][LANG];if(!list||!list.length)return null;
   const w=el('div','latest');w.append(el('h3',null,t('latest')));
   const ul=el('ul');list.slice(0,8).forEach(h=>{const li=el('li'),a=el('a',null,h.title);a.href=h.link;a.target='_blank';a.rel='noopener';li.append(a);
-    const s=el('div','src');s.append(el('span','lbl',t('source')+':'),el('span',null,`${h.source} · ${fmtDate(h.date)}`));li.append(s);ul.append(li)});
+    const s=el('div','src');s.append(el('span','lbl',t('source')+':'),el('span',null,`\u2068${h.source}\u2069 · ${fmtDate(h.date)}`));li.append(s);ul.append(li)});
   w.append(ul);if(HEAD.updated)w.append(el('p','basis',`${t('updated')}: ${fmtDate(HEAD.updated.slice(0,10))}، ${fmtTime(HEAD.updated)}`.replace('، ',LANG==='en'?', ':'، ')));return w;
 }
 function zoneSection(z,full){
   const hidden=new Set(ADMIN.hidden||[]);
   let items=z.items.filter(i=>!hidden.has(i.id));
   const f=FILTER[z.id];if(full&&f)items=items.filter(i=>i.cat[LANG]===f);
-  if(QUERY)items=items.filter(i=>i[LANG].toLowerCase().includes(QUERY.toLowerCase())||i.cat[LANG].toLowerCase().includes(QUERY.toLowerCase()));
+  if(QUERY)items=items.filter(i=>(i[LANG]+' '+(i.h&&i.h[LANG]||'')).toLowerCase().includes(QUERY.toLowerCase())||i.cat[LANG].toLowerCase().includes(QUERY.toLowerCase()));
   if(QUERY&&!items.length)return null;
   const sec=el('section','zone');sec.id=z.id;
   const h=el('div','zone-head'),dot=el('span','dot');dot.style.background=ZC[z.id];
@@ -214,6 +240,88 @@ function markets(){
     const chg=LANG==='en'&&m.chg_en?m.chg_en:m.chg;const e=el('em',m.dir);if(chg){const bd=el('bdi',null,chg);if(/[0-9]/.test(chg))bd.dir='ltr';e.append(bd,' · ')}e.append(m.note[LANG]);d.append(e,srcLine(m.src));g.append(d)});
   w.append(g);return w;
 }
+
+/* ---------- مرصد خبر ---------- */
+const numFmt=(v,dec)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+const mItems=()=>MARSAD?MARSAD.indicators.filter(i=>!(ADMIN.marsad_hidden||[]).includes(i.id)):[];
+function mSrc(ids,label){const S=MARSAD.sources,box=el('div','src');box.append(el('span','lbl',(label||(ids.length>1?t('sources'):t('source')))+':'));
+  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`\u2068${s[LANG]||s.ar}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});return box}
+function mLabel(i,k){if(k==='prev'){if(!i.prev)return t('m_prev');const d=(Date.parse(i.now.d)-Date.parse(i.prev.d))/864e5;return d===1?t('m_yday'):t('m_prev')}
+  if(k==='month')return i.cadence==='monthly'?t('m_lastmonth'):t('m_month');return t('m_week')}
+function ruler(i){
+  const pts=[['now',t('today')],['prev',mLabel(i,'prev')],['week',t('m_week')],['month',mLabel(i,'month')]].filter(([k])=>i[k]).map(([k,l])=>({k,l,v:i[k].v}));
+  if(pts.length<2)return null;
+  const vs=pts.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),pad=(mx-mn)*.1||Math.abs(mx)*.01||1,lo=mn-pad,hi=mx+pad;
+  const W=320,L=8,R=W-8,rtl=LANG!=='en',x=v=>{const f=(v-lo)/(hi-lo);return rtl?R-f*(R-L):L+f*(R-L)};
+  const order=pts.slice().sort((a,b)=>x(a.v)-x(b.v)),row=new Map(),lastX=[-1e9,-1e9];
+  order.forEach(p=>{const px=x(p.v);let r=p.k==='now'?(px-lastX[0]>=46?0:px-lastX[1]>=46?1:0):(px-lastX[0]>=46?0:px-lastX[1]>=46?1:-1);if(r>=0){row.set(p,r);lastX[r]=px}});
+  let h=`<line x1="${L}" y1="34" x2="${R}" y2="34" stroke="var(--line)" stroke-width="2"/>`;
+  h+=`<text x="${rtl?R:L}" y="64" text-anchor="${rtl?'end':'start'}" class="end">${numFmt(mn,i.dec)}</text><text x="${rtl?L:R}" y="64" text-anchor="${rtl?'start':'end'}" class="end">${numFmt(mx,i.dec)}</text>`;
+  pts.slice().reverse().forEach(p=>{const cx=x(p.v).toFixed(1),main=p.k==='now';
+    h+=`<circle cx="${cx}" cy="34" r="${main?6.5:4}" fill="${main?'var(--dawn)':'var(--mute)'}"${main?' stroke="var(--surface)" stroke-width="2"':''}/>`;
+    if(row.has(p)){const y=row.get(p)?52:20;h+=`<text x="${cx}" y="${y}" text-anchor="middle"${main?' class="now"':''}>${p.l}</text>`}});
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${W} 70`);svg.setAttribute('class','ruler');svg.setAttribute('role','img');
+  svg.setAttribute('aria-label',pts.map(p=>`${p.l} ${numFmt(p.v,i.dec)}`).join('، '));svg.innerHTML=h;return svg;
+}
+function mDelta(i,k){
+  const p=i[k],d=el('div','md'+(p?'':' gap'));d.append(el('small',null,mLabel(i,k)));
+  if(!p){d.append(el('span','v',t('m_gap')));return d}
+  const b=el('bdi','v num',numFmt(p.v,i.dec));d.append(b);
+  const dir=p.pct>0?'up':p.pct<0?'down':'flat',pc=el('bdi','p num '+dir,(p.pct>0?'+':p.pct<0?'−':'±')+numFmt(Math.abs(p.pct),2)+'%');d.append(pc);
+  d.append(el('span','dt',fmtDate(p.d)));d.title=`${t('source')}: ${p.src.map(s=>MARSAD.sources[s]?MARSAD.sources[s][LANG]:s).join('، ')}`;return d;
+}
+function mEst(i){
+  const e=i.est,b=el('div','m-est '+e.tier);const k=el('div','k');k.append(el('span','tag',t('m_est')),t(e.tier==='a'?'m_tier_a':e.tier==='b'?'m_tier_b':'m_tier_c'));b.append(k);
+  if(e.tier==='c'){b.append(el('p',null,e.reason[LANG]));return b}
+  const r=el('p','rng');r.append(el('bdi','num',numFmt(e.lo,i.dec)),` ${L('إلى','to')} `,el('bdi','num',numFmt(e.hi,i.dec)),` ${i.unit[LANG]} · ${t('m_until')} ${fmtDate(e.until)}`);b.append(r,el('p','basis',e.basis[LANG]));
+  if(e.src)b.append(mSrc(e.src));return b;
+}
+function mCard(i,full){
+  const c=el('article','m-card');c.style.setProperty('--zc',ZC[i.zone]);c.id='m-'+i.id;
+  const hd=el('div','m-head');hd.append(el('span','m-name',i[LANG]),el('span','m-zone',t(i.zone)));c.append(hd);
+  const v=el('div','m-now');v.append(el('bdi','num',numFmt(i.now.v,i.dec)),el('span','unit',i.unit[LANG]));c.append(v);
+  const meta=el('p','m-meta');meta.append(`${i.measure[LANG]} · ${fmtDate(i.now.d)}`);if(i.stale)meta.append(el('span','stale',t('m_stale')));c.append(meta);
+  const rl=ruler(i);if(rl)c.append(rl);
+  const ds=el('div','m-deltas');(i.cadence==='monthly'?['month']:['prev','week','month']).forEach(k=>ds.append(mDelta(i,k)));c.append(ds);
+  const body=[];
+  if(i.note){const n=el('div','m-note');n.append(el('b',null,t('m_read')),el('p',null,i.note[LANG]),mSrc(i.note.src,t('basis')));body.push(n)}
+  body.push(mEst(i));
+  const ids=[...new Set(['now','prev','week','month'].filter(k=>i[k]).flatMap(k=>i[k].src))];body.push(mSrc(ids,t('sources')));
+  if(full){body.forEach(b=>c.append(b))}
+  else{const det=el('details','m-more');det.append(el('summary',null,t('m_more')));body.forEach(b=>det.append(b));c.append(det)}
+  return c;
+}
+function marsadHome(){
+  // الرئيسية تعرض «أرقام اليوم» فقط: المؤشر الذي لم تتجدد قراءته يبقى في صفحة المرصد بعلامة «قراءة قديمة» ولا يظهر هنا
+  const it=mItems().filter(i=>!i.stale);if(!it.length)return null;
+  const w=el('section','zone marsad');w.id='marsad-home';
+  const h=el('div','zone-head');h.append(el('h2',null,t('marsad_t')));const a=el('a','count',t('m_all')+' ←');a.href='#marsad';if(LANG==='en')a.textContent=t('m_all')+' →';h.append(a);w.append(h);
+  w.append(el('p','mute m-intro',t('marsad_intro')));
+  const g=el('div','m-grid');it.forEach(i=>g.append(mCard(i,false)));w.append(g);return w;
+}
+function viewMarsad(){
+  const h=el('div','ed-head');h.append(el('span','eyebrow',L('مقارنات اليوم','Today\'s comparisons')),el('h1',null,t('marsad_t')),el('p','mute',t('marsad_intro')));
+  if(MARSAD)h.append(el('p','basis',`${t('updated')}: ${fmtDate(MARSAD.updated.slice(0,10))}، ${fmtTime(MARSAD.updated)}`.replace('، ',LANG==='en'?', ':'، ')));main.append(h);
+  const it=mItems();if(!it.length){main.append(el('p','empty',L('لم يُنشر المرصد بعد.','The Marsad has not been published yet.')));return}
+  {const st=it.filter(i=>i.stale).length;if(st)main.append(el('p','auto-note',st===it.length?L('لم تتجدد قراءات المرصد بعد آخر توثيق؛ تظهر كل قراءة بتاريخها وعلامة «قراءة قديمة» حتى تُضاف قراءات موثّقة جديدة.','The Marsad readings have not been refreshed since they were last documented; each shows its date and a “Stale reading” mark until new documented readings are added.'):L(`${countAr(st,['مؤشر واحد','مؤشران','مؤشرات','مؤشراً','مؤشر'])} ${st===1?'لم تتجدد قراءته بعد آخر توثيق، ويظهر بتاريخه':st===2?'لم تتجدد قراءتهما بعد آخر توثيق، ويظهران بتاريخيهما':'لم تتجدد قراءاتها بعد آخر توثيق، وتظهر بتواريخها'} وعلامة «قراءة قديمة».`,`${st} indicator${st===1?' has':'s have'} not been refreshed and show${st===1?'s':''} the date with a “Stale reading” mark.`)))}
+  ZONES.forEach(z=>{const zi=it.filter(i=>i.zone===z);if(!zi.length)return;const sec=el('section','zone');const hd=el('div','zone-head'),dot=el('span','dot');dot.style.background=ZC[z];
+    hd.append(dot,el('h2',null,t(z)));sec.append(hd);const g=el('div','m-grid full');zi.forEach(i=>g.append(mCard(i,true)));sec.append(g);main.append(sec)});
+  const m=el('section','zone');const mh=el('div','zone-head');mh.append(el('h2',null,L('كيف نحسب','How we calculate')));m.append(mh);
+  const ol=el('ol','pipeline');[
+   [L('القراءة الموثّقة','Documented reading'),L('كل رقم يُسجَّل مع اسم مصدره وتاريخ نشره ورابطه الأصلي. الخانة التي لا قراءة موثّقة لها تبقى «لم يُوثَّق».','Every figure is recorded with its outlet, publication date and original link. A slot with no documented reading stays "Not documented".')],
+   [L('المقارنة','Comparison'),L('السابق هو آخر جلسة قبل اليوم، و«قبل أسبوع» أقرب قراءة إلى 7 أيام (بين 4 و10)، و«قبل شهر» أقرب قراءة إلى 30 يوماً (بين 24 و38).','Previous is the last session before today; "a week ago" is the reading closest to 7 days (4 to 10); "a month ago" is closest to 30 days (24 to 38).')],
+   [L('المسطرة','The ruler'),L('تضع النقاط الأربع على مقياس واحد بين أدنى قيمة وأعلاها، فترى أين يقف رقم اليوم.','Places the four points on one scale between the lowest and highest value, so you can see where today stands.')],
+   [L('التقدير','Estimate'),L('نطاق لا رقم واحد. الدرجة ب: متوسط الحركة اليومية المطلقة في آخر 20 جلسة × جذر 5 جلسات حول آخر قيمة، ولا يُحسب قبل 15 جلسة موثّقة.','A range, never a single number. Tier B: average absolute daily move over the last 20 sessions × √5 sessions around the latest value, and only after 15 documented sessions.')],
+   [L('المحاسبة','Accountability'),L('يُحفظ كل تقدير، وعند انقضاء مدته يُقارن بأول قراءة موثّقة بعدها، وتظهر النتيجة هنا.','Every estimate is stored; when its period ends it is compared with the first documented reading after it, and the result appears here.')]
+  ].forEach(([a,b])=>{const li=el('li');li.append(el('b',null,a),el('p',null,b));ol.append(li)});m.append(ol);
+  const R=MARSAD.record||{};const rh=el('h3',null,t('m_record'));m.append(rh);
+  m.append(el('p','mute',R.scored?L(`أصاب ${R.hits} من ${R.scored} تقديراً انقضت مدته نطاقه المعلن.`,`${R.hits} of ${R.scored} matured estimates landed inside their stated range.`):L('لم تنقضِ مدة أي تقدير بعد. أول محاسبة تظهر هنا بعد أسبوع من أول تقدير.','No estimate has matured yet. The first result appears here a week after the first estimate.')));
+  if((R.items||[]).length){const ul=el('ul','drops');R.items.forEach(f=>{const i=MARSAD.indicators.find(x=>x.id===f.id);if(!i)return;const li=el('li');
+    li.append(el('span','stage',f.result?(f.result.hit?L('أصاب','Hit'):L('أخطأ','Missed')):L('قيد الانتظار','Pending')));
+    li.append(el('p',null,`${i[LANG]}: ${numFmt(f.lo,i.dec)} ${L('إلى','to')} ${numFmt(f.hi,i.dec)} · ${L('صدر','issued')} ${fmtDate(f.made)} · ${t('m_until')} ${fmtDate(f.until)}`));
+    if(f.result)li.append(el('small',null,`${L('القراءة الفعلية','Actual')}: ${numFmt(f.result.v,i.dec)} (${fmtDate(f.result.d)})`));ul.append(li)});m.append(ul)}
+  m.append(el('p','basis',t('m_not_advice')));main.append(m);
+}
 function searchBox(){
   const s=el('label','search');s.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   const i=el('input');i.type='search';i.id='q';i.placeholder=t('search');i.setAttribute('aria-label',t('search'));i.value=QUERY;
@@ -237,16 +345,20 @@ const KIND={attack:['هجوم أو اشتباك','Attack or clash'],deploy:['ا�
 let MIL=null,WARS=null,MAP=null;
 const follows=()=>store.get('khabar-follow',{});
 const warKey=w=>w&&w.timeline&&w.timeline[0]?w.timeline[0].date+'|'+(w.timeline[0].ar||'').slice(0,60):'';
+// الرئيسية تكفيها نسخة مختصرة من ملفات الحروب (data/wars-home.json، تُشتق من wars.json عند كل مزامنة)،
+// وبقية الصفحات تحمّل الملف الكامل. إن تعذّرت المختصرة يُحمَّل الملف الكامل تلقائياً.
 async function loadMil(){
-  if(MIL&&WARS)return;
-  const [m,w]=await Promise.all([getJSON('data/military.json').catch(()=>null),getJSON('data/wars.json').catch(()=>null)]);
-  MIL=m;WARS=w;
+  const full=VIEW!=='today'&&!VIEW.startsWith('b-');
+  if(MIL&&WARS&&(!WARS.lite||!full))return;
+  const [m,w]=await Promise.all([MIL?MIL:getJSON('data/military.json').catch(()=>null),
+    (full?Promise.reject():getJSON('data/wars-home.json')).catch(()=>getJSON('data/wars.json')).catch(()=>null)]);
+  MIL=m;if(w||!WARS)WARS=w;
 }
 const lvl=l=>{const x=LVL[l]||LVL.calm;return {t:LANG==='en'?x[1]:x[0],c:x[2]}};
 function lvlPill(w){const x=lvl(w.level),s=el('span','lvl');s.style.setProperty('--lc',x.c);s.append(el('i'),x.t);s.title=L(`${w.incidents_3d||0} حادثة موثّقة في آخر 3 أيام`,`${w.incidents_3d||0} documented incidents in the last 3 days`);return s}
 function msrc(S,ids,label){
   const box=el('div','src');box.append(el('span','lbl',(label||(ids.length>1?t('sources'):t('source')))+':'));
-  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`${s[LANG]||s.ar} · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});return box}
+  ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`\u2068${s[LANG]||s.ar}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});return box}
 const nOutlets=n=>nCount(n,['جهة مستقلة واحدة','جهتين مستقلتين','جهات مستقلة','جهة مستقلة','جهة مستقلة'],['independent outlet','independent outlets']);
 function verified(n){const b=el('span','verif'+(n>=3?' strong':''));b.append(el('i'),L(`مؤكد من ${nOutlets(n)}`,`Confirmed by ${nOutlets(n)}`));return b}
 function milCard(it,S,color){
@@ -383,7 +495,7 @@ function climateBlock(){
   if(!list.length){w.append(el('p','empty',L('لا يوجد الآن خبر مناخي مؤكد من جهتين مستقلتين.','No climate story is confirmed by two independent outlets right now.')));return w}
   const ul=el('ul','items');list.forEach(x=>{const li=el('li','item');li.style.setProperty('--zc','var(--sea)');
     li.append(el('span','cat',x.outlets===2?L('مؤكد من جهتين مستقلتين','Confirmed by two independent outlets'):L(`مؤكد من ${x.outlets} جهات مستقلة`,`Confirmed by ${x.outlets} independent outlets`)),el('p',null,x.title));
-    const box=el('div','src');box.append(el('span','lbl',t('sources')+':'));x.sources.forEach(s=>{const a=el('a',null,`${s.name} · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});
+    const box=el('div','src');box.append(el('span','lbl',t('sources')+':'));x.sources.forEach(s=>{const a=el('a',null,`\u2068${s.name}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});
     if(x.data){const a=el('a',null,`GDACS · ${x.data.date?fmtDate(x.data.date):''}`);a.href=x.data.url;a.target='_blank';a.rel='noopener';box.append(a)}
     li.append(box);ul.append(li)});
   w.append(ul);return w;
@@ -400,6 +512,7 @@ function viewToday(){
   const th=el('div','thread');th.append(el('b',null,t('thread')),el('p',null,BRIEF.thread[LANG]),srcLine(BRIEF.thread.src,t('basis')));main.append(th);
   {const fa=followAlert();if(fa)main.insertBefore(fa,main.firstChild)}
   if(window.KD&&!QUERY)KD.home().forEach(b=>main.append(b));
+  if(!VIEW.startsWith('b-')&&!QUERY){const mh=marsadHome();if(mh)main.append(mh)}
   main.append(markets());{const mt=milTeaser();if(mt)main.append(mt)}if(window.KC&&!QUERY)KC.home().forEach(b=>main.append(b));{const cb=climateBlock();if(cb)main.append(cb)}main.append(searchBox());
   listHost=el('div');listHost.style.cssText='display:grid;gap:28px';main.append(listHost);renderList();
   main.append(allSources());
@@ -411,23 +524,27 @@ function viewRoadmap(){
   const dp=dohaParts(new Date()),today=`${dp.year}-${dp.month}-${dp.day}`;
   // المواعيد بشهر دون يوم تختفي أيضاً بعد انقضاء شهرها
   const month=today.slice(0,7),key=r=>r.date||(r.month?r.month+'-99':'9999');
-  const all=[...BRIEF.roadmap].filter(r=>r.date?r.date>=today:(!r.month||r.month>=month)).sort((a,b)=>key(a).localeCompare(key(b)));
+  // الفترة تُكتب بصيغتين في البيانات: from حتى date، أو date حتى to؛ نوحّدهما فيبقى الحدث الجاري ظاهراً حتى نهايته
+  const rs=r=>r.from||(r.to&&r.to!==r.date?r.date:null),re=r=>r.to||r.date;
+  // الترتيب بتاريخ البدء الفعلي: ما بدأ ولم ينتهِ يُعرض اليوم وفي أول القائمة، ثم بقية المواعيد بتاريخ بدئها
+  const ek=r=>{if(!r.date)return key(r);const a=rs(r);return a?(a<today?today:a):r.date},og=r=>{const a=r.date&&rs(r);return a&&a<=today?0:1};
+  const all=[...BRIEF.roadmap].filter(r=>r.date?re(r)>=today:(!r.month||r.month>=month)).sort((a,b)=>ek(a).localeCompare(ek(b))||og(a)-og(b)||re(a)?.localeCompare(re(b)||'')||0);
   if(!all.length){main.append(el('p','empty',L('لا مواعيد قادمة مسجّلة الآن، وتُحدَّث مع الخلاصة التالية.','No upcoming dates are listed right now; they are refreshed with the next brief.')));return}
   // تصفية حسب الدائرة، مع عدد المواعيد في كل دائرة
   const zf=FILTER.road||null,ch=el('div','chips road-filter');ch.setAttribute('role','group');ch.setAttribute('aria-label',L('تصفية حسب الدائرة','Filter by circle'));
   [null,...ZONES].forEach(z=>{const n=z?all.filter(r=>r.zone===z).length:all.length;if(z&&!n)return;const b=el('button','chip',`${z?t(z):t('all')} (${n})`);b.type='button';b.setAttribute('aria-pressed',String(zf===z));b.onclick=()=>{FILTER.road=z;render()};ch.append(b)});
   main.append(ch);
   const items=zf?all.filter(r=>r.zone===zf):all;
-  const card=r=>{const li=el('li'),w=el('div','when');if(r.date===today||(r.from&&r.from<=today&&r.date>=today))li.classList.add('is-today');
-    if(r.date){w.append(r.from?fmtRange(r.from,r.date):fmtDate(r.date));const d=new Date(r.date+'T00:00:00Z');w.append(el('small',null,r.from?'':DAYS[LANG][d.getUTCDay()]))}
+  const card=r=>{const li=el('li'),w=el('div','when'),a=r.date?rs(r):null,z=r.date?re(r):null;if(r.date===today||(a&&a<=today&&z>=today))li.classList.add('is-today');
+    if(r.date){w.append(a?fmtRange(a,z):fmtDate(z));const d=new Date(z+'T00:00:00Z');w.append(el('small',null,a?'':DAYS[LANG][d.getUTCDay()]))}
     else{w.append(r.month?fmtDate(r.month):'—');w.append(el('small',null,t('tbd')))}
-    if(li.classList.contains('is-today'))w.append(el('span','today-chip',r.from&&r.date!==today?L('جارٍ الآن','Ongoing'):L('اليوم','Today')));
+    if(li.classList.contains('is-today'))w.append(el('span','today-chip',a&&a<today?L('جارٍ الآن','Ongoing'):L('اليوم','Today')));
     const what=el('div','what'),zc=el('span','zchip',t(r.zone));zc.style.background=ZC[r.zone];zc.dataset.zone=r.zone;if(r.zone==='world')zc.style.color='var(--bg)';
     what.append(zc,el('p',null,r[LANG]),srcLine(r.src));
     if(r.scn){const s=el('p','scn');s.append(el('b',null,t('scenario')+' ('+t('outlook_tag')+'): '),r.scn[LANG]);what.append(s)}
     li.append(w,what);return li};
   // المواعيد مجمّعة حسب الشهر، وما لم يُعلن موعده في آخر القائمة
-  const groups=[];items.forEach(r=>{const g=(r.date||r.month||'').slice(0,7)||'tbd';let last=groups[groups.length-1];if(!last||last.g!==g)groups.push(last={g,list:[]});last.list.push(r)});
+  const groups=[];items.forEach(r=>{const g=(r.date?ek(r):r.month||'').slice(0,7)||'tbd';let last=groups[groups.length-1];if(!last||last.g!==g)groups.push(last={g,list:[]});last.list.push(r)});
   groups.forEach(({g,list})=>{const hd=el('h2','road-month');hd.append(g==='tbd'?t('tbd'):fmtDate(g),el('span','count',nDates(list.length)));
     const ol=el('ol','road');list.forEach(r=>ol.append(card(r)));main.append(hd,ol)});
 }
@@ -499,6 +616,7 @@ function render(){
   else if(VIEW==='roadmap')viewRoadmap();
   else if(VIEW==='saved')viewSaved();
   else if(VIEW==='ledger')viewLedger();
+  else if(VIEW==='marsad')viewMarsad();
   else if(VIEW==='about')viewAbout();
   else if(VIEW==='military')viewMilitary();
   else if(VIEW==='wars')viewWars();
@@ -508,15 +626,19 @@ function render(){
   else viewToday();
   if(render.keep)scrollTo(0,y);render.keep=true;
 }
+const domReady=()=>document.readyState==='loading'?new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true})):Promise.resolve();
 async function route(){
   const h=location.hash.slice(1)||'today';const prev=VIEW;VIEW=h;if(h!==prev)QUERY='';
-  try{
+  // الخلاصة والقسم العسكري والأقسام والدول ملفات مستقلة، فتُطلب معاً لا واحداً بعد الآخر
+  await Promise.all([(async()=>{try{
     if(h.startsWith('b-')){await load(h.slice(2))}
     else if(!BRIEF||(prev.startsWith('b-'))){await load()}
-  }catch(e){console.error(e);BRIEF=null}
-  try{await loadMil()}catch(e){}
-  try{if(window.KD)await KD.load()}catch(e){}
-  try{if(window.KC)await KC.load()}catch(e){}
+    if(h!=='today')await fullBrief();
+  }catch(e){console.error(e);BRIEF=null}})(),
+  loadMil().catch(()=>{}),
+  // ملفا الأقسام والدول (desks.js وcountries.js) يُنفَّذان بعد app.js، فيُنتظر اكتمال تحميل الصفحة قبل طلب بياناتهما
+  domReady().then(()=>window.KD&&KD.load()).catch(()=>{}),
+  domReady().then(()=>window.KC&&KC.load()).catch(()=>{})]);
   render.keep=false;render();if(prev!==VIEW)scrollTo(0,0);
   if(window.KD){KD.hit(VIEW);KD.ld()}
 }

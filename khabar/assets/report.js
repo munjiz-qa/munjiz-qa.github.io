@@ -28,7 +28,7 @@ function fmtDate(iso){if(!iso)return '';const [y,m,d]=String(iso).slice(0,10).sp
 function fmtStamp(d){const p=doha(d),h=+p.hour;return L(`${fmtDate(dohaDay(d))}، ${h%12||12}:${p.minute} ${h<12?'صباحاً':'مساءً'} بتوقيت الدوحة`,`${fmtDate(dohaDay(d))}, ${p.hour}:${p.minute} Doha time`)}
 const brand=()=>{const lg=RL||(isEN()?'en':'ar'),B=CFG.BRAND;if(B&&B[lg])return B[lg]; // يمكن ضبط الاسم في config.js: BRAND:{ar:'…',en:'…'}
   const b=document.querySelector('.brand-word'),t=clean(b&&b.textContent);if(lg==='en'&&/[\u0600-\u06FF]/.test(t))return ({'خبر':'Khabar','عبدو نيوز':'Abdo News'})[t]||t;return t||L('خبر','Khabar')};
-const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()}).then(j=>window.KH_SRC?window.KH_SRC.walk(j):j);
 const countAr=(n,[one,two,few,many,hundred])=>n===1?one:n===2?two:(n%100>=3&&n%100<=10)?`${n} ${few}`:(n%100>=11)?`${n} ${many}`:`${n} ${hundred}`;
 const nN=(n,ar,en)=>L(countAr(n,ar),`${n} ${n===1?en[0]:en[1]}`);
 const nStories=n=>nN(n,['خبر واحد','خبران','أخبار','خبراً','خبر'],['story','stories']);
@@ -120,7 +120,7 @@ register({id:'brief',label:{ar:'الخلاصة والأرشيف: الدول وا
     const many=list.length>1,sections=[],dup=new Set();
     for(const b of list){const tag=many?` · ${L(EDN[b.edition]?EDN[b.edition][0]:'',EDN[b.edition]?EDN[b.edition][1]:'')} ${fmtDate(b.date)}`:'';
       for(const z of b.zones||[]){if(!zs.includes(z.id))continue;const s={title:(z.name&&(z.name[lg]||z.name.ar))+tag,items:[],tables:[]};
-        if(as.includes('news'))(z.items||[]).forEach(it=>{const tx=it[lg]||(lg==='en'?'':it.ar);if(!tx||dup.has(tx))return;dup.add(tx);const sr=res(it.src);s.items.push({kind:'news',cat:it.cat&&(it.cat[lg]||it.cat.ar)||'',text:tx,sources:sr,outlets:outlets(sr)})});
+        if(as.includes('news'))(z.items||[]).forEach(it=>{const tx0=it[lg]||(lg==='en'?'':it.ar),hh=it.h&&(it.h[lg]||(lg==='en'?'':it.h.ar)),tx=tx0&&hh?hh+'. '+tx0:tx0;if(!tx||dup.has(tx))return;dup.add(tx);const sr=res(it.src);s.items.push({kind:'news',cat:it.cat&&(it.cat[lg]||it.cat.ar)||'',text:tx,sources:sr,outlets:outlets(sr)})});
         if(as.includes('analysis')&&z.analysis&&z.analysis[lg]){const sr=res(z.analysis.src);s.items.push({kind:'analysis',cat:L('تحليل (رأي تحريري)','Analysis (editorial view)'),text:z.analysis[lg],sources:sr,outlets:outlets(sr)})}
         if(as.includes('technical')&&z.technical&&z.technical[lg]){const sr=res(z.technical.src);s.items.push({kind:'analysis',cat:L('قراءة فنية مبسّطة','Simple technical read'),text:z.technical[lg],sources:sr,outlets:outlets(sr)})}
         if(as.includes('outlook'))[].concat(z.outlook||[]).forEach(x=>{if(!x||!x[lg])return;const sr=res(x.src);s.items.push({kind:'outlook',cat:L('استقراء (توقّع وليس خبراً)','Outlook (forecast, not news)'),text:x[lg],sources:sr,outlets:outlets(sr)})});
@@ -130,7 +130,7 @@ register({id:'brief',label:{ar:'الخلاصة والأرشيف: الدول وا
         const srcs=[...new Map(b.markets.flatMap(m=>res(m.src)).map(x=>[x.url,x])).values()];
         sections.push({title:L('أرقام اليوم','Today\'s numbers')+tag,items:[],tables:[{caption:L('أرقام اليوم','Today\'s numbers')+tag,head:[L('المؤشر','Indicator'),L('القيمة','Value'),L('الوحدة','Unit'),L('التغير','Change'),L('ملاحظة','Note'),L('المصدر','Source')],rows,sources:srcs,numeric:[1]}]})}
     }
-    if(as.includes('roadmap')){const b=list[list.length-1],today=dohaDay(new Date());const r=(b.roadmap||[]).filter(x=>zs.includes(x.zone)&&(!x.date||x.date>=today)&&x[lg]);
+    if(as.includes('roadmap')){const b=list[list.length-1],today=dohaDay(new Date());const r=(typeof dedupRoad==='function'?dedupRoad(b.roadmap||[]):(b.roadmap||[])).filter(x=>zs.includes(x.zone)&&(!x.date||(x.to||x.date)>=today)&&x[lg]);
       if(r.length)sections.push({title:L('خريطة الطريق: المواعيد القادمة','Roadmap: upcoming dates'),items:r.map(x=>{const sr=res(x.src);return {kind:'date',cat:(x.date?fmtDate(x.date):(x.month?fmtDate(x.month):L('موعد لم يُحدَّد','Date to be set')))+' · '+((ZONES.find(z=>z[0]===x.zone)||[])[lg==='en'?2:1]||''),text:x[lg],sources:sr,outlets:outlets(sr)}}),tables:[]})}
     const zl=zs.map(z=>(ZONES.find(x=>x[0]===z)||[])[lg==='en'?2:1]).join(L('، ',', '));
     const first=list[0],last=list[list.length-1];

@@ -12,13 +12,13 @@
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(key + ':' + k); v === null ? localStorage.removeItem(key + ':' + k) : localStorage.setItem(key + ':' + k, v); } catch (e) { return null; } };
   const mm = q => { try { return matchMedia(q).matches; } catch (e) { return false; } };
   const standalone = () => mm('(display-mode: standalone)') || mm('(display-mode: fullscreen)') || mm('(display-mode: minimal-ui)') || mm('(display-mode: window-controls-overlay)') || navigator.standalone === true || document.referrer.startsWith('android-app://');
-  const en = /^en/i.test(document.documentElement.lang || '');
+  let en = /^en/i.test(document.documentElement.lang || '');
   const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
   const iosOther = ios && /CriOS|FxiOS|EdgiOS|GSA\//.test(ua), safariMac = !ios && /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|Firefox/.test(ua), firefox = /Firefox/.test(ua) && !ios;
   let evt = null, man = {}, name = document.title.split(/[|·—-]/)[0].trim(), icon = '', color = '';
   if (en && name === 'الطيبات') name = 'Al-Tayyibat';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const T = en ? {
+  const mkT = en => en ? {
     install: 'Install', app: 'Install app', on: n => `Install ${n} on your phone`, sub: 'One tap · works offline', hide: 'Hide', close: 'Close',
     head: n => `Install ${n} on your device`, lead: 'An icon on your screen opens the app directly in its own window, and it keeps working offline after installing. Free, no store needed.',
     iosH: 'On iPhone and iPad (Safari)', ios: n => ['Tap the Share button <b>⬆︎</b> at the bottom or top of the screen.', 'Choose <b>“Add to Home Screen”</b>.', `Tap <b>“Add”</b>, and the ${esc(n)} icon appears with your apps.`],
@@ -37,6 +37,7 @@
     more: 'طريقة التثبيت على الأجهزة الأخرى', iosNote: 'على آيفون يتم التثبيت من متصفح سفاري. انسخ الرابط وافتحه في سفاري، ثم اتبع الخطوات.', ffNote: 'متصفح فايرفوكس لا يدعم تثبيت التطبيقات على الكمبيوتر. افتح الصفحة في كروم أو إيدج ثم اضغط «تثبيت».',
     done: n => `ثُبّت ${n} على جهازك، وتجده بين تطبيقاتك`, ready: n => `${n} جاهز الآن للعمل دون إنترنت`, prep: (n, p) => `تجهيز ${n} للعمل دون إنترنت… ${p.toLocaleString('ar-EG')}٪`
   };
+  let T = mkT(en);
   const css = `
 .pwi-bar{display:none;background:var(--pwi-c);color:#fff;font:inherit;direction:inherit;position:relative;z-index:2147483000;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .pwi-bar.pwi-fix{position:fixed;inset-inline:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
@@ -139,5 +140,11 @@
     // عند الفتح من الأيقونة أو بعد التثبيت: تحديث النسخة المحفوظة مرة يومياً بهدوء
     if ((standalone() || ls('installed') === '1') && navigator.onLine !== false && Date.now() - +(ls('warm') || 0) > 864e5) setTimeout(() => warm(!!ls('warm')), 2500);
   }
+  /* عند تبديل اللغة من زر EN/ع يُعاد بناء الشريط بلغة الصفحة الجديدة */
+  new MutationObserver(() => {
+    const n = /^en/i.test(document.documentElement.lang || ''); if (n === en || !bar) return;
+    en = n; T = mkT(en); name = man.short_name || man.name || name; if (en && name === 'الطيبات') name = 'Al-Tayyibat'; else if (!en && name === 'Al-Tayyibat') name = 'الطيبات';
+    bar.remove(); pill.remove(); mount();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   if (document.readyState === 'complete') start(); else addEventListener('load', start);
 })();
