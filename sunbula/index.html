@@ -208,7 +208,8 @@ section.band.alt{background:var(--surface);border-block:1px solid var(--line)}
 .calc .res .big{font-family:var(--f-num);font-size:clamp(30px,5vw,44px);font-weight:600;color:var(--wheat-on-petrol)}
 .calc .res .split{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}
 .calc .res .split b{display:block;font-family:var(--f-num);font-size:17px}
-input[type=range]{width:100%;accent-color:var(--petrol)}
+/* شريط التمرير بارتفاع 24 بكسل: الحد الأدنى لهدف اللمس في WCAG 2.5.8 */
+input[type=range]{width:100%;height:24px;accent-color:var(--petrol)}
 .rangeval{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
 
 table.t{width:100%;border-collapse:collapse;font-size:14px}

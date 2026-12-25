@@ -1,4 +1,6 @@
 'use strict';
+// توحيد رقم الجوال قبل التحقق: يُقبل الرقم الملصق أو المعبّأ تلقائياً بمسافات أو شرطات أو أقواس أو بالبادئة 00
+const normPhone=v=>String(v||'').replace(/[\s\-().\u00a0]/g,'').replace(/^00/,'+');
 // Shared by the Arabic page (index.html) and the English page (en/index.html); the <html lang> decides.
 const EN=document.documentElement.lang==='en';
 const CFG=window.MUNJIZ_CONFIG||{};
@@ -278,7 +280,7 @@ const fType=$('fType'),fPlan=$('fPlan');
 function syncPlan(){const ind=fType.value==='ind';if(ind)fPlan.value='';fPlan.disabled=ind}
 fType.addEventListener('change',syncPlan);fPlan.addEventListener('change',()=>{if(fPlan.value)fType.value='org'});syncPlan();
 $('f').addEventListener('submit',async e=>{e.preventDefault();
-  const n=$('fName').value.trim(),ph=$('fPhone').value.replace(/\s/g,''),sv=$('fSvc').value.trim(),em=$('fMail').value.trim();
+  const n=$('fName').value.trim(),ph=normPhone($('fPhone').value),sv=$('fSvc').value.trim(),em=$('fMail').value.trim();
   let ok=true;
   $('eName').textContent=n?'':T.eName;if(!n)ok=false;
   const phOk=/^(\+?974)?[3567]\d{7}$/.test(ph)||/^(\+|00)[1-9]\d{7,14}$/.test(ph);$('ePhone').textContent=phOk?'':T.ePhone;if(!phOk)ok=false;
@@ -356,7 +358,7 @@ $('rNew').onclick=()=>{try{localStorage.removeItem(RKEY)}catch(e){}window.__clie
   ['rName','rPhone','rMail','rCo','fName','fPhone','fMail','fCo'].forEach(id=>{const el=$(id);if(el)el.value=''});
   $('rOk').checked=false;$('rNew').hidden=true;const w=$('who');if(w)w.hidden=true;$('rName').focus();toast(L('سجّل بيانات العميل الجديد.','Enter the new client\'s details.'))};
 $('regF').addEventListener('submit',e=>{e.preventDefault();
-  const n=$('rName').value.trim(),ph=$('rPhone').value.replace(/\s/g,''),em=$('rMail').value.trim(),co=$('rCo').value.trim();let ok=true;
+  const n=$('rName').value.trim(),ph=normPhone($('rPhone').value),em=$('rMail').value.trim(),co=$('rCo').value.trim();let ok=true;
   $('erName').textContent=n?'':L('اكتب الاسم.','Enter your name.');if(!n)ok=false;
   const phOk=/^(\+?974)?[3567]\d{7}$/.test(ph)||/^(\+|00)[1-9]\d{7,14}$/.test(ph);$('erPhone').textContent=phOk?'':T.ePhone;if(!phOk)ok=false;
   const emOk=!em||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);$('erMail').textContent=emOk?'':T.eMail;if(!emOk)ok=false;
