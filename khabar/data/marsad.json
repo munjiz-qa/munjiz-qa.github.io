@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T05:51:27+03:00",
+ "updated": "2026-12-25T11:54:01+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -716,44 +716,47 @@
     "en": "Posted price, excluding workmanship"
    },
    "now": {
+    "d": "2026-12-25",
+    "v": 5625.0,
+    "src": [
+     "br-2026-12-25-md-c24-gld25m",
+     "br-2026-12-25-md-mas-gld25m"
+    ]
+   },
+   "prev": {
     "d": "2026-12-24",
     "v": 5625.0,
     "src": [
      "br-2026-12-24-md-c24-gld24m"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-23",
-    "v": 5635.0,
-    "src": [
-     "br-2026-12-23-md-c24-gld23m"
     ],
-    "chg": -10.0,
-    "pct": -0.18
+    "chg": 0.0,
+    "pct": 0.0
    },
    "week": {
-    "d": "2026-12-17",
-    "v": 5810.0,
+    "d": "2026-12-18",
+    "v": 5835.0,
     "src": [
-     "br-2026-12-17-md-c24-gld17m"
+     "br-2026-12-18-md-c24-gld18m",
+     "br-2026-12-18-md-mas-gld18m"
     ],
-    "chg": -185.0,
-    "pct": -3.18
+    "chg": -210.0,
+    "pct": -3.6
    },
    "month": {
-    "d": "2026-11-24",
-    "v": 5640.0,
+    "d": "2026-11-25",
+    "v": 5495.0,
     "src": [
-     "br-2026-11-24-nt-mr-gold24n"
+     "br-2026-12-05-nt-msr-gold25n",
+     "br-2026-12-05-nt-bal-gold25n"
     ],
-    "chg": -15.0,
-    "pct": -0.27
+    "chg": 130.0,
+    "pct": 2.37
    },
    "est": {
     "tier": "b",
     "lo": 5545.0,
     "hi": 5705.0,
-    "until": "2026-12-31",
+    "until": "2027-01-01",
     "sessions": 20,
     "avg_move": 0.63,
     "basis": {
@@ -763,12 +766,8 @@
    },
    "note": null,
    "stale": false,
-   "sessions": 60,
+   "sessions": 61,
    "spark": [
-    [
-     "2026-11-14",
-     5960.0
-    ],
     [
      "2026-11-15",
      5975.0
@@ -907,6 +906,10 @@
     ],
     [
      "2026-12-24",
+     5625.0
+    ],
+    [
+     "2026-12-25",
      5625.0
     ]
    ]
@@ -1611,10 +1614,19 @@
   }
  ],
  "record": {
-  "total": 90,
-  "scored": 58,
+  "total": 91,
+  "scored": 59,
   "hits": 38,
   "items": [
+   {
+    "id": "goldeg",
+    "made": "2026-12-25",
+    "base": 5625.0,
+    "tier": "b",
+    "lo": 5545.0,
+    "hi": 5705.0,
+    "until": "2027-01-01"
+   },
    {
     "id": "tasi",
     "made": "2026-12-24",
@@ -1865,7 +1877,16 @@
     "tier": "b",
     "lo": 5723.0,
     "hi": 5947.0,
-    "until": "2026-12-25"
+    "until": "2026-12-25",
+    "result": {
+     "d": "2026-12-25",
+     "v": 5625.0,
+     "src": [
+      "br-2026-12-25-md-c24-gld25m",
+      "br-2026-12-25-md-mas-gld25m"
+     ],
+     "hit": false
+    }
    },
    {
     "id": "dfm",
@@ -2038,23 +2059,6 @@
      ],
      "hit": true
     }
-   },
-   {
-    "id": "goldeg",
-    "made": "2026-12-16",
-    "base": 5865.0,
-    "tier": "b",
-    "lo": 5728.0,
-    "hi": 6002.0,
-    "until": "2026-12-23",
-    "result": {
-     "d": "2026-12-23",
-     "v": 5635.0,
-     "src": [
-      "br-2026-12-23-md-c24-gld23m"
-     ],
-     "hit": false
-    }
    }
   ]
  },
@@ -2173,11 +2177,17 @@
    "date": "2026-11-30",
    "url": "https://www.qatar-tribune.com/article/267197/latest-news/qatarenergy-announces-fuel-prices-for-december"
   },
-  "br-2026-11-24-nt-mr-gold24n": {
+  "br-2026-12-05-nt-msr-gold25n": {
    "ar": "مصراوي",
    "en": "Masrawy",
-   "date": "2026-11-24",
-   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/24/3083885"
+   "date": "2026-11-25",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/11/25/3084422/انخفض-145-جنيها-سعر-الذهب-اليوم-في-مصر-يواصل-الهبوط-بحلول-التعاملات-المسائية"
+  },
+  "br-2026-12-05-nt-bal-gold25n": {
+   "ar": "صدى البلد",
+   "en": "Sada El Balad",
+   "date": "2026-11-25",
+   "url": "https://www.elbalad.news/7194430"
   },
   "br-2026-11-08-am-bn-goldqa": {
    "ar": "بانكير نيوز",
@@ -2473,6 +2483,18 @@
    "date": "2026-12-17",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
+  "br-2026-12-18-md-c24-gld18m": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-18",
+   "url": "https://www.cairo24.com/2549879"
+  },
+  "br-2026-12-18-md-mas-gld18m": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-18",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/18/3095762/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%8A%D8%B1%D8%AA%D9%81%D8%B9-%D8%A8%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9-%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9"
+  },
   "br-2026-12-18-nt-yf-spx18n": {
    "ar": "ياهو فاينانس",
    "en": "Yahoo Finance",
@@ -2676,6 +2698,18 @@
    "en": "Yahoo Finance",
    "date": "2026-12-24",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-25-md-c24-gld25m": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-25",
+   "url": "https://www.cairo24.com/2553686"
+  },
+  "br-2026-12-25-md-mas-gld25m": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-25",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/25/3099049/سعر-الذهب-اليوم-في-مصر-يرتفع-ببداية-تعاملات-الجمعة"
   }
  }
 }
