@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T11:54:01+03:00",
+ "updated": "2026-12-25T17:51:15+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -1121,62 +1121,54 @@
     "en": "Futures settlement"
    },
    "now": {
+    "d": "2026-12-24",
+    "v": 90.8,
+    "src": [
+     "br-2026-12-25-pm-nat-oil25p",
+     "br-2026-12-25-pm-qna-kw25p"
+    ]
+   },
+   "prev": {
     "d": "2026-12-18",
     "v": 90.48,
     "src": [
      "br-2026-12-19-am-yf-bz19a"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-04",
-    "v": 91.63,
-    "src": [
-     "br-2026-12-05-nt-rig-oil4",
-     "br-2026-12-05-nt-up-oil3"
     ],
-    "chg": -1.15,
-    "pct": -1.26
+    "chg": 0.32,
+    "pct": 0.35
    },
-   "week": null,
+   "week": {
+    "d": "2026-12-18",
+    "v": 90.48,
+    "src": [
+     "br-2026-12-19-am-yf-bz19a"
+    ],
+    "chg": 0.32,
+    "pct": 0.35
+   },
    "month": {
-    "d": "2026-11-18",
-    "v": 91.95,
+    "d": "2026-11-24",
+    "v": 91.4,
     "src": [
-     "br-2026-11-19-am-enx-oil18s",
-     "br-2026-11-19-am-bbm-oil18",
-     "br-2026-11-19-am-enx-asia19"
+     "br-2026-11-25-am-nt-oil24",
+     "br-2026-11-25-am-ra-oil24"
     ],
-    "chg": -1.47,
-    "pct": -1.6
+    "chg": -0.6,
+    "pct": -0.66
    },
    "est": {
-    "tier": "b",
-    "lo": 85.16,
-    "hi": 95.8,
-    "until": "2026-12-25",
-    "sessions": 15,
-    "avg_move": 2.63,
-    "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 15 جلسة 2.63%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 15 sessions is 2.63%, extended over 5 sessions around the latest value."
+    "tier": "c",
+    "have": 14,
+    "need": 15,
+    "reason": {
+     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 14.",
+     "en": "Estimates start automatically after 15 documented sessions; 14 recorded so far."
     }
    },
    "note": null,
-   "stale": true,
-   "sessions": 21,
+   "stale": false,
+   "sessions": 22,
    "spark": [
-    [
-     "2026-11-10",
-     91.49
-    ],
-    [
-     "2026-11-12",
-     95.82
-    ],
-    [
-     "2026-11-13",
-     95.84
-    ],
     [
      "2026-11-16",
      92.44
@@ -1216,6 +1208,10 @@
     [
      "2026-12-18",
      90.48
+    ],
+    [
+     "2026-12-24",
+     90.8
     ]
    ]
   },
@@ -2105,35 +2101,17 @@
    "date": "2026-09-30",
    "url": "https://mygoldcalc.com/gold-price/2026/09"
   },
-  "br-2026-11-19-am-enx-oil18s": {
-   "ar": "يورونكست (رويترز)",
-   "en": "Euronext Live (Reuters)",
-   "date": "2026-11-18",
-   "url": "https://live.euronext.com/en/financial-news/oil-prices-settle-lower-traders-weigh-surplus-supply-outlook"
+  "br-2026-11-25-am-nt-oil24": {
+   "ar": "ذا نيشن تايلاند",
+   "en": "The Nation Thailand",
+   "date": "2026-11-25",
+   "url": "https://nationthailand.com/news/world/40073886"
   },
-  "br-2026-11-19-am-bbm-oil18": {
-   "ar": "بي بي سي برمودا (رويترز)",
-   "en": "Bermuda Broadcasting (Reuters)",
-   "date": "2026-11-18",
-   "url": "https://bbc.bm/oil-prices-settle-lower-as-traders-weigh-surplus-supply-outlook"
-  },
-  "br-2026-11-19-am-enx-asia19": {
-   "ar": "يورونكست (رويترز)",
-   "en": "Euronext Live (Reuters)",
-   "date": "2026-11-19",
-   "url": "https://live.euronext.com/en/financial-news/stocks-rise-after-anthropic-ipo-pricing-sets-stage-blockbuster-debut"
-  },
-  "br-2026-12-05-nt-rig-oil4": {
-   "ar": "ريغزون (بلومبرغ)",
-   "en": "Rigzone (Bloomberg)",
-   "date": "2026-12-04",
-   "url": "https://www.rigzone.com/news/wire/oil_ends_week_lower_amid_market_slump-04-dec-2026-185247-article/"
-  },
-  "br-2026-12-05-nt-up-oil3": {
-   "ar": "أردو بوينت",
-   "en": "UrduPoint",
-   "date": "2026-12-04",
-   "url": "https://www.urdupoint.com/en/business/oil-prices-fall-brent-settles-at-9294-per-2304129.html"
+  "br-2026-11-25-am-ra-oil24": {
+   "ar": "رالييز (رويترز)",
+   "en": "Rallies.ai (Reuters)",
+   "date": "2026-11-24",
+   "url": "https://rallies.ai/news/oil-settles-up-2-as-traders-weigh-continued-hormuz-ship-attacks-49ed49d098482c83"
   },
   "br-2026-11-30-pm-kt-dfm27": {
    "ar": "خليج تايمز",
@@ -2710,6 +2688,18 @@
    "en": "Masrawy",
    "date": "2026-12-25",
    "url": "https://www.masrawy.com/news/news_economy/details/2026/12/25/3099049/سعر-الذهب-اليوم-في-مصر-يرتفع-ببداية-تعاملات-الجمعة"
+  },
+  "br-2026-12-25-pm-nat-oil25p": {
+   "ar": "ذا ناشيونال",
+   "en": "The National",
+   "date": "2026-12-25",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/25/oil-settles-flat-for-the-week-even-as-iran-escalates-ship-attacks/"
+  },
+  "br-2026-12-25-pm-qna-kw25p": {
+   "ar": "وكالة الأنباء القطرية (قنا)",
+   "en": "Qatar News Agency (QNA)",
+   "date": "2026-12-25",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-12/25/kuwaiti-oil-price-down-by-usd-231-pb"
   }
  }
 }
