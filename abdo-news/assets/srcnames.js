@@ -3,6 +3,7 @@
 // بحسب نطاق رابطها، مع إبقاء ما بين القوسين (الوكالة الناقلة) كما هو. لا يغيّر الروابط ولا التواريخ ولا البيانات المحفوظة.
 (function(){
 const BY_HOST={
+  'oic-oci.org':'منظمة التعاون الإسلامي','manassa.news':'المنصة','egypt-today.com':'إيجيبت توداي',
   'masrawy.com':'مصراوي','aa.com.tr':'وكالة الأناضول','reuters.com':'رويترز','arabic.cnn.com':'سي إن إن بالعربية',
   'news.un.org':'أخبار الأمم المتحدة','elaph.com':'إيلاف','ar.libyaobserver.ly':'ليبيا أوبزرفر','alyaum.com':'اليوم','dabangasudan.org':'دبنقا',
   'al-akhbar.com':'الأخبار','sharjah24.ae':'الشارقة 24','tasnimnews.ir':'تسنيم','swissinfo.ch':'سويس إنفو','radiotamazuj.org':'راديو تمازج',
@@ -28,6 +29,8 @@ const BY_HOST={
 const ALIAS=new Set(['ذا بينينسولا','بنينسولا','ذا بننسولا','ذا بنينسولا','جلف تايمز','الخليج تايمز','الخليج تايمز القطرية','جلف نيوز','ذا ناشونال','قطر تربيون','عمان أوبزرفر','جريدة الراية','جريدة البورصة','البورصة','جريدة البيان','سعودي غازيت','تايمز أوف عمان']);
 // الرسم الإنجليزي الواحد للجهة (للواجهة الإنجليزية)
 const BY_HOST_EN={
+  'morningstaronline.co.uk':'Morning Star','egypt-today.com':'Egypt Today','apanews.net':'APA News','cruxnow.com':'Crux',
+  'oic-oci.org':'Organisation of Islamic Cooperation','en.hespress.com':'Hespress English','libyaupdate.com':'Libya Update','manassa.news':'Al Manassa',
   'masrawy.com':'Masrawy','aa.com.tr':'Anadolu Agency','reuters.com':'Reuters','sana.sy':'SANA','spa.gov.sa':'Saudi Press Agency',
   'saba.ye':'Saba News Agency','lana.gov.ly':'Libyan News Agency (LANA)','south24.net':'South24 Center','arabic.cnn.com':'CNN Arabic',
   'news.un.org':'UN News','azertag.az':'AZERTAC',

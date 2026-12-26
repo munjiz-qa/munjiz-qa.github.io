@@ -251,7 +251,10 @@ function mLabel(i,k){if(k==='prev'){if(!i.prev)return t('m_prev');const d=(Date.
 function ruler(i){
   const pts=[['now',t('today')],['prev',mLabel(i,'prev')],['week',t('m_week')],['month',mLabel(i,'month')]].filter(([k])=>i[k]).map(([k,l])=>({k,l,v:i[k].v}));
   if(pts.length<2)return null;
-  const vs=pts.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs),pad=(mx-mn)*.1||Math.abs(mx)*.01||1,lo=mn-pad,hi=mx+pad;
+  const vs=pts.map(p=>p.v),mn=Math.min(...vs),mx=Math.max(...vs);
+  // كل القراءات متساوية (سعر ثابت كالوقود الشهري): المسطرة لا تضيف معلومة، وتكفي بطاقات الفروق بعلامة ±0.00%
+  if(mx===mn)return null;
+  const pad=(mx-mn)*.1||Math.abs(mx)*.01||1,lo=mn-pad,hi=mx+pad;
   const W=320,L=8,R=W-8,rtl=LANG!=='en',x=v=>{const f=(v-lo)/(hi-lo);return rtl?R-f*(R-L):L+f*(R-L)};
   const order=pts.slice().sort((a,b)=>x(a.v)-x(b.v)),row=new Map(),lastX=[-1e9,-1e9];
   order.forEach(p=>{const px=x(p.v);let r=p.k==='now'?(px-lastX[0]>=46?0:px-lastX[1]>=46?1:0):(px-lastX[0]>=46?0:px-lastX[1]>=46?1:-1);if(r>=0){row.set(p,r);lastX[r]=px}});

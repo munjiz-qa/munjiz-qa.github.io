@@ -1,6 +1,6 @@
 'use strict';
-// توحيد رقم الجوال قبل التحقق: يُقبل الرقم الملصق أو المعبّأ تلقائياً بمسافات أو شرطات أو أقواس أو بالبادئة 00
-const normPhone=v=>String(v||'').replace(/[\s\-().\u00a0]/g,'').replace(/^00/,'+');
+// توحيد رقم الجوال قبل التحقق (والأرقام العربية تُحوَّل إلى لاتينية): يُقبل الرقم الملصق أو المعبّأ تلقائياً بمسافات أو شرطات أو أقواس أو بالبادئة 00
+const normPhone=v=>String(v||'').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[\s\-().\u00a0]/g,'').replace(/^00/,'+');
 // Shared by the Arabic page (index.html) and the English page (en/index.html); the <html lang> decides.
 const EN=document.documentElement.lang==='en';
 const CFG=window.MUNJIZ_CONFIG||{};
