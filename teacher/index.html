@@ -26,8 +26,8 @@
 /* Layout: a single learning column under a sticky header; the home view pairs "today's step" with a progress panel, the path view climbs four weekly flights of steps. */
 :root{
   --bg:#EDF2F0; --surface:#FFFFFF; --sunk:#E3EBE8; --ink:#0F2620; --muted:#566B65; --line:#D2DDD9;
-  --accent:#0B7A63; --accent-soft:#D6EEE7; --on-accent:#FFFFFF;
-  --gold:#B57A06; --gold-soft:#FAEFD5; --ok:#1E844A; --ok-soft:#DDF1E4; --bad:#AE3F2B; --bad-soft:#F8E1DB;
+  --accent:#0A715B; --accent-soft:#D6EEE7; --on-accent:#FFFFFF;
+  --gold:#B57A06; --gold-ink:#8A5A00; --gold-soft:#FAEFD5; --ok:#18733F; --ok-soft:#DDF1E4; --bad:#AE3F2B; --bad-soft:#F8E1DB;
   --f-display:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;
   --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
   --r:14px;
@@ -35,11 +35,11 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0A1412; --surface:#111F1C; --sunk:#0D1916; --ink:#E3EDE9; --muted:#93A8A1; --line:#22342F;
   --accent:#3CC4A0; --accent-soft:#143A31; --on-accent:#052019;
-  --gold:#E8B54C; --gold-soft:#2C2412; --ok:#5DCF8C; --ok-soft:#13301F; --bad:#EF806C; --bad-soft:#3A1C16; color-scheme:dark}}
+  --gold:#E8B54C; --gold-ink:#E8B54C; --gold-soft:#2C2412; --ok:#5DCF8C; --ok-soft:#13301F; --bad:#EF806C; --bad-soft:#3A1C16; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0A1412; --surface:#111F1C; --sunk:#0D1916; --ink:#E3EDE9; --muted:#93A8A1; --line:#22342F;
   --accent:#3CC4A0; --accent-soft:#143A31; --on-accent:#052019;
-  --gold:#E8B54C; --gold-soft:#2C2412; --ok:#5DCF8C; --ok-soft:#13301F; --bad:#EF806C; --bad-soft:#3A1C16; color-scheme:dark}
+  --gold:#E8B54C; --gold-ink:#E8B54C; --gold-soft:#2C2412; --ok:#5DCF8C; --ok-soft:#13301F; --bad:#EF806C; --bad-soft:#3A1C16; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
@@ -78,7 +78,7 @@ a{color:var(--accent)}
 .btn.sm{padding:6px 12px;font-size:.88rem}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--sunk);color:var(--muted)}
-.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.now{background:var(--accent-soft);color:var(--accent)} .chip.gold{background:var(--gold-soft);color:var(--gold)}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.now{background:var(--accent-soft);color:var(--accent)} .chip.gold{background:var(--gold-soft);color:var(--gold-ink)}
 .banner{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;padding:10px 14px;border-radius:10px;background:var(--sunk);color:var(--muted)}
 textarea,input[type=text],input[type=time]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 textarea{min-height:110px;resize:vertical}
@@ -87,7 +87,7 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:0;bord
 /* Home */
 .hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
 .today{position:relative;overflow:hidden;background:var(--accent);color:var(--on-accent);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px;min-height:260px}
-.today .eyebrow{color:inherit;opacity:.85}
+.today .eyebrow{color:inherit}
 .today h1{max-width:20ch}
 .today .day{position:absolute;inset-inline-start:auto;left:18px;bottom:-30px;font-family:var(--f-display);font-size:11rem;font-weight:700;line-height:1;opacity:.14;pointer-events:none}
 .today .btn{background:var(--on-accent);color:var(--accent);align-self:flex-start}
@@ -124,7 +124,7 @@ textarea:focus,input:focus{outline:2px solid var(--accent);outline-offset:0;bord
 .box{border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
 .box.try{background:var(--sunk);border:1px dashed var(--line)}
 .box.try pre{margin:0;white-space:pre-wrap;font-family:var(--f-body);font-size:.95rem;line-height:1.8}
-.box.tip{background:var(--gold-soft)} .box.tip .eyebrow{color:var(--gold)}
+.box.tip{background:var(--gold-soft)} .box.tip .eyebrow{color:var(--gold-ink)}
 .box.task{background:var(--surface);border:1px solid var(--line)}
 .feedback{white-space:pre-wrap;background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:.95rem}
 .quiz .q{display:flex;flex-direction:column;gap:8px;padding-block:6px}
@@ -184,7 +184,7 @@ select{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius
 .kv{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
 .err{color:var(--bad);min-height:1.2em;margin:0;font-weight:600}
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:600;background:var(--sunk);color:var(--muted);white-space:nowrap}
-.pill.gold{background:var(--gold-soft);color:var(--gold)}.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
+.pill.gold{background:var(--gold-soft);color:var(--gold-ink)}.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.bad{background:var(--bad-soft);color:var(--bad)}
 .btn.danger{color:var(--bad)}
 input:not([type]),input[type=password],input[type=search]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 td .btn.sm{white-space:nowrap}
@@ -224,7 +224,7 @@ td .btn.sm{white-space:nowrap}
     <a href="#contact">تواصل معنا</a>
   </div>
 </div></footer>
-<a class="wa" href="https://wa.me/97451600498?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D8%B9%D9%84%D9%85%20Teacher" target="_blank" rel="noopener" aria-label="تواصل مع منجز عبر واتساب"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+<aside aria-label="تواصل عبر واتساب"><a class="wa" href="https://wa.me/97451600498?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D8%B9%D9%84%D9%85%20Teacher" target="_blank" rel="noopener" aria-label="تواصل مع منجز عبر واتساب"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a></aside>
 </div>
 
 <script>
@@ -682,7 +682,7 @@ function ring(p, size=86){
 
 /* ---------- views ---------- */
 function viewContact(){
-  return `<div class="stack"><div class="card stack"><h2>تواصل مع منجز</h2><p class="muted">معلم منهج مجاني تقدّمه منجز لخدمات الأعمال. يسعدنا استقبال استفساراتكم واقتراحاتكم، وطلبات التدريب المخصّص لفرق العمل.</p></div>
+  return `<div class="stack"><div class="card stack"><h1>تواصل مع منجز</h1><p class="muted">معلم منهج مجاني تقدّمه منجز لخدمات الأعمال. يسعدنا استقبال استفساراتكم واقتراحاتكم، وطلبات التدريب المخصّص لفرق العمل.</p></div>
   <div class="contact">
     <a class="card" href="mailto:munijizqa@gmail.com" style="text-decoration:none;color:inherit"><span class="muted">البريد الإلكتروني</span><span class="v ltr">munijizqa@gmail.com</span></a>
     <a class="card" href="tel:+97451600498" style="text-decoration:none;color:inherit"><span class="muted">الهاتف</span><span class="v ltr">+974 5160 0498</span></a>
@@ -765,7 +765,7 @@ function viewPath(){
 
 function viewLesson(n){
   const L = LESSONS[n-1], W = WEEKS[L.w-1];
-  if(!unlocked(n)) return `<div class="card stack"><h2>هذا الدرس مقفل بعد</h2><p class="muted">أتمم الدرس ${n-1} أولاً، فكل درجة تُبنى على التي قبلها.</p><a class="btn" href="#l${n-1}">اذهب إلى الدرس ${n-1}</a></div>`;
+  if(!unlocked(n)) return `<div class="card stack"><h1>هذا الدرس مقفل بعد</h1><p class="muted">أتمم الدرس ${n-1} أولاً، فكل درجة تُبنى على التي قبلها.</p><a class="btn" href="#l${n-1}">اذهب إلى الدرس ${n-1}</a></div>`;
   const ans = S.quiz[n];
   const quiz = L.q.map((q,i)=>`<fieldset class="q" style="border:0;margin:0;padding:0"><legend style="font-weight:600;padding:0;margin-bottom:6px">${i+1}. ${esc(q[0])}</legend>
     ${q[1].map((o,j)=>{ let c=""; if(ans){ if(j===q[2]) c="right"; else if(ans[i]===j) c="wrong"; }
@@ -913,7 +913,7 @@ function viewNotes(){
     ${rows.length? rows.map(l=>`<article class="card stack" style="gap:8px"><a href="#l${l.n}" class="eyebrow" style="text-decoration:none">الدرس ${l.n} · ${esc(l.t)}</a>
       ${(S.notes[l.n]||"").trim()?`<div><b>ملاحظتي</b><p style="white-space:pre-wrap">${esc(S.notes[l.n])}</p></div>`:""}
       ${(S.ex[l.n]||"").trim()?`<div><b>تمريني</b><p style="white-space:pre-wrap" class="muted">${esc(S.ex[l.n])}</p></div>`:""}</article>`).join("")
-    : `<div class="card stack"><h3>دفترك فارغ حتى الآن</h3><p class="muted">اكتب ملاحظة في خانة "ملاحظاتي على الدرس" أو حلّ تمرين اليوم، وستظهر هنا تلقائياً.</p><a class="btn" href="#l${nextLesson()}">افتح درس اليوم</a></div>`}
+    : `<div class="card stack"><h2>دفترك فارغ حتى الآن</h2><p class="muted">اكتب ملاحظة في خانة "ملاحظاتي على الدرس" أو حلّ تمرين اليوم، وستظهر هنا تلقائياً.</p><a class="btn" href="#l${nextLesson()}">افتح درس اليوم</a></div>`}
   </div>`;
 }
 function bindNotes(){
@@ -1067,7 +1067,7 @@ function viewAccount(){
     <div class="card stack"><h1>حسابي</h1>
       <div class="kv"><span class="muted">الاسم</span><b>${esc(me.name)}</b><span class="muted">اسم المستخدم</span><b class="ltr">${esc(me.username)}</b><span class="muted">الصلاحية</span><b>${me.role==="admin"?"مدير المنصة (كل الصلاحيات)":"متعلّم"}</b><span class="muted">التقدّم</span><b class="num">${doneCount()} / ${TOTAL} درساً</b></div>
       <div class="row">${me.role==="admin"?`<a class="btn" href="#admin">لوحة الإدارة</a>`:""}<button class="btn ghost" id="out" type="button">تسجيل الخروج</button></div></div>
-    <form class="card stack" id="nameF"><h2>تعديل الاسم</h2><input name="name" required maxlength="60" value="${esc(me.name)}"><button class="btn" type="submit">حفظ</button></form>
+    <form class="card stack" id="nameF"><h2 id="nameFh">تعديل الاسم</h2><input name="name" required maxlength="60" autocomplete="name" aria-labelledby="nameFh" value="${esc(me.name)}"><button class="btn" type="submit">حفظ</button></form>
     <form class="card stack" id="pwF"><h2>تغيير كلمة المرور</h2>
       <label>كلمة المرور الحالية<input name="current" type="password" required dir="ltr" autocomplete="current-password"></label>
       <label>كلمة المرور الجديدة<input name="password" type="password" required minlength="8" dir="ltr" autocomplete="new-password"></label>
@@ -1102,7 +1102,7 @@ function bindAccount(){
 }
 
 /* ---------- helpers ---------- */
-function toast(m){ const t = document.createElement("div"); t.className="toast"; t.textContent=m; document.body.appendChild(t); setTimeout(()=>t.remove(),2600); }
+function toast(m){ let box = document.getElementById("toasts"); if(!box){ box = document.createElement("aside"); box.id="toasts"; box.setAttribute("aria-label","الإشعارات"); box.setAttribute("aria-live","polite"); document.body.appendChild(box); } const t = document.createElement("div"); t.className="toast"; t.textContent=m; box.appendChild(t); setTimeout(()=>t.remove(),2600); }
 async function copy(text){
   try{ await navigator.clipboard.writeText(text); toast("نُسخ"); }
   catch(e){ const ta = document.createElement("textarea"); ta.value=text; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); try{ document.execCommand("copy"); toast("نُسخ"); }catch(_){ toast("حدّد النص وانسخه يدوياً"); } ta.remove(); }
