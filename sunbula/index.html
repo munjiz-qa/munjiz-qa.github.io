@@ -1259,7 +1259,7 @@ const FORMS={
   const list=STOCKS.map(y=>Object.assign({},y));const i=list.findIndex(y=>y.s===sym);i>=0?list[i]=x:list.push(x);
   if(!DB.prices[sym])DB.prices[sym]={p,prev:p};else if(Math.abs(DB.prices[sym].p-p)>=0.005)DB.prices[sym].p=p;
   DB.stockList=list;applyStocks(list);siteTouch();audit(`${edit?'تعديل':'إضافة'} الأصل ${x.n} (${sym}) بسعر ${mTxt(p)}`);closeModal();commit(edit?'حُفظت بيانات الأصل.':'أُضيف الأصل إلى الأسواق.')},
- usave(f){const E=f.elements,id=f.dataset.id,old=id?userById(id):null,name=normName(E.name.value),em=E.email.value.trim().toLowerCase(),ph=E.phone.value.replace(/\D/g,'').replace(/^0+/,''),pw=E.pass.value,cash=+(+E.cash.value).toFixed(2);
+ usave(f){const E=f.elements,id=f.dataset.id,old=id?userById(id):null,name=normName(E.name.value),em=E.email.value.trim().toLowerCase(),ph=digits(E.phone.value).replace(/^0+/,''),pw=E.pass.value,cash=+(+E.cash.value).toFixed(2);
   if(name.split(' ').length<2)return toast('اكتب الاسم الأول واسم العائلة على الأقل.',true);
   if(DB.users.some(u=>u.email===em&&u.id!==id))return toast('هذا البريد مستخدم لحساب آخر.',true);
   if(ph.length<8||ph.length>10)return toast('رقم الجوال غير مكتمل، أدخله دون رمز الدولة.',true);
@@ -1273,7 +1273,7 @@ const FORMS={
   audit(`${old?'تعديل بيانات':'إنشاء حساب'} ${name} (${em})${Math.abs(diff)>=0.01?` وتسوية الرصيد ${diff>0?'+':'−'}${mTxt(Math.abs(diff))}`:''}`);closeModal();commit(old?'حُفظت بيانات المستخدم.':'أُنشئ المستخدم بنجاح.')},
  login(f){const em=f.email.value.trim().toLowerCase(),u=DB.users.find(x=>x.email===em);if(!u||u.pass!==hash(f.pass.value))return toast('البريد الإلكتروني أو كلمة المرور غير صحيحة.',true);DB.session=u.id;S.view=u.role==='admin'?'aov':'dash';S.kycStep=1;closeModal();runPlans(u);pushHist(u);if(brOn()){brQuotes();brSync(false)}save();render();window.scrollTo(0,0);toast(u.role==='admin'?'مرحباً بك في لوحة الإدارة.':`مرحباً ${u.name.split(' ')[0]}، تم تسجيل الدخول.`)},
  signup(f){
-  const name=normName(f.name.value),em=f.email.value.trim().toLowerCase(),ph=f.phone.value.replace(/\D/g,'').replace(/^0+/,''),pw=f.pass.value;
+  const name=normName(f.name.value),em=f.email.value.trim().toLowerCase(),ph=digits(f.phone.value).replace(/^0+/,''),pw=f.pass.value;
   if(name.split(' ').length<2)return toast('يرجى كتابة الاسم الأول واسم العائلة على الأقل.',true);
   if(DB.users.some(u=>u.email===em))return toast('هذا البريد مسجّل مسبقاً، يمكنك تسجيل الدخول مباشرة.',true);
   if(ph.length<8||ph.length>10)return toast('رقم الجوال غير مكتمل، أدخله دون رمز الدولة.',true);
@@ -1606,7 +1606,8 @@ const C_FIELDS=[
 const site=()=>{const s=DB.site||{};return {brand:Object.assign({},SITE_DEF.brand,s.brand),contact:Object.assign({},SITE_DEF.contact,s.contact),c:Object.assign({},SITE_DEF.c,s.c),faq:s.faq||SITE_DEF.faq,legal:s.legal||null,css:s.css||'',js:s.js||''}};
 const TC=k=>esc(site().c[k]);
 const BN=()=>esc(site().brand.name),BT=()=>esc(site().brand.tagline);
-const digits=v=>String(v||'').replace(/\D/g,'');
+// الأرقام العربية والفارسية تُحوَّل إلى لاتينية قبل حذف غير الأرقام، فلا يضيع رقم جوال كُتب بلوحة مفاتيح عربية
+const digits=v=>String(v||'').replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/\D/g,'');
 const fmtIntl=v=>{const d=digits(v);if(d.startsWith('974')&&d.length===11)return `+974 ${d.slice(3,7)} ${d.slice(7)}`;if(d.startsWith('966')&&d.length===12)return `+966 ${d.slice(3,5)} ${d.slice(5,8)} ${d.slice(8)}`;if(d.startsWith('971')&&d.length===12)return `+971 ${d.slice(3,5)} ${d.slice(5,8)} ${d.slice(8)}`;if(d.startsWith('20')&&d.length===12)return `+20 ${d.slice(2,5)} ${d.slice(5,8)} ${d.slice(8)}`;return d?'+'+d.replace(/(\d{3})(?=\d)/g,'$1 ').trim():''};
 function legalDoc(id){const L=site().legal;return L&&L[id]?[L[id][0],L[id][1]]:LEGAL[id]}
 function applySiteStyle(){
