@@ -28,8 +28,11 @@ jobs:
         shell: pwsh
         run: |
           Start-Process dist/Munjiz-Diabetes-Setup.exe -ArgumentList '/S' -Wait
-          $l = Get-ChildItem ([Environment]::GetFolderPath('Desktop')) -Filter *.lnk | ForEach-Object { (New-Object -ComObject WScript.Shell).CreateShortcut($_.FullName).TargetPath } | Where-Object { $_ -like '*Diabetes*' }
-          if (-not $l) { throw 'no desktop shortcut' }
+          $d = [Environment]::GetFolderPath('Desktop'); Get-ChildItem $d | Select-Object -Expand Name
+          Get-ChildItem "$env:LOCALAPPDATA/Programs" -ErrorAction SilentlyContinue | Select-Object -Expand Name
+          # يقرأ WScript.Shell الأسماء بترميز النظام، فننسخ الاختصار باسم لاتيني قبل قراءة هدفه
+          $l = Get-ChildItem $d -Filter *.lnk | ForEach-Object { $t = Join-Path $env:RUNNER_TEMP 'read.lnk'; Copy-Item -LiteralPath $_.FullName $t -Force; (New-Object -ComObject WScript.Shell).CreateShortcut($t).TargetPath } | Where-Object { $_ -like '*Diabetes*' }
+          if (-not $l -or -not (Test-Path $l)) { throw 'no working desktop shortcut' }
           "shortcut -> $l"; "EXE=$l" >> $env:GITHUB_ENV
       - run: node test.cjs "$EXE"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
