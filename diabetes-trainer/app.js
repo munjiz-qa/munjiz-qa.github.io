@@ -35,6 +35,7 @@ ${bad.length?`<button data-m="b"><b>أسئلة أخطأت فيها</b><small>ي�
 ${Object.entries(TOPICS).map(([k,v])=>{const ids=all.filter(i=>MCQ[i].t===k),g=ids.filter(i=>S.ok[i]).length;return `<div class="top"><span>${v[1]}</span><div class="bar"><i style="width:${g/ids.length*100}%"></i></div>${N(g+' / '+ids.length)}</div>`}).join('')}
 <h2>خريطة المحاضرة</h2><p>صفحتان بالإنجليزية والعربية: الخريطة، ثم الملاحظات والأسئلة المتوقعة بإجاباتها.</p>
 <a class="btn" href="lecture-map.pdf" target="_blank" rel="noopener">فتح ملف PDF</a>
+<section id="win" ${/Windows/.test(navigator.userAgent)&&location.protocol!=='app:'?'':'hidden'}><h2>البرنامج على الكمبيوتر</h2><p>نسخة ويندوز بأيقونة على سطح المكتب، وتعمل دون إنترنت.</p><a class="btn" href="https://github.com/munjiz-qa/munjiz-qa.github.io/releases/download/diabetes-trainer/Munjiz-Diabetes-Setup.exe">تنزيل برنامج ويندوز</a></section>
 <footer class="row sp"><span class="mute">منجز. للمراجعة الدراسية، ولا يغني عن استشارة الطبيب.</span>${done||bad.length||kn||S.best!=null?'<button data-reset>مسح التقدم</button>':''}</footer>`);
   on('[data-m]',b=>({p:()=>practice(all),b:()=>practice(bad),x:exam,e:()=>essay(0),c:()=>cards(CARDS.map((_,i)=>i))})[b.dataset.m]());
   on('[data-reset]',b=>{if(b.dataset.sure){S={ok:{},bad:{},known:{},best:null,ar:S.ar};save();home()}else{b.dataset.sure=1;b.textContent='اضغط مرة أخرى للتأكيد'}});
