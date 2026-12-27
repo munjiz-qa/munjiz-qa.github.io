@@ -248,6 +248,7 @@ function mSrc(ids,label){const S=MARSAD.sources,box=el('div','src');box.append(e
   ids.forEach(id=>{const s=S[id];if(!s)return;const a=el('a',null,`\u2068${s[LANG]||s.ar}\u2069 · ${fmtDate(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';box.append(a)});return box}
 function mLabel(i,k){if(k==='prev'){if(!i.prev)return t('m_prev');const d=(Date.parse(i.now.d)-Date.parse(i.prev.d))/864e5;return d===1?t('m_yday'):t('m_prev')}
   if(k==='month')return i.cadence==='monthly'?t('m_lastmonth'):t('m_month');return t('m_week')}
+// المسطرة بارتفاع 80: سطر التسميات السفلي (y=52) وقيمتا الطرفين (y=76) لا تتلامسان على الجوال
 function ruler(i){
   const pts=[['now',t('today')],['prev',mLabel(i,'prev')],['week',t('m_week')],['month',mLabel(i,'month')]].filter(([k])=>i[k]).map(([k,l])=>({k,l,v:i[k].v}));
   if(pts.length<2)return null;
@@ -259,11 +260,11 @@ function ruler(i){
   const order=pts.slice().sort((a,b)=>x(a.v)-x(b.v)),row=new Map(),lastX=[-1e9,-1e9];
   order.forEach(p=>{const px=x(p.v);let r=p.k==='now'?(px-lastX[0]>=46?0:px-lastX[1]>=46?1:0):(px-lastX[0]>=46?0:px-lastX[1]>=46?1:-1);if(r>=0){row.set(p,r);lastX[r]=px}});
   let h=`<line x1="${L}" y1="34" x2="${R}" y2="34" stroke="var(--line)" stroke-width="2"/>`;
-  h+=`<text x="${rtl?R:L}" y="64" text-anchor="${rtl?'end':'start'}" class="end">${numFmt(mn,i.dec)}</text><text x="${rtl?L:R}" y="64" text-anchor="${rtl?'start':'end'}" class="end">${numFmt(mx,i.dec)}</text>`;
+  h+=`<text x="${rtl?R:L}" y="76" text-anchor="${rtl?'end':'start'}" class="end">${numFmt(mn,i.dec)}</text><text x="${rtl?L:R}" y="76" text-anchor="${rtl?'start':'end'}" class="end">${numFmt(mx,i.dec)}</text>`;
   pts.slice().reverse().forEach(p=>{const cx=x(p.v).toFixed(1),main=p.k==='now';
     h+=`<circle cx="${cx}" cy="34" r="${main?6.5:4}" fill="${main?'var(--dawn)':'var(--mute)'}"${main?' stroke="var(--surface)" stroke-width="2"':''}/>`;
     if(row.has(p)){const y=row.get(p)?52:20;h+=`<text x="${cx}" y="${y}" text-anchor="middle"${main?' class="now"':''}>${p.l}</text>`}});
-  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${W} 70`);svg.setAttribute('class','ruler');svg.setAttribute('role','img');
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${W} 80`);svg.setAttribute('class','ruler');svg.setAttribute('role','img');
   svg.setAttribute('aria-label',pts.map(p=>`${p.l} ${numFmt(p.v,i.dec)}`).join('، '));svg.innerHTML=h;return svg;
 }
 function mDelta(i,k){

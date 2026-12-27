@@ -34,7 +34,14 @@ h2{font-size:clamp(22px,3.2vw,30px);color:var(--ink)}
 .lead{color:var(--mute);max-width:64ch;margin:0}
 .num,.price{font-variant-numeric:tabular-nums}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+/* مؤشر التركيز في الوضع الفاتح بذهبي أغمق ليبلغ تباين 3:1 على الخلفيات الفاتحة (WCAG 1.4.11)، وفي الداكن بالذهبي المعتاد */
+:root{--ring:#7d5d16}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ring:var(--amber)}}
+:root[data-theme="dark"]{--ring:var(--amber)}
+:focus-visible{outline:3px solid var(--ring,var(--amber));outline-offset:2px;border-radius:6px}
+/* على الترويسة والتذييل وشريط اليوم الداكنة: ذهبي فاتح (تباين 7:1)، وتبقى القوائم المنسدلة الفاتحة على اللون الأغمق */
+header.top :focus-visible,footer :focus-visible,.tstrip :focus-visible{outline-color:#f0d9a0}
+header.top .drop :focus-visible{outline-color:var(--ring,var(--amber))}
 /* nav */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--navy);color:var(--navy-ink)}
 .top .wrap{display:flex;align-items:center;gap:16px;padding-block:10px;flex-wrap:wrap}

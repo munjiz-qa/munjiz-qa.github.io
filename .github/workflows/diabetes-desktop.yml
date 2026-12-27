@@ -1,0 +1,53 @@
+# برنامج «تدريب السكري» لويندوز: يُبنى ويُثبَّت ويُختبر على ويندوز حقيقي، ثم يُنشر من main في إصدار diabetes-trainer.
+name: Diabetes trainer desktop
+on:
+  pull_request:
+    paths: ['diabetes-trainer/**', '.github/workflows/diabetes-desktop.yml']
+  push:
+    branches: [main]
+    paths: ['diabetes-trainer/**', '.github/workflows/diabetes-desktop.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: diabetes-desktop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults: { run: { working-directory: diabetes-trainer/native, shell: bash } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: node prep.mjs
+      - run: npx electron-builder --win --publish never
+      - name: Install like a user
+        shell: pwsh
+        run: |
+          Start-Process dist/Munjiz-Diabetes-Setup.exe -ArgumentList '/S' -Wait
+          $d = [Environment]::GetFolderPath('Desktop'); Get-ChildItem $d | Select-Object -Expand Name
+          Get-ChildItem "$env:LOCALAPPDATA/Programs" -ErrorAction SilentlyContinue | Select-Object -Expand Name
+          # يقرأ WScript.Shell الأسماء بترميز النظام، فننسخ الاختصار باسم لاتيني قبل قراءة هدفه
+          $l = Get-ChildItem $d -Filter *.lnk | ForEach-Object { $t = Join-Path $env:RUNNER_TEMP 'read.lnk'; Copy-Item -LiteralPath $_.FullName $t -Force; (New-Object -ComObject WScript.Shell).CreateShortcut($t).TargetPath } | Where-Object { $_ -like '*Diabetes*' }
+          if (-not $l -or -not (Test-Path $l)) { throw 'no working desktop shortcut' }
+          "shortcut -> $l"; "EXE=$l" >> $env:GITHUB_ENV
+      - run: node test.cjs "$EXE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: windows, path: "diabetes-trainer/native/dist/*.exe\ndiabetes-trainer/native/dist/*.png" }
+  publish:
+    needs: windows
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with: { name: windows, path: dl }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view diabetes-trainer >/dev/null 2>&1 || gh release create diabetes-trainer --title "منجز - تدريب محاضرة داء السكري" --notes "برنامج ويندوز: Munjiz-Diabetes-Setup.exe. نسخة المتصفح: https://munjiz-qa.github.io/diabetes-trainer/" --latest=false
+          gh release upload diabetes-trainer dl/*.exe dl/*.png --clobber

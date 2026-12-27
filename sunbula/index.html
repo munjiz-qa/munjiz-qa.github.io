@@ -88,7 +88,8 @@ textarea.input{min-height:96px;resize:vertical}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media (max-width:560px){.grid2{grid-template-columns:1fr}}
-.phone{display:grid;grid-template-columns:120px 1fr;gap:8px;direction:ltr}
+/* عرض قائمة رمز الدولة بقدر أطول خيار فيها حتى لا يُقصّ اسم الدولة */
+.phone{display:grid;grid-template-columns:max-content 1fr;gap:8px;direction:ltr}
 .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}
 .chk input{margin-top:5px;accent-color:var(--petrol)}
 
@@ -126,6 +127,8 @@ textarea.input{min-height:96px;resize:vertical}
   .menu-btn{display:inline-grid;place-items:center}
   .ph .acts .btn.ghost{display:none}
 }
+/* الشاشات الضيقة جداً (320 بكسل): مسافات أصغر في الترويسة حتى لا يظهر تمرير أفقي (WCAG 1.4.10) */
+@media (max-width:380px){.ph .wrap{gap:8px}.ph .acts{gap:6px}.ph .acts .btn{padding-inline:12px}.brand small{display:none}}
 .hero{padding-block:56px 40px}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:700;letter-spacing:-.015em;line-height:1.18}

@@ -1,0 +1,20 @@
+{
+  "name": "munjiz-diabetes-trainer",
+  "version": "1.0.0",
+  "description": "تدريب محاضرة داء السكري. أحد برامج منجز",
+  "author": "Munjiz Business Services",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "electron/main.js",
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "26.18.0", "playwright-core": "1.66.1" },
+  "build": {
+    "appId": "qa.munjiz.diabetes",
+    "productName": "Munjiz Diabetes Trainer",
+    "copyright": "© 2026 Munjiz Business Services",
+    "directories": { "output": "dist" },
+    "files": ["electron/**", "www/**", "package.json"],
+    "electronLanguages": ["ar", "en-US"],
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "www/icon-512.png", "artifactName": "Munjiz-Diabetes-Setup.${ext}" },
+    "nsis": { "oneClick": true, "perMachine": false, "createDesktopShortcut": "always", "shortcutName": "منجز - تدريب السكري", "uninstallDisplayName": "منجز - تدريب السكري" }
+  }
+}
