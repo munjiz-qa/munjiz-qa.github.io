@@ -65,6 +65,8 @@ const nSources=n=>nCount(n,['مصدر موثّق واحد','مصدران موث�
 // مدى التاريخين: «13–17 نوفمبر 2026»، أو «31 أكتوبر – 13 نوفمبر 2026» إذا اختلف الشهر
 const fmtRange=(a,b)=>{const A=fmtDate(a).split(' '),B=fmtDate(b);return a.slice(0,7)===b.slice(0,7)?`${A[0]}–${B}`:a.slice(0,4)===b.slice(0,4)?`${A[0]} ${A[1]} – ${B}`:`${fmtDate(a)} – ${B}`};
 function fmtTime(isoDT){const p=dohaParts(new Date(isoDT));const h=+p.hour,m=p.minute;if(LANG==='en')return `${String(h).padStart(2,'0')}:${m} Doha time`;const h12=h%12||12;return `${h12}:${m} ${h<12?'صباحاً':'مساءً'} بتوقيت الدوحة`}
+// وقت النشر مع تاريخه إذا نُشرت الخلاصة في يوم غير يومها (خلاصة الليل تصدر بعد منتصف الليل بتوقيت الدوحة)
+function fmtPub(iso,day){const p=dohaParts(new Date(iso)),d=`${p.year}-${p.month}-${p.day}`;return (day&&d!==String(day).slice(0,10)?fmtDate(d)+(LANG==='en'?', ':'، '):'')+fmtTime(iso)}
 
 let BRIEF=null,HEAD=null,ADMIN={breaking:null,hidden:[],marsad_hidden:[]},ARCH=null,LEDGER=null,AUTOB=null,CLIM=null,MARSAD=null;
 let VIEW='today',QUERY='',FILTER={};
@@ -217,7 +219,7 @@ function edHead(){
   const w=el('div','ed-head');w.append(el('span','eyebrow',t('edition_'+(BRIEF.edition||'am'))));
   w.append(el('h1',null,fmtDate(BRIEF.date,true)));
   const m=el('div','ed-meta');const n=BRIEF.zones.reduce((s,z)=>s+z.items.length,0);
-  m.append(el('span',null,`${t('published')}: ${fmtTime(BRIEF.published)}`),el('span',null,nItems(n)),el('span',null,nSources(Object.keys(BRIEF.sources).length)));
+  m.append(el('span',null,`${t('published')}: ${fmtPub(BRIEF.published,BRIEF.date)}`),el('span',null,nItems(n)),el('span',null,nSources(Object.keys(BRIEF.sources).length)));
   w.append(m);
   if(BRIEF.auto)w.append(el('p','auto-note',L('خلاصة آلية: عناوين المصادر كما نشرتها، لكل خبر جهته وتاريخه ورابطه الأصلي. يُضاف التحليل والاستقراء حين تصدر الخلاصة التحريرية.','Automatic brief: the outlets\' own headlines, each with its outlet, date and original link. Analysis and outlook are added when the editorial brief is published.')));
   if('speechSynthesis' in window){const b=el('button','listen');b.type='button';const set=on=>{b.textContent='';b.innerHTML=on?ICON.stop:ICON.play;b.append(el('span',null,on?t('stop'):t('listen')));b.setAttribute('aria-pressed',String(on))};set(speaking());
@@ -412,7 +414,7 @@ function viewMilitary(){
   const S=MIL.sources,hidden=new Set(ADMIN.hidden||[]);
   const h=milHead(L('القسم العسكري','Military desk'),`${t('edition_'+(MIL.edition||'pm'))} · ${fmtDate(MIL.date,true)}`,L('الأخبار العسكرية في ثلاث دوائر: أوروبا، ثم الشرق الأوسط، ثم العالم. لا يُنشر خبر هنا إلا إذا أكدته جهتان مستقلتان على الأقل، وتظهر تحت كل خبر جهاته وروابطه.','Military news in three circles: Europe, then the Middle East, then the world. A story appears here only when at least two independent outlets confirm it, and its outlets and links are shown under it.'));
   const n=MIL.regions.reduce((s,r)=>s+r.items.filter(i=>!hidden.has(i.id)&&i[LANG]).length,0),m=el('div','ed-meta');
-  m.append(el('span',null,`${t('published')}: ${fmtTime(MIL.published)}`),el('span',null,nItems(n)),el('span',null,nSources(Object.keys(S).length)));h.append(m);
+  m.append(el('span',null,`${t('published')}: ${fmtPub(MIL.published,MIL.date)}`),el('span',null,nItems(n)),el('span',null,nSources(Object.keys(S).length)));h.append(m);
   if(MIL.auto)h.append(el('p','auto-note',L('رصد آلي: عناوين عسكرية تكررت لدى جهتين مستقلتين على الأقل، لكل منها رابطها الأصلي. يُضاف التحليل حين يصدر القسم التحريري.','Automatic watch: military headlines repeated by at least two independent outlets, each with its original link. Analysis is added when the editorial desk is published.')));
   main.append(h);const fa=followAlert();if(fa)main.append(fa);
   if(WARS){const ws=el('section','zone');const hd=el('div','zone-head');hd.append(el('h2',null,t('wars')));const a=el('a','more',L('كل ملفات الحروب','All war files'));a.href='#wars';hd.append(a);ws.append(hd,conflictMap(WARS.wars));

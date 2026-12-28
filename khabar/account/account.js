@@ -8,6 +8,8 @@ const ZONES=[['qatar','قطر','var(--dawn)'],['gulf','الخليج','var(--sea)
 const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const fmtDay=iso=>{const [y,m,d]=String(iso).slice(0,10).split('-').map(Number);return d?`${d} ${MONTHS[m-1]} ${y}`:'—'};
 const fmtTime=iso=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Qatar',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date(iso)).map(x=>[x.type,x.value]));const h=+p.hour;return `${h%12||12}:${p.minute} ${h<12?'صباحاً':'مساءً'}`};
+// تاريخ النشر يُذكر إذا خالف يوم الخلاصة (خلاصة الليل تصدر بعد منتصف الليل بتوقيت الدوحة)
+const pubDay=b=>{const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Qatar',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(b.published));return d!==String(b.date).slice(0,10)?fmtDay(d)+'، ':''};
 const KEY='khabar-client',DAYS30=30*864e5;
 let DB=null,BRIEF=null,ME=null;
 
@@ -49,7 +51,7 @@ function renderFollow(){
 function srcLine(ids){const p=el('p','src');p.append(el('span','lbl','المصدر:'));(ids||[]).forEach(id=>{const s=BRIEF.sources[id];if(!s)return;const a=el('a',null,`${s.ar} · ${fmtDay(s.date)}`);a.href=s.url;a.target='_blank';a.rel='noopener';p.append(a)});return p}
 function renderMine(){
   const box=$('#mine');box.textContent='';const f=new Set(follows());
-  $('#mine-title').textContent=`خلاصتي · خلاصة ${({am:'الصباح',md:'الظهيرة',pm:'المساء',nt:'الليل'}[BRIEF.edition]||'المساء')} ${fmtDay(BRIEF.date)}، ${fmtTime(BRIEF.published)}`;
+  $('#mine-title').textContent=`خلاصتي · خلاصة ${({am:'الصباح',md:'الظهيرة',pm:'المساء',nt:'الليل'}[BRIEF.edition]||'المساء')} ${fmtDay(BRIEF.date)}، نُشرت ${pubDay(BRIEF)}${fmtTime(BRIEF.published)}`;
   if(BRIEF.auto)box.append(el('p','auto-note','خلاصة آلية: عناوين المصادر كما نشرتها مع روابطها الأصلية، ويُضاف التحليل حين تصدر الخلاصة التحريرية.'));
   let n=0;
   ZONES.filter(z=>f.has(z[0])).forEach(([id,name,c])=>{
