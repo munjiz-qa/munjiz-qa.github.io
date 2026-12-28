@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:52:45+03:00",
+ "updated": "2026-12-29T00:03:07+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -1433,63 +1433,56 @@
     "en": "Session close"
    },
    "now": {
+    "d": "2026-12-28",
+    "v": 7418.97,
+    "src": [
+     "br-2026-12-28-nt-yf-spx28n"
+    ]
+   },
+   "prev": {
     "d": "2026-12-24",
     "v": 7430.93,
     "src": [
      "br-2026-12-24-nt-yf-spx24n"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-23",
-    "v": 7378.43,
-    "src": [
-     "br-2026-12-23-nt-yf-spx23n"
     ],
-    "chg": 52.5,
-    "pct": 0.71
+    "chg": -11.96,
+    "pct": -0.16
    },
    "week": {
-    "d": "2026-12-17",
-    "v": 7196.81,
+    "d": "2026-12-21",
+    "v": 7349.11,
     "src": [
-     "br-2026-12-17-nt-yf-spx17n"
+     "br-2026-12-21-nt-yf-spx21n"
     ],
-    "chg": 234.12,
-    "pct": 3.25
+    "chg": 69.86,
+    "pct": 0.95
    },
    "month": {
-    "d": "2026-11-24",
-    "v": 7201.09,
+    "d": "2026-11-27",
+    "v": 7297.49,
     "src": [
-     "br-2026-11-25-nt-tk-asia25"
+     "br-2026-11-30-nt-jb-ws27",
+     "br-2026-11-30-nt-tk-ws27"
     ],
-    "chg": 229.84,
-    "pct": 3.19
+    "chg": 121.48,
+    "pct": 1.66
    },
    "est": {
     "tier": "b",
-    "lo": 7251.82,
-    "hi": 7610.04,
-    "until": "2026-12-31",
+    "lo": 7252.06,
+    "hi": 7585.88,
+    "until": "2027-01-04",
     "sessions": 20,
-    "avg_move": 1.08,
+    "avg_move": 1.01,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.08%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 1.08%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 1.01%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 1.01%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 47,
+   "sessions": 48,
    "spark": [
-    [
-     "2026-11-16",
-     7416.59
-    ],
-    [
-     "2026-11-17",
-     7340.53
-    ],
     [
      "2026-11-18",
      7323.63
@@ -1593,15 +1586,28 @@
     [
      "2026-12-24",
      7430.93
+    ],
+    [
+     "2026-12-28",
+     7418.97
     ]
    ]
   }
  ],
  "record": {
-  "total": 99,
-  "scored": 66,
-  "hits": 42,
+  "total": 100,
+  "scored": 68,
+  "hits": 44,
   "items": [
+   {
+    "id": "spx",
+    "made": "2026-12-28",
+    "base": 7418.97,
+    "tier": "b",
+    "lo": 7252.06,
+    "hi": 7585.88,
+    "until": "2027-01-04"
+   },
    {
     "id": "qse",
     "made": "2026-12-28",
@@ -1852,7 +1858,15 @@
     "tier": "b",
     "lo": 7143.07,
     "hi": 7555.15,
-    "until": "2026-12-28"
+    "until": "2026-12-28",
+    "result": {
+     "d": "2026-12-28",
+     "v": 7418.97,
+     "src": [
+      "br-2026-12-28-nt-yf-spx28n"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "qse",
@@ -1986,7 +2000,15 @@
     "tier": "b",
     "lo": 7069.1,
     "hi": 7527.2,
-    "until": "2026-12-25"
+    "until": "2026-12-25",
+    "result": {
+     "d": "2026-12-28",
+     "v": 7418.97,
+     "src": [
+      "br-2026-12-28-nt-yf-spx28n"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "goldeg",
@@ -2023,23 +2045,6 @@
     "lo": 85.16,
     "hi": 95.8,
     "until": "2026-12-25"
-   },
-   {
-    "id": "tasi",
-    "made": "2026-12-17",
-    "base": 9849.64,
-    "tier": "b",
-    "lo": 9720.75,
-    "hi": 9978.53,
-    "until": "2026-12-24",
-    "result": {
-     "d": "2026-12-24",
-     "v": 9816.38,
-     "src": [
-      "br-2026-12-24-md-yf-tasi24m"
-     ],
-     "hit": true
-    }
    }
   ]
  },
@@ -2176,11 +2181,17 @@
    "date": "2026-11-02",
    "url": "https://cappnotes.substack.com/p/closing-look-monday-november-2-2026"
   },
-  "br-2026-11-25-nt-tk-asia25": {
-   "ar": "تريدينغ كي",
+  "br-2026-11-30-nt-jb-ws27": {
+   "ar": "جي بيز نيوز",
+   "en": "JBizNews",
+   "date": "2026-11-27",
+   "url": "https://jbiznews.com/u-s-stocks-close-sharply-higher-in-shortened-black-friday-session-and-post-big-weekly-gains-dow-jones-industrial-average-up-1-18-sp-500-up-1-60-nasdaq-composite-up-2-31/"
+  },
+  "br-2026-11-30-nt-tk-ws27": {
+   "ar": "تريدنغ كي",
    "en": "TradingKey",
-   "date": "2026-11-25",
-   "url": "https://www.tradingkey.com/analysis/stocks/more/262321404-japan-south-korea-stocks-kospi-nikkei-softbank-sk-hynix-samsung-kioxia-tradingkey"
+   "date": "2026-11-27",
+   "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262325775-nasdaq-leads-black-friday-rally-dow-posts-best-week-since-2022-tradingkey"
   },
   "br-2026-11-29-md-urg-tasi26": {
    "ar": "أرجنت نيوز (واس)",
@@ -2745,6 +2756,12 @@
    "en": "Al Sharq (QNA)",
    "date": "2026-12-28",
    "url": "https://www.al-sharq.com/article/28/12/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%A8%D9%88%D8%B1%D8%B5%D8%A9-%D9%82%D8%B7%D8%B1-%D9%8A%D8%BA%D9%84%D9%82-%D8%AA%D8%AF%D8%A7%D9%88%D9%84%D8%A7%D8%AA%D9%87-%D8%B9%D9%84%D9%89-%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-36"
+  },
+  "br-2026-12-28-nt-yf-spx28n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-28",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   }
  }
 }
