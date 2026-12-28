@@ -380,7 +380,7 @@ h4{margin:10px 0 4px;font-size:14px}
     </section>
 
     <div class="b-foot">
-      <p class="err" id="formErr" hidden></p>
+      <p class="err" id="formErr" role="alert" hidden></p>
       <button class="btn primary" type="submit" id="genBtn">إنشاء التقرير</button>
       <p class="hint" id="selSummary"></p>
     </div>
@@ -1655,13 +1655,14 @@ function ensureUI() {
   b.addEventListener("click", () => me ? (me.mustChange ? showChange() : showMenu()) : showLogin());
 }
 const close = () => { q("#nbModal").hidden = true; };
-const open = (html, focus) => { q("#nbBox").innerHTML = html; q("#nbModal").hidden = false; const f = q(focus); if (f) f.focus(); };
+// النافذة تأخذ اسمها المسموع من أول عنوان فيها، فيعلنه قارئ الشاشة عند فتحها (WCAG 4.1.2)
+const open = (html, focus) => { q("#nbBox").innerHTML = html; const h = q("#nbBox").querySelector("h1,h2,h3"); const m = q("#nbModal"); if (h) { h.id = h.id || "nbModalT"; m.setAttribute("aria-labelledby", h.id); } else m.removeAttribute("aria-labelledby"); m.hidden = false; const f = q(focus); if (f) f.focus(); };
 function paintNav() { const b = q("#navAcct"); if (b) b.textContent = me ? me.name : "تسجيل الدخول"; }
 function showLogin() {
   open(`<form id="nbLogin" novalidate><h3>تسجيل الدخول</h3><p>للموظفين المعتمدين. يمكن للزوار إنشاء التقارير دون تسجيل.</p>${LOCAL ? `<p class="hint" style="margin-top:-6px">تُحفظ الحسابات حالياً على هذا الجهاز فقط، فسجّل الدخول من الجهاز الذي أُنشئ عليه الحساب إلى أن يُربط التطبيق بخادم البيانات.</p>` : ""}
-    <div class="field"><label for="nbU">اسم المستخدم</label><input class="inp" id="nbU" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" required></div>
-    <div class="field"><label for="nbP">كلمة المرور</label><div class="pwrow"><input class="inp" id="nbP" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" dir="ltr" required><button type="button" class="pwtog" data-pw="nbP" aria-label="إظهار كلمة المرور">إظهار</button></div></div>
-    <p class="err" id="nbErr"></p><div class="actions"><button class="btn primary" type="submit" id="nbGo">دخول</button><button class="btn" type="button" id="nbX">إلغاء</button></div><p class="hint" style="margin-top:12px">نسيت كلمة المرور؟ يصدر لك مدير التطبيق كلمة مرور مؤقتة من صفحة «الإدارة».</p></form>`, "#nbU");
+    <div class="field"><label for="nbU">اسم المستخدم</label><input class="inp" id="nbU" aria-describedby="nbErr" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" dir="ltr" required></div>
+    <div class="field"><label for="nbP">كلمة المرور</label><div class="pwrow"><input class="inp" id="nbP" aria-describedby="nbErr" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" dir="ltr" required><button type="button" class="pwtog" data-pw="nbP" aria-label="إظهار كلمة المرور">إظهار</button></div></div>
+    <p class="err" id="nbErr" role="alert"></p><div class="actions"><button class="btn primary" type="submit" id="nbGo">دخول</button><button class="btn" type="button" id="nbX">إلغاء</button></div><p class="hint" style="margin-top:12px">نسيت كلمة المرور؟ يصدر لك مدير التطبيق كلمة مرور مؤقتة من صفحة «الإدارة».</p></form>`, "#nbU");
   q("#nbX").onclick = close;
   q("#nbLogin").onsubmit = async e => {
     e.preventDefault(); const er = q("#nbErr"), u = q("#nbU").value.trim(), p = q("#nbP").value.trim();
@@ -1674,10 +1675,10 @@ function showLogin() {
 function showChange() {
   const forced = me && me.mustChange;
   open(`<form id="nbChg" novalidate><h3>${forced ? "تعيين كلمة مرور جديدة" : "تغيير كلمة المرور"}</h3><p>${forced ? "كلمة المرور الحالية مؤقتة. اختر كلمة مرور خاصة بك قبل المتابعة." : "ثمانية أحرف على الأقل تجمع بين الحروف والأرقام."}</p>
-    <div class="field"${forced && lastPw ? " hidden" : ""}><label for="nbO">كلمة المرور الحالية</label><input class="inp" id="nbO" type="password" autocomplete="current-password" dir="ltr" value="${forced && lastPw ? esc2(lastPw) : ""}"></div>
-    <div class="field"><label for="nbN">كلمة المرور الجديدة</label><div class="pwrow"><input class="inp" id="nbN" type="password" autocomplete="new-password" dir="ltr"><button type="button" class="pwtog" data-pw="nbN" aria-label="إظهار كلمة المرور">إظهار</button></div></div>
+    <div class="field"${forced && lastPw ? " hidden" : ""}><label for="nbO">كلمة المرور الحالية</label><input class="inp" id="nbO" aria-describedby="nbErr" type="password" autocomplete="current-password" dir="ltr" value="${forced && lastPw ? esc2(lastPw) : ""}"></div>
+    <div class="field"><label for="nbN">كلمة المرور الجديدة</label><div class="pwrow"><input class="inp" id="nbN" aria-describedby="nbErr" type="password" autocomplete="new-password" dir="ltr"><button type="button" class="pwtog" data-pw="nbN" aria-label="إظهار كلمة المرور">إظهار</button></div></div>
     <div class="field"><label for="nbN2">تأكيد كلمة المرور الجديدة</label><input class="inp" id="nbN2" type="password" autocomplete="new-password" dir="ltr"></div>
-    <p class="err" id="nbErr"></p><div class="actions"><button class="btn primary" type="submit" id="nbGo">حفظ</button>${forced ? `<button class="btn" type="button" id="nbOut">تسجيل الخروج</button>` : `<button class="btn" type="button" id="nbX">إلغاء</button>`}</div></form>`, forced && lastPw ? "#nbN" : "#nbO");
+    <p class="err" id="nbErr" role="alert"></p><div class="actions"><button class="btn primary" type="submit" id="nbGo">حفظ</button>${forced ? `<button class="btn" type="button" id="nbOut">تسجيل الخروج</button>` : `<button class="btn" type="button" id="nbX">إلغاء</button>`}</div></form>`, forced && lastPw ? "#nbN" : "#nbO");
   if (q("#nbX")) q("#nbX").onclick = close;
   if (q("#nbOut")) q("#nbOut").onclick = logout;
   q("#nbChg").onsubmit = async e => {

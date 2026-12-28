@@ -8,7 +8,12 @@
 <meta property="og:image:alt" content="شعار بناء بيلدر لتصميم المواقع">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://munjiz-qa.github.io/binaa-builder/">
-<style>body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.skip-link{position:fixed;inset-inline-start:12px;top:-80px;z-index:2147483647;background:#1F3A5F;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.skip-link:focus{top:12px;outline:3px solid #D9962A;outline-offset:2px}main:focus,.hero:focus{outline:none}</style>
+<style>body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.skip-link{position:fixed;inset-inline-start:12px;top:-80px;z-index:2147483647;background:#1F3A5F;color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}.skip-link:focus{top:12px;outline:3px solid #8A5A0B;outline-offset:2px}
+/* حلقة تركيز رابط التخطي: كهرماني غامق على الخلفية الفاتحة وكهرماني فاتح على الداكنة لتبلغ 3:1 (WCAG 1.4.11) */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .skip-link:focus{outline-color:#F2B550}}
+:root[data-theme="dark"] .skip-link:focus{outline-color:#F2B550}
+/* شريط التثبيت ملوّن بلون العلامة: حلقة تركيز بيضاء لتبلغ 3:1 */
+.pwi-bar :focus-visible{outline-color:#fff}main:focus,.hero:focus{outline:none}</style>
 <title>بناء بيلدر لتصميم المواقع</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&family=Baloo+Bhaijaan+2:wght@500;700&display=swap">
