@@ -1558,7 +1558,7 @@ function cardForm(c) {
    <div class="field"><label for="f_a">التحليل</label><textarea class="inp" id="f_a" maxlength="1500">${esc(c.analysis)}</textarea></div>
    <div class="field"><label for="f_ac">الإجراء المقترح</label><input class="inp" id="f_ac" maxlength="300" value="${esc(c.action)}"></div>
    ${full ? pickList("f_ln", others, c.links, "معلومات داعمة") + pickList("f_cf", others, c.conflicts, "معلومات متعارضة") : ""}
-   <p class="err" id="f_e"></p><div class="row"><button class="btn pri" id="f_go">حفظ البطاقة</button><button type="button" class="btn" data-close>إلغاء</button></div></form>`, d => {
+   <p class="err" id="f_e" role="alert"></p><div class="row"><button class="btn pri" id="f_go">حفظ البطاقة</button><button type="button" class="btn" data-close>إلغاء</button></div></form>`, d => {
     bindPick(d);
     d.querySelector("#cfm").onsubmit = async e => {
       e.preventDefault(); const v = id => d.querySelector(id).value.trim();
@@ -1655,7 +1655,7 @@ function docForm() {
    <div class="grid g2" style="gap:0 12px"><div class="field"><label for="d_d">التاريخ</label><input class="inp" type="date" id="d_d" value="${today()}"></div><div class="field"><label for="d_o">الجهة</label><input class="inp" id="d_o" maxlength="80" value="${esc(S.user.unit || "")}"></div>
     <div class="field"><label for="d_tp">الموضوع</label><select class="inp" id="d_tp">${topicOpts()}</select></div><div class="field"><label for="d_c">التصنيف</label><select class="inp" id="d_c">${clsOpts(2)}</select></div></div>
    <div class="field"><label for="d_x">النص</label><textarea class="inp" id="d_x" style="min-height:220px"></textarea></div>
-   <p class="err" id="d_e"></p><div class="row"><button class="btn pri" id="d_go">حفظ في قاعدة المعرفة</button><button type="button" class="btn" data-close>إلغاء</button></div></form>`, d => {
+   <p class="err" id="d_e" role="alert"></p><div class="row"><button class="btn pri" id="d_go">حفظ في قاعدة المعرفة</button><button type="button" class="btn" data-close>إلغاء</button></div></form>`, d => {
     d.querySelector("#dfile").onchange = async e => { const f = e.target.files[0]; if (!f) return; const m = d.querySelector("#dmsg"); m.textContent = "جارٍ قراءة الملف…"; try { const t = await readFile(f); d.querySelector("#d_x").value = t.slice(0, 200000); if (!d.querySelector("#d_t").value) d.querySelector("#d_t").value = f.name.replace(/\.[^.]+$/, ""); m.textContent = `قُرئ ${N(t.length)} حرفاً. راجع النص ثم احفظ.`; } catch (x) { m.textContent = x.message || "تعذرت قراءة الملف."; } };
     d.querySelector("#dfm").onsubmit = async e => {
       e.preventDefault(); const v = id => d.querySelector(id).value.trim();
@@ -1716,7 +1716,7 @@ function openInd(id) {
    <div class="grid g2" style="gap:12px"><div><h3 style="font-size:14.5px">يتأثر بـ</h3>${up.map(l => `<div style="font-size:13.5px;margin-bottom:4px">${ref("ind", l.from, (IND(l.from) || {}).name || l.from)} <span class="hint">مرونة ${l.w} · ${esc(l.note)}</span></div>`).join("") || `<span class="hint">لا عوامل معرّفة</span>`}</div>
     <div><h3 style="font-size:14.5px">يؤثر في</h3>${dn.map(l => `<div style="font-size:13.5px;margin-bottom:4px">${ref("ind", l.to, (IND(l.to) || {}).name || l.to)} <span class="hint">مرونة ${l.w}</span></div>`).join("") || `<span class="hint">لا آثار معرّفة</span>`}</div></div>
    ${cards.length ? `<h3 style="font-size:14.5px;margin-top:12px">معلومات من الموضوع نفسه</h3><div class="list">${cards.map(cardRow).join("")}</div>` : ""}
-   ${CAN("indicators") ? `<form id="valf" class="card" style="box-shadow:none;margin-top:14px"><h3 style="font-size:14.5px">إضافة قيمة أو تعديلها</h3><div class="row"><input class="inp" type="month" id="vm" value="${S.db.now.slice(0, 7)}" style="width:auto"><input class="inp num" id="vv" inputmode="decimal" placeholder="القيمة" style="width:140px"><button class="btn pri">حفظ القيمة</button><button type="button" class="btn" id="indEd">تعديل التعريف</button></div><p class="err" id="ve"></p></form>
+   ${CAN("indicators") ? `<form id="valf" class="card" style="box-shadow:none;margin-top:14px"><h3 style="font-size:14.5px">إضافة قيمة أو تعديلها</h3><div class="row"><input class="inp" type="month" id="vm" value="${S.db.now.slice(0, 7)}" style="width:auto"><input class="inp num" id="vv" inputmode="decimal" placeholder="القيمة" style="width:140px"><button class="btn pri">حفظ القيمة</button><button type="button" class="btn" id="indEd">تعديل التعريف</button></div><p class="err" id="ve" role="alert"></p></form>
    <div class="tbl" style="margin-top:8px"><table><thead><tr><th>الشهر</th><th>القيمة</th></tr></thead><tbody>${(x.series || []).slice().reverse().map(p => `<tr><td>${ML(p.d)}</td><td class="num">${N(p.v)}</td></tr>`).join("")}</tbody></table></div>` : ""}`, d => {
     const f = d.querySelector("#valf"); if (!f) return;
     f.onsubmit = async e => { e.preventDefault(); const m = d.querySelector("#vm").value, v = parseFloat(String(d.querySelector("#vv").value).replace(/[٠-٩]/g, c => "٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(",", "."));
@@ -1734,7 +1734,7 @@ function indForm(x) {
     <div class="field"><label for="i_s">القطاع</label><select class="inp" id="i_s">${sectorOpts(x.sector || "عام")}</select></div><div class="field"><label for="i_t">الموضوع</label><select class="inp" id="i_t">${topicOpts(x.topic)}</select></div>
     <div class="field"><label for="i_dir">متى يكون التغير مقلقاً؟</label><select class="inp" id="i_dir">${opts([["up", "عند الارتفاع"], ["down", "عند الانخفاض"], ["none", "للرصد فقط"]], x.dir || "up")}</select></div><div class="field"><label for="i_tg">المستهدف (اختياري)</label><input class="inp num" id="i_tg" value="${x.target ?? ""}"></div></div>
    <div class="field"><label>حدود الإنذار: أصفر / برتقالي / أحمر</label><div class="row">${[0, 1, 2].map(i => `<input class="inp num" id="i_th${i}" style="width:110px" value="${x.th ? x.th[i] : ""}" aria-label="الحد ${i + 1}">`).join("")}</div></div>
-   <p class="err" id="i_e"></p><div class="row"><button class="btn pri" id="i_go">حفظ</button><button type="button" class="btn" data-close>إلغاء</button></div></form>`, d => {
+   <p class="err" id="i_e" role="alert"></p><div class="row"><button class="btn pri" id="i_go">حفظ</button><button type="button" class="btn" data-close>إلغاء</button></div></form>`, d => {
     d.querySelector("#ifm").onsubmit = async e => {
       e.preventDefault(); const v = id => d.querySelector(id).value.trim(), th = [0, 1, 2].map(i => v("#i_th" + i)), hasTh = th.every(t => t !== "" && !isNaN(+t));
       if (v("#i_n").length < 4 || !v("#i_u")) { d.querySelector("#i_e").textContent = "أدخل اسم المؤشر ووحدته."; return; }
@@ -1855,7 +1855,7 @@ function decForm(d) {
     <div class="field"><label for="q_i">المؤشر</label><select class="inp" id="q_i"><option value="">بدون</option>${opts(S.db.indicators.map(x => [x.id, x.name]), e.ind)}</select></div><div class="field"><label for="q_ch">التغير المتوقع %</label><input class="inp num" id="q_ch" value="${e.change ?? ""}" placeholder="مثل -20"></div>
     <div class="field"><label for="q_by">موعد القياس</label><input class="inp" type="date" id="q_by" value="${esc(e.by || "")}"></div><div class="field"><label for="q_bs">شهر الأساس</label><input class="inp" type="month" id="q_bs" value="${esc(e.base || (d.date || today()).slice(0, 7))}"></div></div></fieldset>
    <div class="field"><label for="q_n">ملاحظات</label><input class="inp" id="q_n" maxlength="400" value="${esc(d.notes)}"></div>
-   <p class="err" id="q_e"></p><div class="row"><button class="btn pri" id="q_go">حفظ القرار</button><button type="button" class="btn" data-close>إلغاء</button></div></form>`, dd => {
+   <p class="err" id="q_e" role="alert"></p><div class="row"><button class="btn pri" id="q_go">حفظ القرار</button><button type="button" class="btn" data-close>إلغاء</button></div></form>`, dd => {
     bindPick(dd);
     dd.querySelector("#dcf").onsubmit = async ev => {
       ev.preventDefault(); const v = id => dd.querySelector(id).value.trim();
@@ -1901,7 +1901,7 @@ function usersUI(box, users) {
     <div class="field"><label for="u_l">المستوى الوظيفي</label><select class="inp" id="u_l">${opts(Object.entries(META.levels).map(([k, v]) => [k, k + " - " + v]), u ? u.lvl : 4)}</select></div>
     <div class="field"><label for="u_r">الدور</label><select class="inp" id="u_r"${u && u.id === "u1" ? " disabled" : ""}>${opts([["member", "مستخدم"], ["admin", "مدير المنصة"]], u ? u.role : "member")}</select></div>
     <div class="field"><label>القطاعات (مبدأ الحاجة إلى المعرفة؛ اتركها فارغة لكل القطاعات)</label>${META.sectors.filter(s => s !== "عام").map(s => `<label style="display:flex;gap:8px;font-size:14px"><input type="checkbox" name="u_s" value="${esc(s)}"${u && u.sectors.includes(s) ? " checked" : ""}> ${esc(s)}</label>`).join("")}</div>
-    <p class="err" id="u_e"></p><div class="row"><button class="btn pri">حفظ</button><button type="button" class="btn" data-close>إلغاء</button></div></form>`, d => {
+    <p class="err" id="u_e" role="alert"></p><div class="row"><button class="btn pri">حفظ</button><button type="button" class="btn" data-close>إلغاء</button></div></form>`, d => {
     d.querySelector("#ufm").onsubmit = async e => {
       e.preventDefault(); const v = id => (d.querySelector(id) || {}).value?.trim(), secs = Array.from(d.querySelectorAll("[name=u_s]:checked")).map(i => i.value), pw = tmpPw();
       const body = { name: v("#u_n"), unit: v("#u_unit"), lvl: +v("#u_l"), role: u && u.id === "u1" ? "admin" : v("#u_r"), sectors: secs };
