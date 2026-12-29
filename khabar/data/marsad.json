@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T05:50:35+03:00",
+ "updated": "2026-12-29T11:50:27+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -17,31 +17,31 @@
     "en": "Session close"
    },
    "now": {
+    "d": "2026-12-29",
+    "v": 10570.25,
+    "src": [
+     "br-2026-12-29-md-yf-qse29m",
+     "br-2026-12-29-md-qna-qse29m"
+    ]
+   },
+   "prev": {
     "d": "2026-12-28",
     "v": 10562.12,
     "src": [
      "br-2026-12-28-pm-qna-qse28p",
      "br-2026-12-28-pm-sh-qse28p"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-27",
-    "v": 10490.58,
-    "src": [
-     "br-2026-12-27-md-yf-qse27m",
-     "br-2026-12-27-md-sh-qse27m"
     ],
-    "chg": 71.54,
-    "pct": 0.68
+    "chg": 8.13,
+    "pct": 0.08
    },
    "week": {
-    "d": "2026-12-21",
-    "v": 10520.34,
+    "d": "2026-12-22",
+    "v": 10465.82,
     "src": [
-     "br-2026-12-21-md-yf-qse21m"
+     "br-2026-12-22-md-yf-qse22m"
     ],
-    "chg": 41.78,
-    "pct": 0.4
+    "chg": 104.43,
+    "pct": 1.0
    },
    "month": {
     "d": "2026-11-29",
@@ -49,29 +49,25 @@
     "src": [
      "br-2026-11-30-am-qna-qse29"
     ],
-    "chg": 537.73,
-    "pct": 5.36
+    "chg": 545.86,
+    "pct": 5.45
    },
    "est": {
     "tier": "b",
-    "lo": 10471.06,
-    "hi": 10653.18,
-    "until": "2027-01-04",
+    "lo": 10480.93,
+    "hi": 10659.57,
+    "until": "2027-01-05",
     "sessions": 20,
-    "avg_move": 0.39,
+    "avg_move": 0.38,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.39%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 0.39%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.38%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 0.38%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 50,
+   "sessions": 51,
    "spark": [
-    [
-     "2026-11-18",
-     10078.06
-    ],
     [
      "2026-11-19",
      10062.79
@@ -183,6 +179,10 @@
     [
      "2026-12-28",
      10562.12
+    ],
+    [
+     "2026-12-29",
+     10570.25
     ]
    ]
   },
@@ -1595,10 +1595,19 @@
   }
  ],
  "record": {
-  "total": 100,
-  "scored": 69,
-  "hits": 45,
+  "total": 101,
+  "scored": 70,
+  "hits": 46,
   "items": [
+   {
+    "id": "qse",
+    "made": "2026-12-29",
+    "base": 10570.25,
+    "tier": "b",
+    "lo": 10480.93,
+    "hi": 10659.57,
+    "until": "2027-01-05"
+   },
    {
     "id": "spx",
     "made": "2026-12-28",
@@ -1822,7 +1831,16 @@
     "tier": "b",
     "lo": 10358.76,
     "hi": 10572.88,
-    "until": "2026-12-29"
+    "until": "2026-12-29",
+    "result": {
+     "d": "2026-12-29",
+     "v": 10570.25,
+     "src": [
+      "br-2026-12-29-md-yf-qse29m",
+      "br-2026-12-29-md-qna-qse29m"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "goldeg",
@@ -2036,23 +2054,6 @@
     "lo": 6651.58,
     "hi": 7066.14,
     "until": "2026-12-25"
-   },
-   {
-    "id": "brent",
-    "made": "2026-12-18",
-    "base": 90.48,
-    "tier": "b",
-    "lo": 85.16,
-    "hi": 95.8,
-    "until": "2026-12-25",
-    "result": {
-     "d": "2026-12-28",
-     "v": 90.15,
-     "src": [
-      "br-2026-12-29-am-c24-oil29a"
-     ],
-     "hit": true
-    }
    }
   ]
  },
@@ -2776,6 +2777,18 @@
    "en": "Cairo 24",
    "date": "2026-12-29",
    "url": "https://www.cairo24.com/2555783"
+  },
+  "br-2026-12-29-md-yf-qse29m": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-29",
+   "url": "https://finance.yahoo.com/quote/%5EGNRI.QA/"
+  },
+  "br-2026-12-29-md-qna-qse29m": {
+   "ar": "وكالة الأنباء القطرية (قنا)",
+   "en": "Qatar News Agency (QNA)",
+   "date": "2026-12-29",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-12/29/qse-index-opens-higher"
   }
  }
 }
