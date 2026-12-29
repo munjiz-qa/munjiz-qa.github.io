@@ -279,6 +279,12 @@ $('hs')&&$('hs').addEventListener('submit',e=>{e.preventDefault();const q=$('hq'
 const fType=$('fType'),fPlan=$('fPlan');
 function syncPlan(){const ind=fType.value==='ind';if(ind)fPlan.value='';fPlan.disabled=ind}
 fType.addEventListener('change',syncPlan);fPlan.addEventListener('change',()=>{if(fPlan.value)fType.value='org'});syncPlan();
+// ربط كل رسالة خطأ بحقلها (aria-invalid وaria-describedby)، ونقل التركيز إلى أول حقل يحتاج تصحيحاً (WCAG 3.3.1)
+function markErr(pairs){let first=null;pairs.forEach(([fid,eid])=>{const fe=$(fid),ee=$(eid);if(!fe||!ee)return;const bad=!!ee.textContent.trim();
+  if(bad)fe.setAttribute('aria-invalid','true');else fe.removeAttribute('aria-invalid');
+  const d=(fe.getAttribute('aria-describedby')||'').split(' ').filter(x=>x&&x!==eid);if(bad)d.push(eid);if(d.length)fe.setAttribute('aria-describedby',d.join(' '));else fe.removeAttribute('aria-describedby');
+  // الحقل الأسبق في ترتيب الصفحة يأخذ التركيز
+  if(bad&&(!first||(fe.compareDocumentPosition(first)&Node.DOCUMENT_POSITION_FOLLOWING)))first=fe});if(first)first.focus();return !first}
 $('f').addEventListener('submit',async e=>{e.preventDefault();
   const n=$('fName').value.trim(),ph=normPhone($('fPhone').value),sv=$('fSvc').value.trim(),em=$('fMail').value.trim();
   let ok=true;
@@ -287,6 +293,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();
   const emOk=!em||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);$('eMail').textContent=emOk?'':T.eMail;if(!emOk)ok=false;
   $('eSvc').textContent=sv?'':T.eSvc;if(!sv)ok=false;
   const agree=!$('fOk')||$('fOk').checked;$('eOk')&&($('eOk').textContent=agree?'':T.eOk);if(!agree)ok=false;
+  markErr([['fName','eName'],['fPhone','ePhone'],['fMail','eMail'],['fSvc','eSvc'],['fOk','eOk']]);
   if(!ok)return;
   const via=$('fVia')?$('fVia').value:'';const plan=fPlan.value?fPlan.options[fPlan.selectedIndex].text:'',typeTxt=fType.options[fType.selectedIndex].text;
   const co=$('fCo')?$('fCo').value.trim():'';
@@ -363,6 +370,7 @@ $('regF').addEventListener('submit',e=>{e.preventDefault();
   const phOk=/^(\+?974)?[3567]\d{7}$/.test(ph)||/^(\+|00)[1-9]\d{7,14}$/.test(ph);$('erPhone').textContent=phOk?'':T.ePhone;if(!phOk)ok=false;
   const emOk=!em||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);$('erMail').textContent=emOk?'':T.eMail;if(!emOk)ok=false;
   $('erOk').textContent=$('rOk').checked?'':T.eOk;if(!$('rOk').checked)ok=false;
+  markErr([['rName','erName'],['rPhone','erPhone'],['rMail','erMail'],['rOk','erOk']]);
   if(!ok)return;
   const c={name:n,phone:ph,email:em,company:co,legal:'1.0',at:new Date().toISOString()};saveClient(c);reg.close();toast(L('أهلاً ','Welcome ')+n);
   if(CFG.API)fetch(CFG.API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'register',...c,accept:true,lang:EN?'en':'ar',page:location.href})}).catch(()=>{})});
