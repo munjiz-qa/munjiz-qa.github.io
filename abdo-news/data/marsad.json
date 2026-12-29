@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T11:50:27+03:00",
+ "updated": "2026-12-29T17:51:44+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -922,32 +922,32 @@
     "en": "Session close"
    },
    "now": {
+    "d": "2026-12-29",
+    "v": 50818.0,
+    "src": [
+     "br-2026-12-29-pm-et-egx29p",
+     "br-2026-12-29-pm-msr-egx29p"
+    ]
+   },
+   "prev": {
     "d": "2026-12-28",
     "v": 50669.0,
     "src": [
      "br-2026-12-28-pm-mas-egx28p",
      "br-2026-12-28-pm-eb-egx28p"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-27",
-    "v": 50716.0,
-    "src": [
-     "br-2026-12-27-pm-et-egx27p",
-     "br-2026-12-27-pm-amw-egx27p"
     ],
-    "chg": -47.0,
-    "pct": -0.09
+    "chg": 149.0,
+    "pct": 0.29
    },
    "week": {
-    "d": "2026-12-21",
-    "v": 50414.0,
+    "d": "2026-12-22",
+    "v": 50609.0,
     "src": [
-     "br-2026-12-21-pm-amw-egx21p",
-     "br-2026-12-21-pm-vet-egx21p"
+     "br-2026-12-22-pm-vet-egx22p",
+     "br-2026-12-22-pm-amw-egx22p"
     ],
-    "chg": 255.0,
-    "pct": 0.51
+    "chg": 209.0,
+    "pct": 0.41
    },
    "month": {
     "d": "2026-11-29",
@@ -956,29 +956,25 @@
      "br-2026-11-30-pm-ms-egx29",
      "br-2026-11-30-pm-yy-egx29"
     ],
-    "chg": -78.0,
-    "pct": -0.15
+    "chg": 71.0,
+    "pct": 0.14
    },
    "est": {
     "tier": "b",
-    "lo": 50008.21,
-    "hi": 51329.79,
-    "until": "2027-01-04",
+    "lo": 50170.54,
+    "hi": 51465.46,
+    "until": "2027-01-05",
     "sessions": 20,
-    "avg_move": 0.58,
+    "avg_move": 0.57,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.58%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 0.58%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.57%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 0.57%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 50,
+   "sessions": 51,
    "spark": [
-    [
-     "2026-11-18",
-     51544.8
-    ],
     [
      "2026-11-19",
      51458.0
@@ -1090,6 +1086,10 @@
     [
      "2026-12-28",
      50669.0
+    ],
+    [
+     "2026-12-29",
+     50818.0
     ]
    ]
   },
@@ -1595,9 +1595,9 @@
   }
  ],
  "record": {
-  "total": 101,
-  "scored": 70,
-  "hits": 46,
+  "total": 102,
+  "scored": 71,
+  "hits": 47,
   "items": [
    {
     "id": "qse",
@@ -1606,6 +1606,15 @@
     "tier": "b",
     "lo": 10480.93,
     "hi": 10659.57,
+    "until": "2027-01-05"
+   },
+   {
+    "id": "egx30",
+    "made": "2026-12-29",
+    "base": 50818.0,
+    "tier": "b",
+    "lo": 50170.54,
+    "hi": 51465.46,
     "until": "2027-01-05"
    },
    {
@@ -1858,7 +1867,16 @@
     "tier": "b",
     "lo": 49828.17,
     "hi": 51389.83,
-    "until": "2026-12-29"
+    "until": "2026-12-29",
+    "result": {
+     "d": "2026-12-29",
+     "v": 50818.0,
+     "src": [
+      "br-2026-12-29-pm-et-egx29p",
+      "br-2026-12-29-pm-msr-egx29p"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "tasi",
@@ -2045,15 +2063,6 @@
      ],
      "hit": false
     }
-   },
-   {
-    "id": "dfm",
-    "made": "2026-12-18",
-    "base": 6858.86,
-    "tier": "b",
-    "lo": 6651.58,
-    "hi": 7066.14,
-    "until": "2026-12-25"
    }
   ]
  },
@@ -2789,6 +2798,18 @@
    "en": "Qatar News Agency (QNA)",
    "date": "2026-12-29",
    "url": "https://qna.org.qa/en/News-Area/News/2026-12/29/qse-index-opens-higher"
+  },
+  "br-2026-12-29-pm-et-egx29p": {
+   "ar": "مصر تلغراف",
+   "en": "Egypt Telegraph",
+   "date": "2026-12-29",
+   "url": "https://www.egypttelegraph.com/news/309612"
+  },
+  "br-2026-12-29-pm-msr-egx29p": {
+   "ar": "مصراوي",
+   "en": "Masrawy",
+   "date": "2026-12-29",
+   "url": "https://www.masrawy.com/news/news_economy/details/2026/12/29/3101030/صعود-جماعي-لمؤشرات-البورصة-مع-ختام-تعاملات-اليوم-الثلاثاء"
   }
  }
 }
