@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T00:03:07+03:00",
+ "updated": "2026-12-29T05:50:35+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -1109,21 +1109,21 @@
     "en": "Futures settlement"
    },
    "now": {
+    "d": "2026-12-28",
+    "v": 90.15,
+    "src": [
+     "br-2026-12-29-am-c24-oil29a"
+    ]
+   },
+   "prev": {
     "d": "2026-12-24",
     "v": 90.8,
     "src": [
      "br-2026-12-25-pm-nat-oil25p",
      "br-2026-12-25-pm-qna-kw25p"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-18",
-    "v": 90.48,
-    "src": [
-     "br-2026-12-19-am-yf-bz19a"
     ],
-    "chg": 0.32,
-    "pct": 0.35
+    "chg": -0.65,
+    "pct": -0.72
    },
    "week": {
     "d": "2026-12-18",
@@ -1131,36 +1131,32 @@
     "src": [
      "br-2026-12-19-am-yf-bz19a"
     ],
-    "chg": 0.32,
-    "pct": 0.35
+    "chg": -0.33,
+    "pct": -0.36
    },
    "month": {
-    "d": "2026-11-24",
-    "v": 91.4,
+    "d": "2026-11-27",
+    "v": 95.44,
     "src": [
-     "br-2026-11-25-am-nt-oil24",
-     "br-2026-11-25-am-ra-oil24"
+     "br-2026-11-29-nt-ral-oil27",
+     "br-2026-11-29-nt-ib-oil27"
     ],
-    "chg": -0.6,
-    "pct": -0.66
+    "chg": -5.29,
+    "pct": -5.54
    },
    "est": {
     "tier": "c",
-    "have": 14,
+    "have": 13,
     "need": 15,
     "reason": {
-     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 14.",
-     "en": "Estimates start automatically after 15 documented sessions; 14 recorded so far."
+     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 13.",
+     "en": "Estimates start automatically after 15 documented sessions; 13 recorded so far."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 22,
+   "sessions": 23,
    "spark": [
-    [
-     "2026-11-16",
-     92.44
-    ],
     [
      "2026-11-18",
      91.95
@@ -1200,6 +1196,10 @@
     [
      "2026-12-24",
      90.8
+    ],
+    [
+     "2026-12-28",
+     90.15
     ]
    ]
   },
@@ -1596,8 +1596,8 @@
  ],
  "record": {
   "total": 100,
-  "scored": 68,
-  "hits": 44,
+  "scored": 69,
+  "hits": 45,
   "items": [
    {
     "id": "spx",
@@ -2044,7 +2044,15 @@
     "tier": "b",
     "lo": 85.16,
     "hi": 95.8,
-    "until": "2026-12-25"
+    "until": "2026-12-25",
+    "result": {
+     "d": "2026-12-28",
+     "v": 90.15,
+     "src": [
+      "br-2026-12-29-am-c24-oil29a"
+     ],
+     "hit": true
+    }
    }
   ]
  },
@@ -2091,17 +2099,17 @@
    "date": "2026-09-30",
    "url": "https://mygoldcalc.com/gold-price/2026/09"
   },
-  "br-2026-11-25-am-nt-oil24": {
-   "ar": "ذا نيشن تايلاند",
-   "en": "The Nation Thailand",
-   "date": "2026-11-25",
-   "url": "https://nationthailand.com/news/world/40073886"
-  },
-  "br-2026-11-25-am-ra-oil24": {
-   "ar": "رالييز (رويترز)",
+  "br-2026-11-29-nt-ral-oil27": {
+   "ar": "رالِيز (رويترز)",
    "en": "Rallies.ai (Reuters)",
-   "date": "2026-11-24",
-   "url": "https://rallies.ai/news/oil-settles-up-2-as-traders-weigh-continued-hormuz-ship-attacks-49ed49d098482c83"
+   "date": "2026-11-27",
+   "url": "https://rallies.ai/news/oil-notches-first-weekly-gain-in-november-on-supply-fears-24b1b0295756c425"
+  },
+  "br-2026-11-29-nt-ib-oil27": {
+   "ar": "إنفوباي",
+   "en": "Infobae",
+   "date": "2026-11-27",
+   "url": "https://www.infobae.com/america/mundo/2026/11/27/el-brent-registra-una-subida-semanal-por-los-riesgos-sobre-el-suministro-mundial/"
   },
   "br-2026-11-30-pm-kt-dfm27": {
    "ar": "خليج تايمز",
@@ -2762,6 +2770,12 @@
    "en": "Yahoo Finance",
    "date": "2026-12-28",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-29-am-c24-oil29a": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2026-12-29",
+   "url": "https://www.cairo24.com/2555783"
   }
  }
 }
