@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T17:52:25+03:00",
+ "updated": "2026-12-31T00:03:07+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -1097,21 +1097,21 @@
     "en": "Futures settlement"
    },
    "now": {
+    "d": "2026-12-30",
+    "v": 87.06,
+    "src": [
+     "br-2026-12-30-nt-qna-oil30n"
+    ]
+   },
+   "prev": {
     "d": "2026-12-29",
     "v": 89.37,
     "src": [
      "br-2026-12-30-am-qna-oil30a",
      "br-2026-12-30-am-sh-oil30a"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-28",
-    "v": 90.15,
-    "src": [
-     "br-2026-12-29-am-c24-oil29a"
     ],
-    "chg": -0.78,
-    "pct": -0.87
+    "chg": -2.31,
+    "pct": -2.58
    },
    "week": {
     "d": "2026-12-24",
@@ -1120,31 +1120,31 @@
      "br-2026-12-25-pm-nat-oil25p",
      "br-2026-12-25-pm-qna-kw25p"
     ],
-    "chg": -1.43,
-    "pct": -1.57
+    "chg": -3.74,
+    "pct": -4.12
    },
    "month": {
-    "d": "2026-11-27",
-    "v": 95.44,
+    "d": "2026-12-01",
+    "v": 94.79,
     "src": [
-     "br-2026-11-29-nt-ral-oil27",
-     "br-2026-11-29-nt-ib-oil27"
+     "br-2026-12-02-am-qna-oil2a",
+     "br-2026-12-02-am-nat-oil1n"
     ],
-    "chg": -6.07,
-    "pct": -6.36
+    "chg": -7.73,
+    "pct": -8.15
    },
    "est": {
     "tier": "c",
-    "have": 13,
+    "have": 14,
     "need": 15,
     "reason": {
-     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 13.",
-     "en": "Estimates start automatically after 15 documented sessions; 13 recorded so far."
+     "ar": "يبدأ التقدير تلقائياً بعد 15 جلسة موثّقة، والمسجّل الآن 14.",
+     "en": "Estimates start automatically after 15 documented sessions; 14 recorded so far."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 24,
+   "sessions": 25,
    "spark": [
     [
      "2026-11-23",
@@ -1189,6 +1189,10 @@
     [
      "2026-12-29",
      89.37
+    ],
+    [
+     "2026-12-30",
+     87.06
     ]
    ]
   },
@@ -1422,29 +1426,29 @@
     "en": "Session close"
    },
    "now": {
+    "d": "2026-12-30",
+    "v": 7331.38,
+    "src": [
+     "br-2026-12-30-nt-yf-spx30n"
+    ]
+   },
+   "prev": {
     "d": "2026-12-29",
     "v": 7391.57,
     "src": [
      "br-2026-12-29-nt-yf-spx29n"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-28",
-    "v": 7418.97,
-    "src": [
-     "br-2026-12-28-nt-yf-spx28n"
     ],
-    "chg": -27.4,
-    "pct": -0.37
+    "chg": -60.19,
+    "pct": -0.81
    },
    "week": {
-    "d": "2026-12-22",
-    "v": 7318.09,
+    "d": "2026-12-23",
+    "v": 7378.43,
     "src": [
-     "br-2026-12-22-nt-yf-spx22n"
+     "br-2026-12-23-nt-yf-spx23n"
     ],
-    "chg": 73.48,
-    "pct": 1.0
+    "chg": -47.05,
+    "pct": -0.64
    },
    "month": {
     "d": "2026-11-30",
@@ -1453,14 +1457,14 @@
      "br-2026-12-01-nt-fox-ws1d",
      "br-2026-12-01-nt-saxo-1d"
     ],
-    "chg": 46.84,
-    "pct": 0.64
+    "chg": -13.35,
+    "pct": -0.18
    },
    "est": {
     "tier": "b",
-    "lo": 7227.58,
-    "hi": 7555.56,
-    "until": "2027-01-05",
+    "lo": 7168.83,
+    "hi": 7493.93,
+    "until": "2027-01-06",
     "sessions": 20,
     "avg_move": 0.99,
     "basis": {
@@ -1470,12 +1474,8 @@
    },
    "note": null,
    "stale": false,
-   "sessions": 49,
+   "sessions": 50,
    "spark": [
-    [
-     "2026-11-19",
-     7175.83
-    ],
     [
      "2026-11-20",
      6910.77
@@ -1579,14 +1579,18 @@
     [
      "2026-12-29",
      7391.57
+    ],
+    [
+     "2026-12-30",
+     7331.38
     ]
    ]
   }
  ],
  "record": {
-  "total": 107,
-  "scored": 79,
-  "hits": 54,
+  "total": 108,
+  "scored": 80,
+  "hits": 55,
   "items": [
    {
     "id": "tasi",
@@ -1595,6 +1599,15 @@
     "tier": "b",
     "lo": 9658.43,
     "hi": 9872.65,
+    "until": "2027-01-06"
+   },
+   {
+    "id": "spx",
+    "made": "2026-12-30",
+    "base": 7331.38,
+    "tier": "b",
+    "lo": 7168.83,
+    "hi": 7493.93,
     "until": "2027-01-06"
    },
    {
@@ -1819,7 +1832,15 @@
     "tier": "b",
     "lo": 7204.36,
     "hi": 7552.5,
-    "until": "2026-12-30"
+    "until": "2026-12-30",
+    "result": {
+     "d": "2026-12-30",
+     "v": 7331.38,
+     "src": [
+      "br-2026-12-30-nt-yf-spx30n"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "qse",
@@ -2048,23 +2069,6 @@
      ],
      "hit": true
     }
-   },
-   {
-    "id": "tasi",
-    "made": "2026-12-20",
-    "base": 9969.7,
-    "tier": "b",
-    "lo": 9826.85,
-    "hi": 10112.55,
-    "until": "2026-12-27",
-    "result": {
-     "d": "2026-12-27",
-     "v": 9799.37,
-     "src": [
-      "br-2026-12-27-md-yf-tasi27m"
-     ],
-     "hit": false
-    }
    }
   ]
  },
@@ -2111,17 +2115,17 @@
    "date": "2026-09-30",
    "url": "https://mygoldcalc.com/gold-price/2026/09"
   },
-  "br-2026-11-29-nt-ral-oil27": {
-   "ar": "رالِيز (رويترز)",
-   "en": "Rallies.ai (Reuters)",
-   "date": "2026-11-27",
-   "url": "https://rallies.ai/news/oil-notches-first-weekly-gain-in-november-on-supply-fears-24b1b0295756c425"
+  "br-2026-12-02-am-qna-oil2a": {
+   "ar": "وكالة الأنباء القطرية",
+   "en": "Qatar News Agency",
+   "date": "2026-12-02",
+   "url": "https://qna.org.qa/ar-QA/News-Area/News/2026-12/2/%D8%A7%D8%B1%D8%AA%D9%81%D8%A7%D8%B9-%D8%A7%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D8%A8%D9%86%D8%AD%D9%88-5-%D8%A8%D8%A7%D9%84%D9%85%D9%8A%D8%A9"
   },
-  "br-2026-11-29-nt-ib-oil27": {
-   "ar": "إنفوباي",
-   "en": "Infobae",
-   "date": "2026-11-27",
-   "url": "https://www.infobae.com/america/mundo/2026/11/27/el-brent-registra-una-subida-semanal-por-los-riesgos-sobre-el-suministro-mundial/"
+  "br-2026-12-02-am-nat-oil1n": {
+   "ar": "ذا ناشونال",
+   "en": "The National",
+   "date": "2026-12-01",
+   "url": "https://www.thenationalnews.com/business/energy/2026/12/01/oil-up-nearly-5-on-supply-concerns-amid-rising-regional-tension/"
   },
   "br-2026-12-01-am-edge-mkt30n": {
    "ar": "ذا إيدج للاستشارات",
@@ -2854,6 +2858,18 @@
    "en": "Yahoo Finance",
    "date": "2026-12-30",
    "url": "https://finance.yahoo.com/quote/%5ETASI.SR/"
+  },
+  "br-2026-12-30-nt-qna-oil30n": {
+   "ar": "وكالة الأنباء القطرية (قنا)",
+   "en": "Qatar News Agency (QNA)",
+   "date": "2026-12-30",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-12/30/oil-prices-fall-more-than-2-percent"
+  },
+  "br-2026-12-30-nt-yf-spx30n": {
+   "ar": "ياهو فاينانس",
+   "en": "Yahoo Finance",
+   "date": "2026-12-30",
+   "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   }
  }
 }
