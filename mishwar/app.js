@@ -729,6 +729,8 @@ ${NATIVE ? '' : `<a href="${CFG.SITE}download.html" ${ON_SITE ? '' : 'target="_b
   }
   function applyView(animate) {
     $('#b3d').textContent = OPT.view3d ? '3D' : '2D';
+    // الاسم المسموع يبدأ بالنص الظاهر نفسه (3D أو 2D) ويصف الحالة (WCAG 2.5.3)
+    $('#b3d').setAttribute('aria-label', OPT.view3d ? '3D: العرض ثلاثي الأبعاد مفعّل، اضغط للتبديل إلى العرض المسطح' : '2D: العرض المسطح مفعّل، اضغط للتبديل إلى العرض ثلاثي الأبعاد');
     vis(G_BLD, OPT.buildings && OPT.mapType !== 'sat' && OPT.mapType !== 'hybrid');
     if (nav) { const c = carMk.getLngLat(); nav.follow = true; $('#recenter').hidden = true; follow(c.lng, c.lat, nav.brg, nav.v, 500); }
     else if (animate) map.easeTo({ pitch: OPT.view3d ? 55 : 0, bearing: OPT.view3d ? map.getBearing() : 0, duration: 600 });
