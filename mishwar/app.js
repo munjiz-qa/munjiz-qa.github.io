@@ -291,7 +291,7 @@
 </div>
 <div class="ui rail" id="rail">
   <button class="fab" id="bOpt" aria-label="خيارات الخريطة والصوت والمسار">${svg(I.layers)}</button>
-  <button class="fab" id="b3d" aria-label="تبديل العرض ثلاثي الأبعاد">3D</button>
+  <button class="fab" id="b3d" aria-label="3D: تبديل العرض ثلاثي الأبعاد">3D</button>
   <button class="fab" id="bLoc" aria-label="موقعي">${svg(I.loc)}</button>
   <a class="fab hide-nav" id="bStreet" target="_blank" rel="noopener" aria-label="عرض الشارع">${svg(I.street)}</a>
 </div>

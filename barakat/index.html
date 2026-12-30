@@ -71,6 +71,8 @@ main{flex:1;padding-block:24px 48px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
 .card h3{font-size:18px;margin-bottom:8px}
 .card h4{font-size:16px;margin-bottom:4px}
+/* عناوين البطاقات صارت h3 لتتبع تسلسل العناوين بعد h2 (WCAG 1.3.1) بنفس الحجم السابق */
+.card h3.ct{font-size:16px;margin-bottom:4px}
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .head h2{font-size:24px}
 .sub{color:var(--muted);font-size:15px}
@@ -241,7 +243,7 @@ input[type=checkbox]{width:20px!important;height:20px;accent-color:var(--acc)}
 </defs></svg>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#/" aria-label="بركات"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><span><b>بركات</b><small>نماءٌ في الحلال</small></span></a>
+  <a class="brand" href="#/"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><use href="#mark"/></svg><span><b>بركات</b><small>نماءٌ في الحلال</small></span></a>
   <span class="sp"></span>
   <span class="who" id="who"></span>
   <span class="row" id="authBtns"></span>
@@ -400,7 +402,8 @@ const userById=id=>db.users.find(u=>u.id===id);
 /* ---------- ui helpers ---------- */
 const $=s=>document.querySelector(s);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),3200)}
-function dialog(html){$('#dlgIn').innerHTML=html;const d=$('#dlg');if(d.showModal)d.showModal();else d.setAttribute('open','')}
+// النافذة تأخذ اسمها المسموع من أول عنوان فيها (WCAG 4.1.2)
+function dialog(html){$('#dlgIn').innerHTML=html;const d=$('#dlg');const h=d.querySelector('h1,h2,h3,h4');if(h){h.id=h.id||'dlgT';d.setAttribute('aria-labelledby',h.id)}else d.removeAttribute('aria-labelledby');if(d.showModal)d.showModal();else d.setAttribute('open','')}
 function closeDlg(){const d=$('#dlg');d.close?d.close():d.removeAttribute('open')}
 const go=h=>{if(location.hash===h)render();else location.hash=h};
 const table=(cols,rows,empty,cls)=>rows.length?`<div class="tbl cards ${cls||''}"><table><thead><tr>${cols.map(c=>`<th class="${c.num?'num':''}">${c.l}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map((c,i)=>`<td data-l="${c.l}" class="${c.num?'num':''}">${c.num?`<span>${r[i]}</span>`:r[i]}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<div class="card empty">${empty||'لا توجد بيانات بعد.'}</div>`;
@@ -454,7 +457,7 @@ function render(){
 const AYAH=`<div class="ayah">﴿وَلَوْ أَنَّ أَهْلَ الْقُرَىٰ آمَنُوا وَاتَّقَوْا لَفَتَحْنَا عَلَيْهِم بَرَكَاتٍ مِّنَ السَّمَاءِ وَالْأَرْضِ﴾<small>سورة الأعراف، الآية 96</small></div>`;
 const pageH=(t,d)=>`<div class="page-h"><h2>${t}</h2>${d?`<p>${d}</p>`:''}</div>`;
 const ctaBox=(t,d)=>`<div class="card" style="background:var(--acc-soft);border-color:transparent;margin-top:24px"><div class="row" style="justify-content:space-between"><div><h3 style="margin:0">${t}</h3><p class="sub">${d}</p></div><div class="row">${me()?`<a class="btn" href="${me().role==='admin'?'#/a/home':'#/c/home'}">انتقل إلى حسابك</a>`:'<a class="btn" href="#/register">افتح حساباً</a><a class="btn ghost" href="#/login">الدخول</a>'}</div></div></div>`;
-const feat=(href,ico,t,d)=>`<a class="card feat" href="${href}"><span class="ico">${ico}</span><h4>${t}</h4><p class="sub">${d}</p><span class="more">التفاصيل ←</span></a>`;
+const feat=(href,ico,t,d)=>`<a class="card feat" href="${href}"><span class="ico">${ico}</span><h3 class="ct">${t}</h3><p class="sub">${d}</p><span class="more">التفاصيل ←</span></a>`;
 function vHome(){
   return `<section class="hero"><div><h1>بركات: مالُك ينمو <span>في الحلال</span></h1>
   <p class="lede">نظام مصرفي إسلامي متكامل يغنيك عن البنوك الربوية: حسابات وتحويلات بلا رسوم، وتمويل بالمرابحة والإجارة والمشاركة، وقرض حسن بلا زيادة، واستثمار بالمضاربة تشارك فيه في الربح الحقيقي، وتكافل، وزكاة ووقف.</p>
@@ -477,9 +480,9 @@ function vHome(){
   </div>
   <h2 style="font-size:22px;margin:34px 0 14px">ابدأ في ثلاث خطوات</h2>
   <div class="steps3">
-   <div class="card"><h4>افتح حسابك</h4><p class="sub">ببياناتك الأساسية ورقم هويتك، ويُفتح لك الحساب الجاري وحساب الاستثمار فوراً.</p></div>
-   <div class="card"><h4>نتحقق من هويتك</h4><p class="sub">تراجع الإدارة بياناتك وتفعّل الإيداع والتحويل والتمويل.</p></div>
-   <div class="card"><h4>ابدأ التعامل</h4><p class="sub">أودع وحوّل واستثمر واطلب التمويل وأخرج زكاتك من مكان واحد.</p></div>
+   <div class="card"><h3 class="ct">افتح حسابك</h3><p class="sub">ببياناتك الأساسية ورقم هويتك، ويُفتح لك الحساب الجاري وحساب الاستثمار فوراً.</p></div>
+   <div class="card"><h3 class="ct">نتحقق من هويتك</h3><p class="sub">تراجع الإدارة بياناتك وتفعّل الإيداع والتحويل والتمويل.</p></div>
+   <div class="card"><h3 class="ct">ابدأ التعامل</h3><p class="sub">أودع وحوّل واستثمر واطلب التمويل وأخرج زكاتك من مكان واحد.</p></div>
   </div>
   <div style="margin-top:30px">${AYAH}</div>
   ${ctaBox('جاهز للبدء؟','فتح الحساب مجاني ولا يستغرق أكثر من دقيقتين.')}`;
@@ -499,12 +502,12 @@ P.accounts=()=>`${pageH('الحسابات والاستثمار','حسابان ل
  </div>
  ${ctaBox('افتح حسابيك الآن','يُفتح الحساب الجاري وحساب الاستثمار معاً.')}`;
 P.finance=()=>`${pageH('التمويل الإسلامي','كل صيغة عقد حقيقي له أصل وملكية وضمان، لا قرض بفائدة متخفٍّ. جرّب الحاسبة أدناه.')}
- <div class="grid g3">${Object.values(PRODUCTS).map(p=>`<div class="card prod"><span class="k">${p.k}</span><h4>${p.name}</h4><p>${p.desc}</p></div>`).join('')}
-  <div class="card prod" style="background:var(--acc-soft);border-color:transparent"><span class="k">مسار كل عقد</span><h4>طلب، ثم مراجعة وتملّك، ثم عرض، ثم قبولك</h4><p>لا يُبرم عقد بيع قبل أن تتملك بركات السلعة، ولا يسري عقد قبل موافقتك على شروطه المكتوبة، والثمن لا يزيد بالتأخير.</p></div></div>
+ <div class="grid g3">${Object.values(PRODUCTS).map(p=>`<div class="card prod"><span class="k">${p.k}</span><h3 class="ct">${p.name}</h3><p>${p.desc}</p></div>`).join('')}
+  <div class="card prod" style="background:var(--acc-soft);border-color:transparent"><span class="k">مسار كل عقد</span><h3 class="ct">طلب، ثم مراجعة وتملّك، ثم عرض، ثم قبولك</h3><p>لا يُبرم عقد بيع قبل أن تتملك بركات السلعة، ولا يسري عقد قبل موافقتك على شروطه المكتوبة، والثمن لا يزيد بالتأخير.</p></div></div>
  <h3 style="font-size:20px;margin:28px 0 12px">حاسبة التمويل</h3>${finForm(me()&&me().role==='customer'?me():null)}
  ${ctaBox('هل يناسبك العرض؟','قدّم طلبك من حسابك، وتصلك شروط العقد كاملة قبل أي التزام.')}`;
 P.takaful=()=>`${pageH('التكافل','حماية تعاونية يتبرع فيها المشتركون لصندوق واحد يعوِّض من يصيبه الضرر منهم، وتديره بركات بأجر وكالة معلوم.')}
- <div class="grid g4">${Object.entries(PLANS).map(([k,p])=>`<div class="card prod"><span class="k">${p.k}</span><h4>${p.name}</h4><p>${p.desc}</p><div class="split" style="margin-top:8px"><span>الاشتراك الشهري</span><b>${money(p.fee)}</b></div><div class="split"><span>أقصى تعويض للمطالبة</span><b>${money(p.cap)}</b></div></div>`).join('')}</div>
+ <div class="grid g4">${Object.entries(PLANS).map(([k,p])=>`<div class="card prod"><span class="k">${p.k}</span><h3 class="ct">${p.name}</h3><p>${p.desc}</p><div class="split" style="margin-top:8px"><span>الاشتراك الشهري</span><b>${money(p.fee)}</b></div><div class="split"><span>أقصى تعويض للمطالبة</span><b>${money(p.cap)}</b></div></div>`).join('')}</div>
  <div class="grid g2" style="margin-top:16px">
   <div class="card"><h3>لماذا التكافل لا التأمين التجاري؟</h3><ul class="clean"><li>الاشتراك تبرع لصندوق المشتركين، لا ثمن لتعويض محتمل، فينتفي الغرر والقمار.</li><li>الصندوق ملك المشتركين، وبركات وكيل عنهم بأجر ${db.settings.takafulFee}% من الاشتراكات.</li><li>يُستثمر الصندوق في المباح، ويعود الفائض بعد التعويضات إلى المشتركين.</li></ul></div>
   <div class="card"><h3>كيف تطالب بالتعويض؟</h3><ul class="clean"><li>اشترك في البرنامج من حسابك وسدّد الاشتراك الشهري.</li><li>قدّم المطالبة بالمبلغ ووصف الضرر من صفحة التكافل في حسابك.</li><li>تراجع الإدارة المطالبة، ويُصرف التعويض المعتمد إلى حسابك الجاري مباشرة.</li></ul></div>
@@ -529,9 +532,9 @@ P.sharia=()=>`${pageH('الضوابط الشرعية','مبادئ ملزمة ل�
    <li>بيع الدين بالدين وخصم الكمبيالات.</li><li>التأمين التجاري، ويحل محله التكافل.</li><li>المشتقات والمضاربات قصيرة الأجل على العملات والأسهم.</li></ul></div>
  </div>
  <div class="grid g3" style="margin-top:16px">
-  <div class="card"><h4>هيئة الرقابة الشرعية</h4><p class="sub">ثلاثة فقهاء متخصصين في فقه المعاملات على الأقل، مستقلون عن الإدارة، وقراراتهم ملزمة.</p></div>
-  <div class="card"><h4>التدقيق الشرعي</h4><p class="sub">مراجعة دورية لعينة من العقود والعمليات، وتقرير سنوي معلن للمتعاملين.</p></div>
-  <div class="card"><h4>المرجعية</h4><p class="sub">المعايير الشرعية لهيئة المحاسبة والمراجعة للمؤسسات المالية الإسلامية، وقرارات مجمع الفقه الإسلامي الدولي.</p></div>
+  <div class="card"><h3 class="ct">هيئة الرقابة الشرعية</h3><p class="sub">ثلاثة فقهاء متخصصين في فقه المعاملات على الأقل، مستقلون عن الإدارة، وقراراتهم ملزمة.</p></div>
+  <div class="card"><h3 class="ct">التدقيق الشرعي</h3><p class="sub">مراجعة دورية لعينة من العقود والعمليات، وتقرير سنوي معلن للمتعاملين.</p></div>
+  <div class="card"><h3 class="ct">المرجعية</h3><p class="sub">المعايير الشرعية لهيئة المحاسبة والمراجعة للمؤسسات المالية الإسلامية، وقرارات مجمع الفقه الإسلامي الدولي.</p></div>
  </div>
  <p class="sub" style="margin-top:16px">التفصيل الكامل في <a href="document/">الوثيقة التأسيسية</a>.</p>`;
 P.about=()=>`${pageH('عن بركات','مؤسسة مالية إسلامية تقدم بديلاً كاملاً عن البنوك الربوية، قائماً على العدل والشفافية والمشاركة.')}
@@ -826,7 +829,7 @@ C.takaful=u=>{
   const mine=db.policies.filter(x=>x.uid===u.id).slice().reverse();const cov=mine.filter(covered);
   const cl=db.claims.filter(x=>x.uid===u.id).slice().reverse();
   return `<div class="stack"><div class="head"><div><h2>التكافل</h2><p class="sub">اشتراكك تبرع لصندوق المشتركين، وتعويضك من الصندوق نفسه. أجر وكالة بركات ${db.settings.takafulFee}% من الاشتراك.</p></div></div>${inactiveNote(u)}
-  <div class="grid g4">${Object.entries(PLANS).map(([k,p])=>{const has=mine.some(x=>x.plan===k&&x.status==='active');return `<div class="card prod"><span class="k">${p.k}</span><h4>${p.name}</h4><p>${p.desc}</p><div class="split" style="margin-top:8px"><span>شهرياً</span><b>${money(p.fee)}</b></div><div class="split"><span>أقصى تعويض</span><b>${money(p.cap)}</b></div>
+  <div class="grid g4">${Object.entries(PLANS).map(([k,p])=>{const has=mine.some(x=>x.plan===k&&x.status==='active');return `<div class="card prod"><span class="k">${p.k}</span><h3 class="ct">${p.name}</h3><p>${p.desc}</p><div class="split" style="margin-top:8px"><span>شهرياً</span><b>${money(p.fee)}</b></div><div class="split"><span>أقصى تعويض</span><b>${money(p.cap)}</b></div>
    <div style="margin-top:10px">${has?'<span class="tag ok">مشترك</span>':`<button class="btn sm" data-act="tkjoin" data-id="${k}" ${u.status!=='active'?'disabled':''}>اشترك الآن</button>`}</div></div>`}).join('')}</div>
   <h3 style="font-size:18px">اشتراكاتي</h3>${table([{l:'الرقم'},{l:'البرنامج'},{l:'الاشتراك الشهري',num:1},{l:'مغطى حتى'},{l:'الحالة'},{l:''}],
    mine.map(x=>[`<span dir="ltr">${x.id}</span>`,PLANS[x.plan].name,money(PLANS[x.plan].fee),fdate(x.paidThrough),x.status!=='active'?'<span class="tag mute">ملغى</span>':covered(x)?'<span class="tag ok">مغطى</span>':'<span class="tag warn">بانتظار السداد</span>',
