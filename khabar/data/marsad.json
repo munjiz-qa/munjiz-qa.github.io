@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T05:51:40+03:00",
+ "updated": "2026-12-30T11:50:58+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -17,61 +17,57 @@
     "en": "Session close"
    },
    "now": {
+    "d": "2026-12-30",
+    "v": 10575.0,
+    "src": [
+     "br-2026-12-30-md-qna-qse30m",
+     "br-2026-12-30-md-sh-qse30m"
+    ]
+   },
+   "prev": {
     "d": "2026-12-29",
     "v": 10570.25,
     "src": [
      "br-2026-12-29-md-yf-qse29m",
      "br-2026-12-29-md-qna-qse29m"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-28",
-    "v": 10562.12,
-    "src": [
-     "br-2026-12-28-pm-qna-qse28p",
-     "br-2026-12-28-pm-sh-qse28p"
     ],
-    "chg": 8.13,
-    "pct": 0.08
+    "chg": 4.75,
+    "pct": 0.04
    },
    "week": {
-    "d": "2026-12-22",
-    "v": 10465.82,
+    "d": "2026-12-23",
+    "v": 10503.98,
     "src": [
-     "br-2026-12-22-md-yf-qse22m"
+     "br-2026-12-23-md-yf-qse23m"
     ],
-    "chg": 104.43,
-    "pct": 1.0
+    "chg": 71.02,
+    "pct": 0.68
    },
    "month": {
-    "d": "2026-11-29",
-    "v": 10024.39,
+    "d": "2026-11-30",
+    "v": 10250.76,
     "src": [
-     "br-2026-11-30-am-qna-qse29"
+     "br-2026-12-01-am-pen-qse30p"
     ],
-    "chg": 545.86,
-    "pct": 5.45
+    "chg": 324.24,
+    "pct": 3.16
    },
    "est": {
     "tier": "b",
-    "lo": 10480.93,
-    "hi": 10659.57,
-    "until": "2027-01-05",
+    "lo": 10489.18,
+    "hi": 10660.82,
+    "until": "2027-01-06",
     "sessions": 20,
-    "avg_move": 0.38,
+    "avg_move": 0.36,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.38%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 0.38%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.36%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 0.36%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 51,
+   "sessions": 52,
    "spark": [
-    [
-     "2026-11-19",
-     10062.79
-    ],
     [
      "2026-11-22",
      9902.87
@@ -183,6 +179,10 @@
     [
      "2026-12-29",
      10570.25
+    ],
+    [
+     "2026-12-30",
+     10575.0
     ]
    ]
   },
@@ -1593,10 +1593,19 @@
   }
  ],
  "record": {
-  "total": 104,
-  "scored": 74,
-  "hits": 49,
+  "total": 105,
+  "scored": 75,
+  "hits": 50,
   "items": [
+   {
+    "id": "qse",
+    "made": "2026-12-30",
+    "base": 10575.0,
+    "tier": "b",
+    "lo": 10489.18,
+    "hi": 10660.82,
+    "until": "2027-01-06"
+   },
    {
     "id": "tasi",
     "made": "2026-12-29",
@@ -1802,7 +1811,16 @@
     "tier": "b",
     "lo": 10395.42,
     "hi": 10612.54,
-    "until": "2026-12-30"
+    "until": "2026-12-30",
+    "result": {
+     "d": "2026-12-30",
+     "v": 10575.0,
+     "src": [
+      "br-2026-12-30-md-qna-qse30m",
+      "br-2026-12-30-md-sh-qse30m"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "goldeg",
@@ -2050,24 +2068,6 @@
      ],
      "hit": false
     }
-   },
-   {
-    "id": "egx30",
-    "made": "2026-12-20",
-    "base": 50302.0,
-    "tier": "b",
-    "lo": 49459.71,
-    "hi": 51144.29,
-    "until": "2026-12-27",
-    "result": {
-     "d": "2026-12-27",
-     "v": 50716.0,
-     "src": [
-      "br-2026-12-27-pm-et-egx27p",
-      "br-2026-12-27-pm-amw-egx27p"
-     ],
-     "hit": true
-    }
    }
   ]
  },
@@ -2192,11 +2192,11 @@
    "date": "2026-11-08",
    "url": "https://khalfelhadth.com/154718"
   },
-  "br-2026-11-30-am-qna-qse29": {
-   "ar": "وكالة الأنباء القطرية",
-   "en": "Qatar News Agency",
-   "date": "2026-11-29",
-   "url": "https://qna.org.qa/en/News-Area/News/2026-11/29/qatar-stock-market-edges-higher-as-index-closes-at-10024-points"
+  "br-2026-12-01-am-pen-qse30p": {
+   "ar": "بنينسولا",
+   "en": "The Peninsula",
+   "date": "2026-11-30",
+   "url": "https://thepeninsulaqatar.com/article/30/11/2026/qatar-stock-exchange-index-closes-higher-9"
   },
   "br-2026-11-03-pm-cap-close2": {
    "ar": "كاب نوتس «Closing Look»",
@@ -2845,6 +2845,18 @@
    "en": "Al Sharq (QNA)",
    "date": "2026-12-29",
    "url": "https://al-sharq.com/article/29/12/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%A3%D8%B3%D9%87%D9%85-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%8A%D8%BA%D9%84%D9%82-%D8%B9%D9%84%D9%89-%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-2"
+  },
+  "br-2026-12-30-md-qna-qse30m": {
+   "ar": "وكالة الأنباء القطرية (قنا)",
+   "en": "Qatar News Agency (QNA)",
+   "date": "2026-12-30",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-12/30/qse-index-opens-lower"
+  },
+  "br-2026-12-30-md-sh-qse30m": {
+   "ar": "الشرق (قنا)",
+   "en": "Al Sharq (QNA)",
+   "date": "2026-12-30",
+   "url": "https://www.al-sharq.com/article/30/12/2026/مؤشر-بورصة-يبدأ-تعاملات-اليوم-متراجعا-بـ-015-بالمئة"
   }
  }
 }
