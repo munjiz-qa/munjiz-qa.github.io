@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T23:51:00+03:00",
+ "updated": "2026-12-30T05:51:40+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -329,63 +329,56 @@
     "en": "Session close"
    },
    "now": {
+    "d": "2026-12-29",
+    "v": 9748.17,
+    "src": [
+     "br-2026-12-30-am-sh-tasi30a"
+    ]
+   },
+   "prev": {
     "d": "2026-12-27",
     "v": 9799.37,
     "src": [
      "br-2026-12-27-md-yf-tasi27m"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-24",
-    "v": 9816.38,
-    "src": [
-     "br-2026-12-24-md-yf-tasi24m"
     ],
-    "chg": -17.01,
-    "pct": -0.17
+    "chg": -51.2,
+    "pct": -0.52
    },
    "week": {
-    "d": "2026-12-20",
-    "v": 9969.7,
+    "d": "2026-12-22",
+    "v": 9888.21,
     "src": [
-     "br-2026-12-20-md-yf-tasi20m"
+     "br-2026-12-22-md-yf-tasi22m"
     ],
-    "chg": -170.33,
-    "pct": -1.71
+    "chg": -140.04,
+    "pct": -1.42
    },
    "month": {
-    "d": "2026-11-26",
-    "v": 9923.65,
+    "d": "2026-11-29",
+    "v": 10009.22,
     "src": [
-     "br-2026-11-29-md-urg-tasi26"
+     "br-2026-11-30-md-aq-tasi29",
+     "br-2026-11-30-md-aw-tasi29"
     ],
-    "chg": -124.28,
-    "pct": -1.25
+    "chg": -261.05,
+    "pct": -2.61
    },
    "est": {
     "tier": "b",
-    "lo": 9677.78,
-    "hi": 9920.96,
-    "until": "2027-01-03",
+    "lo": 9630.92,
+    "hi": 9865.42,
+    "until": "2027-01-05",
     "sessions": 20,
-    "avg_move": 0.55,
+    "avg_move": 0.54,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.55%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 0.55%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.54%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 0.54%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 46,
+   "sessions": 47,
    "spark": [
-    [
-     "2026-11-17",
-     10253.0
-    ],
-    [
-     "2026-11-18",
-     10200.16
-    ],
     [
      "2026-11-19",
      10158.9
@@ -481,6 +474,10 @@
     [
      "2026-12-27",
      9799.37
+    ],
+    [
+     "2026-12-29",
+     9748.17
     ]
    ]
   },
@@ -547,7 +544,7 @@
     }
    },
    "note": null,
-   "stale": false,
+   "stale": true,
    "sessions": 22,
    "spark": [
     [
@@ -1109,30 +1106,31 @@
     "en": "Futures settlement"
    },
    "now": {
+    "d": "2026-12-29",
+    "v": 89.37,
+    "src": [
+     "br-2026-12-30-am-qna-oil30a",
+     "br-2026-12-30-am-sh-oil30a"
+    ]
+   },
+   "prev": {
     "d": "2026-12-28",
     "v": 90.15,
     "src": [
      "br-2026-12-29-am-c24-oil29a"
-    ]
+    ],
+    "chg": -0.78,
+    "pct": -0.87
    },
-   "prev": {
+   "week": {
     "d": "2026-12-24",
     "v": 90.8,
     "src": [
      "br-2026-12-25-pm-nat-oil25p",
      "br-2026-12-25-pm-qna-kw25p"
     ],
-    "chg": -0.65,
-    "pct": -0.72
-   },
-   "week": {
-    "d": "2026-12-18",
-    "v": 90.48,
-    "src": [
-     "br-2026-12-19-am-yf-bz19a"
-    ],
-    "chg": -0.33,
-    "pct": -0.36
+    "chg": -1.43,
+    "pct": -1.57
    },
    "month": {
     "d": "2026-11-27",
@@ -1141,8 +1139,8 @@
      "br-2026-11-29-nt-ral-oil27",
      "br-2026-11-29-nt-ib-oil27"
     ],
-    "chg": -5.29,
-    "pct": -5.54
+    "chg": -6.07,
+    "pct": -6.36
    },
    "est": {
     "tier": "c",
@@ -1155,12 +1153,8 @@
    },
    "note": null,
    "stale": false,
-   "sessions": 23,
+   "sessions": 24,
    "spark": [
-    [
-     "2026-11-18",
-     91.95
-    ],
     [
      "2026-11-23",
      89.37
@@ -1200,6 +1194,10 @@
     [
      "2026-12-28",
      90.15
+    ],
+    [
+     "2026-12-29",
+     89.37
     ]
    ]
   },
@@ -1595,10 +1593,19 @@
   }
  ],
  "record": {
-  "total": 103,
-  "scored": 72,
-  "hits": 48,
+  "total": 104,
+  "scored": 74,
+  "hits": 49,
   "items": [
+   {
+    "id": "tasi",
+    "made": "2026-12-29",
+    "base": 9748.17,
+    "tier": "b",
+    "lo": 9630.92,
+    "hi": 9865.42,
+    "until": "2027-01-05"
+   },
    {
     "id": "spx",
     "made": "2026-12-29",
@@ -1831,7 +1838,15 @@
     "tier": "b",
     "lo": 9747.65,
     "hi": 10028.77,
-    "until": "2026-12-29"
+    "until": "2026-12-29",
+    "result": {
+     "d": "2026-12-29",
+     "v": 9748.17,
+     "src": [
+      "br-2026-12-30-am-sh-tasi30a"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "spx",
@@ -1902,7 +1917,15 @@
     "tier": "b",
     "lo": 9806.51,
     "hi": 10085.37,
-    "until": "2026-12-28"
+    "until": "2026-12-28",
+    "result": {
+     "d": "2026-12-29",
+     "v": 9748.17,
+     "src": [
+      "br-2026-12-30-am-sh-tasi30a"
+     ],
+     "hit": false
+    }
    },
    {
     "id": "spx",
@@ -2042,23 +2065,6 @@
      "src": [
       "br-2026-12-27-pm-et-egx27p",
       "br-2026-12-27-pm-amw-egx27p"
-     ],
-     "hit": true
-    }
-   },
-   {
-    "id": "spx",
-    "made": "2026-12-18",
-    "base": 7298.15,
-    "tier": "b",
-    "lo": 7069.1,
-    "hi": 7527.2,
-    "until": "2026-12-25",
-    "result": {
-     "d": "2026-12-28",
-     "v": 7418.97,
-     "src": [
-      "br-2026-12-28-nt-yf-spx28n"
      ],
      "hit": true
     }
@@ -2210,11 +2216,17 @@
    "date": "2026-12-01",
    "url": "https://www.home.saxo/en-sg/content/articles/macro/asia-market-quick-take-1-december-2026-01122026"
   },
-  "br-2026-11-29-md-urg-tasi26": {
-   "ar": "أرجنت نيوز (واس)",
-   "en": "Urgent News (SPA)",
-   "date": "2026-11-26",
-   "url": "https://urgent.news/2026/11/26/saudi-stock-market-closes-higher-at-9-923-points-with-sar-2-4bn-trades"
+  "br-2026-11-30-md-aq-tasi29": {
+   "ar": "الاقتصاد",
+   "en": "Al Eqtsad",
+   "date": "2026-11-29",
+   "url": "https://www.aleqtsad.org/%D8%AA%D8%A7%D8%B3%D9%8A-%D9%8A%D8%B3%D8%AA%D8%B9%D9%8A%D8%AF-%D8%AD%D8%A7%D8%AC%D8%B2-10-%D8%A2%D9%84%D8%A7%D9%81-%D9%86%D9%82%D8%B7%D8%A9-%D9%84%D8%A3%D9%88%D9%84-%D9%85%D8%B1%D8%A9-%D9%81%D9%8A/"
+  },
+  "br-2026-11-30-md-aw-tasi29": {
+   "ar": "الشرق الأوسط",
+   "en": "Asharq Al-Awsat",
+   "date": "2026-11-29",
+   "url": "https://aawsat.com/%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF/5346933-%D8%A7%D9%84%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%BA%D9%84%D9%82-%D9%85%D8%B1%D8%AA%D9%81%D8%B9%D8%A9-09-%D9%81%D9%88%D9%82-10-%D8%A2%D9%84%D8%A7%D9%81-%D9%86%D9%82%D8%B7%D8%A9"
   },
   "br-2026-12-10-pm-amw-egx10p": {
    "ar": "أموال الغد",
@@ -2815,6 +2827,24 @@
    "en": "Yahoo Finance",
    "date": "2026-12-29",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2026-12-30-am-qna-oil30a": {
+   "ar": "وكالة الأنباء القطرية (قنا)",
+   "en": "Qatar News Agency (QNA)",
+   "date": "2026-12-30",
+   "url": "https://qna.org.qa/en/News-Area/News/2026-12/30/oil-prices-fall-1-percent-at-settlement"
+  },
+  "br-2026-12-30-am-sh-oil30a": {
+   "ar": "الشرق (قنا)",
+   "en": "Al Sharq (QNA)",
+   "date": "2026-12-30",
+   "url": "https://al-sharq.com/article/30/12/2026/%D9%87%D8%A8%D9%88%D8%B7-%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1-%D8%A7%D9%84%D9%86%D9%81%D8%B7-%D8%B9%D9%86%D8%AF-%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D8%A9"
+  },
+  "br-2026-12-30-am-sh-tasi30a": {
+   "ar": "الشرق (قنا)",
+   "en": "Al Sharq (QNA)",
+   "date": "2026-12-29",
+   "url": "https://al-sharq.com/article/29/12/2026/%D9%85%D8%A4%D8%B4%D8%B1-%D8%B3%D9%88%D9%82-%D8%A7%D9%84%D8%A3%D8%B3%D9%87%D9%85-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%8A%D8%BA%D9%84%D9%82-%D8%B9%D9%84%D9%89-%D8%A7%D9%86%D8%AE%D9%81%D8%A7%D8%B6-2"
   }
  }
 }
