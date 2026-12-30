@@ -265,7 +265,7 @@ function ruler(i){
   h+=`<text x="${rtl?R:L}" y="76" text-anchor="${rtl?'end':'start'}" class="end">${numFmt(mn,i.dec)}</text><text x="${rtl?L:R}" y="76" text-anchor="${rtl?'start':'end'}" class="end">${numFmt(mx,i.dec)}</text>`;
   pts.slice().reverse().forEach(p=>{const cx=x(p.v).toFixed(1),main=p.k==='now';
     h+=`<circle cx="${cx}" cy="34" r="${main?6.5:4}" fill="${main?'var(--dawn)':'var(--mute)'}"${main?' stroke="var(--surface)" stroke-width="2"':''}><title>${p.l}: ${numFmt(p.v,i.dec)}</title></circle>`;
-    if(row.has(p)){const y=row.get(p)?52:20;h+=`<text x="${cx}" y="${y}" text-anchor="middle"${main?' class="now"':''}>${p.l}</text>`}});
+    if(row.has(p)){const y=row.get(p)?52:20,hw=p.l.length*3.1+2,tx=Math.min(W-1-hw,Math.max(1+hw,+cx)).toFixed(1);h+=`<text x="${tx}" y="${y}" text-anchor="middle"${main?' class="now"':''}>${p.l}</text>`}});
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${W} 80`);svg.setAttribute('class','ruler');svg.setAttribute('role','img');
   svg.setAttribute('aria-label',pts.map(p=>`${p.l} ${numFmt(p.v,i.dec)}`).join('، '));svg.innerHTML=h;return svg;
 }
