@@ -49,6 +49,12 @@ p{margin:0}
 .tabs{background:var(--deep);border-top:1px solid rgba(255,255,255,.08)}
 .tabs-row{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:6px;min-height:3.16rem}
 .tabs-row::-webkit-scrollbar{display:none}
+/* تدرّج عند الحافة التي تخفي أقساماً (assets/tabs.js) */
+html[dir=rtl] .tabs-row.fe{-webkit-mask-image:linear-gradient(to right,transparent,#000 40px);mask-image:linear-gradient(to right,transparent,#000 40px)}
+html[dir=rtl] .tabs-row.fs{-webkit-mask-image:linear-gradient(to left,transparent,#000 40px);mask-image:linear-gradient(to left,transparent,#000 40px)}
+html[dir=ltr] .tabs-row.fe{-webkit-mask-image:linear-gradient(to left,transparent,#000 40px);mask-image:linear-gradient(to left,transparent,#000 40px)}
+html[dir=ltr] .tabs-row.fs{-webkit-mask-image:linear-gradient(to right,transparent,#000 40px);mask-image:linear-gradient(to right,transparent,#000 40px)}
+.tabs-row.fs.fe{-webkit-mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
 .tab{flex:none;padding:6px 14px;border-radius:999px;color:var(--deep-ink);opacity:.75;text-decoration:none;font-size:.92rem;white-space:nowrap;display:flex;align-items:center;gap:7px}
 .tab i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .tab:hover{opacity:1}
