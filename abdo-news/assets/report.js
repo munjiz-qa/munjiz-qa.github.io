@@ -481,18 +481,18 @@ async function open(pre){
   const hd=el('header');hd.innerHTML=svg(REPORT_ICON,22);const h=el('h2',null,UI('تقرير قابل للتنزيل','Downloadable report'));h.id='kr-h';const x=el('button','kr-x','×');x.type='button';x.setAttribute('aria-label',UI('إغلاق','Close'));x.onclick=()=>d.close();hd.append(h,x);box.append(hd);
   const body=el('div','kr-body');box.append(body);
   // ١) ماذا يضم التقرير
-  const fs1=el('fieldset');fs1.append(el('legend',null,UI('٢. ماذا يضم التقرير؟ (اختياري)','2. What should it cover? (optional)')));const sc=el('div','kr-scope');
+  const fs1=el('fieldset');fs1.append(el('legend',null,UI('2. ماذا يضم التقرير؟ (اختياري)','2. What should it cover? (optional)')));const sc=el('div','kr-scope');
   SOURCES.forEach(s=>{const l=el('label'),i=el('input');i.type='radio';i.name='scope';i.value=s.id;i.checked=o.scope===s.id;l.append(i,document.createTextNode(UI(s.label.ar,s.label.en)));sc.append(l)});fs1.append(sc);body.append(fs1);
   const opt=el('div');body.append(opt);
   // ٢) اللغة والشروط
-  const fs3=el('fieldset');fs3.append(el('legend',null,UI('٤. اللغة والتحقق والعنوان','4. Language, verification and title')));
+  const fs3=el('fieldset');fs3.append(el('legend',null,UI('4. اللغة والتحقق والعنوان','4. Language, verification and title')));
   fs3.append(chips('lang',[['ar','العربية (من اليمين لليسار)','Arabic (right to left)'],['en','الإنجليزية','English']],o.lang,'radio'));
   const st=el('label','kr-c'),si=el('input');si.type='checkbox';si.name='strict';si.checked=o.strict!==false;st.append(si,document.createTextNode(UI('الأخبار المؤكدة من جهتين مستقلتين فأكثر فقط','Only stories confirmed by two or more independent outlets')));
   const r2=el('div','kr-row');r2.style.marginTop='8px';r2.append(st);fs3.append(r2);
   const ti=el('input');ti.type='text';ti.name='title';ti.placeholder=UI('عنوان التقرير (اختياري)','Report title (optional)');ti.value=o.title||'';ti.style.cssText='width:100%;margin-top:8px';ti.setAttribute('aria-label',ti.placeholder);fs3.append(ti);
   body.append(fs3);
   // ٤) الصيغة
-  const fs4=el('fieldset');fs4.append(el('legend',null,UI('١. اختر الصيغة وسيُنزَّل الملف فوراً','1. Pick a format and the file downloads at once')));
+  const fs4=el('fieldset');fs4.append(el('legend',null,UI('1. اختر الصيغة وسيُنزَّل الملف فوراً','1. Pick a format and the file downloads at once')));
   const g=el('div','kr-grid');const stLine=el('p','kr-st');stLine.setAttribute('role','status');stLine.setAttribute('aria-live','polite');
   FORMATS.forEach(([id,ar,dar,den,ic],i)=>{const b=el('button','kr-f'+(i<2?' main':''));b.type='button';b.dataset.fmt=id;b.innerHTML=svg(ICONS[ic],22);b.append(el('b',null,isEN()&&id==='png'?'PNG image':isEN()&&id==='html'?'Web page':isEN()&&id==='print'?'Print':isEN()&&id==='link'?'Share link':ar),el('small',null,UI(dar,den)));
     b.onclick=async()=>{const oo=collect();LAST=oo;g.querySelectorAll('button').forEach(x=>x.disabled=true);stLine.className='kr-st';stLine.textContent=UI('جارٍ إعداد التقرير…','Preparing the report…');
@@ -500,7 +500,7 @@ async function open(pre){
       finally{g.querySelectorAll('button').forEach(x=>x.disabled=false)}};g.append(b)});
   fs4.append(g,stLine,el('p','kr-hint',UI('كل ملف يضم المصادر وروابطها الأصلية ودرجة التحقق تحت كل خبر، وفهرساً كاملاً للمصادر في آخره. يعمل التصدير في متصفحك دون إرسال بياناتك إلى أي خادم.','Every file includes each story\'s sources, original links and verification level, plus a full index of sources at the end. Export runs in your browser without sending your data to any server.')));
   body.prepend(fs4);
-  async function renderOpts(){const sid=vals(box,'scope')[0]||'page';opt.textContent='';const fs=el('fieldset');fs.append(el('legend',null,UI('٣. التفاصيل','3. Details')));opt.append(fs);
+  async function renderOpts(){const sid=vals(box,'scope')[0]||'page';opt.textContent='';const fs=el('fieldset');fs.append(el('legend',null,UI('3. التفاصيل','3. Details')));opt.append(fs);
     try{
     if(sid==='page'){const s=SOURCES[0].options();if(!s.sections.length){fs.append(el('p','kr-hint',UI('لم تكتمل هذه الصفحة بعد أو لا تحوي أخباراً بمصادر. اختر الخلاصة أو الأقسام أعلاه.','This page has not finished loading or has no sourced stories. Choose the brief or desks above.')));return}
       fs.append(el('p','kr-hint',UI('الأجزاء الظاهرة في الصفحة:','Parts shown on the page:')));fs.append(chips('parts',s.sections.map(t=>[t,t,t]),o.parts||null))}

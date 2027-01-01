@@ -197,33 +197,33 @@ function buildForm(){
   const f=el('form','sr-form');f.noValidate=true;f.setAttribute('aria-labelledby','sr-form-h');
   const h=el('h2',null,L('مواصفات التقرير','Report specification'));h.id='sr-form-h';f.append(h);
   // ١) الموضوع
-  const topic=el('div','sr-field sr-topic');const tl=el('label',null,L('١. ما التقرير الذي تريده؟','1. What report do you need?'));tl.htmlFor='sr-q';
+  const topic=el('div','sr-field sr-topic');const tl=el('label',null,L('1. ما التقرير الذي تريده؟','1. What report do you need?'));tl.htmlFor='sr-q';
   const ta=el('textarea');ta.id='sr-q';ta.rows=3;ta.maxLength=600;ta.required=true;ta.placeholder=L('مثال: صفقات التسليح الأوروبية مع الشركات الإسرائيلية، والتصنيع المشترك والذكاء الاصطناعي والأمن السيبراني','Example: European arms deals with Israeli companies, joint production, AI and cybersecurity');
   const hint=el('small','mute',L('اكتب بلغتك الطبيعية؛ يفهم الموقع المرادفات بالعربية والإنجليزية (مثل: سيبراني/cyber، تسليح/arms).','Write naturally; the site understands Arabic and English synonyms (e.g. cyber/سيبراني, arms/تسليح).'));
   topic.append(tl,ta,hint);f.append(topic);
   const ex=el('div','chips sr-ex');ex.append(el('span','mute',L('أمثلة:','Examples:')));EXAMPLES.forEach(e=>{const b=el('button','chip',LANG==='en'?e.en.slice(0,48)+(e.en.length>48?'…':''):e.ar.slice(0,46)+(e.ar.length>46?'…':''));b.type='button';b.title=e[LANG];b.onclick=()=>{ta.value=e[LANG];reg.value=e.reg;per.value=e.p;per.onchange();ta.focus()};ex.append(b)});f.append(ex);
   // ٢) المنطقة والفترة
   const g=el('div','sr-grid');
-  const fr=el('div','sr-field');const rl=el('label',null,L('٢. الدولة أو المنطقة','2. Country or region'));rl.htmlFor='sr-reg';const reg=el('select');reg.id='sr-reg';
+  const fr=el('div','sr-field');const rl=el('label',null,L('2. الدولة أو المنطقة','2. Country or region'));rl.htmlFor='sr-reg';const reg=el('select');reg.id='sr-reg';
   const g1=el('optgroup');g1.label=L('المناطق','Regions');REGIONS.forEach(r=>g1.append(opt(r[0],LANG==='en'?r[2]:r[1])));reg.append(g1);
   if(CMETA.length){const g2=el('optgroup');g2.label=L('دول يتابعها الموقع','Countries we track');CMETA.slice().sort((a,b)=>(a[LANG]||a.ar).localeCompare(b[LANG]||b.ar,LANG)).forEach(m=>g2.append(opt('c-'+m.id,(m.flag?m.flag+' ':'')+(m[LANG]||m.ar))));reg.append(g2)}
   fr.append(rl,reg);
-  const fp=el('div','sr-field');const pl=el('label',null,L('٣. الفترة','3. Period'));pl.htmlFor='sr-per';const per=el('select');per.id='sr-per';
+  const fp=el('div','sr-field');const pl=el('label',null,L('3. الفترة','3. Period'));pl.htmlFor='sr-per';const per=el('select');per.id='sr-per';
   [['7',L('آخر 7 أيام','Last 7 days')],['30',L('آخر 30 يوماً','Last 30 days')],['90',L('آخر 90 يوماً','Last 90 days')],['all',L('كل ما في الأرشيف','Everything in the archive')],['custom',L('من تاريخ إلى تاريخ','Custom dates')]].forEach(([v,x])=>per.append(opt(v,x,v==='30')));
   const dates=el('div','sr-dates');dates.hidden=true;const d1=el('input');d1.type='date';d1.id='sr-from';d1.setAttribute('aria-label',L('من','From'));const d2=el('input');d2.type='date';d2.id='sr-to';d2.setAttribute('aria-label',L('إلى','To'));
   d2.value=today();d1.value=addDays(today(),-30);dates.append(el('span',null,L('من','From')),d1,el('span',null,L('إلى','To')),d2);per.onchange=()=>{dates.hidden=per.value!=='custom'};
   fp.append(pl,per,dates);g.append(fr,fp);f.append(g);
   // ٤) المحاور
-  const fa=el('fieldset','sr-field');fa.append(el('legend',null,L('٤. من أين يُستخرج التقرير؟','4. What should it draw on?')));const ac=el('div','sr-checks');
+  const fa=el('fieldset','sr-field');fa.append(el('legend',null,L('4. من أين يُستخرج التقرير؟','4. What should it draw on?')));const ac=el('div','sr-checks');
   AXES.forEach(([id,ar,en])=>{const l=el('label','sr-check'),i=el('input');i.type='checkbox';i.name='axis';i.value=id;i.checked=true;l.append(i,el('span',null,LANG==='en'?en:ar));ac.append(l)});fa.append(ac);f.append(fa);
   // ٥) الشكل والتحقق والطول واللغة
   const g3=el('div','sr-grid sr-grid4');
   const sel=(id,label,opts,def)=>{const w=el('div','sr-field');const l=el('label',null,label);l.htmlFor=id;const s=el('select');s.id=id;opts.forEach(([v,x])=>s.append(opt(v,x,v===def)));w.append(l,s);return w};
   g3.append(
-    sel('sr-fmt',L('٥. شكل التقرير','5. Format'),[['full',L('تقرير مفصّل بالمحاور','Detailed, by section')],['brief',L('ملخص تنفيذي','Executive summary')],['timeline',L('تسلسل زمني','Timeline')]],'full'),
-    sel('sr-ver',L('٦. درجة التحقق','6. Verification'),[['2',L('جهتان مستقلتان فأكثر','Two or more outlets')],['3',L('ثلاث جهات فأكثر','Three or more outlets')]],'2'),
-    sel('sr-n',L('٧. عدد البنود','7. Number of items'),[['15','15'],['30','30'],['60','60'],['100','100']],'30'),
-    sel('sr-lang',L('٨. لغة التقرير','8. Report language'),[['ar','العربية'],['en','English']],LANG));
+    sel('sr-fmt',L('5. شكل التقرير','5. Format'),[['full',L('تقرير مفصّل بالمحاور','Detailed, by section')],['brief',L('ملخص تنفيذي','Executive summary')],['timeline',L('تسلسل زمني','Timeline')]],'full'),
+    sel('sr-ver',L('6. درجة التحقق','6. Verification'),[['2',L('جهتان مستقلتان فأكثر','Two or more outlets')],['3',L('ثلاث جهات فأكثر','Three or more outlets')]],'2'),
+    sel('sr-n',L('7. عدد البنود','7. Number of items'),[['15','15'],['30','30'],['60','60'],['100','100']],'30'),
+    sel('sr-lang',L('8. لغة التقرير','8. Report language'),[['ar','العربية'],['en','English']],LANG));
   f.append(g3);
   const sub=el('div','sr-submit');const go=el('button','btn sr-go');go.type='submit';go.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h7M9 16h7M9 8h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';go.append(L('جهّز التقرير','Build the report'));
   const clr=el('button','btn ghost',L('مسح','Clear'));clr.type='button';clr.onclick=()=>{ta.value='';history.replaceState(null,'',location.pathname);$('#sr-out').textContent='';showLibrary();ta.focus()};
@@ -447,7 +447,8 @@ async function showLibrary(){
 /* ---------- التشغيل ---------- */
 async function boot(){
   header();
-  try{const ct=await getJSON('../data/countries.json');CMETA=ct.meta||[]}catch(e){}
+  // قائمة الدول للنموذج من الملف الخفيف (نحو 100 كيلوبايت بدل 2 ميغابايت)؛ الملف الكامل يُطلب عند إعداد التقرير فقط
+  try{const ct=await getJSON('../data/countries-home.json').catch(()=>getJSON('../data/countries.json'));CMETA=ct.meta||[]}catch(e){}
   buildForm();
   const st=readURL();
   if(st&&st.r){openCurated(st.r)}
