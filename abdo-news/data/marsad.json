@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T00:03:10+03:00",
+ "updated": "2027-01-01T05:52:15+03:00",
  "indicators": [
   {
    "id": "qse",
@@ -712,66 +712,58 @@
     "en": "Posted price, excluding workmanship"
    },
    "now": {
+    "d": "2027-01-01",
+    "v": 5600.0,
+    "src": [
+     "br-2027-01-01-am-c24-gold1a",
+     "br-2027-01-01-am-y7-gold1a"
+    ]
+   },
+   "prev": {
     "d": "2026-12-30",
     "v": 5585.0,
     "src": [
      "br-2026-12-31-md-eb-gold31m",
      "br-2026-12-31-md-shk-gold31m"
-    ]
-   },
-   "prev": {
-    "d": "2026-12-28",
-    "v": 5630.0,
-    "src": [
-     "br-2026-12-28-am-y7-gld28a",
-     "br-2026-12-28-am-c24-gld28a"
     ],
-    "chg": -45.0,
-    "pct": -0.8
+    "chg": 15.0,
+    "pct": 0.27
    },
    "week": {
-    "d": "2026-12-23",
-    "v": 5635.0,
+    "d": "2026-12-25",
+    "v": 5625.0,
     "src": [
-     "br-2026-12-23-md-c24-gld23m"
+     "br-2026-12-25-md-c24-gld25m",
+     "br-2026-12-25-md-mas-gld25m"
     ],
-    "chg": -50.0,
-    "pct": -0.89
+    "chg": -25.0,
+    "pct": -0.44
    },
    "month": {
-    "d": "2026-11-30",
-    "v": 5810.0,
+    "d": "2026-12-02",
+    "v": 5760.0,
     "src": [
-     "br-2026-12-01-am-y7-gold30m",
-     "br-2026-12-01-am-cm-gold30m"
+     "br-2026-12-02-nt-y7-gold2p"
     ],
-    "chg": -225.0,
-    "pct": -3.87
+    "chg": -160.0,
+    "pct": -2.78
    },
    "est": {
     "tier": "b",
-    "lo": 5531.0,
-    "hi": 5639.0,
-    "until": "2027-01-06",
+    "lo": 5544.0,
+    "hi": 5656.0,
+    "until": "2027-01-08",
     "sessions": 20,
-    "avg_move": 0.44,
+    "avg_move": 0.45,
     "basis": {
-     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.44%، ممدوداً على 5 جلسات حول آخر قيمة.",
-     "en": "Average daily move over the last 20 sessions is 0.44%, extended over 5 sessions around the latest value."
+     "ar": "متوسط الحركة اليومية في آخر 20 جلسة 0.45%، ممدوداً على 5 جلسات حول آخر قيمة.",
+     "en": "Average daily move over the last 20 sessions is 0.45%, extended over 5 sessions around the latest value."
     }
    },
    "note": null,
    "stale": false,
-   "sessions": 65,
+   "sessions": 66,
    "spark": [
-    [
-     "2026-11-20",
-     5475.0
-    ],
-    [
-     "2026-11-21",
-     5450.0
-    ],
     [
      "2026-11-22",
      5520.0
@@ -903,6 +895,10 @@
     [
      "2026-12-30",
      5585.0
+    ],
+    [
+     "2027-01-01",
+     5600.0
     ]
    ]
   },
@@ -1602,10 +1598,19 @@
   }
  ],
  "record": {
-  "total": 114,
-  "scored": 87,
-  "hits": 60,
+  "total": 115,
+  "scored": 89,
+  "hits": 62,
   "items": [
+   {
+    "id": "goldeg",
+    "made": "2027-01-01",
+    "base": 5600.0,
+    "tier": "b",
+    "lo": 5544.0,
+    "hi": 5656.0,
+    "until": "2027-01-08"
+   },
    {
     "id": "tasi",
     "made": "2026-12-31",
@@ -1820,7 +1825,16 @@
     "tier": "b",
     "lo": 5545.0,
     "hi": 5705.0,
-    "until": "2027-01-01"
+    "until": "2027-01-01",
+    "result": {
+     "d": "2027-01-01",
+     "v": 5600.0,
+     "src": [
+      "br-2027-01-01-am-c24-gold1a",
+      "br-2027-01-01-am-y7-gold1a"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "tasi",
@@ -1881,7 +1895,16 @@
     "tier": "b",
     "lo": 5545.0,
     "hi": 5705.0,
-    "until": "2026-12-31"
+    "until": "2026-12-31",
+    "result": {
+     "d": "2027-01-01",
+     "v": 5600.0,
+     "src": [
+      "br-2027-01-01-am-c24-gold1a",
+      "br-2027-01-01-am-y7-gold1a"
+     ],
+     "hit": true
+    }
    },
    {
     "id": "egx30",
@@ -2073,24 +2096,6 @@
      ],
      "hit": true
     }
-   },
-   {
-    "id": "goldeg",
-    "made": "2026-12-22",
-    "base": 5740.0,
-    "tier": "b",
-    "lo": 5671.0,
-    "hi": 5809.0,
-    "until": "2026-12-29",
-    "result": {
-     "d": "2026-12-30",
-     "v": 5585.0,
-     "src": [
-      "br-2026-12-31-md-eb-gold31m",
-      "br-2026-12-31-md-shk-gold31m"
-     ],
-     "hit": false
-    }
    }
   ]
  },
@@ -2179,17 +2184,11 @@
    "date": "2026-11-30",
    "url": "https://www.qatar-tribune.com/article/267197/latest-news/qatarenergy-announces-fuel-prices-for-december"
   },
-  "br-2026-12-01-am-y7-gold30m": {
+  "br-2026-12-02-nt-y7-gold2p": {
    "ar": "اليوم السابع",
    "en": "Youm7",
-   "date": "2026-11-30",
-   "url": "https://youm7.com/story/2026/11/30/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1-%D9%85%D8%B3%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%AB%D9%86%D9%8A%D9%86-30-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-2026/7638292"
-  },
-  "br-2026-12-01-am-cm-gold30m": {
-   "ar": "القاهرة مباشر",
-   "en": "Cairo Mubasher",
-   "date": "2026-11-30",
-   "url": "https://www.cairomubasher.com/258275"
+   "date": "2026-12-02",
+   "url": "https://www.youm7.com/story/2026/12/2/%D8%A2%D8%AE%D8%B1-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D9%84%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%B9%D9%8A%D8%A7%D8%B1-24-%D8%A8%D9%806582-%D8%AC%D9%86%D9%8A%D9%87%D8%A7/7640849"
   },
   "br-2026-11-08-am-bn-goldqa": {
    "ar": "بانكير نيوز",
@@ -2934,6 +2933,18 @@
    "en": "Yahoo Finance",
    "date": "2026-12-31",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
+  },
+  "br-2027-01-01-am-c24-gold1a": {
+   "ar": "القاهرة 24",
+   "en": "Cairo 24",
+   "date": "2027-01-01",
+   "url": "https://www.cairo24.com/2557532"
+  },
+  "br-2027-01-01-am-y7-gold1a": {
+   "ar": "اليوم السابع",
+   "en": "Youm7",
+   "date": "2027-01-01",
+   "url": "https://www.youm7.com/story/2027/1/1/%D8%B3%D8%B9%D8%B1-%D8%A7%D9%84%D8%B0%D9%87%D8%A8-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D9%81%D9%89-%D9%85%D8%B5%D8%B1-%D8%AE%D9%84%D8%A7%D9%84-%D8%A3%D9%88%D9%84-%D9%8A%D9%88%D9%85-%D9%81%D9%89-%D8%B9%D8%A7%D9%85/7675826"
   }
  }
 }
