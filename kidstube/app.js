@@ -109,7 +109,7 @@ function welcome() {
     <h1>أهلاً بكم في كيدز تيوب</h1>
     <p class="lead">عالم مشاهدة هادئ وآمن لأطفالكم من سنة إلى سبع سنوات: مقاطع مختارة من قنوات معتمدة، بلا عنف ولا مشاهد غير لائقة ولا سياسة، مع وقت مشاهدة تحددونه أنتم.</p>
     <div class="panel">
-      <h3 style="margin:0 0 6px">رمز أولياء الأمور</h3>
+      <h2 style="margin:0 0 6px;font-size:1.17em">رمز أولياء الأمور</h2>
       <p class="muted" style="margin:0 0 14px">رمز من 4 أرقام يحمي الإعدادات، ولا يعرفه إلا أنتم.</p>
       <label class="field"><span>الرمز</span><input id="p1" inputmode="numeric" maxlength="4" pattern="[0-9]*" type="password" autocomplete="new-password"></label>
       <label class="field"><span>تأكيد الرمز</span><input id="p2" inputmode="numeric" maxlength="4" pattern="[0-9]*" type="password" autocomplete="new-password"></label>
@@ -128,7 +128,7 @@ function editKid(id, first = false) {
   const isNew = !S.profiles.some(x => x.id === p.id);
   view(`<div class="sky"><div class="center">
     <div class="panel" style="max-width:520px">
-      <h3 style="margin:0 0 14px">${isNew ? 'إضافة طفل' : 'تعديل بيانات ' + esc(p.name)}</h3>
+      <h2 style="margin:0 0 14px;font-size:1.17em">${isNew ? 'إضافة طفل' : 'تعديل بيانات ' + esc(p.name)}</h2>
       <label class="field"><span>الاسم</span><input id="kn" maxlength="20" value="${esc(p.name)}" placeholder="مثال: يوسف"></label>
       <div class="field"><span>الصورة</span><div class="avatars" id="ka">${AVATARS.map(a => `<button type="button" aria-pressed="${a === p.avatar}">${a}</button>`).join('')}</div></div>
       <div class="field"><span>العمر</span><div class="seg" id="kg">${Object.entries(AGE).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${p.age === k}">${v}</button>`).join('')}</div></div>

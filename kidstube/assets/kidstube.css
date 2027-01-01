@@ -126,8 +126,8 @@ h1{font-size:clamp(30px,6vw,44px);margin:12px 0 4px;font-weight:800}
 .note{background:#fff7e0;border:1px solid #f3dd9c;border-radius:14px;padding:10px 14px;font-size:14px;color:#6b5200}
 .toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;z-index:99;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
 .muted{color:var(--ink2);font-size:14px}
-.foot{text-align:center;font-size:13px;opacity:.7;padding:18px 0 calc(18px + env(safe-area-inset-bottom))}
-.foot a{color:inherit}
+.foot{text-align:center;font-size:13px;opacity:.92;padding:18px 0 calc(18px + env(safe-area-inset-bottom))}
+.foot a{color:inherit;display:inline-block;padding-block:2px}
 @media (max-width:560px){
   .grid{grid-template-columns:1fr 1fr;gap:12px}
   .small-kid .grid{grid-template-columns:1fr}
