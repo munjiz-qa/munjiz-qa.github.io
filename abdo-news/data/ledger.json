@@ -1,42 +1,28 @@
 {
- "brief": "2027-01-02-md",
- "checked": "2027-01-02T11:51:17+03:00",
+ "brief": "2027-01-02-pm",
+ "checked": "2027-01-02T17:50:08+03:00",
  "summary": {
-  "items": 23,
-  "sources": 540,
-  "outlets": 112,
-  "reachable": 484,
-  "blocked": 53,
-  "broken": 2,
-  "verified": 23,
+  "items": 25,
+  "sources": 520,
+  "outlets": 107,
+  "reachable": 451,
+  "blocked": 67,
+  "broken": 1,
+  "verified": 25,
   "review": 0,
-  "multi_source": 23,
-  "numbers_total": 27,
-  "numbers_grounded": 27,
+  "multi_source": 25,
+  "numbers_total": 29,
+  "numbers_grounded": 29,
   "dropped": 0
  },
  "items": {
   "q1": {
    "zone": "qatar",
-   "sources": 2,
-   "outlets": 2,
+   "sources": 4,
+   "outlets": 3,
    "reach": [
     "ok",
-    "ok"
-   ],
-   "numbers": {
-    "total": 2,
-    "grounded": 2,
-    "checked": true,
-    "unseen": []
-   },
-   "status": "verified"
-  },
-  "q2": {
-   "zone": "qatar",
-   "sources": 2,
-   "outlets": 2,
-   "reach": [
+    "ok",
     "ok",
     "ok"
    ],
@@ -48,11 +34,12 @@
    },
    "status": "verified"
   },
-  "q3": {
+  "q2": {
    "zone": "qatar",
-   "sources": 3,
+   "sources": 4,
    "outlets": 3,
    "reach": [
+    "ok",
     "ok",
     "ok",
     "ok"
@@ -65,14 +52,13 @@
    },
    "status": "verified"
   },
-  "q4": {
+  "q3": {
    "zone": "qatar",
-   "sources": 5,
-   "outlets": 3,
+   "sources": 4,
+   "outlets": 4,
    "reach": [
     "ok",
-    "ok",
-    "ok",
+    "blocked",
     "ok",
     "ok"
    ],
@@ -84,13 +70,29 @@
    },
    "status": "verified"
   },
-  "q5": {
+  "q4": {
    "zone": "qatar",
    "sources": 4,
-   "outlets": 4,
+   "outlets": 3,
    "reach": [
     "ok",
     "ok",
+    "ok",
+    "ok"
+   ],
+   "numbers": {
+    "total": 1,
+    "grounded": 1,
+    "checked": true,
+    "unseen": []
+   },
+   "status": "verified"
+  },
+  "q5": {
+   "zone": "qatar",
+   "sources": 2,
+   "outlets": 2,
+   "reach": [
     "ok",
     "ok"
    ],
@@ -103,6 +105,25 @@
    "status": "verified"
   },
   "q6": {
+   "zone": "qatar",
+   "sources": 5,
+   "outlets": 4,
+   "reach": [
+    "ok",
+    "blocked",
+    "ok",
+    "blocked",
+    "ok"
+   ],
+   "numbers": {
+    "total": 0,
+    "grounded": 0,
+    "checked": true,
+    "unseen": []
+   },
+   "status": "verified"
+  },
+  "q7": {
    "zone": "qatar",
    "sources": 2,
    "outlets": 2,
@@ -120,9 +141,27 @@
   },
   "g1": {
    "zone": "gulf",
-   "sources": 2,
-   "outlets": 2,
+   "sources": 3,
+   "outlets": 3,
    "reach": [
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "numbers": {
+    "total": 2,
+    "grounded": 2,
+    "checked": true,
+    "unseen": []
+   },
+   "status": "verified"
+  },
+  "g2": {
+   "zone": "gulf",
+   "sources": 3,
+   "outlets": 3,
+   "reach": [
+    "ok",
     "ok",
     "ok"
    ],
@@ -134,10 +173,28 @@
    },
    "status": "verified"
   },
-  "g2": {
+  "g3": {
+   "zone": "gulf",
+   "sources": 4,
+   "outlets": 3,
+   "reach": [
+    "ok",
+    "ok",
+    "ok",
+    "ok"
+   ],
+   "numbers": {
+    "total": 0,
+    "grounded": 0,
+    "checked": true,
+    "unseen": []
+   },
+   "status": "verified"
+  },
+  "g4": {
    "zone": "gulf",
    "sources": 3,
-   "outlets": 2,
+   "outlets": 3,
    "reach": [
     "ok",
     "ok",
@@ -151,47 +208,12 @@
    },
    "status": "verified"
   },
-  "g3": {
-   "zone": "gulf",
-   "sources": 2,
-   "outlets": 2,
-   "reach": [
-    "ok",
-    "ok"
-   ],
-   "numbers": {
-    "total": 2,
-    "grounded": 2,
-    "checked": true,
-    "unseen": []
-   },
-   "status": "verified"
-  },
-  "g4": {
-   "zone": "gulf",
-   "sources": 6,
-   "outlets": 5,
-   "reach": [
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok",
-    "ok"
-   ],
-   "numbers": {
-    "total": 0,
-    "grounded": 0,
-    "checked": true,
-    "unseen": []
-   },
-   "status": "verified"
-  },
   "g5": {
    "zone": "gulf",
-   "sources": 3,
+   "sources": 4,
    "outlets": 3,
    "reach": [
+    "ok",
     "ok",
     "ok",
     "ok"
@@ -206,15 +228,16 @@
   },
   "g6": {
    "zone": "gulf",
-   "sources": 2,
-   "outlets": 2,
+   "sources": 3,
+   "outlets": 3,
    "reach": [
+    "ok",
     "ok",
     "ok"
    ],
    "numbers": {
-    "total": 0,
-    "grounded": 0,
+    "total": 4,
+    "grounded": 4,
     "checked": true,
     "unseen": []
    },
@@ -222,10 +245,9 @@
   },
   "e1": {
    "zone": "egypt",
-   "sources": 3,
-   "outlets": 3,
+   "sources": 2,
+   "outlets": 2,
    "reach": [
-    "ok",
     "ok",
     "ok"
    ],
@@ -246,8 +268,8 @@
     "ok"
    ],
    "numbers": {
-    "total": 10,
-    "grounded": 10,
+    "total": 0,
+    "grounded": 0,
     "checked": true,
     "unseen": []
    },
@@ -263,8 +285,8 @@
     "ok"
    ],
    "numbers": {
-    "total": 0,
-    "grounded": 0,
+    "total": 1,
+    "grounded": 1,
     "checked": true,
     "unseen": []
    },
@@ -286,6 +308,22 @@
    },
    "status": "verified"
   },
+  "e5": {
+   "zone": "egypt",
+   "sources": 2,
+   "outlets": 2,
+   "reach": [
+    "ok",
+    "ok"
+   ],
+   "numbers": {
+    "total": 2,
+    "grounded": 2,
+    "checked": true,
+    "unseen": []
+   },
+   "status": "verified"
+  },
   "w1": {
    "zone": "world",
    "sources": 3,
@@ -296,8 +334,8 @@
     "ok"
    ],
    "numbers": {
-    "total": 4,
-    "grounded": 4,
+    "total": 0,
+    "grounded": 0,
     "checked": true,
     "unseen": []
    },
@@ -312,8 +350,8 @@
     "ok"
    ],
    "numbers": {
-    "total": 0,
-    "grounded": 0,
+    "total": 2,
+    "grounded": 2,
     "checked": true,
     "unseen": []
    },
@@ -321,9 +359,10 @@
   },
   "w3": {
    "zone": "world",
-   "sources": 3,
-   "outlets": 3,
+   "sources": 4,
+   "outlets": 4,
    "reach": [
+    "ok",
     "ok",
     "ok",
     "ok"
@@ -338,16 +377,17 @@
   },
   "w4": {
    "zone": "world",
-   "sources": 3,
-   "outlets": 3,
+   "sources": 4,
+   "outlets": 4,
    "reach": [
     "ok",
-    "blocked",
+    "ok",
+    "ok",
     "ok"
    ],
    "numbers": {
-    "total": 0,
-    "grounded": 0,
+    "total": 6,
+    "grounded": 6,
     "checked": true,
     "unseen": []
    },
@@ -359,12 +399,12 @@
    "outlets": 3,
    "reach": [
     "ok",
-    "blocked",
+    "ok",
     "ok"
    ],
    "numbers": {
-    "total": 1,
-    "grounded": 1,
+    "total": 4,
+    "grounded": 4,
     "checked": true,
     "unseen": []
    },
@@ -388,17 +428,16 @@
   },
   "w7": {
    "zone": "world",
-   "sources": 4,
-   "outlets": 4,
+   "sources": 3,
+   "outlets": 3,
    "reach": [
-    "ok",
     "ok",
     "ok",
     "ok"
    ],
    "numbers": {
-    "total": 1,
-    "grounded": 1,
+    "total": 0,
+    "grounded": 0,
     "checked": true,
     "unseen": []
    },
@@ -493,7 +532,7 @@
   "cn-motogp8": "ok",
   "cna-eln22n": "ok",
   "cs-rba8m": "blocked",
-  "dbg-boe17p": "broken",
+  "dbg-boe17p": "ok",
   "de-nbs22n": "ok",
   "dn-cab18": "ok",
   "dne-kayan8": "ok",
@@ -530,20 +569,20 @@
   "gn-oil18": "ok",
   "gn-opec29": "ok",
   "gn-uae29": "ok",
-  "gt-bil28a": "ok",
-  "gt-fifa19": "ok",
-  "gt-ghr22": "ok",
-  "gt-gmt": "ok",
-  "gt-gym23p": "ok",
-  "gt-hack": "ok",
-  "gt-kat28p": "ok",
-  "gt-maml25": "ok",
-  "gt-opec10n": "ok",
-  "gt-qm": "ok",
-  "gt-shura": "ok",
-  "gt-uds25a": "ok",
-  "gt-wec7a": "ok",
-  "gt-wise16m": "ok",
+  "gt-bil28a": "blocked",
+  "gt-fifa19": "blocked",
+  "gt-ghr22": "blocked",
+  "gt-gmt": "blocked",
+  "gt-gym23p": "blocked",
+  "gt-hack": "blocked",
+  "gt-kat28p": "blocked",
+  "gt-maml25": "blocked",
+  "gt-opec10n": "blocked",
+  "gt-qm": "blocked",
+  "gt-shura": "blocked",
+  "gt-uds25a": "blocked",
+  "gt-wec7a": "blocked",
+  "gt-wise16m": "blocked",
   "gtd-ajm15p": "ok",
   "hd-agr26a": "ok",
   "i24-isf3p": "ok",
@@ -576,7 +615,7 @@
   "mas-tru24a": "ok",
   "mas-visa3": "ok",
   "mas-wag24p": "blocked",
-  "mlq-nfp4p": "blocked",
+  "mlq-nfp4p": "ok",
   "mnf-can27": "ok",
   "msr-btw5": "ok",
   "mt-cbr18p": "ok",
@@ -591,8 +630,8 @@
   "nat-sell20": "ok",
   "nat-xi": "ok",
   "nat-zayed": "ok",
-  "nob-clubs6": "blocked",
-  "nob-rail8": "blocked",
+  "nob-clubs6": "ok",
+  "nob-rail8": "ok",
   "ofg-cap25": "ok",
   "okz-g2016p": "ok",
   "oo-abalone": "ok",
@@ -831,8 +870,8 @@
   "sh-bourse1m": "ok",
   "tt-six1m": "ok",
   "qna-qse1m": "ok",
-  "aaj-six1m": "ok",
-  "gt-play1p": "ok",
+  "aaj-six1m": "blocked",
+  "gt-play1p": "blocked",
   "ak-play1p": "ok",
   "sg-tax1p": "ok",
   "aq-tax1p": "ok",
@@ -849,104 +888,84 @@
   "aje-mach1p": "ok",
   "rio-mach1p": "ok",
   "ajn-react1p": "ok",
-  "shr-sac1p": "ok",
-  "gn-kh1p": "ok",
-  "ry-aqr1p": "ok",
-  "sh-aqr1p": "ok",
-  "pen-marmi1p": "ok",
-  "qt-marmi1p": "ok",
-  "gt-marmi1p": "ok",
   "qnae-gcat1p": "ok",
   "sh-gcat1p": "ok",
-  "ry-gcat1p": "ok",
-  "pen-wx1p": "ok",
-  "qt-wx1p": "ok",
-  "gn-sa1p": "ok",
-  "shr-sa1p": "ok",
-  "eb-sa1p": "ok",
-  "ajn-air1p": "ok",
-  "kt-kw1p": "ok",
-  "eb-kw1p": "ok",
-  "kht-uae1p": "ok",
-  "gn-uae1p": "ok",
-  "gn-clr1p": "ok",
-  "kht-live1p": "ok",
-  "tom-bud21p": "ok",
-  "mas-sud1p": "ok",
-  "ae-sud1p": "ok",
-  "shr-ayat1p": "ok",
-  "c24-ayat1p": "ok",
-  "shr-agri1p": "ok",
-  "mas-cold1p": "ok",
-  "shr-pope1p": "ok",
-  "eb-pope1p": "ok",
   "ajn-what1p": "ok",
-  "aje-exp1p": "ok",
-  "sabq-war1p": "ok",
-  "yh-eis1p": "ok",
-  "ajn-moab1p": "ok",
-  "gn-live1p": "ok",
-  "shr-il1p": "ok",
-  "aje-eric1p": "ok",
-  "gt-eric1p": "ok",
-  "sh-cond2m": "ok",
-  "ry-cond2m": "ok",
-  "qt-conc2m": "ok",
-  "sh-conc2m": "ok",
-  "qt-drone2m": "ok",
-  "sh-drone2m": "ok",
-  "pen-drone2m": "ok",
-  "ry-def2m": "ok",
-  "qt-int2m": "ok",
-  "ry-moi2m": "ok",
-  "pen-moi2m": "ok",
-  "ry-thr2m": "ok",
-  "qt-qr2m": "ok",
-  "ry-qr2m": "ok",
   "sh-sv2m": "ok",
   "pen-live2m": "ok",
-  "gn-adv2m": "ok",
-  "dl-adv2m": "ok",
-  "gn-gcc2m": "ok",
-  "e247-gcc2m": "ok",
-  "pen-dxb2m": "ok",
-  "sh-dxb2m": "ok",
-  "pen-ek2m": "ok",
-  "gn-7up2m": "ok",
-  "pen-bh2m": "ok",
-  "gt-bh2m": "ok",
-  "tt-irgc2m": "ok",
-  "mee-om2m": "ok",
-  "vet-sa2m": "ok",
-  "elb-sa2m": "ok",
-  "elb-kw2m": "ok",
-  "ry-kw2m": "ok",
-  "apa-emb2m": "ok",
-  "sh-ms2m": "ok",
-  "c24-ms2m": "ok",
-  "vet-ms2m": "ok",
-  "vet-gold2m": "ok",
-  "mas-gold2m": "ok",
-  "mas-wx2m": "ok",
-  "cm-wx2m": "ok",
-  "c24-fog2m": "ok",
-  "c24-cn2m": "ok",
-  "vet-cn2m": "ok",
-  "iri-tr2m": "ok",
-  "apa-tr2m": "ok",
-  "sh-tr2m": "ok",
-  "vet-fox2m": "ok",
-  "jp-wh2m": "ok",
-  "rep-wh2m": "blocked",
-  "vet-wh2m": "ok",
-  "alm-iaea2m": "ok",
-  "rep-iaea2m": "blocked",
-  "elb-ford2m": "ok",
-  "we-tank2m": "ok",
-  "qt-tank2m": "ok",
-  "c24-bgd2m": "ok",
   "elb-air2m": "ok",
-  "vet-jo2m": "ok"
+  "pen-emb2e": "ok",
+  "qt-emb2e": "ok",
+  "pen-emb22e": "ok",
+  "ajn-aws2e": "ok",
+  "qt-ec2e": "ok",
+  "pen-aws2e": "ok",
+  "qt-aws2e": "ok",
+  "qt-qe2e": "ok",
+  "gt-qe2e": "blocked",
+  "ajn-ports2e": "ok",
+  "nob-qe2e": "ok",
+  "pen-qr2e": "ok",
+  "qt-qr2e": "ok",
+  "sh-qr22e": "ok",
+  "sh-qr2e": "ok",
+  "pen-sea2e": "ok",
+  "qt-sea2e": "ok",
+  "qt-pmsa2e": "ok",
+  "gt-pmeu2e": "blocked",
+  "pen-pmuk2e": "ok",
+  "gt-pmfr2e": "blocked",
+  "c24-fm2e": "ok",
+  "pen-qcaa2e": "ok",
+  "sh-qcaa2e": "ok",
+  "ajn-tank2e": "ok",
+  "sg-ryd122e": "ok",
+  "nob-ryd122e": "ok",
+  "ajn-gulf162e": "ok",
+  "sg-emb2e": "ok",
+  "shq-ryd2e": "ok",
+  "ob-emb2e": "ok",
+  "kt-kw32e": "ok",
+  "shq-kw32e": "ok",
+  "kt-edu2e": "ok",
+  "gn-kw32e": "ok",
+  "gn-dl2e": "ok",
+  "nob-dl2e": "ok",
+  "ob-lat2e": "ok",
+  "lb-hmz2e": "ok",
+  "mee-know2e": "ok",
+  "ajn-air22e": "ok",
+  "gn-fl2e": "ok",
+  "ob-sal2e": "ok",
+  "c24-kw32e": "ok",
+  "vg-fm2e": "ok",
+  "tq-gas2e": "ok",
+  "eb-gas2e": "ok",
+  "yl-gas2e": "ok",
+  "eb-usd2e": "ok",
+  "vg-usd2e": "ok",
+  "c24-court2e": "ok",
+  "kh-court2e": "ok",
+  "eb-tr2e": "ok",
+  "ajn-tr2e": "ok",
+  "gn-live2e": "ok",
+  "gn-map2e": "ok",
+  "sg-map2e": "ok",
+  "gn-jal2e": "ok",
+  "aje-jal2e": "ok",
+  "ewn-jal2e": "ok",
+  "eb-ir1612e": "ok",
+  "sg-pez2e": "ok",
+  "ob-pez2e": "ok",
+  "qnae-iraq2e": "ok",
+  "ajn-iraq2e": "ok",
+  "vg-iraq2e": "ok",
+  "nob-uk2e": "ok",
+  "xh-uk2e": "ok",
+  "eb-net2e": "ok",
+  "nob-dem2e": "ok",
+  "gn-wh2e": "ok",
+  "vg-gold2e": "ok"
  },
  "runs": [],
  "agent_dropped": []
