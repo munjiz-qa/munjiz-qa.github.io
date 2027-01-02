@@ -1,17 +1,17 @@
 :root{
-  --bg:#F1F5F3;--surface:#FFFFFF;--sunk:#E6EDEA;--ink:#0F2F2C;--muted:#56706B;--line:#D2DDD9;
-  --accent:#0B7A63;--accent-ink:#FFFFFF;--accent-soft:#D5EEE6;--amber:#B4741A;
+  --bg:#F2F6F7;--surface:#FFFFFF;--sunk:#E4EDEF;--ink:#0E2A30;--muted:#55707A;--line:#D0DDE0;
+  --accent:#0D4F5C;--accent-ink:#FFFFFF;--accent-soft:#D6E8EC;--amber:#B4741A;
   --ok:#1D7C4D;--ok-soft:#DCF1E5;--bad:#B23B3B;--bad-soft:#F6DEDE;
-  --shadow:0 1px 2px rgba(15,47,44,.06),0 10px 30px rgba(15,47,44,.08);
+  --shadow:0 1px 2px rgba(14,42,48,.06),0 10px 30px rgba(14,42,48,.08);
   --f-display:"Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;
   --f-body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0B1514;--surface:#12201E;--sunk:#0E1A19;--ink:#E1ECE8;--muted:#92A8A3;--line:#233532;
-  --accent:#3CC4A0;--accent-ink:#06231C;--accent-soft:#15352D;--amber:#E3AA48;
+  --bg:#0A1619;--surface:#11232A;--sunk:#0D1D22;--ink:#E0ECEE;--muted:#90A9B0;--line:#21373E;
+  --accent:#5BBFD0;--accent-ink:#04232A;--accent-soft:#143A44;--amber:#F2A93B;
   --ok:#4FC98A;--ok-soft:#143322;--bad:#EE7B7B;--bad-soft:#3A1C1C;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.3);color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0B1514;--surface:#12201E;--sunk:#0E1A19;--ink:#E1ECE8;--muted:#92A8A3;--line:#233532;--accent:#3CC4A0;--accent-ink:#06231C;--accent-soft:#15352D;--amber:#E3AA48;--ok:#4FC98A;--ok-soft:#143322;--bad:#EE7B7B;--bad-soft:#3A1C1C;color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0A1619;--surface:#11232A;--sunk:#0D1D22;--ink:#E0ECEE;--muted:#90A9B0;--line:#21373E;--accent:#5BBFD0;--accent-ink:#04232A;--accent-soft:#143A44;--amber:#F2A93B;--ok:#4FC98A;--ok-soft:#143322;--bad:#EE7B7B;--bad-soft:#3A1C1C;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;direction:rtl}

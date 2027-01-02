@@ -3,7 +3,7 @@
    لا يحتاج أي خدمة خارجية ولا أي خادم، والبيانات محفوظة في هذا المتصفح. */
 (() => {
 'use strict';
-const VERSION = '1.2.0-web';
+const VERSION = '1.3.0-web';
 const KEY = 'sanad:local:v1', SID = 'sanad:local:sid';
 const DEFAULTS = {
   admin: { name: 'المدير العام', email: 'admin@sanad.local', phone: '+974 5160 0498', password: 'Sanad@Admin2026' },

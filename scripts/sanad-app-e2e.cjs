@@ -141,6 +141,17 @@ function startStatic() { // يحاكي GitHub Pages: ملفات ثابتة فق�
   await A.click('[data-act="confirmreq"] >> nth=0'); await A.waitForTimeout(800);
   await tab(A, 'appts'); await A.waitForTimeout(400);
   ok('admin: confirmed request became appointment', (await A.textContent('.main')).includes('عميل سند'));
+  await tab(A, 'approvals'); await A.waitForTimeout(400);
+  ok('admin: WhatsApp confirmation for the client drafted for approval', (await A.textContent('.main')).includes('يسعدنا تأكيد موعدك'), (await A.textContent('.main')).slice(0, 400));
+  await tab(A, 'reports'); await A.waitForTimeout(400);
+  const rep = await A.textContent('.main');
+  ok('admin: reports show bookings, confirmation rate and revenue', rep.includes('نسبة التأكيد') && rep.includes('100%') && rep.includes('الإيراد المتوقع'), rep.slice(0, 400));
+  await A.screenshot({ path: `${shots}/13-admin-reports-desktop.png` });
+  for (const k of ['clients', 'appts', 'requests']) {
+    const [dl] = await Promise.all([A.waitForEvent('download'), A.click(`[data-act="export"][data-k="${k}"]`)]);
+    const csv = fs.readFileSync(await dl.path(), 'utf8');
+    ok(`admin: CSV export ${k} (Arabic, Excel-ready)`, csv.charCodeAt(0) === 0xFEFF && csv.includes('عميل سند') && dl.suggestedFilename().endsWith('.csv'), dl.suggestedFilename() + ' ' + csv.slice(0, 200));
+  }
   await tab(A, 'chat'); await ask(A, 'ما ملخص يومي؟');
   ok('admin: assistant gives daily summary without external services', (await A.textContent('.thread')).includes('ملخص اليوم'), (await A.textContent('.thread')).slice(-300));
   await A.screenshot({ path: `${shots}/06-admin-chat-desktop.png` });
@@ -192,14 +203,28 @@ function startStatic() { // يحاكي GitHub Pages: ملفات ثابتة فق�
   await home(AP); await tab(AP, 'approvals'); await AP.waitForTimeout(300);
   ok('admin phone: no overflow', !(await overflow(AP)));
   await AP.screenshot({ path: `${shots}/10-admin-phone.png` });
+  await tab(AP, 'reports'); await AP.waitForTimeout(300);
+  ok('admin phone: reports fit the screen', !(await overflow(AP)) && (await AP.textContent('.main')).includes('التقارير'));
+  await AP.screenshot({ path: `${shots}/14-admin-reports-phone.png` });
 
   // client sees confirmation
   const C2 = MODE === 'web' ? A : C;
   if (MODE === 'web') { await home(C2); await logout(C2); await login(C2, CLIENT); }
+  await C2.waitForTimeout(500);
+  const badgeN = await C2.locator('[data-tab="mine"] .count:visible').first().textContent({ timeout: 3000 }).catch(() => '');
+  ok('client: unread update badge on «حجوزاتي»', badgeN.trim() === '1', badgeN);
   await tab(C2, 'mine');
+  ok('client: update highlighted as new', await C2.isVisible('.pill.new'));
+  ok('client: badge cleared after reading', !(await C2.isVisible('[data-tab="mine"] .count')));
+  const [ics] = await Promise.all([C2.waitForEvent('download'), C2.click('[data-act="ics"] >> nth=0')]);
+  const icsTxt = fs.readFileSync(await ics.path(), 'utf8');
+  ok('client: confirmed booking downloads as calendar file', icsTxt.includes('BEGIN:VCALENDAR') && /DTSTART:\d{8}T\d{6}Z/.test(icsTxt) && icsTxt.includes('TRIGGER:-PT1H'), icsTxt.slice(0, 300));
   const seen = await C2.waitForFunction(() => document.querySelector('.main').textContent.includes('مؤكد'), null, { timeout: 6000 }).then(() => true, () => false);
   ok('client: sees booking confirmed by admin', seen, await C2.textContent('.main'));
   await C2.screenshot({ path: `${shots}/11-client-confirmed.png` });
+  await C2.setViewportSize({ width: 412, height: 915 }); await C2.waitForTimeout(300);
+  ok('client phone: bookings page fits', !(await overflow(C2)));
+  await C2.screenshot({ path: `${shots}/15-client-bookings-phone.png` });
 
   // ---------- 4. resilience ----------
   if (MODE === 'server' && !LIVE) {
