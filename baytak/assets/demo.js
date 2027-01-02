@@ -2,7 +2,7 @@
 // ببيانات عرض واقعية، ودخول مباشر لكل دور دون كلمات مرور. البيانات تُحفظ في هذا المتصفح فقط ويمكن إعادة ضبطها.
 (() => {
   'use strict';
-  const KEY = 'btk_demo_db_v2';
+  const KEY = 'btk_demo_db_v3';
   const TZ = 'Asia/Qatar';
   const MUNIS = ['الدوحة', 'الريان', 'الوكرة', 'أم صلال', 'الخور والذخيرة', 'الشمال', 'الظعاين', 'الشحانية'];
   const SLOTS = ['8:00 - 11:00 صباحاً', '11:00 صباحاً - 2:00 ظهراً', '2:00 - 5:00 عصراً', '5:00 - 8:00 مساءً', '8:00 - 11:00 مساءً', 'في أقرب وقت'];
@@ -84,10 +84,10 @@
       if (tech) ev(o, new Date(new Date(created).getTime() + 3600000).toISOString(), admin, 'assigned', 'أُسند الطلب إلى الفني ' + tech.full_name);
       if (['in_progress', 'completed'].includes(status) && rnd() < 0.55) { o.quote_amount = Math.round((sv.price_from * (0.8 + rnd() * 1.6)) / 10) * 10; o.quote_note = sv.name + ' مع القطع والضمان'; o.quote_status = status === 'completed' ? (rnd() < 0.85 ? 'approved' : 'rejected') : 'pending'; }
       if (status === 'completed') {
-        const done = new Date(new Date(created).getTime() + 86400000 + 5 * 3600000).toISOString();
+        const done = new Date(Math.min(new Date(created).getTime() + 86400000 + 5 * 3600000, Date.now() - 2 * 3600000)).toISOString();
         o.completed_at = done; o.updated_at = done; o.work_summary = 'تم ' + sv.name + ' واختبار التشغيل وتسليم الموقع نظيفاً';
         o.total = o.visit_fee + o.urgent_fee + o.distance_fee + (o.quote_status === 'approved' ? o.quote_amount : 0);
-        o.paid = rnd() < 0.88; if (rnd() < 0.8) { o.rating = rnd() < 0.75 ? 5 : 4; o.review = pick(reviews); }
+        o.paid = rnd() < 0.88; if (o.paid) o.paid_at = new Date(Math.min(new Date(done).getTime() + (rnd() < 0.7 ? 0 : 86400000 * 3), Date.now() - 3600000)).toISOString(); if (rnd() < 0.8) { o.rating = rnd() < 0.75 ? 5 : 4; o.review = pick(reviews); o.review_consent = !!o.review; o.review_published = !!o.review && rnd() < 0.6; }
         ev(o, done, tech, 'completed', o.work_summary);
       }
       if (status === 'cancelled') { o.cancel_reason = pick(['حُلّت المشكلة', 'الموعد غير مناسب', 'لم أعد بحاجة إلى الخدمة']); ev(o, created, owner, 'cancelled', o.cancel_reason); }
@@ -111,11 +111,12 @@
       { id: id('tickets'), user_id: custs[1].id, name: custs[1].full_name, phone: custs[1].phone, topic: 'استفسار عام', message: 'هل تقدمون خدمة تنظيف خزانات المياه للعمارات؟', order_code: null, status: 'answered', reply: 'نعم، نقدمها بعقود دورية للمباني. يسعدنا تحديد موعد معاينة مجانية.', created_at: ago(9), updated_at: ago(8) });
     D.audit.push({ id: id('audit'), at: ago(20), actor_id: admin.id, action: 'pricing_save', detail: null }, { id: id('audit'), at: ago(12), actor_id: admin.id, action: 'user_save', detail: { user: techs[2].id, role: 'technician' } });
     D.sessions = {};
+    if (window.BTK_DEMO && window.BTK_DEMO.ext) window.BTK_DEMO.ext.seed(D, { ago, rnd, pick, qaDate, addDays });
     return D;
   }
 
   let D;
-  const load = () => { try { D = JSON.parse(localStorage.getItem(KEY)); } catch (e) { D = null; } if (!D || !D.users) { D = seed(); save(); } };
+  const load = () => { try { D = JSON.parse(localStorage.getItem(KEY)); } catch (e) { D = null; } if (!D || !D.users) { D = seed(); save(); } if (!D.office && window.BTK_DEMO.ext) { D = seed(); save(); } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(D)); } catch (e) {} };
 
   const userById = (i) => D.users.find(u => u.id === +i);
@@ -126,7 +127,7 @@
     return { id: o.id, code: o.code, cat: o.cat, cat_name: c.name, service_id: o.service_id, service: s ? s.name : null, description: o.description, urgent: o.urgent, pref_date: o.pref_date, pref_slot: o.pref_slot,
       status: o.status, status_label: STATUS_L[o.status], visit_fee: o.visit_fee, urgent_fee: o.urgent_fee, distance_fee: o.distance_fee, quote_amount: o.quote_amount, quote_note: o.quote_note, quote_status: o.quote_status,
       estimate: o.visit_fee + o.urgent_fee + o.distance_fee, total: o.total, payment_method: o.payment_method, paid: o.paid, work_summary: o.work_summary, rating: o.rating, review: o.review, cancel_reason: o.cancel_reason,
-      created_at: o.created_at, updated_at: o.updated_at, completed_at: o.completed_at,
+      created_at: o.created_at, updated_at: o.updated_at, completed_at: o.completed_at, paid_at: o.paid_at || null, review_published: !!o.review_published, review_consent: !!o.review_consent,
       property: { id: p.id, name: p.name, kind: p.kind, municipality: p.municipality, zone: p.zone, street: p.street, building: p.building, area_name: p.area_name, lat: p.lat, lng: p.lng },
       customer: { id: cu.id, name: cu.full_name, phone: cu.phone },
       technician: t ? { id: t.id, name: t.full_name, phone: t.phone, rating: techRating(t.id) } : null };
@@ -148,7 +149,7 @@
     if (action === 'meta') return { categories: D.categories.filter(c => c.active).sort((a, b) => a.sort - b.sort).map(c => ({ code: c.code, name: c.name, short: c.short, visit_fee: c.visit_fee })),
       services: D.services.filter(s => s.active).sort((a, b) => a.cat.localeCompare(b.cat) || a.sort - b.sort || a.id - b.id).map(s => ({ id: s.id, cat: s.cat, name: s.name, price_from: s.price_from })),
       settings: settingsJson(), stats: { completed: D.orders.filter(o => o.status === 'completed').length, technicians: D.users.filter(u => u.role === 'technician' && u.active).length, rating: round1(D.orders.filter(o => o.rating).map(o => o.rating)) },
-      me: meA ? userJson(meA) : null, demo: true };
+      me: meA ? userJson(meA) : null, demo: true, ...(window.BTK_DEMO.ext ? window.BTK_DEMO.ext.meta(D) : {}) };
 
     // دخول العرض المباشر بالدور، دون كلمة مرور
     if (action === 'demo_login') {
@@ -178,6 +179,8 @@
       const t = { id: ++D.seq.tickets, user_id: meA ? meA.id : null, name: meA ? meA.full_name : normName(p.name), phone: meA ? meA.phone : normPhone(p.phone), topic: clean(p.topic, 80) || 'استفسار عام', message: clean(p.message, 2000), order_code: null, status: 'open', reply: null, created_at: nowIso(), updated_at: nowIso() };
       D.tickets.push(t); notifyAdmins('رسالة دعم جديدة', 'رسالة رقم ' + t.id + ' بحاجة إلى رد.'); return { id: t.id };
     }
+    const X = window.BTK_DEMO.ext, ctx = { D, me: meA, err, clean, digits, normPhone, normName, nowIso, qaDate, addDays, userById, userJson, orderJson, notify, notifyAdmins, event, sum, round1, byDesc, techRating, STATUS_L, reseed: () => { D = seed(); return D; }, replace: (nd) => { D = nd; } };
+    if (X) { const r = X.handle(action, p, ctx); if (r !== undefined) return r; }
     if (!meA) err('انتهت الجلسة، سجّل الدخول من جديد');
     const ME = meA;
     if (action === 'me') return userJson(ME);
@@ -257,7 +260,7 @@
     if (action === 'order_rate') {
       o = D.orders.find(x => x.id === +p.id && x.customer_id === ME.id); if (!o || o.status !== 'completed') err('التقييم متاح بعد اكتمال الطلب');
       const r = +p.rating; if (!(r >= 1 && r <= 5)) err('اختر عدد النجوم');
-      o.rating = r; o.review = clean(p.review, 500); o.updated_at = nowIso(); event(o, ME, 'rated', 'التقييم ' + r + ' من 5');
+      o.rating = r; o.review = clean(p.review, 500); o.review_consent = !!p.consent && !!o.review; o.review_published = false; o.updated_at = nowIso(); event(o, ME, 'rated', 'التقييم ' + r + ' من 5');
       notify(o.technician_id, 'تقييم جديد للمهمة ' + o.code, r + ' من 5' + (o.review ? ' · ' + o.review : ''), o.id);
       if (r <= 2) notifyAdmins('تقييم منخفض على الطلب ' + o.code, 'يحتاج متابعة جودة: ' + r + ' من 5', o.id);
       return orderJson(o);
@@ -287,7 +290,7 @@
       o = D.orders.find(x => x.id === +p.id && x.technician_id === ME.id); if (!o || !['on_way', 'in_progress'].includes(o.status)) err('أكمل المراحل السابقة أولاً');
       if (o.quote_status === 'pending') err('بانتظار رد العميل على عرض السعر');
       const s = clean(p.summary, 800); if (!s) err('اكتب ملخص العمل المنجز');
-      Object.assign(o, { status: 'completed', completed_at: nowIso(), updated_at: nowIso(), work_summary: s, paid: !!p.paid, total: o.visit_fee + o.urgent_fee + o.distance_fee + (o.quote_status === 'approved' ? +o.quote_amount : 0) });
+      Object.assign(o, { status: 'completed', completed_at: nowIso(), updated_at: nowIso(), work_summary: s, paid: !!p.paid, paid_at: p.paid ? nowIso() : null, total: o.visit_fee + o.urgent_fee + o.distance_fee + (o.quote_status === 'approved' ? +o.quote_amount : 0) });
       event(o, ME, 'completed', s); notify(o.customer_id, 'اكتمل طلبك ' + o.code, 'الإجمالي ' + o.total + ' ر.ق · يسعدنا تقييمك للخدمة', o.id);
       notifyAdmins('اكتمل الطلب ' + o.code, ME.full_name + ' · ' + o.total + ' ر.ق', o.id); return orderJson(o);
     }
@@ -325,7 +328,7 @@
       notify(u.id, 'مهمة جديدة ' + o.code, D.categories.find(c => c.code === o.cat).name + ' · ' + d + '/' + m + '/' + y + ' · ' + o.pref_slot, o.id);
       notify(o.customer_id, 'تم تعيين فني لطلبك ' + o.code, 'الفني ' + u.full_name + ' سيتواصل معك قبل الزيارة.', o.id); return orderJson(o);
     }
-    if (action === 'order_mark_paid') { o = D.orders.find(x => x.id === +p.id && x.status === 'completed'); if (!o) err('التحصيل للطلبات المكتملة'); o.paid = true; o.updated_at = nowIso(); event(o, ME, 'paid', 'تم تحصيل المبلغ ' + o.total + ' ر.ق'); return orderJson(o); }
+    if (action === 'order_mark_paid') { o = D.orders.find(x => x.id === +p.id && x.status === 'completed'); if (!o) err('التحصيل للطلبات المكتملة'); if (o.paid) err('هذا الطلب محصَّل من قبل'); if (window.BTK_DEMO.ext) window.BTK_DEMO.ext.guardDate(D, qaDate()); if (['cash', 'card', 'bank'].includes(p.method)) o.payment_method = p.method; o.paid = true; o.paid_at = nowIso(); o.updated_at = nowIso(); event(o, ME, 'paid', 'تم تحصيل المبلغ ' + o.total + ' ر.ق'); return orderJson(o); }
     if (action === 'users') return D.users.filter(x => !p.role || x.role === p.role).sort(byDesc('created_at')).map(x => ({ ...userJson(x), orders: D.orders.filter(y => y.customer_id === x.id || y.technician_id === x.id).length, properties: D.properties.filter(y => y.owner_id === x.id && !y.deleted).length }));
     if (action === 'user_save') {
       if (!['customer', 'technician', 'admin'].includes(p.role)) err('اختر نوع الحساب');
