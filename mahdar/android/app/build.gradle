@@ -1,0 +1,32 @@
+plugins { id 'com.android.application' }
+def vc = (project.findProperty('vc') ?: '1') as int
+android {
+    namespace 'qa.mahdar'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'qa.mahdar'
+        minSdk 29
+        targetSdk 34
+        versionCode vc
+        versionName "2.0.${vc}"
+        resourceConfigurations += ['ar', 'en']
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('MAHDAR_KEYSTORE') ?: '../direct-install.p12')
+            storePassword System.getenv('MAHDAR_KEY_PASS') ?: 'mahdar-direct'
+            keyAlias System.getenv('MAHDAR_KEY_ALIAS') ?: 'mahdar'
+            keyPassword System.getenv('MAHDAR_KEY_PASS') ?: 'mahdar-direct'
+            storeType 'pkcs12'
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    androidResources { noCompress 'traineddata' }
+    packagingOptions { jniLibs { useLegacyPackaging true } }
+}
+dependencies {
+    implementation 'cz.adaptech.tesseract4android:tesseract4android:4.9.0'
+}
